@@ -1,0 +1,279 @@
+--- a/src/backend/utils/adt/selfuncs.c
++++ b/src/backend/utils/adt/selfuncs.c
+@@ -102,10 +102,14 @@
+ #include "access/gin.h"
+ #include "access/table.h"
+ #include "access/tableam.h"
++#include "access/tableam_indexscan.h"
++#include "catalog/pg_am_d.h"
+ #include "catalog/pg_collation.h"
+ #include "catalog/pg_operator.h"
++#include "catalog/pg_opfamily_d.h"
+ #include "catalog/pg_statistic.h"
+ #include "catalog/pg_statistic_ext.h"
++#include "executor/instrument.h"
+ #include "executor/nodeAgg.h"
+ #include "miscadmin.h"
+ #include "nodes/makefuncs.h"
+@@ -7750,6 +7754,246 @@
+ 	return indexCorrelation;
+ }
+ 
++/*
++ * Last physical input in the planning context. This prototype avoids
++ * duplicate reads while costing ordinary and partial paths. Keep only
++ * node identities and the computed adjustment, never key contents.
++ */
++typedef struct LabPeekEntry
++{
++	MemoryContextCallback cb;
++	MemoryContext context;
++	PlannerInfo *root;
++	IndexOptInfo *index;
++	OpExpr	   *op;
++	double		baseline;
++	double		extra;
++} LabPeekEntry;
++
++static LabPeekEntry *lab_peek_entry;
++
++static void
++lab_peek_reset(void *data)
++{
++	if (lab_peek_entry == data)
++		lab_peek_entry = NULL;
++}
++
++/* Probe one representative leading value instead of walking every prefix.
++ * This is a model of exchangeable groups, not a random sample. */
++static bool
++lab_peek_prefix(PlannerInfo *root, IndexOptInfo *index,
++				int32 *value, double *groups)
++{
++	VariableStatData data = {0};
++	TargetEntry *te = linitial_node(TargetEntry, index->indextlist);
++	bool		isdefault = true;
++	bool		ok = false;
++
++	if (!IsA(te->expr, Var) || get_relation_stats_hook)
++		return false;
++	examine_variable(root, (Node *) te->expr, index->rel->relid, &data);
++	*groups = get_variable_numdistinct(&data, &isdefault);
++	if (!isdefault && *groups >= 1 && data.acl_ok &&
++		HeapTupleIsValid(data.statsTuple))
++	{
++		AttStatsSlot slot;
++
++		if (get_attstatsslot(&slot, data.statsTuple, STATISTIC_KIND_MCV,
++							  InvalidOid, ATTSTATSSLOT_VALUES) ||
++			get_attstatsslot(&slot, data.statsTuple, STATISTIC_KIND_HISTOGRAM,
++							  InvalidOid, ATTSTATSSLOT_VALUES))
++		{
++			if (slot.valuetype == INT4OID && slot.nvalues > 0)
++			{
++				*value = DatumGetInt32(slot.values[0]);
++				ok = true;
++			}
++			free_attstatsslot(&slot);
++		}
++	}
++	ReleaseVariableStats(data);
++	return ok;
++}
++
++/*
++ * Lab only. Use one forward batch of an equality probe as a physical
++ * prefix. No visibility checks or result rows. Keep original selectivity.
++ */
++static double
++btcost_peek(PlannerInfo *root, IndexPath *path, double baseline)
++{
++	IndexOptInfo *index = path->indexinfo;
++	RelOptInfo *rel = index->rel;
++	bool		alt = index->nkeycolumns == 2;
++	int			col = alt ? 1 : 0;
++	Oid			type = alt ? INT8OID : TEXTOID;
++	Oid			proc = alt ? F_INT8EQ : F_TEXTEQ;
++	double		scale = 1.0;
++	RangeTblEntry *rte;
++	IndexClause *ic;
++	RestrictInfo *ri;
++	OpExpr	   *op;
++	Var		   *var;
++	Const	   *arg;
++	Relation	heap;
++	Relation	idx;
++	IndexScanDesc scan;
++	ScanKeyData keys[2];
++	int32		prefix = 0;
++	double		groups = 1.0;
++	LabPeekEntry *memo;
++	MemoryContext tmp;
++	MemoryContext prev;
++	pg_locale_t locale;
++	int			n = 0;
++	int			runs = 0;
++	bool		done = false;
++	double		q;
++	double		extra;
++	int64		start;
++
++	if (path->path.pathtype != T_IndexScan ||
++		rel->reloptkind != RELOPT_BASEREL ||
++		root->parse->commandType != CMD_SELECT || root->parse->hasRowSecurity ||
++		root->parse->hasModifyingCTE || root->parse->rowMarks != NIL ||
++		list_length(rel->baserestrictinfo) < 2 ||
++		list_length(path->indexclauses) != 1 || index->hypothetical ||
++		index->indpred != NIL || index->indexprs != NIL ||
++		index->unique || index->nkeycolumns != col + 1 ||
++		index->ncolumns != col + 1 || index->relam != BTREE_AM_OID ||
++		(!alt && index->opfamily[0] != TEXT_BTREE_FAM_OID) ||
++		(alt && (index->opfamily[0] != INTEGER_BTREE_FAM_OID ||
++				 index->opfamily[1] != INTEGER_BTREE_FAM_OID ||
++				 index->opcintype[0] != INT4OID)) ||
++		index->opcintype[col] != type || index->tuples <= 1 || baseline <= 0 ||
++		!ActiveSnapshotSet() || !IsMVCCSnapshot(GetActiveSnapshot()) ||
++		!superuser())
++		return 0.0;
++	ic = linitial_node(IndexClause, path->indexclauses);
++	if (ic->lossy || ic->indexcol != col || list_length(ic->indexquals) != 1)
++		return 0.0;
++	ri = linitial_node(RestrictInfo, ic->indexquals);
++	if (!IsA(ri->clause, OpExpr) || ri->security_level != 0)
++		return 0.0;
++	op = (OpExpr *) ri->clause;
++	if (get_opcode(op->opno) != proc || list_length(op->args) != 2 ||
++		!IsA(linitial(op->args), Var) || !IsA(lsecond(op->args), Const) ||
++		op->inputcollid != index->indexcollations[col])
++		return 0.0;
++	var = linitial_node(Var, op->args);
++	arg = lsecond_node(Const, op->args);
++	if (var->vartype != type || var->varattno <= 0 ||
++		var->varattno != index->indexkeys[col] || var->varno != rel->relid ||
++		arg->consttype != type || arg->constisnull)
++		return 0.0;
++	rte = planner_rt_fetch(rel->relid, root);
++	if (rte->rtekind != RTE_RELATION || rte->relkind != RELKIND_RELATION ||
++		rte->securityQuals != NIL || rte->relid < FirstNormalObjectId ||
++		OidIsValid(rel->userid) || !all_rows_selectable(root, var->varno, NULL))
++		return 0.0;
++	if (!alt)
++	{
++		if (!OidIsValid(op->inputcollid))
++			return 0.0;
++		locale = pg_newlocale_from_collation(op->inputcollid);
++		if (!locale->collate_is_c || !locale->deterministic)
++			return 0.0;
++	}
++
++	if (root->planner_cxt == NULL)
++		return 0.0;
++	memo = lab_peek_entry;
++	if (memo != NULL && memo->context == root->planner_cxt &&
++		memo->root == root && memo->index == index &&
++		memo->op == op && memo->baseline == baseline)
++		return memo->extra;
++
++	start = pgBufferUsage.shared_blks_hit + pgBufferUsage.shared_blks_read;
++	if (alt && !lab_peek_prefix(root, index, &prefix, &groups))
++		return 0.0;
++	tmp = AllocSetContextCreate(CurrentMemoryContext, "btcost peek",
++								ALLOCSET_DEFAULT_SIZES);
++	prev = MemoryContextSwitchTo(tmp);
++	heap = table_open(rte->relid, NoLock);
++	if (heap->rd_rel->relam == HEAP_TABLE_AM_OID && !heap->rd_rel->relrowsecurity)
++	{
++		idx = index_open(index->indexoid, NoLock);
++		if (alt)
++			ScanKeyEntryInitialize(&keys[0], 0, 1, BTEqualStrategyNumber,
++								   InvalidOid, InvalidOid, F_INT4EQ, Int32GetDatum(prefix));
++		ScanKeyEntryInitialize(&keys[col], 0, col + 1, BTEqualStrategyNumber,
++							   InvalidOid, op->inputcollid, proc, arg->constvalue);
++		scan = index_beginscan(heap, idx, false, GetActiveSnapshot(), NULL,
++							   col + 1, 0, SO_HINT_REL_READ_ONLY);
++		index_rescan(scan, keys, col + 1, NULL, 0);
++		if (scan->usebatchring)
++		{
++			IndexScanBatch b;
++
++			b = tableam_index_fetch_next_batch(scan, ForwardScanDirection,
++											   NULL, &scan->batchringbuf.scanPos);
++			if (b != NULL && !scan->xs_recheck)
++			{
++				BlockNumber last = InvalidBlockNumber;
++
++				done = b->knownEndForward;
++				for (int i = b->firstItem; i <= b->lastItem; i++)
++				{
++					BlockNumber blk = ItemPointerGetBlockNumber(&b->items[i].tableTid);
++
++					if (blk != last)
++						runs++;
++					last = blk;
++					n++;
++				}
++			}
++			else
++				done = b == NULL;
++		}
++		index_endscan(scan);
++		index_close(idx, NoLock);
++	}
++	table_close(heap, NoLock);
++	MemoryContextSwitchTo(prev);
++	MemoryContextDelete(tmp);
++
++	q = Max(1.0, baseline * index->tuples);
++	/* Project within-prefix multiplicity and page runs to all prefixes.
++	 * Treat truncated batches as stress intervals, not observed totals. */
++	if (n > 1)
++	{
++		scale = Min(groups, Max(1.0, index->tuples / n));
++		if (!done && index->tuples > n * scale)
++			scale *= sqrt(index->tuples / (n * scale));
++	}
++	/* Lab experiment: estimate the fraction of heap candidates, not an
++	 * extra fee in the index cost. Bitmap trees see the same fraction.
++	 * The batched probe does not estimate visible output cardinality. */
++	extra = n > 1 ? Min(1.0, n * scale / index->tuples) : 0.0;
++	elog(DEBUG1, "labpeek %u %d %d %d " INT64_FORMAT " %.10g %.10g %d %.10g",
++		 index->indexoid, n, runs, (int) done,
++		 pgBufferUsage.shared_blks_hit + pgBufferUsage.shared_blks_read - start,
++		 q, extra, col, scale);
++
++	memo = lab_peek_entry;
++	if (memo == NULL || memo->context != root->planner_cxt)
++	{
++		memo = MemoryContextAllocZero(root->planner_cxt, sizeof(LabPeekEntry));
++		memo->cb.func = lab_peek_reset;
++		memo->cb.arg = memo;
++		memo->context = root->planner_cxt;
++		MemoryContextRegisterResetCallback(root->planner_cxt, &memo->cb);
++		lab_peek_entry = memo;
++	}
++	memo->root = root;
++	memo->index = index;
++	memo->op = op;
++	memo->baseline = baseline;
++	memo->extra = extra;
++	return extra;
++}
++
+ void
+ btcostestimate(PlannerInfo *root, IndexPath *path, double loop_count,
+ 			   Cost *indexStartupCost, Cost *indexTotalCost,
+@@ -8169,6 +8413,14 @@
+ 
+ 	genericcostestimate(root, path, loop_count, &costs);
+ 
++	if (loop_count == 1.0 && path->path.param_info == NULL &&
++		root->tuple_fraction == 0.0)
++	{
++		double		physical = btcost_peek(root, path, costs.indexSelectivity);
++
++		costs.indexSelectivity = Max(costs.indexSelectivity, physical);
++	}
++
+ 	/*
+ 	 * Add a CPU-cost component to represent the costs of initial btree
+ 	 * descent.  We don't charge any I/O cost for touching upper btree levels,

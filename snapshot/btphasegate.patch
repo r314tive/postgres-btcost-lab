@@ -1,0 +1,253 @@
+--- a/src/backend/utils/adt/selfuncs.c
++++ b/src/backend/utils/adt/selfuncs.c
+@@ -100,6 +100,10 @@
+ #include "access/brin.h"
+ #include "access/brin_page.h"
+ #include "access/gin.h"
++#include "access/nbtree.h"
++#include "access/xact.h"
++#include "access/xlog.h"
++#include "catalog/pg_opfamily_d.h"
+ #include "access/table.h"
+ #include "access/tableam.h"
+ #include "catalog/pg_collation.h"
+@@ -7750,6 +7754,82 @@
+ 	return indexCorrelation;
+ }
+ 
++/*
++ * Count runs of first attributes on the single internal level. The first
++ * downlink is minus infinity and carries no key. This does not count distinct
++ * tenant values hidden between separators. No heap data is read here.
++ */
++static int
++bt_sparse_runs(Relation idx, int *nkeys)
++{
++	Buffer buf;
++	Page page;
++	BTPageOpaque op;
++	int runs = 0;
++	int32 prev = 0;
++	bool single = false;
++	bool pending = false;
++	bool risk = false;
++
++	*nkeys = 0;
++	buf = _bt_getroot(idx, NULL, BT_READ);
++	if (!BufferIsValid(buf))
++		return 0;
++	page = BufferGetPage(buf);
++	op = BTPageGetOpaque(page);
++	if (P_ISROOT(op) && P_LEFTMOST(op) && P_RIGHTMOST(op) &&
++		!P_IGNORE(op) && !P_INCOMPLETE_SPLIT(op) && op->btpo_level == 1)
++	{
++		OffsetNumber maxoff = PageGetMaxOffsetNumber(page);
++
++		for (OffsetNumber j = P_FIRSTDATAKEY(op) + 1; j <= maxoff; j++)
++		{
++			ItemId line = PageGetItemId(page, j);
++			IndexTuple it;
++			Datum key;
++			bool null;
++			int32 value;
++
++			if (!ItemIdIsNormal(line))
++			{
++				runs = 0;
++				break;
++			}
++			it = (IndexTuple) PageGetItem(page, line);
++			if (BTreeTupleGetNAtts(it, idx) < 1)
++			{
++				runs = 0;
++				break;
++			}
++			key = index_getattr(it, 1, RelationGetDescr(idx), &null);
++			if (null)
++			{
++				runs = 0;
++				break;
++			}
++			value = DatumGetInt32(key);
++			if (!runs || value != prev)
++			{
++				/*
++				 * Only now do we know that the previous separator
++				 * value occurred just once. A pair of adjacent singletons
++				 * with a numerical gap could hide a linear scan.
++				 */
++				risk |= pending && single;
++				pending = single && ((int64) value - (int64) prev > 1);
++				single = true;
++				runs++;
++			}
++			else
++				single = false;
++			prev = value;
++			(*nkeys)++;
++		}
++	}
++	_bt_relbuf(idx, buf);
++	return (risk || (pending && single)) ? 0 : runs;
++}
++
+ void
+ btcostestimate(PlannerInfo *root, IndexPath *path, double loop_count,
+ 			   Cost *indexStartupCost, Cost *indexTotalCost,
+@@ -7868,6 +7948,38 @@
+ 				examine_indexcol_variable(root, index, indexcol, &vardata);
+ 				ndistinct = get_variable_numdistinct(&vardata, &isdefault);
+ 
++				/*
++				 * Only probe a simple full index whose estimated leading
++				 * domain would already have rejected the skip path.
++				 */
++				if (!isdefault && indexcol == 0 && iclause->indexcol == 1 &&
++					index->nkeycolumns == 2 && index->ncolumns == 2 &&
++					index->reverse_sort != NULL && !index->reverse_sort[0] && !index->reverse_sort[1] &&
++					index->opfamily[1] == INTEGER_BTREE_FAM_OID &&
++					list_length(path->indexclauses) == 1 &&
++					list_length(iclause->indexquals) == 1 &&
++					IsA(iclause->rinfo->clause, OpExpr) &&
++					get_opcode(((OpExpr *) iclause->rinfo->clause)->opno) == F_INT8EQ &&
++					index->indexkeys[0] > 0 &&
++					index->indexkeys[1] > 0 && index->opfamily[0] == INTEGER_BTREE_FAM_OID &&
++					index->opcintype[0] == INT4OID && index->opcintype[1] == INT8OID &&
++					!index->hypothetical && index->indpred == NIL &&
++					index->rel->reloptkind == RELOPT_BASEREL && index->pages > 4 &&
++					ndistinct > index->pages && indexSkipQuals == NIL &&
++					root->parse->commandType == CMD_SELECT && !root->parse->hasRowSecurity &&
++					!root->parse->hasModifyingCTE && root->parse->rowMarks == NIL &&
++					!IsolationIsSerializable() && !RecoveryInProgress() &&
++					superuser() && all_rows_selectable(root, index->rel->relid, NULL))
++				{
++					Relation idx = index_open(index->indexoid, NoLock);
++					int nkeys;
++					int runs = bt_sparse_runs(idx, &nkeys);
++
++					index_close(idx, NoLock);
++					if (runs > 0 && nkeys >= 4 && 2 * runs <= nkeys)
++						ndistinct = Min(ndistinct, (double) runs);
++				}
++
+ 				if (indexcol == 0)
+ 				{
+ 					/*
+--- a/src/backend/access/nbtree/nbtreadpage.c
++++ b/src/backend/access/nbtree/nbtreadpage.c
+@@ -23,6 +23,9 @@
+ #include "storage/predicate.h"
+ #include "utils/datum.h"
+ #include "utils/rel.h"
++#include "utils/fmgroids.h"
++#include "utils/fmgrprotos.h"
++#include "catalog/pg_opfamily_d.h"
+ 
+ 
+ /*
+@@ -142,6 +145,9 @@
+ 	OffsetNumber minoff;
+ 	OffsetNumber maxoff;
+ 	BTReadPageState pstate;
++	bool		lab_filter = false;
++	int64	   lab_key = 0;
++	OffsetNumber lab_next = 0;
+ 	bool		arrayKeys,
+ 				ignore_killed_tuples = scan->ignore_killed_tuples;
+ 	int			itemIndex,
+@@ -229,6 +235,35 @@
+ 		if (!pstate.firstpage && minoff < maxoff)
+ 			_bt_set_startikey(scan, &pstate);
+ 
++
++		/*
++		 * Only for a forward, nonparallel skip with a non-range first
++		 * key already passed on this ordinary leaf, followed by scalar
++		 * int8 equality. Never applies to the high key, adjacent page
++		 * rechecks, row quals, NULL searches or search arrays on id.
++		 */
++		if (pstate.forcenonrequired && pstate.startikey == 1 &&
++			so->skipScan && scan->parallel_scan == NULL &&
++			so->numberOfKeys == 2 && so->numArrayKeys == 1 &&
++			(so->keyData[0].sk_flags & SK_BT_SKIP) &&
++			so->arrayKeys[0].null_elem && so->keyData[1].sk_attno == 2 &&
++			so->keyData[1].sk_strategy == BTEqualStrategyNumber &&
++			(so->keyData[1].sk_flags & ~(SK_BT_REQFWD | SK_BT_REQBKWD |
++										SK_BT_DESC | SK_BT_NULLS_FIRST)) == 0 &&
++			so->keyData[1].sk_func.fn_oid == F_INT8EQ &&
++			so->keyData[1].sk_func.fn_addr == int8eq &&
++			so->keyData[0].sk_attno == 1 &&
++			indnatts == 2 && IndexRelationGetNumberOfKeyAttributes(rel) == 2 &&
++			rel->rd_opfamily[0] == INTEGER_BTREE_FAM_OID &&
++			rel->rd_opfamily[1] == INTEGER_BTREE_FAM_OID &&
++			rel->rd_opcintype[0] == INT4OID && rel->rd_opcintype[1] == INT8OID &&
++			TupleDescAttr(rel->rd_att, 0)->atttypid == INT4OID &&
++			TupleDescAttr(rel->rd_att, 1)->atttypid == INT8OID)
++		{
++			lab_filter = true;
++			lab_key = DatumGetInt64(so->keyData[1].sk_argument);
++		}
++
+ 		/* load items[] in ascending order */
+ 		itemIndex = 0;
+ 
+@@ -254,8 +289,57 @@
+ 			Assert(!BTreeTupleIsPivot(itup));
+ 
+ 			pstate.offnum = offnum;
+-			passes_quals = _bt_checkkeys(scan, &pstate, arrayKeys,
+-										 itup, indnatts);
++			/*
++			 * Forced checks of a scalar equality cannot move the array.
++			 * With equal leading int4 keys, id between the two endpoints
++			 * is monotone. If both endpoints lie strictly on the same
++			 * side of the target the entire interval is a miss. This
++			 * works in either sort order. Never use a NULL endpoint.
++			 */
++			if (lab_filter && !IndexTupleHasNulls(itup) &&
++				!BTreeTupleIsPosting(itup))
++			{
++				bool		nil;
++				int64	   val = DatumGetInt64(index_getattr(itup, 2, rel->rd_att, &nil));
++
++				passes_quals = val == lab_key;
++				if (!passes_quals && offnum >= lab_next && offnum + 31 <= maxoff)
++				{
++					int32	   key = DatumGetInt32(index_getattr(itup, 1, rel->rd_att, &nil));
++					OffsetNumber safe = offnum;
++					int		 span = 32;
++
++					/* Back off for short runs, grow exponentially on long ones. */
++					lab_next = offnum + 32;
++					for (;;)
++					{
++						OffsetNumber hi = Min(offnum + span - 1, maxoff);
++						ItemId	  endid = PageGetItemId(page, hi);
++						IndexTuple  end = (IndexTuple) PageGetItem(page, endid);
++						int64	   other;
++
++						if (IndexTupleHasNulls(end) || BTreeTupleIsPosting(end) ||
++							DatumGetInt32(index_getattr(end, 1, rel->rd_att, &nil)) != key)
++							break;
++						other = DatumGetInt64(index_getattr(end, 2, rel->rd_att, &nil));
++						if (other == lab_key || ((other < lab_key) != (val < lab_key)))
++							break;
++						safe = hi;
++						if (hi == maxoff)
++							break;
++						span *= 2;
++					}
++					if (safe > offnum)
++					{
++						pstate.offnum = safe;
++						offnum = OffsetNumberNext(safe);
++						continue;
++					}
++				}
++			}
++			else
++				passes_quals = _bt_checkkeys(scan, &pstate, arrayKeys,
++											 itup, indnatts);
+ 
+ 			/*
+ 			 * Check if we need to skip ahead to a later tuple (only possible

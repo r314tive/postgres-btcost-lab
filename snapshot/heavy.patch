@@ -1,0 +1,119 @@
+--- a/src/backend/commands/analyze.c
++++ b/src/backend/commands/analyze.c
+@@ -29,6 +29,7 @@
+ #include "catalog/index.h"
+ #include "catalog/indexing.h"
+ #include "catalog/pg_inherits.h"
++#include "catalog/pg_type_d.h"
+ #include "commands/progress.h"
+ #include "commands/tablecmds.h"
+ #include "commands/vacuum.h"
+@@ -2564,6 +2565,59 @@
+ 
+ 
+ /*
++ * A two-counter Misra-Gries pass proposes bytewise representatives.
++ * Verify how much of the non-null sample they cover before sorting.
++ * This is only an admission test; the scalar statistics code will
++ * still apply its own comparison function to the entire sample.
++ */
++static bool
++wide_sample_concentrated(ScalarItem *values, int count)
++{
++	Datum		rep[2] = {0, 0};
++	int			votes[2] = {0, 0};
++	int			verified = 0;
++
++	for (int i = 0; i < count; i++)
++	{
++		Datum		value = values[i].value;
++
++		if ((i & 1023) == 0)
++			CHECK_FOR_INTERRUPTS();
++		if (votes[0] && datumIsEqual(rep[0], value, false, -1))
++			votes[0]++;
++		else if (votes[1] && datumIsEqual(rep[1], value, false, -1))
++			votes[1]++;
++		else if (votes[0] == 0)
++		{
++			rep[0] = value;
++			votes[0] = 1;
++		}
++		else if (votes[1] == 0)
++		{
++			rep[1] = value;
++			votes[1] = 1;
++		}
++		else
++		{
++			votes[0]--;
++			votes[1]--;
++		}
++	}
++
++	for (int i = 0; i < count; i++)
++	{
++		Datum		value = values[i].value;
++
++		if ((i & 1023) == 0)
++			CHECK_FOR_INTERRUPTS();
++		if ((votes[0] && datumIsEqual(rep[0], value, false, -1)) ||
++			(votes[1] && datumIsEqual(rep[1], value, false, -1)))
++			verified++;
++	}
++	return verified >= count - count / 2;
++}
++
++/*
+  *	compute_scalar_stats() -- compute column statistics
+  *
+  *	We use this when we can find "=" and "<" operators for the datatype.
+@@ -2599,6 +2653,7 @@
+ 	int			track_cnt = 0;
+ 	int			num_mcv = stats->attstattarget;
+ 	int			num_bins = stats->attstattarget;
++	bool		wide_ok = stats->attrtypid == TEXTOID;
+ 	StdAnalyzeData *mystats = (StdAnalyzeData *) stats->extra_data;
+ 
+ 	values = palloc_array(ScalarItem, samplerows);
+@@ -2656,6 +2711,24 @@
+ 			 */
+ 			if (toast_raw_datum_size(value) > WIDTH_THRESHOLD)
+ 			{
++				/*
++				 * Experiment: reuse the existing array while every non-null
++				 * item is inline, uncompressed text just past the cutoff.
++				 * A narrow datum will overwrite these entries from offset
++				 * zero, in which case we retain the normal narrow sample.
++				 */
++				if (wide_ok && values_cnt == 0)
++				{
++					if (VARATT_IS_EXTENDED(DatumGetPointer(value)) ||
++						VARSIZE_ANY(DatumGetPointer(value)) > 2 * WIDTH_THRESHOLD)
++						wide_ok = false;
++					else
++					{
++						values[toowide_cnt].value = value;
++						values[toowide_cnt].tupno = toowide_cnt;
++						tupnoLink[toowide_cnt] = toowide_cnt;
++					}
++				}
+ 				toowide_cnt++;
+ 				continue;
+ 			}
+@@ -2672,6 +2745,15 @@
+ 		values[values_cnt].tupno = values_cnt;
+ 		tupnoLink[values_cnt] = values_cnt;
+ 		values_cnt++;
++	}
++
++	/* Do not mix a partial set of wide references with a narrow sample. */
++	if (wide_ok && values_cnt == 0 && toowide_cnt > 1 &&
++		wide_sample_concentrated(values, toowide_cnt))
++	{
++		Assert(nonnull_cnt == toowide_cnt);
++		values_cnt = toowide_cnt;
++		toowide_cnt = 0;
+ 	}
+ 
+ 	/* We can only compute real stats if we found some sortable values. */

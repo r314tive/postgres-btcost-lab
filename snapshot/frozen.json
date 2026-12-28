@@ -1,0 +1,63 @@
+{
+  "hashes": {
+    "btmiss": "45e6a929a62adfbff7e23f11a87448490fbf33c57a177754c0e8f42a8bc62e60",
+    "center": "6f57db9a291c8cf1d3faf52870199e03b7f3a04562409cf158d79846d3fcb258",
+    "hedge": "93ff2fb5d840bc4707cc15e80b0a625b5db4f15b8c4494731d7b0bf210300426",
+    "locality": "e5d00d962687a8577ed0e577bfee95814e9ca945d8e20015ac74308bd6c40b0c",
+    "project": "56c70ba0f8e24743a189c47f7f9ab36afda309994cdc2744466624788b190e5a",
+    "tail": "fd33108b683a385531f5d1049f6e951a622edc06e3a262a8d8ba3885505af1dc",
+    "v2": "7cc4a5165ace8bd221fe3f2da1ed340570e00bcaf65b6958d0d85b1cc8b6e214"
+  },
+  "min_pause": 6,
+  "protocol": {
+    "compile.sh": "5cc34c4ff9301c072bf69bea3571a34b63cec8038b3ba5f3cfb4801c25319eb0",
+    "guest.py": "bb8d80f93f5bee7ed770cb19a90b0f8cdc339ef0ac6f15ae780c1f3d81039a58",
+    "protocol.py": "ec5aa8fd6e7899ccb81e1a2042cf083dff200b99d5d37ff896dd30768af51e75",
+    "runner.py": "3b018541bb1d1929c0ee338683b4623b5c3d1f1182930a683ae628d7d67cbe98",
+    "versions_sweep.py": "3ee3adb7754b3e75bdb159b7d32f89563a4d098e9857137a9b1e1de12869226d",
+    "wide_sweep.py": "a367f629de2345f48a2fa5414d039ad2a90faeba1f5361d8ba226440bd0f46c5"
+  },
+  "retest": [
+    "t001744",
+    "t002439",
+    "t002303",
+    "t001341",
+    "t001419",
+    "t000594",
+    "t000455",
+    "t000431",
+    "t000273",
+    "t000150",
+    "t000327",
+    "t000054",
+    "t000041",
+    "t000021",
+    "t000019",
+    "t000084",
+    "t000140",
+    "t000100",
+    "t000158",
+    "t000201",
+    "t000013",
+    "t000028",
+    "t000026",
+    "t000034",
+    "t000009",
+    "t000032",
+    "t000031",
+    "t000008",
+    "t000001",
+    "t000326"
+  ],
+  "target": "btmiss",
+  "versions": [
+    "base",
+    "v2",
+    "tail",
+    "locality",
+    "center",
+    "hedge",
+    "project",
+    "btmiss"
+  ]
+}

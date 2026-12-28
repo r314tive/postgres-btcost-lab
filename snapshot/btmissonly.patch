@@ -1,0 +1,159 @@
+--- a/src/backend/utils/adt/selfuncs.c
++++ b/src/backend/utils/adt/selfuncs.c
+@@ -7750,6 +7750,130 @@
+ 	return indexCorrelation;
+ }
+ 
++/*
++ * Private research prototype for a new group after relation growth.
++ * A previous MCV list covering all estimated distinct values can give
++ * a vanishing estimate for an old miss. Contrast a singleton with a
++ * group as large as the largest previous group, capped by estimated
++ * growth. Neither scenario is a bound for an arbitrary distribution.
++ */
++static double
++btcost_growing_group(PlannerInfo *root, IndexPath *path)
++{
++	HeapTuple	cat;
++	double	  old;
++	double	  extra;
++	IndexOptInfo *index = path->indexinfo;
++	IndexClause *ic;
++	RestrictInfo *ri;
++	List	   *args;
++	Oid		 opno;
++	Oid		 coll;
++	bool		array = false;
++	Var		   *var;
++	Const	   *param;
++	VariableStatData data;
++	double		result = 1.0;
++
++	if (list_length(path->indexclauses) != 1 || index->hypothetical ||
++		index->indpred != NIL || index->indexprs != NIL ||
++		index->ncolumns != index->nkeycolumns || index->tuples <= 1 ||
++		(index->unique && index->nkeycolumns == 1) ||
++		path->path.param_info || index->rel->reloptkind != RELOPT_BASEREL ||
++		root->parse->commandType != CMD_SELECT || root->parse->hasRowSecurity ||
++		root->parse->hasModifyingCTE || root->parse->rowMarks != NIL)
++		return result;
++
++	ic = linitial_node(IndexClause, path->indexclauses);
++	if (ic->lossy || list_length(ic->indexquals) != 1 ||
++		index->opcintype[ic->indexcol] != TEXTOID)
++		return result;
++	ri = linitial_node(RestrictInfo, ic->indexquals);
++	if (IsA(ri->clause, OpExpr))
++	{
++		OpExpr	 *op = (OpExpr *) ri->clause;
++
++		args = op->args;
++		opno = op->opno;
++		coll = op->inputcollid;
++	}
++	else if (IsA(ri->clause, ScalarArrayOpExpr))
++	{
++		ScalarArrayOpExpr *op = (ScalarArrayOpExpr *) ri->clause;
++
++		if (!op->useOr)
++			return result;
++		args = op->args;
++		opno = op->opno;
++		coll = op->inputcollid;
++		array = true;
++	}
++	else
++		return result;
++	if (list_length(args) != 2 || !IsA(linitial(args), Var) ||
++		!IsA(lsecond(args), Const))
++		return result;
++	var = linitial_node(Var, args);
++	param = lsecond_node(Const, args);
++	if (param->constisnull || var->vartype != TEXTOID || var->varattno <= 0 ||
++		var->varattno != index->indexkeys[ic->indexcol] ||
++		var->varno != index->rel->relid || var->varcollid != coll ||
++		get_opcode(opno) != F_TEXTEQ ||
++		get_op_opfamily_strategy(opno, index->opfamily[ic->indexcol]) !=
++		BTEqualStrategyNumber)
++		return result;
++	if (array)
++	{
++		ArrayType  *a;
++		bool		one;
++
++		if (param->consttype != TEXTARRAYOID)
++			return result;
++		a = DatumGetArrayTypeP(param->constvalue);
++		one = ARR_NDIM(a) == 1 && ARR_DIMS(a)[0] == 1 && !ARR_HASNULL(a);
++		if ((Pointer) a != DatumGetPointer(param->constvalue))
++			pfree(a);
++		if (!one)
++			return result;
++	}
++	else if (param->consttype != TEXTOID)
++		return result;
++
++	/* A later CREATE INDEX can refresh the table row count even when
++	 * the statistics of this column and this older index remain stale. */
++	cat = SearchSysCache1(RELOID, ObjectIdGetDatum(index->indexoid));
++	if (!HeapTupleIsValid(cat))
++		return result;
++	old = ((Form_pg_class) GETSTRUCT(cat))->reltuples;
++	extra = index->tuples - old;
++	ReleaseSysCache(cat);
++	if (old < 2.0 || extra <= 1.0)
++		return result;
++
++	examine_variable(root, (Node *) var, index->rel->relid, &data);
++	if (data.acl_ok && HeapTupleIsValid(data.statsTuple))
++	{
++		Form_pg_statistic st = (Form_pg_statistic) GETSTRUCT(data.statsTuple);
++		AttStatsSlot slot;
++
++		if (st->stanullfrac == 0 && st->stadistinct > 0 &&
++			get_attstatsslot(&slot, data.statsTuple, STATISTIC_KIND_MCV,
++							 opno, ATTSTATSSLOT_NUMBERS))
++		{
++			if (slot.nnumbers == st->stadistinct && slot.stacoll == coll)
++			{
++				double	  high = Min(extra, old * slot.numbers[0]);
++
++				if (high > 1.0)
++					result = rint(sqrt(high));
++			}
++			free_attstatsslot(&slot);
++		}
++	}
++	ReleaseVariableStats(data);
++	return result;
++}
++
+ void
+ btcostestimate(PlannerInfo *root, IndexPath *path, double loop_count,
+ 			   Cost *indexStartupCost, Cost *indexTotalCost,
+@@ -8169,6 +8293,25 @@
+ 
+ 	genericcostestimate(root, path, loop_count, &costs);
+ 
++	if (loop_count == 1.0 &&
++		clamp_row_est(costs.indexSelectivity * index->tuples) == 1.0)
++	{
++		double	  matches = btcost_growing_group(root, path);
++
++		if (matches > 1.0)
++		{
++			double	  per_scan = rint(matches / costs.num_sa_scans);
++
++			if (per_scan > costs.numIndexTuples)
++			{
++				costs.numIndexTuples = per_scan;
++				genericcostestimate(root, path, loop_count, &costs);
++			}
++			costs.indexSelectivity = Max(costs.indexSelectivity,
++										 matches / index->tuples);
++		}
++	}
++
+ 	/*
+ 	 * Add a CPU-cost component to represent the costs of initial btree
+ 	 * descent.  We don't charge any I/O cost for touching upper btree levels,

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+snapshot/** -text -filter -ident
+*.gz binary
+*.zip binary

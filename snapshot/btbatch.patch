@@ -1,0 +1,110 @@
+--- a/src/backend/access/nbtree/nbtree.c
++++ b/src/backend/access/nbtree/nbtree.c
+@@ -300,14 +300,10 @@
+ 
+ 		while (batch != NULL)
+ 		{
+-			for (int itemIndex = batch->firstItem;
+-				 itemIndex <= batch->lastItem;
+-				 itemIndex++)
+-			{
+-				tbm_add_tuples(tbm, &batch->items[itemIndex].tableTid, 1,
+-							   false);
+-				ntids++;
+-			}
++			int			count = batch->lastItem - batch->firstItem + 1;
++
++			tbm_add_batch(tbm, batch->items + batch->firstItem, count, false);
++			ntids += count;
+ 
+ 			/*
+ 			 * _bt_next releases the prior batch for bitmap callers before
+--- a/src/backend/nodes/tidbitmap.c
++++ b/src/backend/nodes/tidbitmap.c
+@@ -41,6 +41,7 @@
+ #include <limits.h>
+ 
+ #include "access/htup_details.h"
++#include "access/relscan.h"
+ #include "common/hashfn.h"
+ #include "nodes/bitmapset.h"
+ #include "nodes/tidbitmap.h"
+@@ -377,14 +378,13 @@
+ }
+ 
+ /*
+- * tbm_add_tuples - add some tuple IDs to a TIDBitmap
+- *
+- * If recheck is true, then the recheck flag will be set in the
+- * TBMIterateResult when any of these tuples are reported out.
+- */
+-void
+-tbm_add_tuples(TIDBitmap *tbm, const ItemPointerData *tids, int ntids,
+-			   bool recheck)
++ * The two entry points specialize this loop for either an array of TIDs
++ * or an array of scan items containing TIDs at a different stride.
++ * Maintain the page cache across consecutive inputs of either kind.
++ */
++static pg_always_inline void
++tbm_add_items(TIDBitmap *tbm, const ItemPointerData *tids,
++			  const BatchMatchingItem *items, int ntids, bool recheck)
+ {
+ 	BlockNumber currblk = InvalidBlockNumber;
+ 	PagetableEntry *page = NULL;	/* only valid when currblk is valid */
+@@ -392,8 +392,9 @@
+ 	Assert(tbm->iterating == TBM_NOT_ITERATING);
+ 	for (int i = 0; i < ntids; i++)
+ 	{
+-		BlockNumber blk = ItemPointerGetBlockNumber(tids + i);
+-		OffsetNumber off = ItemPointerGetOffsetNumber(tids + i);
++		const ItemPointerData *tid = items ? &items[i].tableTid : &tids[i];
++		BlockNumber blk = ItemPointerGetBlockNumber(tid);
++		OffsetNumber off = ItemPointerGetOffsetNumber(tid);
+ 		int			wordnum,
+ 					bitnum;
+ 
+@@ -439,6 +440,31 @@
+ 			currblk = InvalidBlockNumber;
+ 		}
+ 	}
++}
++
++/*
++ * tbm_add_tuples - add some tuple IDs to a TIDBitmap
++ *
++ * If recheck is true, then the recheck flag will be set in the
++ * TBMIterateResult when any of these tuples are reported out.
++ */
++void
++tbm_add_tuples(TIDBitmap *tbm, const ItemPointerData *tids, int ntids,
++			   bool recheck)
++{
++	tbm_add_items(tbm, tids, NULL, ntids, recheck);
++}
++
++/*
++ * tbm_add_batch - add the TIDs in a batch of matching index items.
++ *
++ * The order and recheck semantics are the same as for tbm_add_tuples.
++ */
++void
++tbm_add_batch(TIDBitmap *tbm, const BatchMatchingItem *items, int nitems,
++			  bool recheck)
++{
++	tbm_add_items(tbm, NULL, items, nitems, recheck);
+ }
+ 
+ /*
+--- a/src/include/nodes/tidbitmap.h
++++ b/src/include/nodes/tidbitmap.h
+@@ -84,6 +84,10 @@
+ extern void tbm_free(TIDBitmap *tbm);
+ extern void tbm_free_shared_area(dsa_area *dsa, dsa_pointer dp);
+ 
++struct BatchMatchingItem;
++extern void tbm_add_batch(TIDBitmap *tbm,
++						  const struct BatchMatchingItem *items,
++						  int nitems, bool recheck);
+ extern void tbm_add_tuples(TIDBitmap *tbm,
+ 						   const ItemPointerData *tids, int ntids,
+ 						   bool recheck);

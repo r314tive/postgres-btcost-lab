@@ -1,0 +1,66 @@
+--- a/src/backend/utils/adt/selfuncs.c
++++ b/src/backend/utils/adt/selfuncs.c
+@@ -7767,6 +7767,7 @@
+ 	bool		eqQualHere;
+ 	bool		found_row_compare;
+ 	bool		found_array;
++	bool		point_arrays = true;
+ 	bool		found_is_null_op;
+ 	bool		have_correlation = false;
+ 	double		num_sa_scans;
+@@ -7859,6 +7860,7 @@
+ 				bool		isdefault = true;
+ 
+ 				found_array = true;
++				point_arrays = false;	/* generated skip array */
+ 
+ 				/*
+ 				 * A skipped attribute's ndistinct forms the basis of our
+@@ -8032,6 +8034,12 @@
+ 
+ 				clause_op = saop->opno;
+ 				found_array = true;
++				/* Only trust exact singleton lengths, never a guess from stats. */
++				if (!saop->useOr || alength != 1 ||
++					!(IsA(other_operand, Const) ||
++					  (IsA(other_operand, ArrayExpr) &&
++					   !((ArrayExpr *) other_operand)->multidims)))
++					point_arrays = false;
+ 				/* estimate SA descents by indexBoundQuals only */
+ 				if (alength > 1)
+ 					num_sa_scans *= alength;
+@@ -8166,6 +8174,34 @@
+ 	costs.numIndexTuples = numIndexTuples;
+ 	costs.num_sa_scans = num_sa_scans;
+ 	costs.numNonLeafPages = 1;
++
++	/*
++	 * Experimental point-probe estimate. A full, immediately unique key
++	 * bounds visible matches, not physical versions. For sparse indexes
++	 * use a one-leaf estimate under a heap visibility guard.
++	 * Let B be the old leaf charge and D the estimated number of heap
++	 * pages not marked all-visible. Use D/N, capped at one, as a risk
++	 * proxy, not a measured probability. Only discount if interpolating
++	 * from one towards B still rounds to one (ties keep the old cost).
++	 * Stale stats and version concentration can defeat this heuristic.
++	 * Keep generic costing for partial, deferred and multi-probe paths.
++	 */
++	if (index->unique && index->immediate && index->indpred == NIL &&
++		indexcol == index->nkeycolumns - 1 && eqQualHere &&
++		!found_row_compare && point_arrays &&
++		(!found_is_null_op || index->nullsnotdistinct) &&
++		index->tuples > 1 && (double) index->pages > index->tuples + 1)
++	{
++		double		old_pages = ceil((index->pages - 1.0) / index->tuples);
++		double		uncertain = index->rel->pages *
++			(1.0 - index->rel->allvisfrac);
++
++		if (2.0 * uncertain * (old_pages - 1.0) < index->tuples)
++		{
++			costs.numIndexTuples = 1;
++			costs.numNonLeafPages = index->pages - (BlockNumber) index->tuples;
++		}
++	}
+ 
+ 	genericcostestimate(root, path, loop_count, &costs);
+ 

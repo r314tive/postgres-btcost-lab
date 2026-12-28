@@ -1,0 +1,113 @@
+--- a/src/backend/utils/adt/selfuncs.c
++++ b/src/backend/utils/adt/selfuncs.c
+@@ -7750,6 +7750,95 @@
+ 	return indexCorrelation;
+ }
+ 
++/*
++ * Private research prototype for a new group after relation growth.
++ * A previous MCV list covering all estimated distinct values can give
++ * a vanishing estimate for an old miss. Contrast a singleton with a
++ * group as large as the largest previous group, capped by estimated
++ * growth. Neither scenario is a bound for an arbitrary distribution.
++ */
++static double
++btcost_growing_group(PlannerInfo *root, IndexPath *path)
++{
++	RangeTblEntry *rte;
++	Relation	heap;
++	double	  old;
++	double	  extra;
++	IndexOptInfo *index = path->indexinfo;
++	IndexClause *ic;
++	RestrictInfo *ri;
++	OpExpr	   *op;
++	Var		   *var;
++	Const	   *param;
++	VariableStatData data;
++	double		result = 1.0;
++
++	if (list_length(path->indexclauses) != 1 || index->hypothetical ||
++		index->indpred != NIL || index->indexprs != NIL ||
++		index->ncolumns != index->nkeycolumns || index->tuples <= 1 ||
++		(index->unique && index->nkeycolumns == 1) ||
++		path->path.param_info || index->rel->reloptkind != RELOPT_BASEREL ||
++		root->parse->commandType != CMD_SELECT || root->parse->hasRowSecurity ||
++		root->parse->hasModifyingCTE || root->parse->rowMarks != NIL)
++		return result;
++
++	ic = linitial_node(IndexClause, path->indexclauses);
++	if (ic->lossy || list_length(ic->indexquals) != 1 ||
++		index->opcintype[ic->indexcol] != TEXTOID)
++		return result;
++	ri = linitial_node(RestrictInfo, ic->indexquals);
++	if (!IsA(ri->clause, OpExpr))
++		return result;
++	op = (OpExpr *) ri->clause;
++	if (list_length(op->args) != 2 || !IsA(linitial(op->args), Var) ||
++		!IsA(lsecond(op->args), Const))
++		return result;
++	var = linitial_node(Var, op->args);
++	param = lsecond_node(Const, op->args);
++	if (param->constisnull || param->consttype != TEXTOID ||
++		var->vartype != TEXTOID || var->varattno <= 0 ||
++		var->varattno != index->indexkeys[ic->indexcol] ||
++		var->varno != index->rel->relid || var->varcollid != op->inputcollid ||
++		get_opcode(op->opno) != F_TEXTEQ ||
++		get_op_opfamily_strategy(op->opno, index->opfamily[ic->indexcol]) !=
++		BTEqualStrategyNumber)
++		return result;
++
++	rte = planner_rt_fetch(index->rel->relid, root);
++	if (rte->rtekind != RTE_RELATION)
++		return result;
++	heap = table_open(rte->relid, NoLock);
++	old = heap->rd_rel->reltuples;
++	extra = (heap->rd_rel->relpages > 0 && index->rel->pages > heap->rd_rel->relpages)
++		? index->tuples - old : 0.0;
++	table_close(heap, NoLock);
++	if (old < 2.0 || extra <= 1.0)
++		return result;
++
++	examine_variable(root, (Node *) var, index->rel->relid, &data);
++	if (data.acl_ok && HeapTupleIsValid(data.statsTuple))
++	{
++		Form_pg_statistic st = (Form_pg_statistic) GETSTRUCT(data.statsTuple);
++		AttStatsSlot slot;
++
++		if (st->stanullfrac == 0 && st->stadistinct > 0 &&
++			get_attstatsslot(&slot, data.statsTuple, STATISTIC_KIND_MCV,
++							 op->opno, ATTSTATSSLOT_NUMBERS))
++		{
++			if (slot.nnumbers == st->stadistinct && slot.stacoll == op->inputcollid)
++			{
++				double	  high = Min(extra, old * slot.numbers[0]);
++
++				if (high > 1.0)
++					result = rint(high);
++			}
++			free_attstatsslot(&slot);
++		}
++	}
++	ReleaseVariableStats(data);
++	return result;
++}
++
+ void
+ btcostestimate(PlannerInfo *root, IndexPath *path, double loop_count,
+ 			   Cost *indexStartupCost, Cost *indexTotalCost,
+@@ -8104,6 +8193,14 @@
+ 												  NULL);
+ 		numIndexTuples = btreeSelectivity * index->rel->tuples;
+ 
++		if (loop_count == 1.0 && btreeSelectivity * index->tuples <= 1.0)
++		{
++			double	  matches = btcost_growing_group(root, path);
++
++			if (matches > 1.0)
++				numIndexTuples = Max(numIndexTuples, matches);
++		}
++
+ 		/*
+ 		 * btree automatically combines individual array element primitive
+ 		 * index scans whenever the tuples covered by the next set of array

@@ -1,0 +1,126 @@
+--- a/src/backend/utils/adt/selfuncs.c
++++ b/src/backend/utils/adt/selfuncs.c
+@@ -7750,6 +7750,107 @@
+ 	return indexCorrelation;
+ }
+ 
++/*
++ * Estimate B-tree work for a parameter drawn from a random table row.
++ * The expected number of equal entries is N * sum(p_i^2). Approximate
++ * unlisted values as equiprobable. This is the least concentrated tail
++ * consistent with its mass and distinct count. Only price the traversal.
++ * Leave the selectivity that feeds heap and bitmap estimates unchanged.
++ */
++static double
++btcost_rowprice(PlannerInfo *root, IndexPath *path, Selectivity baseline,
++					 int keyno)
++{
++	IndexOptInfo *index = path->indexinfo;
++	IndexClause *ic;
++	RestrictInfo *ri;
++	OpExpr	   *op;
++	Var		   *var;
++	Param	   *param;
++	VariableStatData data;
++	double		result = 0.0;
++
++	if (root->glob->boundParams != NULL ||
++		list_length(path->indexclauses) != 1 || index->hypothetical ||
++		index->indpred != NIL || index->indexprs != NIL ||
++		root->tuple_fraction != 0.0 || index->tuples <= 1 ||
++		(index->unique && index->nkeycolumns == 1) || baseline <= 0.0)
++		return result;
++
++	ic = linitial_node(IndexClause, path->indexclauses);
++	if (ic->indexcol != keyno ||
++		ic->lossy || list_length(ic->indexquals) != 1 ||
++		index->opcintype[ic->indexcol] != TEXTOID)
++		return result;
++	ri = linitial_node(RestrictInfo, ic->indexquals);
++	if (!IsA(ri->clause, OpExpr))
++		return result;
++	op = (OpExpr *) ri->clause;
++	if (list_length(op->args) != 2 || !IsA(linitial(op->args), Var) ||
++		!IsA(lsecond(op->args), Param))
++		return result;
++	var = linitial_node(Var, op->args);
++	param = lsecond_node(Param, op->args);
++	if (param->paramkind != PARAM_EXTERN || param->paramtype != TEXTOID ||
++		var->vartype != TEXTOID || var->varattno <= 0 ||
++		var->varattno != index->indexkeys[ic->indexcol] ||
++		var->varno != index->rel->relid || !op_strict(op->opno) ||
++		get_op_opfamily_strategy(op->opno, index->opfamily[ic->indexcol]) !=
++		BTEqualStrategyNumber)
++		return result;
++
++	examine_variable(root, (Node *) var, index->rel->relid, &data);
++	if (data.acl_ok && !data.isunique && HeapTupleIsValid(data.statsTuple))
++	{
++		Form_pg_statistic stats = (Form_pg_statistic) GETSTRUCT(data.statsTuple);
++		AttStatsSlot slot;
++
++		if (stats->stanullfrac == 0 &&
++			get_attstatsslot(&slot, data.statsTuple, STATISTIC_KIND_MCV,
++							 op->opno, ATTSTATSSLOT_NUMBERS))
++		{
++			bool		isdefault;
++			double		d = get_variable_numdistinct(&data, &isdefault);
++
++			if (!isdefault && d > 1.0 && d <= index->tuples &&
++				slot.nnumbers > 0 && d >= slot.nnumbers &&
++				slot.stacoll == op->inputcollid &&
++				fabs(d * baseline - 1.0) < 0.00001)
++			{
++				double		mass = 0.0;
++				double		squares = 0.0;
++				bool		ok = true;
++
++				for (int i = 0; i < slot.nnumbers; i++)
++				{
++					double		p = slot.numbers[i];
++
++					if (!(p > 0.0 && p <= 1.0))
++					{
++						ok = false;
++						break;
++					}
++					mass += p;
++					squares += p * p;
++				}
++
++				if (ok && mass <= 1.00001 &&
++					(d > slot.nnumbers || mass >= 0.99999))
++				{
++					if (d > slot.nnumbers)
++						squares += (1.0 - mass) * (1.0 - mass) /
++							(d - slot.nnumbers);
++					result = index->tuples * Min(1.0, squares);
++				}
++			}
++
++			free_attstatsslot(&slot);
++		}
++	}
++	ReleaseVariableStats(data);
++	return result;
++}
++
+ void
+ btcostestimate(PlannerInfo *root, IndexPath *path, double loop_count,
+ 			   Cost *indexStartupCost, Cost *indexTotalCost,
+@@ -8104,6 +8205,15 @@
+ 												  NULL);
+ 		numIndexTuples = btreeSelectivity * index->rel->tuples;
+ 
++		if (eqQualHere && loop_count == 1.0 && path->path.param_info == NULL)
++		{
++			double		target = btcost_rowprice(root, path, btreeSelectivity,
++												 indexcol);
++
++			if (target > numIndexTuples + 0.5)
++				numIndexTuples = target;
++		}
++
+ 		/*
+ 		 * btree automatically combines individual array element primitive
+ 		 * index scans whenever the tuples covered by the next set of array

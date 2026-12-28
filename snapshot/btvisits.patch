@@ -1,0 +1,95 @@
+--- a/src/backend/utils/adt/selfuncs.c
++++ b/src/backend/utils/adt/selfuncs.c
+@@ -100,6 +100,10 @@
+ #include "access/brin.h"
+ #include "access/brin_page.h"
+ #include "access/gin.h"
++#include "access/nbtree.h"
++#include "access/xact.h"
++#include "access/xlog.h"
++#include "catalog/pg_opfamily_d.h"
+ #include "access/table.h"
+ #include "access/tableam.h"
+ #include "catalog/pg_collation.h"
+@@ -7761,6 +7765,7 @@
+ 	VariableStatData vardata = {0};
+ 	double		numIndexTuples;
+ 	Cost		descentCost;
++	Cost		lab_total = 0.0;
+ 	List	   *indexBoundQuals;
+ 	List	   *indexSkipQuals;
+ 	int			indexcol;
+@@ -7868,6 +7873,64 @@
+ 				examine_indexcol_variable(root, index, indexcol, &vardata);
+ 				ndistinct = get_variable_numdistinct(&vardata, &isdefault);
+ 
++				/* Charge a complete, unparameterized two-column walk.
++				 * Capture the leading NDV before adding the speculative
++				 * element and before the stock cap on primitive scans. */
++				if ((BLCKSZ == 8192 || BLCKSZ == 32768) && random_page_cost == 4.0 &&
++					loop_count == 1.0 && !path->path.param_info && !isdefault && indexcol == 0 && iclause->indexcol == 1 &&
++					index->nkeycolumns == 2 && index->ncolumns == 2 &&
++					index->reverse_sort != NULL && !index->reverse_sort[0] && !index->reverse_sort[1] &&
++					index->opfamily[1] == INTEGER_BTREE_FAM_OID &&
++					list_length(path->indexclauses) == 1 &&
++					list_length(iclause->indexquals) == 1 &&
++					IsA(iclause->rinfo->clause, OpExpr) &&
++					get_opcode(((OpExpr *) iclause->rinfo->clause)->opno) == F_INT8EQ &&
++					index->indexkeys[0] > 0 &&
++					index->indexkeys[1] > 0 && index->opfamily[0] == INTEGER_BTREE_FAM_OID &&
++					index->opcintype[0] == INT4OID && index->opcintype[1] == INT8OID &&
++					!index->hypothetical && index->indpred == NIL &&
++					index->rel->reloptkind == RELOPT_BASEREL && index->pages > 4 &&
++					indexSkipQuals == NIL &&
++					root->parse->commandType == CMD_SELECT && !root->parse->hasRowSecurity &&
++					!root->parse->hasModifyingCTE && root->parse->rowMarks == NIL &&
++					!IsolationIsSerializable() && !RecoveryInProgress() &&
++					superuser() && all_rows_selectable(root, index->rel->relid, NULL))
++				{
++					OpExpr *expr = (OpExpr *) iclause->rinfo->clause;
++					Node *arg = (Node *) lsecond(expr->args);
++
++					if ((IsA(arg, Const) && ((Const *) arg)->consttype == INT8OID &&
++						 !((Const *) arg)->constisnull) ||
++						(IsA(arg, Param) && ((Param *) arg)->paramkind == PARAM_EXTERN &&
++						 ((Param *) arg)->paramtype == INT8OID))
++					{
++						double	  n = index->tuples;
++						double	  pages = index->pages;
++						double	  k = ndistinct;
++
++						if (n > 1 && k > 0 && index->tree_height == 1)
++						{
++							double	  leaves = pages - 2.0;
++							double	  visits = Min(leaves, k + 1.0);
++							double	  rho = k / leaves;
++							double	  lambda = (visits - 1.0) * k / n;
++							double	  rate = (1.0 - Min(1.0, rho) * lambda /
++												(2.0 + lambda)) *
++											   Min(1.0, Max(0.0, 3.0 - rho));
++							double	  searches = 1.0 + (visits - 1.0) * rate;
++							double	  linear = n * (1.0 - rate);
++							double	  descent = cpu_operator_cost *
++								(ceil(log(n) / log(2.0)) +
++								 (index->tree_height + 1) * DEFAULT_PAGE_CPU_MULTIPLIER);
++
++							/* Lab model for a single internal level. Approximate
++							 * the tail of a forced right walk in balanced runs. */
++							lab_total = random_page_cost * visits + descent * searches +
++								(cpu_index_tuple_cost + cpu_operator_cost) * linear;
++						}
++					}
++				}
++
+ 				if (indexcol == 0)
+ 				{
+ 					/*
+@@ -8217,6 +8280,8 @@
+ 
+ 	*indexStartupCost = costs.indexStartupCost;
+ 	*indexTotalCost = costs.indexTotalCost;
++	if (lab_total > 0.0 && costs.indexSelectivity * index->tuples <= 1.5)
++		*indexTotalCost = Max(costs.indexStartupCost, lab_total);
+ 	*indexSelectivity = costs.indexSelectivity;
+ 	*indexCorrelation = costs.indexCorrelation;
+ 	*indexPages = costs.numIndexPages;

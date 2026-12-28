@@ -1,0 +1,94 @@
+--- a/src/backend/commands/analyze.c
++++ b/src/backend/commands/analyze.c
+@@ -29,6 +29,7 @@
+ #include "catalog/index.h"
+ #include "catalog/indexing.h"
+ #include "catalog/pg_inherits.h"
++#include "catalog/pg_type_d.h"
+ #include "commands/progress.h"
+ #include "commands/tablecmds.h"
+ #include "commands/vacuum.h"
+@@ -2036,6 +2037,7 @@
+ {
+ 	SortSupport ssup;
+ 	int		   *tupnoLink;
++	bool		wide_text;
+ } CompareScalarsContext;
+ 
+ 
+@@ -2599,6 +2601,9 @@
+ 	int			track_cnt = 0;
+ 	int			num_mcv = stats->attstattarget;
+ 	int			num_bins = stats->attstattarget;
++	bool		wide_text = false;
++	Datum		recent[2] = {0, 0};
++	int			nextslot = 0;
+ 	StdAnalyzeData *mystats = (StdAnalyzeData *) stats->extra_data;
+ 
+ 	values = palloc_array(ScalarItem, samplerows);
+@@ -2656,8 +2661,30 @@
+ 			 */
+ 			if (toast_raw_datum_size(value) > WIDTH_THRESHOLD)
+ 			{
+-				toowide_cnt++;
+-				continue;
++				/* Admit inline text individually. Keep the existing rules
++				 * for external, compressed and over-budget datums. */
++				if (stats->attrtypid != TEXTOID ||
++					VARATT_IS_EXTENDED(DatumGetPointer(value)) ||
++					VARSIZE_ANY(DatumGetPointer(value)) > 2 * WIDTH_THRESHOLD)
++				{
++					toowide_cnt++;
++					continue;
++				}
++				wide_text = true;
++
++				/* Share an existing payload for byte-identical values.
++				 * Preserve one ordinal per observation. Do not equate
++				 * different spellings or invoke a user-defined function.
++				 */
++				if (recent[0] && datumIsEqual(value, recent[0], false, -1))
++					value = recent[0];
++				else if (recent[1] && datumIsEqual(value, recent[1], false, -1))
++					value = recent[1];
++				else
++				{
++					recent[nextslot] = value;
++					nextslot = 1 - nextslot;
++				}
+ 			}
+ 			value = PointerGetDatum(PG_DETOAST_DATUM(value));
+ 		}
+@@ -2672,6 +2699,13 @@
+ 		values[values_cnt].tupno = values_cnt;
+ 		tupnoLink[values_cnt] = values_cnt;
+ 		values_cnt++;
++	}
++
++	if (wide_text)
++	{
++		/* Limit wide-value statistics to 15 MCVs and 16 endpoints. */
++		num_mcv = Min(num_mcv, 15);
++		num_bins = Min(num_bins, 15);
+ 	}
+ 
+ 	/* We can only compute real stats if we found some sortable values. */
+@@ -2687,6 +2721,7 @@
+ 		/* Sort the collected values */
+ 		cxt.ssup = &ssup;
+ 		cxt.tupnoLink = tupnoLink;
++		cxt.wide_text = wide_text;
+ 		qsort_interruptible(values, values_cnt, sizeof(ScalarItem),
+ 							compare_scalars, &cxt);
+ 
+@@ -3114,7 +3149,9 @@
+ 	CompareScalarsContext *cxt = (CompareScalarsContext *) arg;
+ 	int			compare;
+ 
+-	compare = ApplySortComparator(da, false, db, false, cxt->ssup);
++	/* Even a shared payload must update the tie links and order. */
++	compare = cxt->wide_text && da == db ? 0 :
++		ApplySortComparator(da, false, db, false, cxt->ssup);
+ 	if (compare != 0)
+ 		return compare;
+ 

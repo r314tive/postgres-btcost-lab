@@ -1,0 +1,45 @@
+--- a/src/backend/utils/adt/selfuncs.c
++++ b/src/backend/utils/adt/selfuncs.c
+@@ -7868,6 +7868,42 @@
+ 				examine_indexcol_variable(root, index, indexcol, &vardata);
+ 				ndistinct = get_variable_numdistinct(&vardata, &isdefault);
+ 
++				/*
++				 * Research hypothesis: when MCVs cover the entire old sample,
++				 * model a fixed leading domain instead of extrapolating its
++				 * fraction of a subsequently grown table. New groups and
++				 * repeated sample values can both invalidate this assumption.
++				 */
++				if (!isdefault && indexcol == 0 && iclause->indexcol == 1 &&
++					index->nkeycolumns == 2 && index->indexkeys[0] > 0 &&
++					indexSkipQuals == NIL && index->indpred == NIL &&
++					index->rel->reloptkind == RELOPT_BASEREL &&
++					HeapTupleIsValid(vardata.statsTuple) &&
++					planner_rt_fetch(index->rel->relid, root)->securityQuals == NIL)
++				{
++					Form_pg_statistic stats = (Form_pg_statistic) GETSTRUCT(vardata.statsTuple);
++					AttStatsSlot ss;
++
++					if (stats->stadistinct < 0 && stats->stanullfrac == 0 &&
++						get_attstatsslot(&ss, vardata.statsTuple, STATISTIC_KIND_MCV,
++										InvalidOid, ATTSTATSSLOT_NUMBERS))
++					{
++						double mass = 0;
++
++						for (int j = 0; j < ss.nnumbers; j++)
++							mass += ss.numbers[j];
++						if (ss.nnumbers > 0 && mass >= 1.0 - 1e-6)
++							{
++								/* Optimistic: place the skip estimate on the
++								 * cheap side of the discontinuity at P pages. */
++								double span = Max(1.0, (double) index->pages - 1.0);
++
++								ndistinct = Min(ndistinct, Min((double) ss.nnumbers, span));
++							}
++						free_attstatsslot(&ss);
++					}
++				}
++
+ 				if (indexcol == 0)
+ 				{
+ 					/*

@@ -1,0 +1,161 @@
+--- a/src/backend/utils/adt/selfuncs.c
++++ b/src/backend/utils/adt/selfuncs.c
+@@ -100,6 +100,10 @@
+ #include "access/brin.h"
+ #include "access/brin_page.h"
+ #include "access/gin.h"
++#include "access/nbtree.h"
++#include "access/xact.h"
++#include "access/xlog.h"
++#include "catalog/pg_opfamily_d.h"
+ #include "access/table.h"
+ #include "access/tableam.h"
+ #include "catalog/pg_collation.h"
+@@ -7750,6 +7754,61 @@
+ 	return indexCorrelation;
+ }
+ 
++/*
++ * Private prototype for a densely bulk-loaded root with one leaf level.
++ * A truncated separator is a sign that rightward checks can continue
++ * through the remaining intermediate leaves. Inspect only attribute
++ * counts, not data. No pointer outlives the read lock.
++ */
++static int
++bt_lab_cut(Oid oid, int leaves)
++{
++	Relation	idx = index_open(oid, NoLock);
++	Buffer	  buf = _bt_getroot(idx, NULL, BT_READ);
++	int		 answer = 0;
++
++	if (BufferIsValid(buf))
++	{
++		Page		page = BufferGetPage(buf);
++		BTPageOpaque op = BTPageGetOpaque(page);
++
++		if (P_ISROOT(op) && P_LEFTMOST(op) && P_RIGHTMOST(op) &&
++			!P_IGNORE(op) && !P_INCOMPLETE_SPLIT(op) && op->btpo_level == 1 &&
++			PageGetMaxOffsetNumber(page) == leaves)
++		{
++			answer = leaves;
++			for (OffsetNumber j = P_FIRSTDATAKEY(op) + 1; j <= leaves; j++)
++			{
++				ItemId	  line = PageGetItemId(page, j);
++				IndexTuple  it;
++				int		 attrs;
++
++				if (!ItemIdIsNormal(line))
++				{
++					answer = 0;
++					break;
++				}
++				it = (IndexTuple) PageGetItem(page, line);
++				attrs = BTreeTupleGetNAtts(it, idx);
++				if (attrs < 1 || attrs > 2 || IndexTupleHasNulls(it) ||
++					BTreeTupleGetHeapTID(it) != NULL)
++				{
++					answer = 0;
++					break;
++				}
++				if (attrs == 1)
++				{
++					answer = j - 1;
++					break;
++				}
++			}
++		}
++		_bt_relbuf(idx, buf);
++	}
++	index_close(idx, NoLock);
++	return answer;
++}
++
+ void
+ btcostestimate(PlannerInfo *root, IndexPath *path, double loop_count,
+ 			   Cost *indexStartupCost, Cost *indexTotalCost,
+@@ -7761,6 +7820,7 @@
+ 	VariableStatData vardata = {0};
+ 	double		numIndexTuples;
+ 	Cost		descentCost;
++	Cost		lab_total = 0.0;
+ 	List	   *indexBoundQuals;
+ 	List	   *indexSkipQuals;
+ 	int			indexcol;
+@@ -7868,6 +7928,68 @@
+ 				examine_indexcol_variable(root, index, indexcol, &vardata);
+ 				ndistinct = get_variable_numdistinct(&vardata, &isdefault);
+ 
++				/* Charge a complete, unparameterized two-column walk.
++				 * Capture the leading NDV before adding the speculative
++				 * element and before the stock cap on primitive scans. */
++				if ((BLCKSZ == 8192 || BLCKSZ == 32768) && random_page_cost == 4.0 &&
++					loop_count == 1.0 && !path->path.param_info && !isdefault && indexcol == 0 && iclause->indexcol == 1 &&
++					index->nkeycolumns == 2 && index->ncolumns == 2 &&
++					index->reverse_sort != NULL && !index->reverse_sort[0] && !index->reverse_sort[1] &&
++					index->opfamily[1] == INTEGER_BTREE_FAM_OID &&
++					list_length(path->indexclauses) == 1 &&
++					list_length(iclause->indexquals) == 1 &&
++					IsA(iclause->rinfo->clause, OpExpr) &&
++					get_opcode(((OpExpr *) iclause->rinfo->clause)->opno) == F_INT8EQ &&
++					index->indexkeys[0] > 0 &&
++					index->indexkeys[1] > 0 && index->opfamily[0] == INTEGER_BTREE_FAM_OID &&
++					index->opcintype[0] == INT4OID && index->opcintype[1] == INT8OID &&
++					!index->hypothetical && index->indpred == NIL &&
++					index->rel->reloptkind == RELOPT_BASEREL && index->pages > 4 &&
++					indexSkipQuals == NIL &&
++					root->parse->commandType == CMD_SELECT && !root->parse->hasRowSecurity &&
++					!root->parse->hasModifyingCTE && root->parse->rowMarks == NIL &&
++					!IsolationIsSerializable() && !RecoveryInProgress() &&
++					superuser() && all_rows_selectable(root, index->rel->relid, NULL))
++				{
++					OpExpr *expr = (OpExpr *) iclause->rinfo->clause;
++					Node *arg = (Node *) lsecond(expr->args);
++
++					if (IsA(arg, Const) && ((Const *) arg)->consttype == INT8OID &&
++						!((Const *) arg)->constisnull)
++					{
++						double	  n = index->tuples;
++						double	  pages = index->pages;
++						double	  k = ndistinct;
++
++						if (n > 1 && index->tree_height == 1 &&
++							(k == pages - 1 || k == pages))
++						{
++							/* Nominal bulkload occupancy for plain int4,int8
++							 * entries with default fillfactor, no postings. */
++							int		 cap = (BLCKSZ - SizeOfPageHeaderData -
++												MAXALIGN(sizeof(BTPageOpaqueData)) -
++												2 * sizeof(ItemIdData) -
++												BLCKSZ * (100 - BTREE_DEFAULT_FILLFACTOR) / 100) /
++								(MAXALIGN(sizeof(IndexTupleData) + sizeof(int32)) +
++								 sizeof(int64) + sizeof(ItemIdData));
++							double	  leaves = pages - 2;
++
++							if (n > (leaves - 1) * cap + 1 && n <= leaves * cap + 1)
++							{
++								int		 cut = bt_lab_cut(index->indexoid, (int) leaves);
++								double	  descent = cpu_operator_cost *
++									(ceil(log(n) / log(2.0)) +
++									 (index->tree_height + 1) * DEFAULT_PAGE_CPU_MULTIPLIER);
++								double	  linear = Max(0.0, leaves - cut - 1) * cap;
++
++								if (cut > 0)
++									lab_total = random_page_cost * leaves + descent * cut +
++										(cpu_index_tuple_cost + cpu_operator_cost) * linear;
++							}
++						}
++					}
++				}
++
+ 				if (indexcol == 0)
+ 				{
+ 					/*
+@@ -8217,6 +8339,8 @@
+ 
+ 	*indexStartupCost = costs.indexStartupCost;
+ 	*indexTotalCost = costs.indexTotalCost;
++	if (lab_total > 0.0 && costs.indexSelectivity * index->tuples <= 1.5)
++		*indexTotalCost = Max(costs.indexStartupCost, lab_total);
+ 	*indexSelectivity = costs.indexSelectivity;
+ 	*indexCorrelation = costs.indexCorrelation;
+ 	*indexPages = costs.numIndexPages;

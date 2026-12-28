@@ -1,0 +1,29 @@
+--- a/src/backend/access/nbtree/nbtree.c
++++ b/src/backend/access/nbtree/nbtree.c
+@@ -300,13 +300,20 @@
+ 
+ 		while (batch != NULL)
+ 		{
+-			for (int itemIndex = batch->firstItem;
+-				 itemIndex <= batch->lastItem;
+-				 itemIndex++)
++			/* A small contiguous copy preserves tuple order and the
++			 * page lookup cache in tbm_add_tuples for nearby TIDs. */
++			ItemPointerData tids[128];
++			int			first = batch->firstItem;
++
++			while (first <= batch->lastItem)
+ 			{
+-				tbm_add_tuples(tbm, &batch->items[itemIndex].tableTid, 1,
+-							   false);
+-				ntids++;
++				int			count = Min(128, batch->lastItem - first + 1);
++
++				for (int i = 0; i < count; i++)
++					tids[i] = batch->items[first + i].tableTid;
++				tbm_add_tuples(tbm, tids, count, false);
++				first += count;
++				ntids += count;
+ 			}
+ 
+ 			/*

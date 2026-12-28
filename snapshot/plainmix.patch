@@ -1,0 +1,135 @@
+--- a/src/backend/utils/adt/selfuncs.c
++++ b/src/backend/utils/adt/selfuncs.c
+@@ -7750,6 +7750,104 @@
+ 	return indexCorrelation;
+ }
+ 
++/*
++ * Compare two distributions for an unknown external parameter.  Drawing
++ * a key uniformly gives 1/D. Drawing a row and using its key gives sum p^2.
++ * For the unlisted keys use the minimum possible sum of squares given their
++ * aggregate mass and the estimated number of keys.  The geometric mean
++ * balances relative error across mixtures of the two sampling models.
++ * This is a stress price for this path, not a workload measurement.
++ */
++static double
++btcost_parameter_mix(PlannerInfo *root, IndexPath *path, Selectivity baseline,
++					 int *keyno)
++{
++	IndexOptInfo *index = path->indexinfo;
++	IndexClause *ic;
++	RestrictInfo *ri;
++	OpExpr	   *op;
++	Var		   *var;
++	Param	   *param;
++	VariableStatData data;
++	double		result = 0.0;
++
++	if (list_length(path->indexclauses) != 1 || index->hypothetical ||
++		index->indpred != NIL || index->indexprs != NIL ||
++		index->ncolumns != index->nkeycolumns || index->tuples <= 1 ||
++		(index->unique && index->nkeycolumns == 1) || baseline <= 0.0)
++		return result;
++
++	ic = linitial_node(IndexClause, path->indexclauses);
++	if (ic->lossy || list_length(ic->indexquals) != 1 ||
++		index->opcintype[ic->indexcol] != TEXTOID)
++		return result;
++	ri = linitial_node(RestrictInfo, ic->indexquals);
++	if (!IsA(ri->clause, OpExpr))
++		return result;
++	op = (OpExpr *) ri->clause;
++	if (list_length(op->args) != 2 || !IsA(linitial(op->args), Var) ||
++		!IsA(lsecond(op->args), Param))
++		return result;
++	var = linitial_node(Var, op->args);
++	param = lsecond_node(Param, op->args);
++	if (param->paramkind != PARAM_EXTERN || param->paramtype != TEXTOID ||
++		var->vartype != TEXTOID || var->varattno <= 0 ||
++		var->varattno != index->indexkeys[ic->indexcol] ||
++		var->varno != index->rel->relid || !op_strict(op->opno) ||
++		get_op_opfamily_strategy(op->opno, index->opfamily[ic->indexcol]) !=
++		BTEqualStrategyNumber)
++		return result;
++
++	*keyno = ic->indexcol;
++	examine_variable(root, (Node *) var, index->rel->relid, &data);
++	if (data.acl_ok && HeapTupleIsValid(data.statsTuple))
++	{
++		Form_pg_statistic stats = (Form_pg_statistic) GETSTRUCT(data.statsTuple);
++		AttStatsSlot slot;
++
++		if (stats->stanullfrac == 0 &&
++			get_attstatsslot(&slot, data.statsTuple, STATISTIC_KIND_MCV,
++							 InvalidOid, ATTSTATSSLOT_NUMBERS))
++		{
++			bool		isdefault;
++			double		d = get_variable_numdistinct(&data, &isdefault);
++			double		mass = 0.0;
++			double		squares = 0.0;
++
++			for (int i = 0; i < slot.nnumbers; i++)
++			{
++				double		p = slot.numbers[i];
++
++				mass += p;
++				squares += p * p;
++			}
++			if (d > slot.nnumbers)
++				squares += (1.0 - mass) * (1.0 - mass) / (d - slot.nnumbers);
++
++			if (!isdefault && d > 1.0 && d >= slot.nnumbers &&
++				slot.staop == op->opno && slot.stacoll == op->inputcollid &&
++				mass <= 1.00001 && squares <= 1.00001 &&
++				fabs(d * baseline - 1.0) < 0.00001)
++			{
++				double		target = index->tuples * sqrt(Min(1.0, squares) / d);
++
++				/*
++				 * Among non-discounting estimates, prohibit any increase
++				 * in worst multiplicative error over all frequencies [1,N].
++				 * With A = N/D this is [A,max(A,D)]. Project the mixture
++				 * optimum onto it. The caller retains the old price when
++				 * this cannot increase the candidate count materially.
++				 */
++				result = Min(target, d);
++			}
++
++			free_attstatsslot(&slot);
++		}
++	}
++	ReleaseVariableStats(data);
++	return result;
++}
++
+ void
+ btcostestimate(PlannerInfo *root, IndexPath *path, double loop_count,
+ 			   Cost *indexStartupCost, Cost *indexTotalCost,
+@@ -8169,6 +8267,27 @@
+ 
+ 	genericcostestimate(root, path, loop_count, &costs);
+ 
++	if (loop_count == 1.0 && path->path.param_info == NULL)
++	{
++		int			keyno = -1;
++		double		matches;
++
++		matches = btcost_parameter_mix(root, path, costs.indexSelectivity,
++									   &keyno);
++		if (matches > costs.indexSelectivity * index->tuples + 0.5)
++		{
++			double		per_scan = rint(matches / costs.num_sa_scans);
++
++			if (indexcol == keyno && eqQualHere &&
++				per_scan > costs.numIndexTuples)
++			{
++				costs.numIndexTuples = per_scan;
++				genericcostestimate(root, path, loop_count, &costs);
++			}
++			costs.indexSelectivity = matches / index->tuples;
++		}
++	}
++
+ 	/*
+ 	 * Add a CPU-cost component to represent the costs of initial btree
+ 	 * descent.  We don't charge any I/O cost for touching upper btree levels,

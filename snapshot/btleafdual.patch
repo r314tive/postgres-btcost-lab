@@ -1,0 +1,109 @@
+--- a/src/backend/access/nbtree/nbtreadpage.c
++++ b/src/backend/access/nbtree/nbtreadpage.c
+@@ -23,6 +23,7 @@
+ #include "storage/predicate.h"
+ #include "utils/datum.h"
+ #include "utils/rel.h"
++#include "utils/fmgroids.h"
+ 
+ 
+ /*
+@@ -142,6 +143,8 @@
+ 	OffsetNumber minoff;
+ 	OffsetNumber maxoff;
+ 	BTReadPageState pstate;
++	bool		lab_filter = false;
++	int64	   lab_key = 0;
+ 	bool		arrayKeys,
+ 				ignore_killed_tuples = scan->ignore_killed_tuples;
+ 	int			itemIndex,
+@@ -229,6 +232,28 @@
+ 		if (!pstate.firstpage && minoff < maxoff)
+ 			_bt_set_startikey(scan, &pstate);
+ 
++
++		/*
++		 * Only for a forward, nonparallel skip with a non-range first
++		 * key already passed on this ordinary leaf, followed by scalar
++		 * int8 equality. Never applies to the high key, adjacent page
++		 * rechecks, row quals, NULL searches or search arrays on id.
++		 */
++		if (pstate.forcenonrequired && pstate.startikey == 1 &&
++			so->skipScan && scan->parallel_scan == NULL &&
++			so->numberOfKeys == 2 && so->numArrayKeys == 1 &&
++			(so->keyData[0].sk_flags & SK_BT_SKIP) &&
++			so->arrayKeys[0].null_elem && so->keyData[1].sk_attno == 2 &&
++			so->keyData[1].sk_strategy == BTEqualStrategyNumber &&
++			(so->keyData[1].sk_flags & ~(SK_BT_REQFWD | SK_BT_REQBKWD |
++										SK_BT_DESC | SK_BT_NULLS_FIRST)) == 0 &&
++			so->keyData[1].sk_func.fn_oid == F_INT8EQ &&
++			indnatts == 2 && TupleDescAttr(rel->rd_att, 1)->atttypid == INT8OID)
++		{
++			lab_filter = true;
++			lab_key = DatumGetInt64(so->keyData[1].sk_argument);
++		}
++
+ 		/* load items[] in ascending order */
+ 		itemIndex = 0;
+ 
+@@ -252,6 +277,25 @@
+ 
+ 			itup = (IndexTuple) PageGetItem(page, iid);
+ 			Assert(!BTreeTupleIsPivot(itup));
++
++
++			/*
++			 * A miss cannot advance a scalar key in forced non-required
++			 * mode. Keep matches, NULLs, posting lists and other cases on
++			 * the original path including every visibility operation.
++			 */
++			if (lab_filter && !IndexTupleHasNulls(itup) &&
++				!BTreeTupleIsPosting(itup))
++			{
++				bool nil;
++				Datum val = index_getattr(itup, 2, rel->rd_att, &nil);
++
++				if (!nil && DatumGetInt64(val) != lab_key)
++				{
++					offnum = OffsetNumberNext(offnum);
++					continue;
++				}
++			}
+ 
+ 			pstate.offnum = offnum;
+ 			passes_quals = _bt_checkkeys(scan, &pstate, arrayKeys,
+@@ -614,6 +658,34 @@
+ 	/* minoff is an offset to the lowest non-pivot tuple on the page */
+ 	iid = PageGetItemId(pstate->page, pstate->minoff);
+ 	firsttup = (IndexTuple) PageGetItem(pstate->page, iid);
++
++	/*
++	 * Do not activate the optional startikey optimization on a sibling
++	 * dominated by one leading value. Keep the existing array machinery
++	 * and look-ahead. Limit to a single non-range skip, no real SAOP.
++	 */
++	if (so->skipScan && scan->parallel_scan == NULL &&
++		ScanDirectionIsForward(pstate->dir) &&
++		so->numArrayKeys == 1 && so->numberOfKeys == 2 &&
++		so->arrayKeys[0].null_elem &&
++		(so->keyData[0].sk_flags & SK_BT_SKIP) &&
++		so->keyData[0].sk_attno == 1 &&
++		so->keyData[1].sk_attno == 2 &&
++		so->keyData[1].sk_func.fn_oid == F_INT8EQ &&
++		(so->keyData[1].sk_flags & ~(SK_BT_REQFWD | SK_BT_REQBKWD |
++									SK_BT_DESC | SK_BT_NULLS_FIRST)) == 0 &&
++		IndexRelationGetNumberOfKeyAttributes(rel) == 2 &&
++		TupleDescAttr(rel->rd_att, 0)->atttypid == INT4OID &&
++		TupleDescAttr(rel->rd_att, 1)->atttypid == INT8OID &&
++		pstate->finaltup && pstate->maxoff - pstate->minoff >= 32)
++	{
++		OffsetNumber mid = (pstate->minoff + pstate->maxoff) / 2;
++		ItemId line = PageGetItemId(pstate->page, mid);
++		IndexTuple sample = (IndexTuple) PageGetItem(pstate->page, line);
++
++		if (_bt_keep_natts_fast(rel, firsttup, sample) > 1)
++			return;
++	}
+ 
+ 	/* maxoff is an offset to the highest non-pivot tuple on the page */
+ 	iid = PageGetItemId(pstate->page, pstate->maxoff);

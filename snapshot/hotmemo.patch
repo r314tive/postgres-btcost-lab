@@ -1,0 +1,272 @@
+--- a/src/backend/utils/cache/plancache.c
++++ b/src/backend/utils/cache/plancache.c
+@@ -58,9 +58,20 @@
+ #include "postgres.h"
+ 
+ #include <limits.h>
++#include <math.h>
+ 
+ #include "access/transam.h"
+ #include "catalog/namespace.h"
++#include "access/htup_details.h"
++#include "catalog/pg_type_d.h"
++#include "catalog/pg_class.h"
++#include "catalog/pg_operator_d.h"
++#include "catalog/pg_statistic.h"
++#include "parser/parse_relation.h"
++#include "utils/builtins.h"
++#include "utils/fmgroids.h"
++#include "utils/selfuncs.h"
++#include "utils/lsyscache.h"
+ #include "executor/executor.h"
+ #include "miscadmin.h"
+ #include "nodes/nodeFuncs.h"
+@@ -142,6 +153,33 @@
+ }
+ 
+ 
++/*
++ * Private tail storage only for generic plans allocated by this file.
++ * Bound the bytes retained per eligible statement, not the size of the
++ * catalog slot temporarily deconstructed by get_attstatsslot.
++ */
++typedef struct MCVGate
++{
++	uint64		epoch;
++	int			count;
++	int			len[32];
++	char		values[8192];
++} MCVGate;
++
++typedef struct GatedPlan
++{
++	CachedPlan	plan;
++	MCVGate    *gate;
++} GatedPlan;
++
++static uint64 gate_epoch = 1;
++
++static void
++GateStatsCallback(Datum arg, SysCacheIdentifier cacheid, uint32 hashvalue)
++{
++	gate_epoch++;
++}
++
+ /* GUC parameter */
+ int			plan_cache_mode = PLAN_CACHE_MODE_AUTO;
+ 
+@@ -154,6 +192,7 @@
+ InitPlanCache(void)
+ {
+ 	CacheRegisterRelcacheCallback(PlanCacheRelCallback, (Datum) 0);
++	CacheRegisterSyscacheCallback(STATRELATTINH, GateStatsCallback, (Datum) 0);
+ 	CacheRegisterSyscacheCallback(PROCOID, PlanCacheObjectCallback, (Datum) 0);
+ 	CacheRegisterSyscacheCallback(TYPEOID, PlanCacheObjectCallback, (Datum) 0);
+ 	CacheRegisterSyscacheCallback(NAMESPACEOID, PlanCacheSysCallback, (Datum) 0);
+@@ -1130,7 +1169,15 @@
+ 	/*
+ 	 * Create and fill the CachedPlan struct within the new context.
+ 	 */
+-	plan = palloc_object(CachedPlan);
++	if (boundParams == NULL)
++	{
++		GatedPlan  *generic = palloc_object(GatedPlan);
++
++		generic->gate = NULL;
++		plan = &generic->plan;
++	}
++	else
++		plan = palloc_object(CachedPlan);
+ 	plan->magic = CACHEDPLAN_MAGIC;
+ 	plan->stmt_list = plist;
+ 
+@@ -1282,6 +1329,174 @@
+ 	}
+ 
+ 	return result;
++}
++
++/*
++ * Experiment for two exact equalities. Veto generic for an above-average
++ * text key, conditional on the finite MCV prefix retained by the plan.
++ * This only changes whether we replan. The query and its execution
++ * semantics are unchanged. Cache both positive and negative lookups.
++ */
++static bool
++prefer_mcv_custom(CachedPlanSource *src, CachedPlan *plan, ParamListInfo params)
++{
++	Query	   *q;
++	RangeTblEntry *rte;
++	BoolExpr   *quals;
++	ListCell   *lc;
++	AttrNumber	attnum = InvalidAttrNumber;
++	int			paramid = 0;
++	Oid			collid = InvalidOid;
++	bool		found_id = false;
++	HeapTuple	reltup;
++	HeapTuple	stats;
++	AttStatsSlot slot;
++	bool		ok;
++	GatedPlan  *generic = (GatedPlan *) plan;
++	MCVGate    *gate;
++	double		rows;
++	struct varlena *value;
++	int			offset = 0;
++
++	if (get_relation_stats_hook || params == NULL || params->paramFetch ||
++		params->paramCompile ||
++		params->numParams != 2 || src->num_params != 2 ||
++		src->is_oneshot || src->dependsOnRLS ||
++		plan->planRoleId != GetUserId() ||
++		list_length(src->query_list) != 1 || list_length(plan->stmt_list) != 1)
++		return false;
++
++	q = linitial_node(Query, src->query_list);
++	if (q->commandType != CMD_SELECT || q->hasRowSecurity || q->hasSubLinks ||
++		q->cteList != NIL || q->setOperations || q->hasAggs || q->hasWindowFuncs ||
++		q->hasTargetSRFs || q->groupClause || q->limitCount || q->limitOffset ||
++		q->rowMarks || list_length(q->rtable) != 1 ||
++		!q->jointree || !IsA(q->jointree->quals, BoolExpr))
++		return false;
++
++	rte = linitial_node(RangeTblEntry, q->rtable);
++	if (rte->rtekind != RTE_RELATION || rte->relkind != RELKIND_RELATION ||
++		rte->securityQuals || rte->tablesample || !rte->perminfoindex ||
++		OidIsValid(getRTEPermissionInfo(q->rteperminfos, rte)->checkAsUser))
++		return false;
++
++	quals = (BoolExpr *) q->jointree->quals;
++	if (quals->boolop != AND_EXPR || list_length(quals->args) != 2)
++		return false;
++
++	foreach(lc, quals->args)
++	{
++		OpExpr	   *op;
++		Var		   *v;
++		Param	   *p;
++		ParamExternData *arg;
++
++		if (!IsA(lfirst(lc), OpExpr))
++			return false;
++		op = lfirst_node(OpExpr, lc);
++		if (list_length(op->args) != 2 || !IsA(linitial(op->args), Var) ||
++			!IsA(lsecond(op->args), Param))
++			return false;
++		v = linitial_node(Var, op->args);
++		p = lsecond_node(Param, op->args);
++		if (v->varno != 1 || v->varattno <= 0 || v->varlevelsup != 0 ||
++			p->paramkind != PARAM_EXTERN || p->paramid < 1 || p->paramid > 2 ||
++			p->paramtype != v->vartype)
++			return false;
++		arg = &params->params[p->paramid - 1];
++		if (arg->ptype != p->paramtype || arg->isnull ||
++			!(arg->pflags & PARAM_FLAG_CONST))
++			return false;
++		if (op->opno == TextEqualOperator && v->vartype == TEXTOID)
++		{
++			attnum = v->varattno;
++			paramid = p->paramid;
++			collid = op->inputcollid;
++		}
++		else if (v->vartype == INT8OID && get_opcode(op->opno) == F_INT8EQ)
++			found_id = true;
++	}
++	if (!found_id || !paramid || !OidIsValid(collid) ||
++		!get_collation_isdeterministic(collid) ||
++		VARATT_IS_EXTERNAL(DatumGetPointer(params->params[paramid - 1].value)) ||
++		VARATT_IS_COMPRESSED(DatumGetPointer(params->params[paramid - 1].value)))
++		return false;
++
++	reltup = SearchSysCache1(RELOID, ObjectIdGetDatum(rte->relid));
++	if (!HeapTupleIsValid(reltup))
++		return false;
++	ok = !((Form_pg_class) GETSTRUCT(reltup))->relhassubclass &&
++		!((Form_pg_class) GETSTRUCT(reltup))->relrowsecurity;
++	rows = ((Form_pg_class) GETSTRUCT(reltup))->reltuples;
++	ReleaseSysCache(reltup);
++	if (!ok || pg_class_aclcheck(rte->relid, GetUserId(), ACL_SELECT) != ACLCHECK_OK)
++		return false;
++
++	value = (struct varlena *) DatumGetPointer(params->params[paramid - 1].value);
++	if (!generic->gate)
++		generic->gate = MemoryContextAllocZero(plan->context, sizeof(MCVGate));
++	gate = generic->gate;
++	if (gate->epoch != gate_epoch)
++	{
++		uint64		current = gate_epoch;
++
++		gate->count = 0;
++		stats = SearchSysCache3(STATRELATTINH, ObjectIdGetDatum(rte->relid),
++								Int16GetDatum(attnum), BoolGetDatum(false));
++		if (HeapTupleIsValid(stats))
++		{
++			double		d = ((Form_pg_statistic) GETSTRUCT(stats))->stadistinct;
++
++			if (d < 0)
++				d = rint(-d * rows);
++			if (d > 1 && get_attstatsslot(&slot, stats, STATISTIC_KIND_MCV,
++										 TextEqualOperator,
++										 ATTSTATSSLOT_VALUES | ATTSTATSSLOT_NUMBERS))
++			{
++				if (slot.valuetype == TEXTOID && slot.stacoll == collid &&
++					slot.nvalues == slot.nnumbers)
++				{
++					int			used = 0;
++
++					for (int i = 0; i < slot.nvalues && i < lengthof(gate->len); i++)
++					{
++						text	   *entry;
++						int			len;
++
++						if (!(slot.numbers[i] * d > 1.0))
++							break;
++						entry = DatumGetTextPP(slot.values[i]);
++						len = VARSIZE_ANY_EXHDR(entry);
++						if (len <= sizeof(gate->values) - used)
++						{
++							memcpy(gate->values + used, VARDATA_ANY(entry), len);
++							used += len;
++							gate->len[gate->count++] = len;
++						}
++						if ((Pointer) entry != DatumGetPointer(slot.values[i]))
++							pfree(entry);
++						if (gate->count != i + 1)
++							break;
++					}
++				}
++				free_attstatsslot(&slot);
++			}
++			ReleaseSysCache(stats);
++		}
++		if (current != gate_epoch)
++			return false;
++		gate->epoch = current;
++	}
++	for (int i = 0; i < gate->count; i++)
++	{
++		int			len = gate->len[i];
++
++		if (VARSIZE_ANY_EXHDR(value) == len &&
++			memcmp(gate->values + offset, VARDATA_ANY(value), len) == 0)
++			return true;
++		offset += len;
++	}
++	return false;
+ }
+ 
+ /*
+@@ -1377,6 +1592,14 @@
+ 		}
+ 	}
+ 
++	if (!customplan && plan_cache_mode == PLAN_CACHE_MODE_AUTO &&
++		!(plansource->cursor_options & (CURSOR_OPT_GENERIC_PLAN | CURSOR_OPT_CUSTOM_PLAN)) &&
++		prefer_mcv_custom(plansource, plan, boundParams))
++	{
++		customplan = true;
++		qlist = NIL;
++	}
++
+ 	if (customplan)
+ 	{
+ 		/* Build a custom plan */

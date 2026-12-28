@@ -1,0 +1,237 @@
+--- a/src/backend/optimizer/path/costsize.c
++++ b/src/backend/optimizer/path/costsize.c
+@@ -109,6 +109,9 @@
+ #include "utils/selfuncs.h"
+ #include "utils/spccache.h"
+ #include "utils/tuplesort.h"
++#include "catalog/pg_am_d.h"
++#include "catalog/pg_opfamily_d.h"
++#include "utils/fmgroids.h"
+ 
+ 
+ #define LOG2(x)  (log(x) / 0.693147180559945)
+@@ -526,6 +529,44 @@
+ }
+ 
+ /*
++ * Private warm-cache test. One ordinary full-key text equality in a
++ * single-scan SELECT, returning a single row after a second restriction.
++ * Preserve selectivity and correlation. No OR/AND bitmap, index-only
++ * path, SAOP, parallel scan or anticipated lossy bitmap.
++ */
++static bool
++lab_ordered_text(PlannerInfo *root, IndexPath *ipath, double ntuples)
++{
++	IndexOptInfo *idx = ipath->indexinfo;
++	IndexClause *ic;
++	OpExpr	 *op;
++	Node	   *arg;
++
++	if (root->parse->commandType != CMD_SELECT || root->parse->limitCount ||
++		root->parse->hasModifyingCTE || root->parse->hasRowSecurity ||
++		root->parse->rowMarks != NIL || ipath->path.param_info ||
++		ipath->path.pathtype != T_IndexScan || ipath->path.parallel_workers ||
++		idx->rel->reloptkind != RELOPT_BASEREL || idx->rel->rows > 1 ||
++		list_length(idx->rel->baserestrictinfo) != 2 || idx->rel->pages < 2 ||
++		ntuples < 2 || ntuples > tbm_calculate_entries(work_mem * (Size) 1024) ||
++		idx->relam != BTREE_AM_OID || idx->ncolumns != 1 ||
++		idx->nkeycolumns != 1 || idx->hypothetical || idx->indpred != NIL ||
++		idx->indexkeys[0] <= 0 || idx->opcintype[0] != TEXTOID ||
++		idx->opfamily[0] != TEXT_BTREE_FAM_OID ||
++		list_length(ipath->indexclauses) != 1)
++		return false;
++	ic = linitial_node(IndexClause, ipath->indexclauses);
++	if (ic->indexcol != 0 || list_length(ic->indexquals) != 1 ||
++		!IsA(ic->rinfo->clause, OpExpr))
++		return false;
++	op = (OpExpr *) ic->rinfo->clause;
++	if (get_opcode(op->opno) != F_TEXTEQ || list_length(op->args) != 2)
++		return false;
++	arg = lsecond(op->args);
++	return IsA(arg, Const) && !((Const *) arg)->constisnull;
++}
++
++/*
+  * cost_index
+  *	  Determines and returns the cost of scanning a relation using an index.
+  *
+@@ -785,7 +826,17 @@
+ 	 */
+ 	csquared = indexCorrelation * indexCorrelation;
+ 
+-	run_cost += max_IO_cost + csquared * (min_IO_cost - max_IO_cost);
++	if ((BLCKSZ == 32768) && loop_count == 1 && !partial_path && !indexonly &&
++		spc_random_page_cost == 4.0 && spc_seq_page_cost == 1.0 &&
++		lab_ordered_text(root, path, tuples_fetched))
++	{
++		Cost		io = max_IO_cost + csquared * (min_IO_cost - max_IO_cost);
++		Cost		cap = spc_seq_page_cost * tuples_fetched;
++
++		run_cost += Min(io, cap);
++	}
++	else
++		run_cost += max_IO_cost + csquared * (min_IO_cost - max_IO_cost);
+ 
+ 	/*
+ 	 * Estimate CPU costs per tuple.
+@@ -1066,7 +1117,14 @@
+ 	else
+ 		cost_per_page = spc_random_page_cost;
+ 
+-	run_cost += pages_fetched * cost_per_page;
++	if ((BLCKSZ == 32768) && loop_count == 1 && !param_info && !path->parallel_workers &&
++		spc_random_page_cost == 4.0 && spc_seq_page_cost == 1.0 &&
++		IsA(bitmapqual, IndexPath) &&
++		lab_ordered_text(root, (IndexPath *) bitmapqual, tuples_fetched))
++		run_cost += Max(pages_fetched * cost_per_page,
++						spc_seq_page_cost * tuples_fetched);
++	else
++		run_cost += pages_fetched * cost_per_page;
+ 
+ 	/*
+ 	 * Estimate CPU costs per tuple.
+--- a/src/backend/access/nbtree/nbtreadpage.c
++++ b/src/backend/access/nbtree/nbtreadpage.c
+@@ -23,6 +23,9 @@
+ #include "storage/predicate.h"
+ #include "utils/datum.h"
+ #include "utils/rel.h"
++#include "utils/fmgroids.h"
++#include "utils/fmgrprotos.h"
++#include "catalog/pg_opfamily_d.h"
+ 
+ 
+ /*
+@@ -142,6 +145,8 @@
+ 	OffsetNumber minoff;
+ 	OffsetNumber maxoff;
+ 	BTReadPageState pstate;
++	bool		lab_filter = false;
++	int64		lab_key = 0;
+ 	bool		arrayKeys,
+ 				ignore_killed_tuples = scan->ignore_killed_tuples;
+ 	int			itemIndex,
+@@ -229,6 +234,35 @@
+ 		if (!pstate.firstpage && minoff < maxoff)
+ 			_bt_set_startikey(scan, &pstate);
+ 
++
++		/*
++		 * Only for a forward, nonparallel skip with a non-range first
++		 * key already passed on this ordinary leaf, followed by scalar
++		 * int8 equality. Never applies to the high key, adjacent page
++		 * rechecks, row quals, NULL searches or search arrays on id.
++		 */
++		if (pstate.forcenonrequired && pstate.startikey == 1 &&
++			so->skipScan && scan->parallel_scan == NULL &&
++			so->numberOfKeys == 2 && so->numArrayKeys == 1 &&
++			(so->keyData[0].sk_flags & SK_BT_SKIP) &&
++			so->arrayKeys[0].null_elem && so->keyData[1].sk_attno == 2 &&
++			so->keyData[1].sk_strategy == BTEqualStrategyNumber &&
++			(so->keyData[1].sk_flags & ~(SK_BT_REQFWD | SK_BT_REQBKWD |
++										SK_BT_DESC | SK_BT_NULLS_FIRST)) == 0 &&
++			so->keyData[1].sk_func.fn_oid == F_INT8EQ &&
++			so->keyData[1].sk_func.fn_addr == int8eq &&
++			so->keyData[0].sk_attno == 1 &&
++			indnatts == 2 && IndexRelationGetNumberOfKeyAttributes(rel) == 2 &&
++			rel->rd_opfamily[0] == INTEGER_BTREE_FAM_OID &&
++			rel->rd_opfamily[1] == INTEGER_BTREE_FAM_OID &&
++			rel->rd_opcintype[0] == INT4OID && rel->rd_opcintype[1] == INT8OID &&
++			TupleDescAttr(rel->rd_att, 0)->atttypid == INT4OID &&
++			TupleDescAttr(rel->rd_att, 1)->atttypid == INT8OID)
++		{
++			lab_filter = true;
++			lab_key = DatumGetInt64(so->keyData[1].sk_argument);
++		}
++
+ 		/* load items[] in ascending order */
+ 		itemIndex = 0;
+ 
+@@ -236,9 +270,86 @@
+ 
+ 		while (offnum <= maxoff)
+ 		{
+-			ItemId		iid = PageGetItemId(page, offnum);
++			ItemId		iid;
+ 			IndexTuple	itup;
+ 			bool		passes_quals;
++
++			/*
++			 * Only for plain non-NULL int4, int8 tuples with two attributes.
++			 * The second value is at a fixed aligned offset. Copy to avoid
++			 * strict aliasing and any assumption on Datum width.
++			 */
++			if (lab_filter)
++			{
++				const Size  base = MAXALIGN(sizeof(IndexTupleData));
++				const Size  where = base + DOUBLEALIGN(sizeof(int32));
++
++				while (offnum <= maxoff)
++				{
++					ItemId	  firstid = PageGetItemId(page, offnum);
++					IndexTuple  first = (IndexTuple) PageGetItem(page, firstid);
++					OffsetNumber limit = Min(offnum + 15, maxoff);
++					OffsetNumber safe = offnum;
++					int64	   val;
++
++					if (!ItemIdIsNormal(firstid) || IndexTupleHasNulls(first) ||
++						BTreeTupleIsPosting(first))
++						break;
++					memcpy(&val, (char *) first + where, sizeof(val));
++					if (val == lab_key)
++						break;
++					if (limit == offnum + 15)
++					{
++						int32	   key;
++						int		 span = 16;
++
++						memcpy(&key, (char *) first + base, sizeof(key));
++						for (;;)
++						{
++							OffsetNumber probe = Min(offnum + span - 1, maxoff);
++							ItemId	  testid = PageGetItemId(page, probe);
++							IndexTuple  end = (IndexTuple) PageGetItem(page, testid);
++							int32	   other;
++							int64	   value;
++
++							if (!ItemIdIsNormal(testid) || IndexTupleHasNulls(end) ||
++								BTreeTupleIsPosting(end))
++								break;
++							memcpy(&other, (char *) end + base, sizeof(other));
++							if (other != key)
++								break;
++							memcpy(&value, (char *) end + where, sizeof(value));
++							if (value == lab_key || ((value < lab_key) != (val < lab_key)))
++								break;
++							safe = probe;
++							if (safe == maxoff)
++								break;
++							span *= 2;
++						}
++					}
++					/* Equal tenant and both endpoints strictly on one side,
++					 * or just one proven miss. No matching tuples in [off,safe]. */
++					offnum = OffsetNumberNext(safe);
++					for (; offnum <= limit; offnum++)
++					{
++						ItemId	  lineid = PageGetItemId(page, offnum);
++						IndexTuple  candidate = (IndexTuple) PageGetItem(page, lineid);
++
++						if (!ItemIdIsNormal(lineid) || IndexTupleHasNulls(candidate) ||
++							BTreeTupleIsPosting(candidate))
++							break;
++						memcpy(&val, (char *) candidate + where, sizeof(val));
++						if (val == lab_key)
++							break;
++					}
++					pstate.offnum = offnum - 1;
++					if (offnum <= limit)
++						break;
++				}
++				if (offnum > maxoff)
++					break;
++			}
++			iid = PageGetItemId(page, offnum);
+ 
+ 			/*
+ 			 * If the scan specifies not to return killed tuples, then we

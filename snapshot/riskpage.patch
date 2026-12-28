@@ -1,0 +1,156 @@
+--- a/src/backend/utils/adt/selfuncs.c
++++ b/src/backend/utils/adt/selfuncs.c
+@@ -7750,6 +7750,140 @@
+ 	return indexCorrelation;
+ }
+ 
++/*
++ * Difference between two models of parameter selection. For one group
++ * with frequency p, charge tuple CPU and a continuous approximation to
++ * uncorrelated heap page visits with sufficient cache. No rounding here.
++ */
++static double
++btcost_group_work(double rows, double pages, double rpc)
++{
++	double		visits = 2.0 * pages * rows / (2.0 * pages + rows);
++
++	return rpc * Min(visits, pages) +
++		(cpu_index_tuple_cost + cpu_tuple_cost) * rows;
++}
++
++/*
++ * Half the difference in mean work between drawing a row and drawing
++ * a distinct key. This is the minimax additive correction for an unknown
++ * mixture, relative to the uniform-key surrogate. Do not feed this proxy
++ * into selectivity, estimated index pages, row counts or startup cost.
++ * Experimental path penalty. In particular bitmap combinations need a
++ * different place to apply the heap component.
++ */
++static double
++btcost_parameter_risk(PlannerInfo *root, IndexPath *path,
++					  Selectivity baseline, int keyno)
++{
++	IndexOptInfo *index = path->indexinfo;
++	IndexClause *ic;
++	RestrictInfo *ri;
++	OpExpr	   *op;
++	Var		   *var;
++	Param	   *param;
++	VariableStatData data;
++	double		result = 0.0;
++
++	if (root->glob->boundParams != NULL ||
++		path->path.pathtype != T_IndexScan ||
++		index->rel->pages < 1 ||
++		list_length(index->rel->baserestrictinfo) < 2 ||
++		list_length(path->indexclauses) != 1 || index->hypothetical ||
++		index->indpred != NIL || index->indexprs != NIL ||
++		root->tuple_fraction != 0.0 || index->tuples <= 1 ||
++		(index->unique && index->nkeycolumns == 1) || baseline <= 0.0)
++		return result;
++
++	ic = linitial_node(IndexClause, path->indexclauses);
++	if (ic->indexcol != keyno ||
++		ic->lossy || list_length(ic->indexquals) != 1 ||
++		index->opcintype[ic->indexcol] != TEXTOID)
++		return result;
++	ri = linitial_node(RestrictInfo, ic->indexquals);
++	if (!IsA(ri->clause, OpExpr))
++		return result;
++	op = (OpExpr *) ri->clause;
++	if (list_length(op->args) != 2 || !IsA(linitial(op->args), Var) ||
++		!IsA(lsecond(op->args), Param))
++		return result;
++	var = linitial_node(Var, op->args);
++	param = lsecond_node(Param, op->args);
++	if (param->paramkind != PARAM_EXTERN || param->paramtype != TEXTOID ||
++		var->vartype != TEXTOID || var->varattno <= 0 ||
++		var->varattno != index->indexkeys[ic->indexcol] ||
++		var->varno != index->rel->relid || !op_strict(op->opno) ||
++		get_op_opfamily_strategy(op->opno, index->opfamily[ic->indexcol]) !=
++		BTEqualStrategyNumber)
++		return result;
++
++	examine_variable(root, (Node *) var, index->rel->relid, &data);
++	if (data.acl_ok && !data.isunique && HeapTupleIsValid(data.statsTuple))
++	{
++		Form_pg_statistic stats = (Form_pg_statistic) GETSTRUCT(data.statsTuple);
++		AttStatsSlot slot;
++
++		if (stats->stanullfrac == 0 &&
++			get_attstatsslot(&slot, data.statsTuple, STATISTIC_KIND_MCV,
++							 op->opno, ATTSTATSSLOT_NUMBERS))
++		{
++			bool		isdefault;
++			double		d = get_variable_numdistinct(&data, &isdefault);
++
++			if (!isdefault && d > 1.0 && d <= index->tuples &&
++				slot.nnumbers > 0 && d >= slot.nnumbers &&
++				slot.stacoll == op->inputcollid &&
++				fabs(d * baseline - 1.0) < 0.00001)
++			{
++				double		mass = 0.0;
++				double		delta = 0.0;
++				double		pages = index->rel->pages;
++				double		rpc;
++				bool		ok = true;
++
++				get_tablespace_page_costs(index->rel->reltablespace,
++										  &rpc, NULL);
++				for (int i = 0; i < slot.nnumbers; i++)
++				{
++					double		p = slot.numbers[i];
++
++					if (!(p > 0.0 && p <= 1.0))
++					{
++						ok = false;
++						break;
++					}
++					mass += p;
++					delta += (p - 1.0 / d) *
++						btcost_group_work(index->tuples * p, pages, rpc);
++				}
++
++				if (ok && mass <= 1.00001 &&
++					(d > slot.nnumbers || mass >= 0.99999))
++				{
++					if (d > slot.nnumbers)
++					{
++						double		tail = Max(0.0, 1.0 - mass);
++						double		groups = d - slot.nnumbers;
++						double		p = tail / groups;
++
++						if (p > 1.0)
++							ok = false;
++						else
++							delta += (tail - groups / d) *
++								btcost_group_work(index->tuples * p, pages, rpc);
++					}
++					if (ok)
++						result = Max(0.0, 0.5 * delta);
++				}
++			}
++
++			free_attstatsslot(&slot);
++		}
++	}
++	ReleaseVariableStats(data);
++	return result;
++}
++
+ void
+ btcostestimate(PlannerInfo *root, IndexPath *path, double loop_count,
+ 			   Cost *indexStartupCost, Cost *indexTotalCost,
+@@ -8169,6 +8303,12 @@
+ 
+ 	genericcostestimate(root, path, loop_count, &costs);
+ 
++	if (indexBoundQuals != NIL && eqQualHere && loop_count == 1.0 &&
++		path->path.param_info == NULL)
++		costs.indexTotalCost += btcost_parameter_risk(root, path,
++													 costs.indexSelectivity,
++													 indexcol);
++
+ 	/*
+ 	 * Add a CPU-cost component to represent the costs of initial btree
+ 	 * descent.  We don't charge any I/O cost for touching upper btree levels,

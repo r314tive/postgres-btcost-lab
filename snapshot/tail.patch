@@ -1,0 +1,104 @@
+--- a/src/backend/utils/adt/selfuncs.c
++++ b/src/backend/utils/adt/selfuncs.c
+@@ -7767,6 +7767,8 @@
+ 	bool		eqQualHere;
+ 	bool		found_row_compare;
+ 	bool		found_array;
++	bool		point_arrays = true;
++	bool		version_risk = false;
+ 	bool		found_is_null_op;
+ 	bool		have_correlation = false;
+ 	double		num_sa_scans;
+@@ -7859,6 +7861,7 @@
+ 				bool		isdefault = true;
+ 
+ 				found_array = true;
++				point_arrays = false;	/* generated skip array */
+ 
+ 				/*
+ 				 * A skipped attribute's ndistinct forms the basis of our
+@@ -8032,6 +8035,12 @@
+ 
+ 				clause_op = saop->opno;
+ 				found_array = true;
++				/* Only trust exact singleton lengths, never a guess from stats. */
++				if (!saop->useOr || alength != 1 ||
++					!(IsA(other_operand, Const) ||
++					  (IsA(other_operand, ArrayExpr) &&
++					   !((ArrayExpr *) other_operand)->multidims)))
++					point_arrays = false;
+ 				/* estimate SA descents by indexBoundQuals only */
+ 				if (alength > 1)
+ 					num_sa_scans *= alength;
+@@ -8167,7 +8176,42 @@
+ 	costs.num_sa_scans = num_sa_scans;
+ 	costs.numNonLeafPages = 1;
+ 
++	/*
++	 * Experimental point-probe estimate. A full, immediately unique key
++	 * bounds visible matches, not physical versions. For sparse indexes
++	 * use a one-leaf estimate under a heap visibility guard.
++	 * Let B be the old leaf charge and D the estimated number of heap
++	 * pages not marked all-visible. Use D/N, capped at one, as a risk
++	 * proxy, not a measured probability. Only discount if interpolating
++	 * from one towards B still rounds to one (ties keep the old cost).
++	 * Stale stats and version concentration can defeat this heuristic.
++	 * Keep generic costing for partial, deferred and multi-probe paths.
++	 */
++	if (index->unique && index->immediate && index->indpred == NIL &&
++		indexcol == index->nkeycolumns - 1 && eqQualHere &&
++		!found_row_compare && point_arrays &&
++		(!found_is_null_op || index->nullsnotdistinct) &&
++		index->tuples > 1 && (double) index->pages > index->tuples + 1)
++	{
++		double		old_pages = ceil((index->pages - 1.0) / index->tuples);
++		double		uncertain = index->rel->pages *
++			(1.0 - index->rel->allvisfrac);
++
++		if (2.0 * uncertain * (old_pages - 1.0) < index->tuples)
++		{
++			costs.numIndexTuples = 1;
++			costs.numNonLeafPages = index->pages - (BlockNumber) index->tuples;
++		}
++		else if (uncertain >= index->tuples && loop_count == 1 &&
++				 list_length(index->rel->baserestrictinfo) > 1)
++			version_risk = true;
++	}
++
+ 	genericcostestimate(root, path, loop_count, &costs);
++
++	/* Stress allowance for a competing path when version risk is high. */
++	if (version_risk)
++		costs.indexTotalCost += costs.spc_random_page_cost;
+ 
+ 	/*
+ 	 * Add a CPU-cost component to represent the costs of initial btree
+@@ -8206,7 +8250,28 @@
+ 	{
+ 		examine_indexcol_variable(root, index, 0, &vardata);
+ 		if (HeapTupleIsValid(vardata.statsTuple))
++		{
++			Form_pg_statistic stats = (Form_pg_statistic)
++				GETSTRUCT(vardata.statsTuple);
++
+ 			costs.indexCorrelation = btcost_correlation(index, &vardata);
++
++			/*
++			 * Experimental sensitivity test for a second, independent
++			 * source of risk. ANALYZE may have discarded all wide values.
++			 * An apparently distinct key with no distribution is weak
++			 * evidence for a one-row probe. Charge one extra random-page
++			 * cost as a decision penalty, without changing row estimates.
++			 */
++			if (!index->unique && index->nkeycolumns == 1 &&
++				index->indpred == NIL && index->indexkeys[0] > 0 &&
++				eqQualHere && !found_array && !found_row_compare &&
++				!found_is_null_op && loop_count == 1 &&
++				list_length(index->rel->baserestrictinfo) > 1 &&
++				costs.numIndexTuples == 1 && stats->stawidth > 1024 &&
++				stats->stadistinct == -1 && stats->stakind1 == 0)
++				costs.indexTotalCost += costs.spc_random_page_cost;
++		}
+ 		ReleaseVariableStats(vardata);
+ 	}
+ 	else

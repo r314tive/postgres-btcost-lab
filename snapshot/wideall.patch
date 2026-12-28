@@ -1,0 +1,58 @@
+--- a/src/backend/commands/analyze.c
++++ b/src/backend/commands/analyze.c
+@@ -29,6 +29,7 @@
+ #include "catalog/index.h"
+ #include "catalog/indexing.h"
+ #include "catalog/pg_inherits.h"
++#include "catalog/pg_type_d.h"
+ #include "commands/progress.h"
+ #include "commands/tablecmds.h"
+ #include "commands/vacuum.h"
+@@ -2599,6 +2600,7 @@
+ 	int			track_cnt = 0;
+ 	int			num_mcv = stats->attstattarget;
+ 	int			num_bins = stats->attstattarget;
++	bool		wide_ok = stats->attrtypid == TEXTOID;
+ 	StdAnalyzeData *mystats = (StdAnalyzeData *) stats->extra_data;
+ 
+ 	values = palloc_array(ScalarItem, samplerows);
+@@ -2656,6 +2658,24 @@
+ 			 */
+ 			if (toast_raw_datum_size(value) > WIDTH_THRESHOLD)
+ 			{
++				/*
++				 * Experiment: reuse the existing array while every non-null
++				 * item is inline, uncompressed text just past the cutoff.
++				 * A narrow datum will overwrite these entries from offset
++				 * zero, in which case we retain the normal narrow sample.
++				 */
++				if (wide_ok && values_cnt == 0)
++				{
++					if (VARATT_IS_EXTENDED(DatumGetPointer(value)) ||
++						VARSIZE_ANY(DatumGetPointer(value)) > 2 * WIDTH_THRESHOLD)
++						wide_ok = false;
++					else
++					{
++						values[toowide_cnt].value = value;
++						values[toowide_cnt].tupno = toowide_cnt;
++						tupnoLink[toowide_cnt] = toowide_cnt;
++					}
++				}
+ 				toowide_cnt++;
+ 				continue;
+ 			}
+@@ -2672,6 +2692,14 @@
+ 		values[values_cnt].tupno = values_cnt;
+ 		tupnoLink[values_cnt] = values_cnt;
+ 		values_cnt++;
++	}
++
++	/* Do not mix a partial set of wide references with a narrow sample. */
++	if (wide_ok && values_cnt == 0 && toowide_cnt > 1)
++	{
++		Assert(nonnull_cnt == toowide_cnt);
++		values_cnt = toowide_cnt;
++		toowide_cnt = 0;
+ 	}
+ 
+ 	/* We can only compute real stats if we found some sortable values. */

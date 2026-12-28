@@ -1,0 +1,270 @@
+--- a/src/backend/access/nbtree/nbtree.c
++++ b/src/backend/access/nbtree/nbtree.c
+@@ -37,6 +37,9 @@
+ #include "utils/index_selfuncs.h"
+ #include "utils/memutils.h"
+ #include "utils/wait_event.h"
++
++/* Private, single-query lab instrumentation. */
++PGDLLEXPORT uint64 bt_lab_meter[20];
+ 
+ 
+ /*
+@@ -246,6 +249,8 @@
+ 	/* btree indexes are never lossy */
+ 	Assert(!scan->xs_recheck);
+ 
++	bt_lab_meter[19] = bt_lab_meter[18] == RelationGetRelid(scan->indexRelation);
++
+ 	/* Each loop iteration performs another primitive index scan */
+ 	do
+ 	{
+@@ -277,6 +282,7 @@
+ 			batch->knownEndBackward = true;
+ 	}
+ 
++	bt_lab_meter[19] = 0;
+ 	return batch;
+ }
+ 
+--- a/src/backend/access/nbtree/nbtsearch.c
++++ b/src/backend/access/nbtree/nbtsearch.c
+@@ -28,6 +28,9 @@
+ #include "utils/lsyscache.h"
+ #include "utils/memdebug.h"
+ #include "utils/rel.h"
++
++/* Private, single-query lab instrumentation. */
++extern uint64 bt_lab_meter[20];
+ 
+ 
+ static inline void _bt_batchscan_unlock(IndexScanDesc scan, IndexScanBatch batch,
+@@ -98,6 +101,7 @@
+ _bt_search(Relation rel, Relation heaprel, BTScanInsert key, Buffer *bufP,
+ 		   int access, bool returnstack)
+ {
++	uint64		lab_pair pg_attribute_unused() = (bt_lab_meter[1] += bt_lab_meter[19]);
+ 	BTStack		stack_in = NULL;
+ 	int			page_access = BT_READ;
+ 
+@@ -343,6 +347,7 @@
+ 			BTScanInsert key,
+ 			Buffer buf)
+ {
++	uint64		lab_pair pg_attribute_unused() = (bt_lab_meter[4] += bt_lab_meter[19]);
+ 	Page		page;
+ 	BTPageOpaque opaque;
+ 	OffsetNumber low,
+@@ -689,6 +694,7 @@
+ 			Page page,
+ 			OffsetNumber offnum)
+ {
++	uint64		lab_pair pg_attribute_unused() = (bt_lab_meter[3] += bt_lab_meter[19]);
+ 	TupleDesc	itupdesc = RelationGetDescr(rel);
+ 	BTPageOpaque opaque = BTPageGetOpaque(page);
+ 	IndexTuple	itup;
+@@ -879,6 +885,7 @@
+ IndexScanBatch
+ _bt_first(IndexScanDesc scan, ScanDirection dir)
+ {
++	uint64		lab_pair pg_attribute_unused() = (bt_lab_meter[0] += bt_lab_meter[19]);
+ 	Relation	rel = scan->indexRelation;
+ 	BTScanOpaque so = (BTScanOpaque) scan->opaque;
+ 	OffsetNumber offnum;
+@@ -1757,6 +1764,7 @@
+ _bt_readnextpage(IndexScanDesc scan, BlockNumber blkno,
+ 				 BlockNumber lastcurrblkno, ScanDirection dir, bool firstpage)
+ {
++	uint64		lab_pair pg_attribute_unused() = (bt_lab_meter[2] += bt_lab_meter[19]);
+ 	Relation	rel = scan->indexRelation;
+ 	IndexScanBatch newbatch;
+ 	BTBatchData *btnewbatch;
+--- a/src/backend/access/nbtree/nbtreadpage.c
++++ b/src/backend/access/nbtree/nbtreadpage.c
+@@ -23,6 +23,10 @@
+ #include "storage/predicate.h"
+ #include "utils/datum.h"
+ #include "utils/rel.h"
++
++/* Private, single-query lab instrumentation. */
++extern uint64 bt_lab_meter[20];
++PGDLLEXPORT uint64 bt_lab_pages[512][20];
+ 
+ 
+ /*
+@@ -134,6 +138,7 @@
+ _bt_readpage(IndexScanDesc scan, IndexScanBatch newbatch, ScanDirection dir,
+ 			 OffsetNumber offnum, bool firstpage)
+ {
++	uint64		lab_pair pg_attribute_unused() = (bt_lab_meter[5] += bt_lab_meter[19]);
+ 	Relation	rel = scan->indexRelation;
+ 	BTScanOpaque so = (BTScanOpaque) scan->opaque;
+ 	BTBatchData *btnewbatch = BTBatchGetData(scan, newbatch);
+@@ -147,6 +152,9 @@
+ 	int			itemIndex,
+ 				tupleOffset = 0,
+ 				indnatts;
++
++	uint64	   *lab = bt_lab_meter[19] && bt_lab_meter[5] <= 512 ?
++		bt_lab_pages[bt_lab_meter[5]-1] : NULL;
+ 
+ 	/* save the page/buffer block number, along with its sibling links */
+ 	page = BufferGetPage(btnewbatch->buf);
+@@ -182,6 +190,19 @@
+ 	pstate.targetdistance = 0;
+ 	pstate.nskipadvances = 0;
+ 
++	if (lab != NULL && so->numberOfKeys > 0)
++	{
++		lab[0] = pstate.batchpage;
++		lab[1] = firstpage;
++		lab[2] = minoff;
++		lab[3] = maxoff;
++		lab[4] = offnum;
++		lab[5] = so->scanBehind;
++		lab[6] = (uint32) DatumGetInt32(so->keyData[0].sk_argument);
++		lab[7] = so->keyData[0].sk_flags;
++		lab[19] = bt_lab_meter[17];
++	}
++
+ 	if (scan->parallel_scan)
+ 	{
+ 		/* allow next/prev page to be read by other worker without delay */
+@@ -209,6 +230,11 @@
+ 				if (unlikely(so->scanBehind) &&
+ 					!_bt_scanbehind_checkkeys(scan, dir, pstate.finaltup))
+ 				{
++					if (lab != NULL)
++					{
++						lab[15] = 2;
++						lab[19] = 0;
++					}
+ 					/* Schedule another primitive index scan after all */
+ 					btnewbatch->moreRight = false;
+ 					so->needPrimScan = true;
+@@ -228,6 +254,12 @@
+ 		 */
+ 		if (!pstate.firstpage && minoff < maxoff)
+ 			_bt_set_startikey(scan, &pstate);
++
++		if (lab != NULL)
++		{
++			lab[8] = pstate.forcenonrequired;
++			lab[9] = pstate.startikey;
++		}
+ 
+ 		/* load items[] in ascending order */
+ 		itemIndex = 0;
+@@ -334,6 +366,8 @@
+ 
+ 			truncatt = BTreeTupleGetNAtts(itup, rel);
+ 			_bt_checkkeys(scan, &pstate, arrayKeys, itup, truncatt);
++			if (lab != NULL)
++				lab[10] = truncatt;
+ 		}
+ 
+ 		if (!pstate.continuescan)
+@@ -342,6 +376,18 @@
+ 		Assert(itemIndex <= MaxTIDsPerBTreePage);
+ 		newbatch->firstItem = 0;
+ 		newbatch->lastItem = itemIndex - 1;
++		if (lab != NULL && so->numberOfKeys > 0)
++		{
++			lab[11] = pstate.continuescan;
++			lab[12] = pstate.offnum;
++			lab[13] = pstate.nskipadvances;
++			lab[14] = so->scanBehind;
++			lab[15] = so->needPrimScan;
++			lab[16] = (uint32) DatumGetInt32(so->keyData[0].sk_argument);
++			lab[17] = so->keyData[0].sk_flags;
++			lab[18] = itemIndex;
++			lab[19] = bt_lab_meter[17] - lab[19];
++		}
+ 	}
+ 	else
+ 	{
+@@ -1147,6 +1193,7 @@
+ _bt_checkkeys(IndexScanDesc scan, BTReadPageState *pstate, bool arrayKeys,
+ 			  IndexTuple tuple, int tupnatts)
+ {
++	uint64		lab_pair pg_attribute_unused() = (bt_lab_meter[6] += bt_lab_meter[19]);
+ 	TupleDesc	tupdesc = RelationGetDescr(scan->indexRelation);
+ 	BTScanOpaque so PG_USED_FOR_ASSERTS_ONLY = (BTScanOpaque) scan->opaque;
+ 	ScanDirection dir = pstate->dir;
+@@ -1311,8 +1358,15 @@
+ 				  bool advancenonrequired, bool forcenonrequired,
+ 				  bool *continuescan, int *ikey)
+ {
++	uint64		lab_pair pg_attribute_unused() = (bt_lab_meter[7] += bt_lab_meter[19]);
+ 	BTScanOpaque so = (BTScanOpaque) scan->opaque;
+ 
++	if (forcenonrequired)
++	{
++		bt_lab_meter[16] += bt_lab_meter[19];
++		if (*ikey == 1)
++			bt_lab_meter[17] += bt_lab_meter[19];
++	}
+ 	*continuescan = true;		/* default assumption */
+ 
+ 	for (; *ikey < so->numberOfKeys; (*ikey)++)
+@@ -1322,6 +1376,8 @@
+ 		bool		isNull;
+ 		bool		requiredSameDir = false,
+ 					requiredOppositeDirOnly = false;
++
++		bt_lab_meter[15] += bt_lab_meter[19];
+ 
+ 		/*
+ 		 * Check if the key is required in the current scan direction, in the
+@@ -1850,6 +1906,7 @@
+ 							 IndexTuple tuple, TupleDesc tupdesc, int tupnatts,
+ 							 bool readpagetup, int sktrig, bool *scanBehind)
+ {
++	uint64		lab_pair pg_attribute_unused() = (bt_lab_meter[14] += bt_lab_meter[19]);
+ 	BTScanOpaque so = (BTScanOpaque) scan->opaque;
+ 
+ 	Assert(so->numArrayKeys);
+@@ -2047,6 +2104,7 @@
+ _bt_checkkeys_look_ahead(IndexScanDesc scan, BTReadPageState *pstate,
+ 						 int tupnatts, TupleDesc tupdesc)
+ {
++	uint64		lab_pair pg_attribute_unused() = (bt_lab_meter[11] += bt_lab_meter[19]);
+ 	ScanDirection dir = pstate->dir;
+ 	OffsetNumber aheadoffnum;
+ 	IndexTuple	ahead;
+@@ -2095,7 +2153,11 @@
+ 		 * after the one we determined was still before the current array keys
+ 		 */
+ 		if (ScanDirectionIsForward(dir))
++		{
++			bt_lab_meter[12] += bt_lab_meter[19];
++			bt_lab_meter[13] += bt_lab_meter[19] * (aheadoffnum - pstate->offnum);
+ 			pstate->skip = aheadoffnum + 1;
++		}
+ 		else
+ 			pstate->skip = aheadoffnum - 1;
+ 	}
+@@ -2178,6 +2240,7 @@
+ 					   IndexTuple tuple, int tupnatts, TupleDesc tupdesc,
+ 					   int sktrig, bool sktrig_required)
+ {
++	uint64		lab_pair pg_attribute_unused() = (bt_lab_meter[8] += bt_lab_meter[19]);
+ 	BTScanOpaque so = (BTScanOpaque) scan->opaque;
+ 	Relation	rel = scan->indexRelation;
+ 	ScanDirection dir = pstate ? pstate->dir : ForwardScanDirection;
+@@ -2922,6 +2985,7 @@
+ static bool
+ _bt_array_increment(Relation rel, ScanKey skey, BTArrayKeyInfo *array)
+ {
++	uint64		lab_pair pg_attribute_unused() = (bt_lab_meter[9] += bt_lab_meter[19]);
+ 	bool		oflow = false;
+ 	Datum		inc_sk_argument;
+ 
+@@ -3559,6 +3623,7 @@
+ 						   BTArrayKeyInfo *array, ScanKey cur,
+ 						   int32 *set_elem_result)
+ {
++	uint64		lab_pair pg_attribute_unused() = (bt_lab_meter[10] += bt_lab_meter[19]);
+ 	Assert(cur->sk_flags & SK_BT_SKIP);
+ 	Assert(cur->sk_flags & SK_SEARCHARRAY);
+ 	Assert(cur->sk_flags & SK_BT_REQFWD);

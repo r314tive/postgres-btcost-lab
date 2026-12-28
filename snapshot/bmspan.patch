@@ -1,0 +1,768 @@
+--- a/src/backend/utils/adt/selfuncs.c
++++ b/src/backend/utils/adt/selfuncs.c
+@@ -100,12 +100,19 @@
+ #include "access/brin.h"
+ #include "access/brin_page.h"
+ #include "access/gin.h"
++#include "access/htup_details.h"
++#include "access/nbtree.h"
++#include "access/xact.h"
++#include "access/xlog.h"
+ #include "access/table.h"
+ #include "access/tableam.h"
++#include "catalog/pg_am_d.h"
+ #include "catalog/pg_collation.h"
+ #include "catalog/pg_operator.h"
++#include "catalog/pg_opfamily_d.h"
+ #include "catalog/pg_statistic.h"
+ #include "catalog/pg_statistic_ext.h"
++#include "executor/instrument.h"
+ #include "executor/nodeAgg.h"
+ #include "miscadmin.h"
+ #include "nodes/makefuncs.h"
+@@ -7750,6 +7757,516 @@
+ 	return indexCorrelation;
+ }
+ 
++/*
++ * Lab surrogate for concentration in a recently grown full index.
++ * A prefix probe cannot rule out a peak in an unsampled group.
++ */
++static double
++lab_growth_fraction(IndexOptInfo *index, double baseline)
++{
++	HeapTuple	tup;
++	Form_pg_class old;
++	double		growth = 0.0;
++	double		q = Max(1.0, baseline * index->tuples);
++
++	tup = SearchSysCache1(RELOID, ObjectIdGetDatum(index->indexoid));
++	if (!HeapTupleIsValid(tup))
++		return 0.0;
++	old = (Form_pg_class) GETSTRUCT(tup);
++	if (old->relpages > 0 && old->reltuples > 0 &&
++		index->pages >= old->relpages)
++		growth = index->tuples - old->reltuples;
++	ReleaseSysCache(tup);
++	if (growth <= 0.0)
++		return 0.0;
++	return sqrt(q * Min(index->tuples, q + growth)) / index->tuples;
++}
++
++extern int lab_bt_edge(Relation rel, Datum *args, int nkeys, bool right,
++						ItemPointer dest, bool *done, int *budget,
++						void (*visit) (Relation, BTScanInsert, Page, OffsetNumber, void *),
++						void *state);
++
++typedef struct LabPivot
++{
++	Relation	index;
++	double		weight;
++	double		mass;
++	int			gaps;
++	int			levels;
++	int			checks;
++} LabPivot;
++
++static void
++lab_pivot_read(Relation rel, BTScanInsert key, Page page, OffsetNumber at, void *state)
++{
++	LabPivot   *pivot = state;
++	BTPageOpaque opaque = BTPageGetOpaque(page);
++	int			first = P_FIRSTDATAKEY(opaque);
++	int			last = PageGetMaxOffsetNumber(page);
++	int			lo = at + 1;
++	int			hi = last + 1;
++	int			gap;
++
++	if (rel != pivot->index || key->keysz != IndexRelationGetNumberOfKeyAttributes(rel) ||
++		!key->heapkeyspace || key->nextkey || key->backward || key->scantid ||
++		P_ISLEAF(opaque) || P_IGNORE(opaque) || P_INCOMPLETE_SPLIT(opaque) ||
++		at < first || at > last)
++		return;
++
++	/* Find the end of the run of equal, non-truncated pivots. */
++	while (lo < hi)
++	{
++		int			mid = lo + (hi - lo) / 2;
++
++		pivot->checks++;
++		if (_bt_compare(rel, key, page, mid) == 0)
++			lo = mid + 1;
++		else
++			hi = mid;
++	}
++	gap = lo - at - 1;
++	pivot->levels++;
++	pivot->gaps += gap;
++	pivot->weight /= (last - first + 1);
++	/* Ignore both partial children. Only the leftmost child is visited
++	 * on descent, disjoint from the interior children counted here.
++	 * Equal child weights are a model, not a coverage guarantee. */
++	if (gap > 1)
++		pivot->mass += (gap - 1) * pivot->weight;
++}
++
++/*
++ * Last physical input in the planning context. This prototype avoids
++ * duplicate reads while costing ordinary and partial paths. Keep only
++ * node identities and the computed adjustment, never key contents.
++ */
++typedef struct LabSample
++{
++	IndexPath  *path;
++	ItemPointer tids;
++	int			n;
++	int			end_n;
++	ItemPointer end;
++	bool		finished;
++} LabSample;
++
++typedef struct LabPeekEntry
++{
++	MemoryContextCallback cb;
++	MemoryContext context;
++	PlannerInfo *root;
++	IndexOptInfo *index;
++	OpExpr	   *op;
++	double		baseline;
++	double		extra;
++	double		fee;
++	int			budget;
++	LabSample	sample[2];
++} LabPeekEntry;
++
++static LabPeekEntry *lab_peek_entry;
++
++static void
++lab_peek_reset(void *data)
++{
++	if (lab_peek_entry == data)
++		lab_peek_entry = NULL;
++}
++
++extern double lab_span(PlannerInfo *root, IndexPath *path, double rpc,
++					   double seq, double *pages);
++
++/*
++ * Conditional on a stable, sorted one-key equality run, only the space
++ * between the inner two boundaries can hide additional heap blocks.
++ * A gap of d can cost at most max(rpc, 2*seq) per two block numbers.
++ */
++double
++lab_span(PlannerInfo *root, IndexPath *path, double rpc,
++		 double seq, double *pages)
++{
++	LabPeekEntry *memo = lab_peek_entry;
++	LabSample  *sample;
++	BlockNumber prev;
++	double		gap = 0;
++	double		visits = 1;
++	double		adj = 0;
++	double		fee;
++	double		first;
++	double		last;
++	double		steps;
++
++	if (!root || !memo || memo->context != root->planner_cxt ||
++		memo->root != root || path->path.param_info ||
++		path->path.parallel_aware || path->path.pathtype != T_IndexScan)
++		return -1;
++	sample = &memo->sample[0];
++	if (sample->path != path || sample->n < 1 ||
++		(!sample->finished && sample->end_n == 0))
++		return -1;
++	prev = ItemPointerGetBlockNumber(sample->tids);
++	first = prev;
++	for (int k = 1; k < sample->n + sample->end_n; k++)
++	{
++		ItemPointer t = k < sample->n ? sample->tids + k :
++			sample->end + (k - sample->n);
++		BlockNumber cur = ItemPointerGetBlockNumber(t);
++
++		if (cur < prev)
++			return -1;
++		if (k == sample->n)
++			gap = (double) cur - prev;
++		else if (cur != prev)
++		{
++			visits++;
++			if (cur == prev + 1)
++				adj++;
++		}
++		prev = cur;
++	}
++	last = prev;
++	steps = floor(gap / 2);
++	*pages = visits + gap;
++	fee = (visits - adj) * rpc + adj * seq +
++		steps * Max(rpc, 2 * seq) + (gap - 2 * steps) * seq;
++	elog(DEBUG1, "labspan %.17g %.17g %.17g %.17g %.17g %.17g %.17g %.17g %.17g",
++		 first, last, visits, adj, gap, rpc, seq, *pages, fee);
++	return fee;
++}
++
++/* Lab-only point join of two ordered physical samples. */
++extern double lab_joint(PlannerInfo *root, BitmapAndPath *path, double prior);
++
++double
++lab_joint(PlannerInfo *root, BitmapAndPath *path, double prior)
++{
++	LabPeekEntry *memo = lab_peek_entry;
++	LabSample  *a;
++	LabSample  *b;
++	int			i = 0;
++	int			j = 0;
++	int			both = 0;
++	double		shorter;
++	double		run;
++	double		result;
++
++	if (root == NULL || memo == NULL || memo->context != root->planner_cxt ||
++		memo->root != root || list_length(path->bitmapquals) != 2)
++		return prior;
++	a = &memo->sample[0];
++	b = &memo->sample[1];
++	if (a->path == NULL || b->path == NULL ||
++		!list_member_ptr(path->bitmapquals, a->path) ||
++		!list_member_ptr(path->bitmapquals, b->path) ||
++		a->path->path.parent != b->path->path.parent)
++		return prior;
++	while (i < a->n && j < b->n)
++	{
++		int			cmp = ItemPointerCompare(&a->tids[i], &b->tids[j]);
++
++		if (cmp <= 0)
++			i++;
++		if (cmp >= 0)
++			j++;
++		if (cmp == 0)
++			both++;
++	}
++	if (a->path->indexselectivity <= b->path->indexselectivity)
++	{
++		shorter = a->path->indexselectivity;
++		run = i;
++	}
++	else
++	{
++		shorter = b->path->indexselectivity;
++		run = j;
++	}
++	if (run == 0)
++	{
++		/* Opposite ordered prefix. This is a hypothesis, not proof
++		 * of disjoint predicates outside this tenant. */
++		run = Max(i,j);
++		shorter = i ? a->path->indexselectivity : b->path->indexselectivity;
++	}
++	if (run == 0)
++		return prior;
++	/* One pseudo-observation at the conditional independence rate. */
++	/* Prefix clustering may make every early TID match. Only use
++	 * negative evidence against the independent estimate. */
++	result = Min(prior, (both * shorter + prior) / (run + 1.0));
++	elog(DEBUG1, "labjoint %d %d %d %.17g %.17g %.17g",
++		 i, j, both, shorter, prior, result);
++	return result;
++}
++
++/* Probe one representative leading value instead of walking every prefix.
++ * This is a model of exchangeable groups, not a random sample. */
++static bool
++lab_peek_prefix(PlannerInfo *root, IndexOptInfo *index,
++				int32 *value, double *groups)
++{
++	VariableStatData data = {0};
++	TargetEntry *te = linitial_node(TargetEntry, index->indextlist);
++	bool		isdefault = true;
++	bool		ok = false;
++
++	if (!IsA(te->expr, Var) || get_relation_stats_hook)
++		return false;
++	examine_variable(root, (Node *) te->expr, index->rel->relid, &data);
++	*groups = get_variable_numdistinct(&data, &isdefault);
++	if (!isdefault && *groups >= 1 && data.acl_ok &&
++		HeapTupleIsValid(data.statsTuple))
++	{
++		AttStatsSlot slot;
++
++		if (get_attstatsslot(&slot, data.statsTuple, STATISTIC_KIND_MCV,
++							  InvalidOid, ATTSTATSSLOT_VALUES | ATTSTATSSLOT_NUMBERS) ||
++			get_attstatsslot(&slot, data.statsTuple, STATISTIC_KIND_HISTOGRAM,
++							  InvalidOid, ATTSTATSSLOT_VALUES))
++		{
++			if (slot.valuetype == INT4OID && slot.nvalues > 0)
++			{
++				*value = DatumGetInt32(slot.values[0]);
++				/* The most frequent prefix is not a uniform draw. Estimate
++				 * the multiplier under proportional representation.
++				 */
++				if (slot.nnumbers > 0 && slot.numbers[0] > 0.0 &&
++					slot.numbers[0] <= 1.0)
++					*groups = Min(*groups, 1.0 / slot.numbers[0]);
++				ok = true;
++			}
++			free_attstatsslot(&slot);
++		}
++	}
++	ReleaseVariableStats(data);
++	return ok;
++}
++
++/*
++ * Lab only. Use a bounded descent for an equality as a physical
++ * prefix. No visibility checks. Separately handle the sampled group and tail.
++ */
++static double
++btcost_peek(PlannerInfo *root, IndexPath *path, double baseline, double *fee)
++{
++	IndexOptInfo *index = path->indexinfo;
++	RelOptInfo *rel = index->rel;
++	bool		alt = index->nkeycolumns == 2;
++	int			col = alt ? 1 : 0;
++	Oid			type = alt ? INT8OID : TEXTOID;
++	Oid			proc = alt ? F_INT8EQ : F_TEXTEQ;
++	double		scale = 1.0;
++	RangeTblEntry *rte;
++	IndexClause *ic;
++	RestrictInfo *ri;
++	OpExpr	   *op;
++	Var		   *var;
++	Const	   *arg;
++	Relation	heap;
++	Relation	idx;
++	LabPivot	lab_pivot;
++	LabSample  *sample;
++	Datum		args[2];
++	int32		prefix = 0;
++	double		groups = 1.0;
++	LabPeekEntry *memo;
++	MemoryContext tmp;
++	MemoryContext prev;
++	pg_locale_t locale;
++	int			n = 0;
++	int			runs = 0;
++	bool		done = false;
++	double		q;
++	double		extra;
++	int64		start;
++
++	if (path->path.pathtype != T_IndexScan ||
++		rel->reloptkind != RELOPT_BASEREL ||
++		root->parse->commandType != CMD_SELECT || root->parse->hasRowSecurity ||
++		root->parse->hasModifyingCTE || root->parse->rowMarks != NIL ||
++		list_length(rel->baserestrictinfo) < 2 ||
++		list_length(path->indexclauses) != 1 || index->hypothetical ||
++		index->indpred != NIL || index->indexprs != NIL ||
++		index->unique || index->nkeycolumns != col + 1 ||
++		index->ncolumns != col + 1 || index->relam != BTREE_AM_OID ||
++		(!alt && index->opfamily[0] != TEXT_BTREE_FAM_OID) ||
++		(alt && (index->opfamily[0] != INTEGER_BTREE_FAM_OID ||
++				 index->opfamily[1] != INTEGER_BTREE_FAM_OID ||
++				 index->opcintype[0] != INT4OID)) ||
++		index->opcintype[col] != type || index->tuples <= 1 || baseline <= 0 ||
++		!ActiveSnapshotSet() || !IsMVCCSnapshot(GetActiveSnapshot()) ||
++		IsolationIsSerializable() || RecoveryInProgress() ||
++		!superuser())
++		return 0.0;
++	ic = linitial_node(IndexClause, path->indexclauses);
++	if (ic->lossy || ic->indexcol != col || list_length(ic->indexquals) != 1)
++		return 0.0;
++	ri = linitial_node(RestrictInfo, ic->indexquals);
++	if (!IsA(ri->clause, OpExpr) || ri->security_level != 0)
++		return 0.0;
++	op = (OpExpr *) ri->clause;
++	if (get_opcode(op->opno) != proc || list_length(op->args) != 2 ||
++		!IsA(linitial(op->args), Var) ||
++		op->inputcollid != index->indexcollations[col])
++		return 0.0;
++	var = linitial_node(Var, op->args);
++	if (var->vartype != type || var->varattno <= 0 ||
++		var->varattno != index->indexkeys[col] || var->varno != rel->relid)
++		return 0.0;
++	rte = planner_rt_fetch(rel->relid, root);
++	if (rte->rtekind != RTE_RELATION || rte->relkind != RELKIND_RELATION ||
++		rte->securityQuals != NIL || rte->relid < FirstNormalObjectId ||
++		OidIsValid(rel->userid) || !all_rows_selectable(root, var->varno, NULL))
++		return 0.0;
++	if (!alt)
++	{
++		if (!OidIsValid(op->inputcollid))
++			return 0.0;
++		locale = pg_newlocale_from_collation(op->inputcollid);
++		if (!locale->collate_is_c || !locale->deterministic)
++			return 0.0;
++	}
++
++	if (IsA(lsecond(op->args), Param))
++	{
++		Param	   *param = lsecond_node(Param, op->args);
++
++		if (root->glob->boundParams == NULL && param->paramkind == PARAM_EXTERN &&
++			param->paramtype == type)
++			return lab_growth_fraction(index, baseline);
++		return 0.0;
++	}
++	if (!IsA(lsecond(op->args), Const) || root->planner_cxt == NULL)
++		return 0.0;
++	arg = lsecond_node(Const, op->args);
++	if (arg->consttype != type || arg->constisnull)
++		return 0.0;
++	memo = lab_peek_entry;
++	if (memo != NULL && memo->context == root->planner_cxt &&
++		memo->root == root && memo->index == index &&
++		memo->op == op && memo->baseline == baseline)
++	{
++		*fee = memo->fee;
++		return memo->extra;
++	}
++
++	memo = lab_peek_entry;
++	if (memo == NULL || memo->context != root->planner_cxt)
++	{
++		memo = MemoryContextAllocZero(root->planner_cxt, sizeof(LabPeekEntry));
++		memo->budget = 16;
++		memo->cb.func = lab_peek_reset;
++		memo->cb.arg = memo;
++		memo->context = root->planner_cxt;
++		MemoryContextRegisterResetCallback(root->planner_cxt, &memo->cb);
++		lab_peek_entry = memo;
++	}
++	sample = &memo->sample[col];
++	sample->path = NULL;
++	sample->end_n = 0;
++	sample->n = 0;
++	if (memo->budget <= 0)
++		return 0.0;
++	MemSet(&lab_pivot, 0, sizeof(lab_pivot));
++	start = pgBufferUsage.shared_blks_hit + pgBufferUsage.shared_blks_read;
++	if (alt && !lab_peek_prefix(root, index, &prefix, &groups))
++		return 0.0;
++	tmp = AllocSetContextCreate(CurrentMemoryContext, "btcost peek",
++								ALLOCSET_DEFAULT_SIZES);
++	prev = MemoryContextSwitchTo(tmp);
++	heap = table_open(rte->relid, NoLock);
++	if (heap->rd_rel->relam == HEAP_TABLE_AM_OID && !heap->rd_rel->relrowsecurity)
++	{
++		idx = index_open(index->indexoid, NoLock);
++		lab_pivot.index = idx;
++		lab_pivot.weight = 1.0;
++		args[0] = Int32GetDatum(prefix);
++		args[col] = arg->constvalue;
++		if (sample->tids == NULL)
++			sample->tids = MemoryContextAlloc(memo->context, sizeof(ItemPointerData) * MaxTIDsPerBTreePage);
++		n = lab_bt_edge(idx, args, col + 1, false, sample->tids,
++						&done, &memo->budget, lab_pivot_read, &lab_pivot);
++		if (n > 0)
++		{
++			for (int k = 0; k < n; k++)
++				if (!k || ItemPointerGetBlockNumber(sample->tids + k - 1) !=
++					ItemPointerGetBlockNumber(sample->tids + k))
++					runs++;
++			sample->n = n;
++			sample->finished = done;
++			if (lab_pivot.levels > 0)
++				sample->path = path;
++			if (!alt && !done && sample->path && memo->budget > 0)
++			{
++				bool		ignore;
++				int			m;
++
++				if (!sample->end)
++					sample->end = MemoryContextAlloc(memo->context, sizeof(ItemPointerData) * MaxTIDsPerBTreePage);
++				m = lab_bt_edge(idx, args, col + 1, true, sample->end,
++								&ignore, &memo->budget, NULL, NULL);
++				if (m > 0 && ItemPointerCompare(sample->tids + n - 1, sample->end) < 0)
++				{
++					sample->end_n = m;
++					elog(DEBUG1, "labedge %d %d %d %u %u %u %u %u %u %u %u %d",
++						 col, n, m,
++						 ItemPointerGetBlockNumber(sample->tids), ItemPointerGetOffsetNumber(sample->tids),
++						 ItemPointerGetBlockNumber(sample->tids + n - 1), ItemPointerGetOffsetNumber(sample->tids + n - 1),
++						 ItemPointerGetBlockNumber(sample->end), ItemPointerGetOffsetNumber(sample->end),
++						 ItemPointerGetBlockNumber(sample->end + m - 1), ItemPointerGetOffsetNumber(sample->end + m - 1),
++						 memo->budget);
++				}
++			}
++		}
++		index_close(idx, NoLock);
++	}
++	table_close(heap, NoLock);
++	MemoryContextSwitchTo(prev);
++	MemoryContextDelete(tmp);
++	if (n < 0 || (n == 0 && !done))
++		return 0.0;
++
++	q = Max(1.0, baseline * index->tuples);
++	/* Do not project one truncated prefix across all tenants. Count
++	 * candidates conservatively until the profile contradicts q.
++	 */
++	extra = 0.0;
++	if (n > ceil(q))
++	{
++		if (done)
++			scale = Min(groups, Max(1.0, index->tuples / n));
++		extra = Min(1.0, Max(lab_pivot.mass, n * scale / index->tuples));
++		/* Price additional leaf and index tuple processing independently.
++		 * These terms affect plain scans and the children of BitmapAnd.
++		 */
++		if (lab_pivot.gaps > 0)
++		{
++			double		leaves = Max(lab_pivot.gaps + 1.0,
++									 lab_pivot.mass * index->pages);
++			double		before = Max(1.0, ceil(baseline * index->pages));
++
++			*fee = Max(0.0, leaves - before) * seq_page_cost +
++				Max(0.0, extra * index->tuples - q) * cpu_index_tuple_cost;
++		}
++	}
++	if (alt && groups > 1.0 && n <= 1)
++		extra = lab_growth_fraction(index, baseline);
++	elog(DEBUG1, "labpeek %u %d %d %d " INT64_FORMAT " %.10g %.10g %d %.10g %d %d %d %.17g %.17g",
++		 index->indexoid, n, runs, (int) done,
++		 pgBufferUsage.shared_blks_hit + pgBufferUsage.shared_blks_read - start,
++		 q, extra, col, scale, lab_pivot.levels, lab_pivot.checks,
++		 lab_pivot.gaps, lab_pivot.mass, *fee);
++
++	memo->root = root;
++	memo->index = index;
++	memo->op = op;
++	memo->baseline = baseline;
++	memo->extra = extra;
++	memo->fee = *fee;
++	return extra;
++}
++
+ void
+ btcostestimate(PlannerInfo *root, IndexPath *path, double loop_count,
+ 			   Cost *indexStartupCost, Cost *indexTotalCost,
+@@ -8169,6 +8686,16 @@
+ 
+ 	genericcostestimate(root, path, loop_count, &costs);
+ 
++	if (loop_count == 1.0 && path->path.param_info == NULL &&
++		root->tuple_fraction == 0.0)
++	{
++		double		fee = 0.0;
++		double		physical = btcost_peek(root, path, costs.indexSelectivity, &fee);
++
++		costs.indexSelectivity = Max(costs.indexSelectivity, physical);
++		costs.indexTotalCost += fee;
++	}
++
+ 	/*
+ 	 * Add a CPU-cost component to represent the costs of initial btree
+ 	 * descent.  We don't charge any I/O cost for touching upper btree levels,
+--- a/src/backend/access/nbtree/nbtsearch.c
++++ b/src/backend/access/nbtree/nbtsearch.c
+@@ -28,6 +28,7 @@
+ #include "utils/lsyscache.h"
+ #include "utils/memdebug.h"
+ #include "utils/rel.h"
++#include "utils/fmgroids.h"
+ 
+ 
+ static inline void _bt_batchscan_unlock(IndexScanDesc scan, IndexScanBatch batch,
+@@ -2191,3 +2192,137 @@
+ 	 */
+ 	return _bt_readfirstpage(scan, firstbatch, start, dir);
+ }
++
++/*
++ * Limited physical observation. Stop on structural change or cache miss.
++ * No sibling walks, no retries, no exposure of page pointers to planner.
++ */
++extern int lab_bt_edge(Relation rel, Datum *args, int nkeys, bool right,
++						ItemPointer dest, bool *done, int *budget,
++						void (*visit) (Relation, BTScanInsert, Page, OffsetNumber, void *),
++						void *state);
++
++int
++lab_bt_edge(Relation rel, Datum *args, int nkeys, bool right,
++			ItemPointer dest, bool *done, int *budget,
++			void (*visit) (Relation, BTScanInsert, Page, OffsetNumber, void *),
++			void *state)
++{
++	BTMetaPageData *meta = (BTMetaPageData *) rel->rd_amcache;
++	BTScanInsert key;
++	BlockNumber blk;
++	uint32		height;
++	uint32		level;
++	Buffer		buf;
++	int			n = 0;
++
++	*done = false;
++	if (meta == NULL || meta->btm_magic != BTREE_MAGIC ||
++		meta->btm_version != BTREE_VERSION ||
++		meta->btm_fastroot == P_NONE || *budget < 1 ||
++		meta->btm_fastlevel >= (uint32) *budget ||
++		nkeys != IndexRelationGetNumberOfKeyAttributes(rel) ||
++		(nkeys != 1 && nkeys != 2))
++		return -1;
++	blk = meta->btm_fastroot;
++	level = height = meta->btm_fastlevel;
++	key = _bt_mkscankey(rel, NULL);
++	if (!rel->rd_amcache)
++		return -1;
++	_bt_metaversion(rel, &key->heapkeyspace, &key->allequalimage);
++	if (!key->heapkeyspace)
++		return -1;
++	key->keysz = nkeys;
++	key->anynullkeys = false;
++	key->nextkey = right;
++	for (int k = 0; k < nkeys; k++)
++	{
++		ScanKey		sk = &key->scankeys[k];
++		Oid			cmp = nkeys == 1 ? F_BTTEXTCMP :
++			(k == 0 ? F_BTINT4CMP : F_BTINT8CMP);
++
++		if (sk->sk_func.fn_oid != cmp)
++			return -1;
++		sk->sk_flags &= ~SK_ISNULL;
++		sk->sk_argument = args[k];
++	}
++	for (;;)
++	{
++		Page		page;
++		BTPageOpaque opaque;
++		int			highcmp;
++		OffsetNumber lo;
++		OffsetNumber hi;
++
++		if (*budget <= 0 || blk == P_NONE || !BlockNumberIsValid(blk))
++			return -1;
++		(*budget)--;
++		buf = _bt_getbuf(rel, blk, BT_READ);
++		page = BufferGetPage(buf);
++		opaque = BTPageGetOpaque(page);
++		/* Same acceptance test as the cached fast root in _bt_getroot. */
++		if (P_IGNORE(opaque) || P_INCOMPLETE_SPLIT(opaque) ||
++			opaque->btpo_level != level ||
++			P_ISLEAF(opaque) != (level == 0) ||
++			(level == height && (!P_LEFTMOST(opaque) || !P_RIGHTMOST(opaque))))
++			goto reject;
++		highcmp = P_RIGHTMOST(opaque) ? -1 : _bt_compare(rel, key, page, P_HIKEY);
++		if (highcmp > 0 || (right && highcmp == 0))
++			goto reject;
++		if (level > 0)
++		{
++			OffsetNumber at = _bt_binsrch(rel, key, buf);
++			IndexTuple	pivot = (IndexTuple) PageGetItem(page, PageGetItemId(page, at));
++
++			if (!right && visit)
++				visit(rel, key, page, at, state);
++			blk = BTreeTupleGetDownLink(pivot);
++			_bt_relbuf(rel, buf);
++			level--;
++			continue;
++		}
++
++		/* Restrict the leaf to [lo, hi).  Copy only live index entries.
++		 * These addresses are not evidence of MVCC visibility. */
++		key->nextkey = false;
++		lo = _bt_binsrch(rel, key, buf);
++		key->nextkey = true;
++		hi = _bt_binsrch(rel, key, buf);
++		for (OffsetNumber off = lo; off < hi; off++)
++		{
++			ItemId		id = PageGetItemId(page, off);
++			IndexTuple	itup;
++			ItemPointer ptr;
++			int			count;
++
++			if (ItemIdIsDead(id))
++				continue;
++			itup = (IndexTuple) PageGetItem(page, id);
++			if (BTreeTupleIsPosting(itup))
++			{
++				ptr = BTreeTupleGetPosting(itup);
++				count = BTreeTupleGetNPosting(itup);
++			}
++			else
++			{
++				ptr = &itup->t_tid;
++				count = 1;
++			}
++			if (count < 1 || n > MaxTIDsPerBTreePage - count)
++				goto reject;
++			memcpy(dest + n, ptr, sizeof(ItemPointerData) * count);
++			n += count;
++		}
++		*done = !right && (hi <= PageGetMaxOffsetNumber(page) || highcmp < 0);
++		_bt_relbuf(rel, buf);
++		break;
++	}
++	for (int k = 1; k < n; k++)
++		if (ItemPointerCompare(dest + k - 1, dest + k) >= 0)
++			return -1;
++	return n;
++
++reject:
++	_bt_relbuf(rel, buf);
++	return -1;
++}
+--- a/src/backend/optimizer/path/costsize.c
++++ b/src/backend/optimizer/path/costsize.c
+@@ -543,6 +543,9 @@
+  * number of returned tuples, but they won't reduce the number of tuples
+  * we have to fetch from the table, so they don't reduce the scan cost.
+  */
++extern double lab_span(PlannerInfo *root, IndexPath *path, double rpc,
++					   double seq, double *pages);
++
+ void
+ cost_index(IndexPath *path, PlannerInfo *root, double loop_count,
+ 		   bool partial_path)
+@@ -785,6 +788,19 @@
+ 	 */
+ 	csquared = indexCorrelation * indexCorrelation;
+ 
++	if (loop_count == 1.0 && !indexonly && !partial_path)
++	{
++		double		pages;
++		double		fee = lab_span(root, path, spc_random_page_cost,
++								   spc_seq_page_cost, &pages);
++
++		if (fee >= 0.0)
++		{
++			max_IO_cost = Min(max_IO_cost, fee);
++			min_IO_cost = Min(min_IO_cost, fee);
++		}
++	}
++
+ 	run_cost += max_IO_cost + csquared * (min_IO_cost - max_IO_cost);
+ 
+ 	/*
+@@ -1156,6 +1172,8 @@
+  * to warrant treating it as one.  We don't bother to set the path rows field,
+  * however.
+  */
++extern double lab_joint(PlannerInfo *root, BitmapAndPath *path, double prior);
++
+ void
+ cost_bitmap_and_node(BitmapAndPath *path, PlannerInfo *root)
+ {
+@@ -1188,7 +1206,7 @@
+ 		if (l != list_head(path->bitmapquals))
+ 			totalCost += 100.0 * cpu_operator_cost;
+ 	}
+-	path->bitmapselectivity = selec;
++	path->bitmapselectivity = lab_joint(root, path, selec);
+ 	path->path.rows = 0;		/* per above, not used */
+ 	path->path.disabled_nodes = 0;
+ 	path->path.startup_cost = totalCost;
+@@ -6832,6 +6850,13 @@
+ 	 * That's correct, because only that number of entries will be stored in
+ 	 * the bitmap at one time.)
+ 	 */
++	if (loop_count == 1.0 && IsA(bitmapqual, IndexPath))
++	{
++		double		pages;
++
++		if (lab_span(root, (IndexPath *) bitmapqual, 1, 1, &pages) >= 0)
++			pages_fetched = Min(pages_fetched, pages);
++	}
+ 	heap_pages = Min(pages_fetched, baserel->pages);
+ 	maxentries = tbm_calculate_entries(work_mem * (Size) 1024);
+ 

@@ -1,0 +1,137 @@
+--- a/src/backend/commands/analyze.c
++++ b/src/backend/commands/analyze.c
+@@ -29,6 +29,7 @@
+ #include "catalog/index.h"
+ #include "catalog/indexing.h"
+ #include "catalog/pg_inherits.h"
++#include "catalog/pg_type_d.h"
+ #include "commands/progress.h"
+ #include "commands/tablecmds.h"
+ #include "commands/vacuum.h"
+@@ -2036,6 +2037,7 @@
+ {
+ 	SortSupport ssup;
+ 	int		   *tupnoLink;
++	bool		wide_text;
+ } CompareScalarsContext;
+ 
+ 
+@@ -2599,6 +2601,9 @@
+ 	int			track_cnt = 0;
+ 	int			num_mcv = stats->attstattarget;
+ 	int			num_bins = stats->attstattarget;
++	bool		wide_text = false;
++	Datum		recent[2] = {0, 0};
++	int			nextslot = 0;
+ 	StdAnalyzeData *mystats = (StdAnalyzeData *) stats->extra_data;
+ 
+ 	values = palloc_array(ScalarItem, samplerows);
+@@ -2656,8 +2661,30 @@
+ 			 */
+ 			if (toast_raw_datum_size(value) > WIDTH_THRESHOLD)
+ 			{
+-				toowide_cnt++;
+-				continue;
++				/* Admit inline text individually. Keep the existing rules
++				 * for external, compressed and over-budget datums. */
++				if (stats->attrtypid != TEXTOID ||
++					VARATT_IS_EXTENDED(DatumGetPointer(value)) ||
++					VARSIZE_ANY(DatumGetPointer(value)) > 2 * WIDTH_THRESHOLD)
++				{
++					toowide_cnt++;
++					continue;
++				}
++				wide_text = true;
++
++				/* Share an existing payload for byte-identical values.
++				 * Preserve one ordinal per observation. Do not equate
++				 * different spellings or invoke a user-defined function.
++				 */
++				if (recent[0] && datumIsEqual(value, recent[0], false, -1))
++					value = recent[0];
++				else if (recent[1] && datumIsEqual(value, recent[1], false, -1))
++					value = recent[1];
++				else
++				{
++					recent[nextslot] = value;
++					nextslot = 1 - nextslot;
++				}
+ 			}
+ 			value = PointerGetDatum(PG_DETOAST_DATUM(value));
+ 		}
+@@ -2687,6 +2714,7 @@
+ 		/* Sort the collected values */
+ 		cxt.ssup = &ssup;
+ 		cxt.tupnoLink = tupnoLink;
++		cxt.wide_text = wide_text;
+ 		qsort_interruptible(values, values_cnt, sizeof(ScalarItem),
+ 							compare_scalars, &cxt);
+ 
+@@ -2878,6 +2906,26 @@
+ 			}
+ 		}
+ 
++		/*
++		 * Retain a frequency-sorted prefix under a 32 KiB datum budget.
++		 * Leave the ordinary target alone if the chosen MCVs are cheap.
++		 * Displaced entries remain available to the histogram below.
++		 */
++		if (wide_text)
++		{
++			Size		used = 0;
++
++			for (i = 0; i < num_mcv; i++)
++			{
++				Datum		v = values[track[i].first].value;
++
++				used += VARSIZE_ANY(DatumGetPointer(v));
++				if (used > 32 * 1024)
++					break;
++			}
++			num_mcv = i;
++		}
++
+ 		/* Generate MCV slot entry */
+ 		if (num_mcv > 0)
+ 		{
+@@ -2980,6 +3028,29 @@
+ 				nvals = values_cnt;
+ 			Assert(nvals >= num_hist);
+ 
++			/*
++			 * Use the same endpoint ranks as the copy loop. Halve the
++			 * resolution on overflow, retaining at least sixteen points
++			 * when the original histogram had that many. Each admitted
++			 * datum costs at most 2048 bytes before array overhead.
++			 */
++			while (wide_text && num_hist > 16)
++			{
++				Size		used = 0;
++
++				for (i = 0; i < num_hist; i++)
++				{
++					int			k = ((int64) i * (nvals - 1)) / (num_hist - 1);
++
++					used += VARSIZE_ANY(DatumGetPointer(values[k].value));
++					if (used > 32 * 1024)
++						break;
++				}
++				if (used <= 32 * 1024)
++					break;
++				num_hist = Max(16, num_hist / 2);
++			}
++
+ 			/* Must copy the target values into anl_context */
+ 			old_context = MemoryContextSwitchTo(stats->anl_context);
+ 			hist_values = palloc_array(Datum, num_hist);
+@@ -3114,7 +3185,9 @@
+ 	CompareScalarsContext *cxt = (CompareScalarsContext *) arg;
+ 	int			compare;
+ 
+-	compare = ApplySortComparator(da, false, db, false, cxt->ssup);
++	/* Even a shared payload must update the tie links and order. */
++	compare = cxt->wide_text && da == db ? 0 :
++		ApplySortComparator(da, false, db, false, cxt->ssup);
+ 	if (compare != 0)
+ 		return compare;
+ 

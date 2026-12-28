@@ -1,0 +1,102 @@
+--- a/src/backend/utils/adt/selfuncs.c
++++ b/src/backend/utils/adt/selfuncs.c
+@@ -100,6 +100,7 @@
+ #include "access/brin.h"
+ #include "access/brin_page.h"
+ #include "access/gin.h"
++#include "access/htup_details.h"
+ #include "access/table.h"
+ #include "access/tableam.h"
+ #include "catalog/pg_collation.h"
+@@ -7750,6 +7751,80 @@
+ 	return indexCorrelation;
+ }
+ 
++/*
++ * Difference between two models of parameter selection. For one group
++ * with frequency p, charge tuple CPU and a continuous approximation to
++ * uncorrelated heap page visits with sufficient cache. No rounding here.
++ */
++static double
++btcost_group_work(double rows, double pages, double rpc)
++{
++	double		visits = 2.0 * pages * rows / (2.0 * pages + rows);
++
++	return rpc * Min(visits, pages) +
++		(cpu_index_tuple_cost + cpu_tuple_cost) * rows;
++}
++
++/*
++ * Lab experiment: growth at the previous average index density is
++ * consistent with a diffuse append. Treat any positive residual as
++ * a stress scenario for one value, never as an observed row count.
++ */
++static double
++btcost_surplus(IndexPath *path, Selectivity baseline)
++{
++	IndexOptInfo *index = path->indexinfo;
++	IndexClause *ic;
++	RestrictInfo *ri;
++	OpExpr	   *op;
++	HeapTuple	tup;
++	Form_pg_class old;
++	double		extra = 0.0;
++	double		rpc;
++	double		pages = index->rel->pages;
++	double		n;
++	double		low;
++	double		high;
++
++	if (path->path.pathtype != T_IndexScan || pages < 1 ||
++		list_length(index->rel->baserestrictinfo) < 2 ||
++		list_length(path->indexclauses) != 1 || index->hypothetical ||
++		index->indpred != NIL || index->indexprs != NIL ||
++		index->tuples <= 1 || baseline <= 0.0 ||
++		(index->unique && index->nkeycolumns == 1))
++		return 0.0;
++	ic = linitial_node(IndexClause, path->indexclauses);
++	if (ic->lossy || list_length(ic->indexquals) != 1)
++		return 0.0;
++	ri = linitial_node(RestrictInfo, ic->indexquals);
++	if (!IsA(ri->clause, OpExpr))
++		return 0.0;
++	op = (OpExpr *) ri->clause;
++	if (list_length(op->args) != 2 || !IsA(linitial(op->args), Var) ||
++		!(IsA(lsecond(op->args), Const) || IsA(lsecond(op->args), Param)) ||
++		get_op_opfamily_strategy(op->opno, index->opfamily[ic->indexcol]) !=
++		BTEqualStrategyNumber)
++		return 0.0;
++
++	tup = SearchSysCache1(RELOID, ObjectIdGetDatum(index->indexoid));
++	if (!HeapTupleIsValid(tup))
++		return 0.0;
++	old = (Form_pg_class) GETSTRUCT(tup);
++	if (old->relpages > 0 && old->reltuples > 0 &&
++		index->pages >= old->relpages)
++		extra = index->tuples -
++			(double) old->reltuples * index->pages / old->relpages;
++	ReleaseSysCache(tup);
++	if (extra <= 0.0)
++		return 0.0;
++
++	get_tablespace_page_costs(index->rel->reltablespace, &rpc, NULL);
++	n = Max(1.0, baseline * index->tuples);
++	low = btcost_group_work(n, pages, rpc);
++	high = btcost_group_work(Min(index->tuples, n + extra), pages, rpc);
++	return sqrt(low * high) - low;
++}
++
+ void
+ btcostestimate(PlannerInfo *root, IndexPath *path, double loop_count,
+ 			   Cost *indexStartupCost, Cost *indexTotalCost,
+@@ -8169,6 +8244,10 @@
+ 
+ 	genericcostestimate(root, path, loop_count, &costs);
+ 
++	if (loop_count == 1.0 && path->path.param_info == NULL &&
++		root->tuple_fraction == 0.0)
++		costs.indexTotalCost += btcost_surplus(path, costs.indexSelectivity);
++
+ 	/*
+ 	 * Add a CPU-cost component to represent the costs of initial btree
+ 	 * descent.  We don't charge any I/O cost for touching upper btree levels,

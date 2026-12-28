@@ -1,0 +1,278 @@
+PostgreSQL 9a96fa1fb5bb, 8 KiB, btbatch 94db3dafaf22dd9c5213a10a6e70a28b5212b60d9b8e056a15891cee8d457487 make check PASS
+1ae23dd3a92d10acb40384db404a0f456a677d51ad5625e4510b43a47a3761d8  verify-8/src/src/backend/postgres
+1ae23dd3a92d10acb40384db404a0f456a677d51ad5625e4510b43a47a3761d8  b8/src/tmp_install/home/lab/b8/inst/bin/postgres
+1ae23dd3a92d10acb40384db404a0f456a677d51ad5625e4510b43a47a3761d8  b8/bins/btbatch
+btbatch.patch: OK
+/home/lab/b8/src/src/backend/nodes/tidbitmap.c: OK
+/home/lab/b8/src/src/backend/access/nbtree/nbtree.c: OK
+/home/lab/b8/src/src/include/nodes/tidbitmap.h: OK
+patching file src/backend/access/nbtree/nbtree.c
+patching file src/backend/nodes/tidbitmap.c
+patching file src/include/nodes/tidbitmap.h
+# +++ regress check in src/test/regress +++
+# initializing database system by copying initdb template
+# using temp instance on port 52544 with PID 20828
+ok 1         - test_setup                                 95 ms
+# parallel group (20 tests):  char varchar int2 pg_lsn float4 oid text txid name boolean regproc money int4 bit float8 int8 enum uuid rangetypes numeric
+ok 2         + boolean                                    16 ms
+ok 3         + char                                        8 ms
+ok 4         + name                                       15 ms
+ok 5         + varchar                                     9 ms
+ok 6         + text                                       13 ms
+ok 7         + int2                                       10 ms
+ok 8         + int4                                       18 ms
+ok 9         + int8                                       27 ms
+ok 10        + oid                                        12 ms
+ok 11        + float4                                     12 ms
+ok 12        + float8                                     22 ms
+ok 13        + bit                                        18 ms
+ok 14        + numeric                                   157 ms
+ok 15        + txid                                       14 ms
+ok 16        + uuid                                       38 ms
+ok 17        + enum                                       27 ms
+ok 18        + money                                      17 ms
+ok 19        + rangetypes                                127 ms
+ok 20        + pg_lsn                                      9 ms
+ok 21        + regproc                                    16 ms
+# parallel group (20 tests):  md5 lseg line time circle point path timetz numerology macaddr8 inet macaddr date interval polygon box strings multirangetypes timestamp timestamptz
+ok 22        + strings                                    97 ms
+ok 23        + md5                                         4 ms
+ok 24        + numerology                                 14 ms
+ok 25        + point                                      12 ms
+ok 26        + lseg                                        7 ms
+ok 27        + line                                        7 ms
+ok 28        + box                                        71 ms
+ok 29        + path                                       12 ms
+ok 30        + polygon                                    71 ms
+ok 31        + circle                                      9 ms
+ok 32        + date                                       19 ms
+ok 33        + time                                        8 ms
+ok 34        + timetz                                     13 ms
+ok 35        + timestamp                                 333 ms
+ok 36        + timestamptz                               358 ms
+ok 37        + interval                                   27 ms
+ok 38        + inet                                       16 ms
+ok 39        + macaddr                                    19 ms
+ok 40        + macaddr8                                   14 ms
+ok 41        + multirangetypes                           101 ms
+# parallel group (19 tests):  comments unicode pg_dependencies encoding misc_sanity euc_kr pg_ndistinct oid8 tstypes expressions horology mvcc xid type_sanity geometry database regex opr_sanity stats_import
+ok 42        + geometry                                   34 ms
+ok 43        + horology                                   28 ms
+ok 44        + tstypes                                    21 ms
+ok 45        + regex                                      93 ms
+ok 46        + type_sanity                                34 ms
+ok 47        + opr_sanity                                100 ms
+ok 48        + misc_sanity                                10 ms
+ok 49        + comments                                    5 ms
+ok 50        + expressions                                26 ms
+ok 51        + unicode                                     5 ms
+ok 52        + xid                                        32 ms
+ok 53        + mvcc                                       30 ms
+ok 54        + database                                   76 ms
+ok 55        + stats_import                              157 ms
+ok 56        + pg_ndistinct                               18 ms
+ok 57        + pg_dependencies                             7 ms
+ok 58        + oid8                                       19 ms
+ok 59        + encoding                                    9 ms
+ok 60        + euc_kr                                     10 ms
+# parallel group (6 tests):  copyencoding copyselect copydml copy insert_conflict insert
+ok 61        + copy                                       54 ms
+ok 62        + copyselect                                 11 ms
+ok 63        + copydml                                    14 ms
+ok 64        + copyencoding                                3 ms
+ok 65        + insert                                    152 ms
+ok 66        + insert_conflict                            78 ms
+# parallel group (7 tests):  create_function_c create_operator create_type create_misc create_procedure create_schema create_table
+ok 67        + create_function_c                           3 ms
+ok 68        + create_misc                                17 ms
+ok 69        + create_operator                            12 ms
+ok 70        + create_procedure                           22 ms
+ok 71        + create_table                              171 ms
+ok 72        + create_type                                13 ms
+ok 73        + create_schema                              27 ms
+# parallel group (5 tests):  index_including index_including_gist create_view create_index_spgist create_index
+ok 74        + create_index                              294 ms
+ok 75        + create_index_spgist                       142 ms
+ok 76        + create_view                               131 ms
+ok 77        + index_including                            73 ms
+ok 78        + index_including_gist                       73 ms
+# parallel group (16 tests):  errors create_cast hash_func create_aggregate roleattributes select drop_if_exists typed_table create_am create_function_sql vacuum infinite_recurse updatable_views constraints triggers inherit
+ok 79        + create_aggregate                           24 ms
+ok 80        + create_function_sql                        60 ms
+ok 81        + create_cast                                10 ms
+ok 82        + constraints                               272 ms
+ok 83        + triggers                                  313 ms
+ok 84        + select                                     36 ms
+ok 85        + inherit                                   428 ms
+ok 86        + typed_table                                47 ms
+ok 87        + vacuum                                    133 ms
+ok 88        + drop_if_exists                             38 ms
+ok 89        + updatable_views                           240 ms
+ok 90        + roleattributes                             24 ms
+ok 91        + create_am                                  57 ms
+ok 92        + hash_func                                  17 ms
+ok 93        + errors                                      5 ms
+ok 94        + infinite_recurse                          193 ms
+ok 95        - sanity_check                               32 ms
+# parallel group (20 tests):  select_having delete select_distinct_on namespace case select_into select_implicit random prepared_xacts portals union select_distinct transactions subselect arrays update hash_index aggregates btree_index join
+ok 96        + select_into                                31 ms
+ok 97        + select_distinct                            65 ms
+ok 98        + select_distinct_on                         16 ms
+ok 99        + select_implicit                            32 ms
+ok 100       + select_having                              10 ms
+ok 101       + subselect                                  98 ms
+ok 102       + union                                      64 ms
+ok 103       + case                                       29 ms
+ok 104       + join                                      318 ms
+ok 105       + aggregates                                220 ms
+ok 106       + transactions                               78 ms
+ok 107       + random                                     42 ms
+ok 108       + portals                                    60 ms
+ok 109       + arrays                                    107 ms
+ok 110       + btree_index                               274 ms
+ok 111       + hash_index                                177 ms
+ok 112       + update                                    118 ms
+ok 113       + delete                                     14 ms
+ok 114       + namespace                                  21 ms
+ok 115       + prepared_xacts                             43 ms
+# parallel group (20 tests):  init_privs security_label tablesample drop_operator lock object_address password collate groupingsets replica_identity matview identity spgist gin gist rowsecurity generated_stored join_hash brin privileges
+ok 116       + brin                                      473 ms
+ok 117       + gin                                       244 ms
+ok 118       + gist                                      258 ms
+ok 119       + spgist                                    189 ms
+ok 120       + privileges                                637 ms
+ok 121       + init_privs                                 17 ms
+ok 122       + security_label                             20 ms
+ok 123       + collate                                    94 ms
+ok 124       + matview                                   162 ms
+ok 125       + lock                                       65 ms
+ok 126       + replica_identity                          134 ms
+ok 127       + rowsecurity                               309 ms
+ok 128       + object_address                             68 ms
+ok 129       + tablesample                                28 ms
+ok 130       + groupingsets                              122 ms
+ok 131       + drop_operator                              31 ms
+ok 132       + password                                   93 ms
+ok 133       + identity                                  173 ms
+ok 134       + generated_stored                          324 ms
+ok 135       + join_hash                                 468 ms
+# parallel group (2 tests):  brin_bloom brin_multi
+ok 136       + brin_bloom                                 28 ms
+ok 137       + brin_multi                                 93 ms
+# parallel group (20 tests):  collate.utf8 async collate.icu.utf8 tid nls alter_operator dbsize create_role tidscan sysviews tsrf alter_generic misc misc_functions incremental_sort tidrangescan merge create_table_like generated_virtual without_overlaps
+ok 138       + create_table_like                         168 ms
+ok 139       + alter_generic                              47 ms
+ok 140       + alter_operator                             17 ms
+ok 141       + misc                                       48 ms
+ok 142       + async                                       7 ms
+ok 143       + dbsize                                     19 ms
+ok 144       + merge                                     116 ms
+ok 145       + misc_functions                             56 ms
+ok 146       + nls                                        13 ms
+ok 147       + sysviews                                   33 ms
+ok 148       + tsrf                                       34 ms
+ok 149       + tid                                        13 ms
+ok 150       + tidscan                                    26 ms
+ok 151       + tidrangescan                               81 ms
+ok 152       + collate.utf8                                4 ms
+ok 153       + collate.icu.utf8                           11 ms
+ok 154       + incremental_sort                           76 ms
+ok 155       + create_role                                23 ms
+ok 156       + without_overlaps                          280 ms
+ok 157       + generated_virtual                         227 ms
+# parallel group (8 tests):  collate.linux.utf8 collate.windows.win1252 amutils psql_crosstab psql_pipeline rules psql stats_ext
+ok 158       + rules                                     167 ms
+ok 159       + psql                                      212 ms
+ok 160       + psql_crosstab                              11 ms
+ok 161       + psql_pipeline                              17 ms
+ok 162       + amutils                                     6 ms
+ok 163       + stats_ext                                 609 ms
+ok 164       + collate.linux.utf8                          4 ms
+ok 165       + collate.windows.win1252                     4 ms
+ok 166       - select_parallel                           282 ms
+ok 167       - write_parallel                             28 ms
+ok 168       - vacuum_parallel                            35 ms
+ok 169       - maintain_every                              8 ms
+# parallel group (2 tests):  subscription publication
+ok 170       + publication                               306 ms
+ok 171       + subscription                               75 ms
+# parallel group (19 tests):  portals_p2 portals_inflight combocid xmlmap advisory_lock functional_deps equivclass dependency select_views tsdicts guc stats_rewrite window alter_column_type indirect_toast bitmapops tsearch foreign_data foreign_key
+ok 172       + select_views                               55 ms
+ok 173       + portals_p2                                 11 ms
+ok 174       + portals_inflight                           18 ms
+ok 175       + foreign_key                               572 ms
+ok 176       + dependency                                 52 ms
+ok 177       + guc                                        63 ms
+ok 178       + bitmapops                                 113 ms
+ok 179       + combocid                                   31 ms
+ok 180       + tsearch                                   181 ms
+ok 181       + tsdicts                                    59 ms
+ok 182       + foreign_data                              308 ms
+ok 183       + window                                     94 ms
+ok 184       + xmlmap                                     32 ms
+ok 185       + functional_deps                            38 ms
+ok 186       + advisory_lock                              32 ms
+ok 187       + indirect_toast                             95 ms
+ok 188       + equivclass                                 50 ms
+ok 189       + stats_rewrite                              71 ms
+ok 190       + alter_column_type                          95 ms
+# parallel group (9 tests):  jsonpath_encoding json_encoding jsonpath sqljson json jsonb_jsonpath sqljson_jsontable sqljson_queryfuncs jsonb
+ok 191       + json                                       29 ms
+ok 192       + jsonb                                     143 ms
+ok 193       + json_encoding                               4 ms
+ok 194       + jsonpath                                    9 ms
+ok 195       + jsonpath_encoding                           3 ms
+ok 196       + jsonb_jsonpath                             28 ms
+ok 197       + sqljson                                    28 ms
+ok 198       + sqljson_queryfuncs                         51 ms
+ok 199       + sqljson_jsontable                          28 ms
+# parallel group (18 tests):  xml prepare conversion plancache limit copy2 temp truncate returning polymorphism sequence rangefuncs with rowtypes domain largeobject plpgsql alter_table
+ok 200       + plancache                                  45 ms
+ok 201       + limit                                      56 ms
+ok 202       + plpgsql                                   164 ms
+ok 203       + copy2                                      83 ms
+ok 204       + temp                                      111 ms
+ok 205       + domain                                    141 ms
+ok 206       + rangefuncs                                126 ms
+ok 207       + prepare                                    39 ms
+ok 208       + conversion                                 40 ms
+ok 209       + truncate                                  112 ms
+ok 210       + alter_table                               713 ms
+ok 211       + sequence                                  121 ms
+ok 212       + polymorphism                              115 ms
+ok 213       + rowtypes                                  130 ms
+ok 214       + returning                                 112 ms
+ok 215       + largeobject                               154 ms
+ok 216       + with                                      129 ms
+ok 217       + xml                                        16 ms
+ok 218       - rowtypes_alter                            138 ms
+# parallel group (16 tests):  numa hash_part planner_est partition_info reloptions predicate attribute_version explain memoize eager_aggregate partition_aggregate partition_prune tuplesort partition_join indexing stats
+ok 219       + partition_join                            272 ms
+ok 220       + partition_prune                           263 ms
+ok 221       + reloptions                                 35 ms
+ok 222       + hash_part                                  10 ms
+ok 223       + indexing                                  410 ms
+ok 224       + partition_aggregate                       206 ms
+ok 225       + partition_info                             34 ms
+ok 226       + tuplesort                                 265 ms
+ok 227       + explain                                    52 ms
+ok 228       + memoize                                    71 ms
+ok 229       + stats                                     500 ms
+ok 230       + predicate                                  43 ms
+ok 231       + numa                                        6 ms
+ok 232       + eager_aggregate                           113 ms
+ok 233       + planner_est                                23 ms
+ok 234       + attribute_version                          45 ms
+# parallel group (4 tests):  compression_lz4 compression_pglz compression cluster
+ok 235       + compression                                53 ms
+ok 236       + compression_lz4                             3 ms
+ok 237       + compression_pglz                            5 ms
+ok 238       + cluster                                   127 ms
+# parallel group (2 tests):  oidjoins event_trigger
+ok 239       + oidjoins                                   85 ms
+ok 240       + event_trigger                              99 ms
+ok 241       - event_trigger_login                        11 ms
+ok 242       - fast_default                               83 ms
+ok 243       - tablespace                                173 ms
+1..243
+# All 243 tests passed.

@@ -1,0 +1,742 @@
+PostgreSQL 9a96fa1fb5bb, 32 KiB, btmcvguard 195625b7e16d707db57f1023cd58ec62b2cf9b9bb7e5c44c1170c4121a515d92 make check FAIL
+5cea8657efe3b97ead68a0e9f200391f1cea5c464bea35b0aee03b4168113d9f  verify-32/src/src/backend/postgres
+5cea8657efe3b97ead68a0e9f200391f1cea5c464bea35b0aee03b4168113d9f  b32/src/tmp_install/home/lab/b32/inst/bin/postgres
+5cea8657efe3b97ead68a0e9f200391f1cea5c464bea35b0aee03b4168113d9f  b32/bins/btmcvguard
+btmcvguard.patch: OK
+/home/lab/b32/src/src/backend/access/nbtree/nbtpage.c: OK
+/home/lab/b32/src/src/backend/access/nbtree/nbtsearch.c: OK
+/home/lab/b32/src/src/backend/access/nbtree/nbtree.c: OK
+/home/lab/b32/src/src/backend/access/nbtree/nbtreadpage.c: OK
+patching file src/backend/commands/analyze.c
+patching file src/backend/utils/adt/selfuncs.c
+patching file src/backend/optimizer/path/costsize.c
+patching file src/backend/access/nbtree/nbtreadpage.c
+# +++ regress check in src/test/regress +++
+# initializing database system by copying initdb template
+# using temp instance on port 52544 with PID 23083
+ok 1         - test_setup                                100 ms
+# parallel group (20 tests):  char txid varchar int4 name money int2 oid float4 pg_lsn text int8 boolean regproc float8 bit uuid enum rangetypes numeric
+ok 2         + boolean                                    28 ms
+ok 3         + char                                        7 ms
+ok 4         + name                                       16 ms
+ok 5         + varchar                                    12 ms
+ok 6         + text                                       25 ms
+ok 7         + int2                                       21 ms
+ok 8         + int4                                       14 ms
+ok 9         + int8                                       25 ms
+ok 10        + oid                                        22 ms
+ok 11        + float4                                     23 ms
+ok 12        + float8                                     33 ms
+ok 13        + bit                                        41 ms
+ok 14        + numeric                                   178 ms
+ok 15        + txid                                       11 ms
+ok 16        + uuid                                       54 ms
+ok 17        + enum                                       56 ms
+ok 18        + money                                      17 ms
+ok 19        + rangetypes                                171 ms
+ok 20        + pg_lsn                                     23 ms
+ok 21        + regproc                                    30 ms
+# parallel group (20 tests):  lseg md5 circle line path macaddr time timetz numerology macaddr8 point date inet interval polygon box strings multirangetypes timestamp timestamptz
+# diff -U3 /home/lab/verify-32/src/src/test/regress/expected/strings.out /home/lab/verify-32/src/src/test/regress/results/strings.out
+# --- /home/lab/verify-32/src/src/test/regress/expected/strings.out
+# +++ /home/lab/verify-32/src/src/test/regress/results/strings.out
+# @@ -2075,7 +2075,7 @@
+#    FROM pg_class where relname = 'toasttest_oid';
+#   is_empty not ok 22    + strings                                   143 ms
+
+#  ----------
+# - f
+# + t
+#  (1 row)
+#  
+#  TRUNCATE TABLE toasttest_oid;
+# @@ -2104,7 +2104,7 @@
+#    FROM pg_class where relname = 'toasttest_oid8';
+#   is_empty 
+#  ----------
+# - f
+# + t
+#  (1 row)
+#  
+#  TRUNCATE TABLE toasttest_oid8;
+# @@ -2462,7 +2462,7 @@
+#  SELECT count(*) FROM :reltoastname WHERE chunk_seq = 0;
+#   count 
+#  -------
+# -     2
+# +     0
+#  (1 row)
+#  
+#  SELECT substr(f1, 5, 10) AS f1_data, substr(f2, 5, 10) AS f2_data
+ok 23        + md5                                        13 ms
+ok 24        + numerology                                 20 ms
+ok 25        + point                                      24 ms
+ok 26        + lseg                                       12 ms
+ok 27        + line                                       13 ms
+ok 28        + box                                       101 ms
+ok 29        + path                                       15 ms
+ok 30        + polygon                                    90 ms
+ok 31        + circle                                     12 ms
+ok 32        + date                                       24 ms
+ok 33        + time                                       18 ms
+ok 34        + timetz                                     19 ms
+ok 35        + timestamp                                 338 ms
+ok 36        + timestamptz                               372 ms
+ok 37        + interval                                   56 ms
+ok 38        + inet                                       40 ms
+ok 39        + macaddr                                    15 ms
+ok 40        + macaddr8                                   21 ms
+ok 41        + multirangetypes                           152 ms
+# parallel group (19 tests):  unicode encoding comments euc_kr misc_sanity pg_ndistinct pg_dependencies tstypes xid oid8 mvcc expressions type_sanity horology geometry regex database opr_sanity stats_import
+ok 42        + geometry                                   59 ms
+ok 43        + horology                                   59 ms
+ok 44        + tstypes                                    29 ms
+ok 45        + regex                                     113 ms
+ok 46        + type_sanity                                51 ms
+ok 47        + opr_sanity                                150 ms
+ok 48        + misc_sanity                                21 ms
+ok 49        + comments                                   13 ms
+ok 50        + expressions                                50 ms
+ok 51        + unicode                                     5 ms
+ok 52        + xid                                        34 ms
+ok 53        + mvcc                                       44 ms
+ok 54        + database                                  128 ms
+ok 55        + stats_import                              222 ms
+ok 56        + pg_ndistinct                               20 ms
+ok 57        + pg_dependencies                            27 ms
+ok 58        + oid8                                       39 ms
+ok 59        + encoding                                   10 ms
+ok 60        + euc_kr                                     12 ms
+# parallel group (6 tests):  copyencoding copyselect copydml copy insert_conflict insert
+ok 61        + copy                                       82 ms
+ok 62        + copyselect                                 16 ms
+ok 63        + copydml                                    20 ms
+ok 64        + copyencoding                                3 ms
+# diff -U3 /home/lab/verify-32/src/src/test/regress/expected/strings.out /home/lab/verify-32/src/src/test/regress/results/strings.out
+# --- /home/lab/verify-32/src/src/test/regress/expected/strings.out
+# +++ /home/lab/verify-32/src/src/test/regress/results/strings.out
+# @@ -2075,7 +2075,7 @@
+#    FROM pg_class where relname = 'toasttest_oid';
+#   is_empty 
+#  ----------
+# - f
+# + t
+#  (1 row)
+#  
+#  TRUNCATE TABLE toasttest_oid;
+# @@ -2104,7 +2104,7 @@
+#    FROM pg_class where relname = 'toasttest_oid8';
+#   is_empty 
+#  ----------
+# - f
+# + t
+#  (1 row)
+#  
+#  TRUNCATE TABLE toasttest_oid8;
+# @@ -2462,7 +2462,7 @@
+#  SELECT count(*) FROM :reltoastname WHERE chunk_seq = 0;
+#   count 
+#  -------
+# -     2
+# +     0
+#  (1 row)
+#  
+#  SELECT substr(f1, 5, 10) AS f1_data, substr(f2, 5, 10) AS f2_data
+# diff -U3 /home/lab/verify-32/src/src/test/regress/expected/insert.out /home/lab/verify-32/src/src/test/regress/results/insert.out
+# --- /home/lab/verify-32/src/src/test/regress/expected/insert.out
+# +++ /home/lab/verify-32/src/src/test/regress/results/insert.out
+# @@ -93,7 +93,7 @@
+#  SELECT pg_size_pretty(pg_relation_size('large_tuple_test'::regclass, 'main'));
+#   pg_size_pretty not ok 65    + insert                                    239 ms
+
+#  ----------------
+# - 8192 bytes
+# + 32 kB
+#  (1 row)
+#  
+#  -- add small record to the second page
+ok 66        + insert_conflict                           127 ms
+# parallel group (7 tests):  create_function_c create_operator create_type create_misc create_procedure create_schema create_table
+ok 67        + create_function_c                           4 ms
+ok 68        + create_misc                                27 ms
+ok 69        + create_operator                            15 ms
+ok 70        + create_procedure                           29 ms
+ok 71        + create_table                              248 ms
+ok 72        + create_type                                23 ms
+ok 73        + create_schema                              44 ms
+# parallel group (5 tests):  index_including index_including_gist create_view create_index_spgist create_index
+# diff -U3 /home/lab/verify-32/src/src/test/regress/expected/strings.out /home/lab/verify-32/src/src/test/regress/results/strings.out
+# --- /home/lab/verify-32/src/src/test/regress/expected/strings.out
+# +++ /home/lab/verify-32/src/src/test/regress/results/strings.out
+# @@ -2075,7 +2075,7 @@
+#    FROM pg_class where relname = 'toasttest_oid';
+#   is_empty 
+#  ----------
+# - f
+# (diff output truncated and silencing output for further failing tests...)
+not ok 74    + create_index                              463 ms
+ok 75        + create_index_spgist                       237 ms
+ok 76        + create_view                               204 ms
+ok 77        + index_including                            85 ms
+# (diff output truncated and silencing output for further failing tests...)
+not ok 78    + index_including_gist                      110 ms
+# parallel group (16 tests):  create_cast errors roleattributes hash_func create_aggregate drop_if_exists select typed_table create_am create_function_sql vacuum infinite_recurse updatable_views constraints triggers inherit
+ok 79        + create_aggregate                           38 ms
+ok 80        + create_function_sql                        88 ms
+ok 81        + create_cast                                18 ms
+ok 82        + constraints                               440 ms
+ok 83        + triggers                                  571 ms
+ok 84        + select                                     44 ms
+# (diff output truncated and silencing output for further failing tests...)
+not ok 85    + inherit                                   663 ms
+ok 86        + typed_table                                49 ms
+# (diff output truncated and silencing output for further failing tests...)
+not ok 87    + vacuum                                    204 ms
+ok 88        + drop_if_exists                             38 ms
+# (diff output truncated and silencing output for further failing tests...)
+not ok 89    + updatable_views                           389 ms
+ok 90        + roleattributes                             28 ms
+ok 91        + create_am                                  72 ms
+ok 92        + hash_func                                  34 ms
+ok 93        + errors                                     25 ms
+ok 94        + infinite_recurse                          249 ms
+ok 95        - sanity_check                               63 ms
+# parallel group (20 tests):  delete select_distinct_on select_having select_implicit case namespace prepared_xacts random select_into portals select_distinct union transactions arrays subselect update hash_index aggregates btree_index join
+ok 96        + select_into                                62 ms
+ok 97        + select_distinct                            88 ms
+ok 98        + select_distinct_on                         24 ms
+ok 99        + select_implicit                            28 ms
+ok 100       + select_having                              26 ms
+# (diff output truncated and silencing output for further failing tests...)
+not ok 101   + subselect                                 171 ms
+ok 102       + union                                      91 ms
+ok 103       + case                                       38 ms
+# (diff output truncated and silencing output for further failing tests...)
+not ok 104   + join                                      446 ms
+# (diff output truncated and silencing output for further failing tests...)
+not ok 105   + aggregates                                321 ms
+ok 106       + transactions                              104 ms
+ok 107       + random                                     55 ms
+ok 108       + portals                                    73 ms
+ok 109       + arrays                                    142 ms
+ok 110       + btree_index                               399 ms
+ok 111       + hash_index                                263 ms
+ok 112       + update                                    209 ms
+ok 113       + delete                                     23 ms
+ok 114       + namespace                                  44 ms
+ok 115       + prepared_xacts                             49 ms
+# parallel group (20 tests):  init_privs drop_operator tablesample security_label lock object_address password collate replica_identity identity gist matview spgist groupingsets rowsecurity gin generated_stored join_hash brin privileges
+ok 116       + brin                                      695 ms
+ok 117       + gin                                       537 ms
+ok 118       + gist                                      330 ms
+ok 119       + spgist                                    335 ms
+ok 120       + privileges                                902 ms
+ok 121       + init_privs                                 13 ms
+ok 122       + security_label                             56 ms
+ok 123       + collate                                   153 ms
+ok 124       + matview                                   330 ms
+ok 125       + lock                                      114 ms
+ok 126       + replica_identity                          186 ms
+# (diff output truncated and silencing output for further failing tests...)
+not ok 127   + rowsecurity                               475 ms
+ok 128       + object_address                            119 ms
+# (diff output truncated and silencing output for further failing tests...)
+not ok 129   + tablesample                                51 ms
+ok 130       + groupingsets                              335 ms
+ok 131       + drop_operator                              30 ms
+ok 132       + password                                  121 ms
+ok 133       + identity                                  302 ms
+ok 134       + generated_stored                          541 ms
+ok 135       + join_hash                                 686 ms
+# parallel group (2 tests):  brin_bloom brin_multi
+ok 136       + brin_bloom                                 38 ms
+ok 137       + brin_multi                                132 ms
+# parallel group (20 tests):  collate.utf8 async collate.icu.utf8 nls dbsize tidscan tsrf create_role tid alter_operator sysviews misc misc_functions incremental_sort alter_generic tidrangescan merge create_table_like generated_virtual without_overlaps
+ok 138       + create_table_like                         270 ms
+ok 139       + alter_generic                              81 ms
+ok 140       + alter_operator                             45 ms
+ok 141       + misc                                       54 ms
+ok 142       + async                                      13 ms
+ok 143       + dbsize                                     17 ms
+# (diff output truncated and silencing output for further failing tests...)
+not ok 144   + merge                                     228 ms
+ok 145       + misc_functions                             63 ms
+ok 146       + nls                                        16 ms
+ok 147       + sysviews                                   53 ms
+ok 148       + tsrf                                       41 ms
+ok 149       + tid                                        43 ms
+ok 150       + tidscan                                    27 ms
+# (diff output truncated and silencing output for further failing tests...)
+not ok 151   + tidrangescan                               81 ms
+ok 152       + collate.utf8                                8 ms
+ok 153       + collate.icu.utf8                           14 ms
+# (diff output truncated and silencing output for further failing tests...)
+not ok 154   + incremental_sort                           66 ms
+ok 155       + create_role                                41 ms
+ok 156       + without_overlaps                          433 ms
+ok 157       + generated_virtual                         333 ms
+# parallel group (8 tests):  collate.windows.win1252 collate.linux.utf8 amutils psql_crosstab psql_pipeline rules psql stats_ext
+ok 158       + rules                                     250 ms
+ok 159       + psql                                      305 ms
+ok 160       + psql_crosstab                              15 ms
+ok 161       + psql_pipeline                              23 ms
+ok 162       + amutils                                     8 ms
+ok 163       + stats_ext                                 710 ms
+ok 164       + collate.linux.utf8                          5 ms
+ok 165       + collate.windows.win1252                     3 ms
+ok 166       - select_parallel                           356 ms
+ok 167       - write_parallel                             40 ms
+# (diff output truncated and silencing output for further failing tests...)
+not ok 168   - vacuum_parallel                            44 ms
+ok 169       - maintain_every                             13 ms
+# parallel group (2 tests):  subscription publication
+ok 170       + publication                               493 ms
+ok 171       + subscription                              103 ms
+# parallel group (19 tests):  portals_p2 advisory_lock portals_inflight combocid xmlmap functional_deps select_views tsdicts equivclass guc dependency stats_rewrite indirect_toast window bitmapops alter_column_type tsearch foreign_data foreign_key
+# (diff output truncated and silencing output for further failing tests...)
+not ok 172   + select_views                               70 ms
+ok 173       + portals_p2                                 17 ms
+ok 174       + portals_inflight                           39 ms
+ok 175       + foreign_key                              1060 ms
+ok 176       + dependency                                 92 ms
+ok 177       + guc                                        86 ms
+ok 178       + bitmapops                                 150 ms
+ok 179       + combocid                                   54 ms
+# (diff output truncated and silencing output for further failing tests...)
+not ok 180   + tsearch                                   219 ms
+ok 181       + tsdicts                                    73 ms
+ok 182       + foreign_data                              425 ms
+# (diff output truncated and silencing output for further failing tests...)
+not ok 183   + window                                    146 ms
+ok 184       + xmlmap                                     60 ms
+ok 185       + functional_deps                            64 ms
+ok 186       + advisory_lock                              35 ms
+# (diff output truncated and silencing output for further failing tests...)
+not ok 187   + indirect_toast                            118 ms
+ok 188       + equivclass                                 76 ms
+ok 189       + stats_rewrite                              94 ms
+ok 190       + alter_column_type                         173 ms
+# parallel group (9 tests):  jsonpath_encoding json_encoding jsonpath json sqljson sqljson_jsontable sqljson_queryfuncs jsonb_jsonpath jsonb
+ok 191       + json                                       44 ms
+ok 192       + jsonb                                     199 ms
+ok 193       + json_encoding                               5 ms
+ok 194       + jsonpath                                   10 ms
+ok 195       + jsonpath_encoding                           5 ms
+ok 196       + jsonb_jsonpath                             82 ms
+ok 197       + sqljson                                    46 ms
+# (diff output truncated and silencing output for further failing tests...)
+not ok 198   + sqljson_queryfuncs                         81 ms
+ok 199       + sqljson_jsontable                          60 ms
+# parallel group (18 tests):  xml prepare conversion plancache limit returning sequence temp rangefuncs truncate copy2 polymorphism with largeobject domain rowtypes plpgsql alter_table
+ok 200       + plancache                                  56 ms
+ok 201       + limit                                      81 ms
+ok 202       + plpgsql                                   355 ms
+ok 203       + copy2                                     147 ms
+not ok 204   + temp                                      138 ms
+# (diff output truncated and silencing output for further failing tests...)
+ok 205       + domain                                    181 ms
+ok 206       + rangefuncs                                143 ms
+ok 207       + prepare                                    25 ms
+ok 208       + conversion                                 42 ms
+ok 209       + truncate                                  146 ms
+ok 210       + alter_table                              1084 ms
+ok 211       + sequence                                  131 ms
+ok 212       + polymorphism                              149 ms
+ok 213       + rowtypes                                  192 ms
+ok 214       + returning                                 126 ms
+ok 215       + largeobject                               174 ms
+# (diff output truncated and silencing output for further failing tests...)
+not ok 216   + with                                      162 ms
+ok 217       + xml                                        15 ms
+# (diff output truncated and silencing output for further failing tests...)
+not ok 218   - rowtypes_alter                            224 ms
+# parallel group (16 tests):  numa hash_part planner_est reloptions predicate attribute_version partition_info explain memoize eager_aggregate partition_aggregate tuplesort partition_prune partition_join stats indexing
+# (diff output truncated and silencing output for further failing tests...)
+not ok 219   + partition_join                            516 ms
+not ok 220   + partition_prune                           507 ms
+# (diff output truncated and silencing output for further failing tests...)
+ok 221       + reloptions                                 50 ms
+ok 222       + hash_part                                  19 ms
+ok 223       + indexing                                  672 ms
+# (diff output truncated and silencing output for further failing tests...)
+not ok 224   + partition_aggregate                       268 ms
+ok 225       + partition_info                             63 ms
+ok 226       + tuplesort                                 365 ms
+ok 227       + explain                                    69 ms
+ok 228       + memoize                                   110 ms
+not ok 229   + stats                                     604 ms
+# (diff output truncated and silencing output for further failing tests...)
+# (diff output truncated and silencing output for further failing tests...)
+not ok 230   + predicate                                  61 ms
+ok 231       + numa                                        8 ms
+# (diff output truncated and silencing output for further failing tests...)
+not ok 232   + eager_aggregate                           129 ms
+ok 233       + planner_est                                26 ms
+ok 234       + attribute_version                          61 ms
+# parallel group (4 tests):  compression_lz4 compression_pglz compression cluster
+ok 235       + compression                                74 ms
+ok 236       + compression_lz4                             5 ms
+ok 237       + compression_pglz                            7 ms
+ok 238       + cluster                                   182 ms
+# parallel group (2 tests):  oidjoins event_trigger
+ok 239       + oidjoins                                   95 ms
+ok 240       + event_trigger                             113 ms
+ok 241       - event_trigger_login                        13 ms
+ok 242       - fast_default                              125 ms
+ok 243       - tablespace                                213 ms
+1..243
+# 30 of 243 tests failed.
+# The differences that caused some tests to fail can be viewed in the file "/home/lab/verify-32/src/src/test/regress/regression.diffs".
+# A copy of the test summary that you see above is saved in the file "/home/lab/verify-32/src/src/test/regress/regression.out".
+make[1]: *** [GNUmakefile:98: check] Error 1
+make: *** [GNUmakefile:69: check] Error 2
+diff -U3 /home/lab/verify-32/src/src/test/regress/expected/strings.out /home/lab/verify-32/src/src/test/regress/results/strings.out
+--- /home/lab/verify-32/src/src/test/regress/expected/strings.out
++++ /home/lab/verify-32/src/src/test/regress/results/strings.out
+@@ -2075,7 +2075,7 @@
+   FROM pg_class where relname = 'toasttest_oid';
+  is_empty 
+ ----------
+- f
++ t
+ (1 row)
+ 
+ TRUNCATE TABLE toasttest_oid;
+@@ -2104,7 +2104,7 @@
+   FROM pg_class where relname = 'toasttest_oid8';
+  is_empty 
+ ----------
+- f
++ t
+ (1 row)
+ 
+ TRUNCATE TABLE toasttest_oid8;
+@@ -2462,7 +2462,7 @@
+ SELECT count(*) FROM :reltoastname WHERE chunk_seq = 0;
+  count 
+ -------
+-     2
++     0
+ (1 row)
+ 
+ SELECT substr(f1, 5, 10) AS f1_data, substr(f2, 5, 10) AS f2_data
+diff -U3 /home/lab/verify-32/src/src/test/regress/expected/insert.out /home/lab/verify-32/src/src/test/regress/results/insert.out
+--- /home/lab/verify-32/src/src/test/regress/expected/insert.out
++++ /home/lab/verify-32/src/src/test/regress/results/insert.out
+@@ -93,7 +93,7 @@
+ SELECT pg_size_pretty(pg_relation_size('large_tuple_test'::regclass, 'main'));
+  pg_size_pretty 
+ ----------------
+- 8192 bytes
++ 32 kB
+ (1 row)
+ 
+ -- add small record to the second page
+diff -U3 /home/lab/verify-32/src/src/test/regress/expected/create_index.out /home/lab/verify-32/src/src/test/regress/results/create_index.out
+--- /home/lab/verify-32/src/src/test/regress/expected/create_index.out
++++ /home/lab/verify-32/src/src/test/regress/results/create_index.out
+@@ -2066,7 +2066,7 @@
+                                  QUERY PLAN                                 
+ ----------------------------------------------------------------------------
+  Aggregate
+-   ->  Index Only Scan using tenk1_thous_tenthous on tenk1 t1
++   ->  Seq Scan on tenk1 t1
+          Filter: ((thousand = 42) OR (thousand = (SubPlan expr_1)))
+          SubPlan expr_1
+            ->  Limit
+@@ -2150,24 +2150,18 @@
+ EXPLAIN (COSTS OFF)
+ SELECT count(*) FROM tenk1
+   WHERE hundred = 42 AND (thousand = 42 OR thousand = 99 OR tenthous < 2) OR thousand = 41;
+-                                                        QUERY PLAN                                                        
+---------------------------------------------------------------------------------------------------------------------------
++                                                    QUERY PLAN                                                    
++------------------------------------------------------------------------------------------------------------------
+  Aggregate
+    ->  Bitmap Heap Scan on tenk1
+-         Recheck Cond: (((hundred = 42) AND (((thousand = 42) OR (thousand = 99)) OR (tenthous < 2))) OR (thousand = 41))
++         Recheck Cond: ((hundred = 42) OR (thousand = 41))
+          Filter: (((hundred = 42) AND ((thousand = 42) OR (thousand = 99) OR (tenthous < 2))) OR (thousand = 41))
+          ->  BitmapOr
+-               ->  BitmapAnd
+-                     ->  Bitmap Index Scan on tenk1_hundred
+-                           Index Cond: (hundred = 42)
+-                     ->  BitmapOr
+-                           ->  Bitmap Index Scan on tenk1_thous_tenthous
+-                                 Index Cond: (thousand = ANY ('{42,99}'::integer[]))
+-                           ->  Bitmap Index Scan on tenk1_thous_tenthous
+-                                 Index Cond: (tenthous < 2)
++               ->  Bitmap Index Scan on tenk1_hundred
++                     Index Cond: (hundred = 42)
+                ->  Bitmap Index Scan on tenk1_thous_tenthous
+                      Index Cond: (thousand = 41)
+-(15 rows)
++(9 rows)
+ 
+ SELECT count(*) FROM tenk1
+   WHERE hundred = 42 AND (thousand = 42 OR thousand = 99 OR tenthous < 2) OR thousand = 41;
+@@ -2263,16 +2257,15 @@
+                                      QUERY PLAN                                     
+ ------------------------------------------------------------------------------------
+  Aggregate
+-   ->  Nested Loop Left Join
++   ->  Merge Left Join
++         Merge Cond: (tenk1.hundred = tenk2.hundred)
+          Join Filter: (tenk1.hundred = 42)
+          ->  Index Only Scan using tenk1_hundred on tenk1
+-         ->  Memoize
+-               Cache Key: tenk1.hundred
+-               Cache Mode: logical
+-               ->  Index Scan using tenk2_hundred on tenk2
+-                     Index Cond: (hundred = tenk1.hundred)
++         ->  Sort
++               Sort Key: tenk2.hundred
++               ->  Seq Scan on tenk2
+                      Filter: ((thousand = 42) OR (thousand = 41) OR (tenthous = 2))
+-(10 rows)
++(9 rows)
+ 
+ --
+ -- Check behavior with duplicate index column contents
+diff -U3 /home/lab/verify-32/src/src/test/regress/expected/index_including_gist.out /home/lab/verify-32/src/src/test/regress/results/index_including_gist.out
+--- /home/lab/verify-32/src/src/test/regress/expected/index_including_gist.out
++++ /home/lab/verify-32/src/src/test/regress/results/index_including_gist.out
+@@ -146,11 +146,13 @@
+ DETAIL:  Key (c4)=((4,5),(2,3)) conflicts with existing key (c4)=((2,3),(1,2)).
+ INSERT INTO tbl_gist SELECT x, 2*x, 3*x, box(point(3*x,2*x),point(3*x+1,2*x+1)) FROM generate_series(1,10) AS x;
+ EXPLAIN  (costs off) SELECT * FROM tbl_gist where c4 <@ box(point(1,1),point(10,10));
+-                         QUERY PLAN                          
+--------------------------------------------------------------
+- Index Only Scan using tbl_gist_c4_c1_c2_c3_excl on tbl_gist
+-   Index Cond: (c4 <@ '(10,10),(1,1)'::box)
+-(2 rows)
++                      QUERY PLAN                      
++------------------------------------------------------
++ Bitmap Heap Scan on tbl_gist
++   Recheck Cond: (c4 <@ '(10,10),(1,1)'::box)
++   ->  Bitmap Index Scan on tbl_gist_c4_c1_c2_c3_excl
++         Index Cond: (c4 <@ '(10,10),(1,1)'::box)
++(4 rows)
+ 
+ \d tbl_gist
+               Table "public.tbl_gist"
+diff -U3 /home/lab/verify-32/src/src/test/regress/expected/inherit.out /home/lab/verify-32/src/src/test/regress/results/inherit.out
+--- /home/lab/verify-32/src/src/test/regress/expected/inherit.out
++++ /home/lab/verify-32/src/src/test/regress/results/inherit.out
+@@ -2073,17 +2073,16 @@
+ analyze matest1;
+ explain (costs off)
+ select * from matest0 where a < 100 order by a;
+-                          QUERY PLAN                           
+----------------------------------------------------------------
+- Merge Append
++                QUERY PLAN                 
++-------------------------------------------
++ Sort
+    Sort Key: matest0.a
+-   ->  Index Only Scan using matest0_pkey on matest0 matest0_1
+-         Index Cond: (a < 100)
+-   ->  Sort
+-         Sort Key: matest0_2.a
++   ->  Append
++         ->  Seq Scan on matest0 matest0_1
++               Filter: (a < 100)
+          ->  Seq Scan on matest1 matest0_2
+                Filter: (a < 100)
+-(8 rows)
++(7 rows)
+ 
+ drop table matest0 cascade;
+ NOTICE:  drop cascades to table matest1
+diff -U3 /home/lab/verify-32/src/src/test/regress/expected/vacuum.out /home/lab/verify-32/src/src/test/regress/results/vacuum.out
+--- /home/lab/verify-32/src/src/test/regress/expected/vacuum.out
++++ /home/lab/verify-32/src/src/test/regress/results/vacuum.out
+@@ -705,7 +705,7 @@
+  id | f1_chunk_null |  f1_data   | f1_comp 
+ ----+---------------+------------+---------
+   1 | t             | aaaaaaaaaa | 
+-  2 | f             | aaaaaaaaaa | 
++  2 | t             | aaaaaaaaaa | 
+ (2 rows)
+ 
+ -- VACUUM FULL forces toast data rewrite.
+@@ -717,18 +717,16 @@
+   FROM vac_rewrite_toast ORDER BY id;
+  id | f1_chunk_null |  f1_data   | f1_comp 
+ ----+---------------+------------+---------
+-  1 | f             | aaaaaaaaaa | 
+-  2 | f             | aaaaaaaaaa | 
++  1 | t             | aaaaaaaaaa | 
++  2 | t             | aaaaaaaaaa | 
+ (2 rows)
+ 
+ -- The same value is reused for the tuple toasted before the rewrite.
+ SELECT pg_column_toast_chunk_id(f1) = :'id_2_chunk' AS same_chunk
+   FROM vac_rewrite_toast WHERE id = 2;
+- same_chunk 
+-------------
+- t
+-(1 row)
+-
++ERROR:  syntax error at or near ":"
++LINE 1: SELECT pg_column_toast_chunk_id(f1) = :'id_2_chunk' AS same_...
++                                              ^
+ DROP TABLE vac_rewrite_toast;
+ -- Test estimates when on-access VM setting lets VACUUM skip most pages.
+ CREATE TEMP TABLE vac_reltuples_new AS
+@@ -744,7 +742,7 @@
+   FROM pg_class WHERE oid = 'vac_reltuples_new'::regclass;
+  reltuples_unknown 
+ -------------------
+- t
++ f
+ (1 row)
+ 
+ ANALYZE vac_reltuples_new;
+@@ -777,7 +775,7 @@
+   FROM pg_class WHERE oid = 'vac_reltuples_new'::regclass;
+  reltuples_unknown 
+ -------------------
+- t
++ f
+ (1 row)
+ 
+ SELECT n_live_tup = 4000 AS n_live_tup_preserved
+diff -U3 /home/lab/verify-32/src/src/test/regress/expected/updatable_views.out /home/lab/verify-32/src/src/test/regress/results/updatable_views.out
+--- /home/lab/verify-32/src/src/test/regress/expected/updatable_views.out
++++ /home/lab/verify-32/src/src/test/regress/results/updatable_views.out
+@@ -509,8 +509,8 @@
+  merge_action | a |   b   |             old              |                  new                   | a |   b   |   c   |    d     | a |      b      |   c   |       d        | a |      b      |   c   |       d        
+ --------------+---+-------+------------------------------+----------------------------------------+---+-------+-------+----------+---+-------------+-------+----------------+---+-------------+-------+----------------
+  UPDATE       | 1 | ROW 1 | (1,"Row 1",Const,"b: Row 1") | (1,"ROW 1",Const,"b: ROW 1")           | 1 | Row 1 | Const | b: Row 1 | 1 | ROW 1       | Const | b: ROW 1       | 1 | ROW 1       | Const | b: ROW 1
+- DELETE       | 3 | ROW 3 | (3,"Row 3",Const,"b: Row 3") |                                        | 3 | Row 3 | Const | b: Row 3 |   |             |       |                | 3 | Row 3       | Const | b: Row 3
+  INSERT       | 2 | ROW 2 |                              | (2,Unspecified,Const,"b: Unspecified") |   |       |       |          | 2 | Unspecified | Const | b: Unspecified | 2 | Unspecified | Const | b: Unspecified
++ DELETE       | 3 | ROW 3 | (3,"Row 3",Const,"b: Row 3") |                                        | 3 | Row 3 | Const | b: Row 3 |   |             |       |                | 3 | Row 3       | Const | b: Row 3
+ (3 rows)
+ 
+ SET jit_above_cost TO DEFAULT;
+@@ -582,18 +582,14 @@
+ MERGE INTO rw_view1 t
+   USING (SELECT * FROM generate_series(1,5)) AS s(a) ON t.a = s.a
+   WHEN MATCHED THEN UPDATE SET b = 'Updated';
+-                            QUERY PLAN                             
+--------------------------------------------------------------------
++                                  QUERY PLAN                                   
++-------------------------------------------------------------------------------
+  Merge on base_tbl
+-   ->  Hash Join
+-         Hash Cond: (base_tbl.a = generate_series.generate_series)
+-         ->  Bitmap Heap Scan on base_tbl
+-               Recheck Cond: (a > 0)
+-               ->  Bitmap Index Scan on base_tbl_pkey
+-                     Index Cond: (a > 0)
+-         ->  Hash
+-               ->  Function Scan on generate_series
+-(9 rows)
++   ->  Nested Loop
++         ->  Function Scan on generate_series
++         ->  Index Scan using base_tbl_pkey on base_tbl
++               Index Cond: ((a = generate_series.generate_series) AND (a > 0))
++(5 rows)
+ 
+ EXPLAIN (costs off)
+ MERGE INTO rw_view1 t
+@@ -616,18 +612,14 @@
+ MERGE INTO rw_view1 t
+   USING (SELECT * FROM generate_series(1,5)) AS s(a) ON t.a = s.a
+   WHEN NOT MATCHED THEN INSERT (a) VALUES (s.a);
+-                            QUERY PLAN                             
+--------------------------------------------------------------------
++                                  QUERY PLAN                                   
++-------------------------------------------------------------------------------
+  Merge on base_tbl
+-   ->  Hash Right Join
+-         Hash Cond: (base_tbl.a = generate_series.generate_series)
+-         ->  Bitmap Heap Scan on base_tbl
+-               Recheck Cond: (a > 0)
+-               ->  Bitmap Index Scan on base_tbl_pkey
+-                     Index Cond: (a > 0)
+-         ->  Hash
+-               ->  Function Scan on generate_series
+-(9 rows)
++   ->  Nested Loop Left Join
++         ->  Function Scan on generate_series
++         ->  Index Scan using base_tbl_pkey on base_tbl
++               Index Cond: ((a = generate_series.generate_series) AND (a > 0))
++(5 rows)
+ 
+ -- it's still updatable if we add a DO ALSO rule
+ CREATE TABLE base_tbl_hist(ts timestamptz default now(), a int, b text);
+@@ -3039,14 +3031,14 @@
+ MERGE INTO rw_view1 t
+   USING (VALUES ('Tom'), ('Dick'), ('Harry')) AS v(person) ON t.person = v.person
+   WHEN MATCHED AND snoop(t.person) THEN UPDATE SET person = v.person;
+-                         QUERY PLAN                          
+--------------------------------------------------------------
++                        QUERY PLAN                         
++-----------------------------------------------------------
+  Merge on base_tbl
+-   ->  Nested Loop
+-         Join Filter: (base_tbl.person = "*VALUES*".column1)
++   ->  Hash Join
++         Hash Cond: (base_tbl.person = "*VALUES*".column1)
+          ->  Seq Scan on base_tbl
+                Filter: (visibility = 'public'::text)
+-         ->  Materialize
++         ->  Hash
+                ->  Values Scan on "*VALUES*"
+ (7 rows)
+ 
+@@ -3144,8 +3136,9 @@
+          Join Filter: (base_tbl.person = "*VALUES*".column1)
+          ->  Seq Scan on base_tbl
+                Filter: ((visibility = 'public'::text) AND snoop(person))
+-         ->  Values Scan on "*VALUES*"
+-(6 rows)
++         ->  Materialize
++               ->  Values Scan on "*VALUES*"
++(7 rows)
+ 
+ DROP TABLE base_tbl CASCADE;
+ NOTICE:  drop cascades to 2 other objects
+diff -U3 /home/lab/verify-32/src/src/test/regress/expected/subselect.out /home/lab/verify-32/src/src/test/regress/results/subselect.out
+--- /home/lab/verify-32/src/src/test/regress/expected/subselect.out
++++ /home/lab/verify-32/src/src/test/regress/results/subselect.out
+@@ -814,7 +814,7 @@
+                Output: t3.a, t3.b
+                ->  Gather Merge
+                      Output: t3.a, t3.b
+-                     Workers Planned: 2
++                     Workers Planned: 1
+                      ->  Sort
+                            Output: t3.a, t3.b
+                            Sort Key: t3.a, t3.b
+@@ -827,7 +827,7 @@
+                Output: t1.a, t1.b
+                ->  Gather Merge
+                      Output: t1.a, t1.b
+-                     Workers Planned: 2
++                     Workers Planned: 1
+                      ->  Sort
+                            Output: t1.a, t1.b
+                            Sort Key: t1.a
+@@ -3366,17 +3366,16 @@
+ SELECT * FROM onek
+   WHERE (unique1,ten) IN (VALUES (1,1), (20,0), (99,9), (17,99))
+   ORDER BY unique1;
+-                           QUERY PLAN                           
+-----------------------------------------------------------------
+- Nested Loop
+-   ->  Unique
+-         ->  Sort
+-               Sort Key: "*VALUES*".column1, "*VALUES*".column2
++                                          QUERY PLAN                                          
++----------------------------------------------------------------------------------------------
++ Sort
++   Sort Key: onek.unique1
++   ->  Hash Semi Join
++         Hash Cond: ((onek.unique1 = "*VALUES*".column1) AND (onek.ten = "*VALUES*".column2))
++         ->  Seq Scan on onek
++         ->  Hash
+                ->  Values Scan on "*VALUES*"
+-   ->  Index Scan using onek_unique1 on onek

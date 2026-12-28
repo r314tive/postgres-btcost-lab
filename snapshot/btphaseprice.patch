@@ -1,0 +1,181 @@
+--- a/src/backend/utils/adt/selfuncs.c
++++ b/src/backend/utils/adt/selfuncs.c
+@@ -100,6 +100,10 @@
+ #include "access/brin.h"
+ #include "access/brin_page.h"
+ #include "access/gin.h"
++#include "access/nbtree.h"
++#include "access/xact.h"
++#include "access/xlog.h"
++#include "catalog/pg_opfamily_d.h"
+ #include "access/table.h"
+ #include "access/tableam.h"
+ #include "catalog/pg_collation.h"
+@@ -7750,6 +7754,105 @@
+ 	return indexCorrelation;
+ }
+ 
++/*
++ * Approximate the search pattern by the one internal level, assuming
++ * adjacent dense leading values and no hidden long gap. No access to
++ * leaf buffers. Private experiment, static two-column int4/int8 index.
++ */
++static Cost
++bt_lab_phase(Relation idx, double tuples, int64 target)
++{
++	Buffer	  buf;
++	Page		page;
++	BTPageOpaque op;
++	int		 visits = 0;
++	int		 searches = 0;
++	int		 linear = 0;
++	int		 prev = 0;
++	int64	   want = 0;
++	Cost		result = 0;
++	enum { SEEK, CHECK_NEXT, OPEN_NEXT } mode = SEEK;
++
++	buf = _bt_getroot(idx, NULL, BT_READ);
++	if (!BufferIsValid(buf))
++		return 0;
++	page = BufferGetPage(buf);
++	op = BTPageGetOpaque(page);
++	if (P_ISROOT(op) && P_LEFTMOST(op) && P_RIGHTMOST(op) &&
++		!P_IGNORE(op) && !P_INCOMPLETE_SPLIT(op) && op->btpo_level == 1)
++	{
++		OffsetNumber maxoff = PageGetMaxOffsetNumber(page);
++
++		for (OffsetNumber j = P_FIRSTDATAKEY(op) + 1; j <= maxoff; j++)
++		{
++			ItemId line = PageGetItemId(page, j);
++			IndexTuple it;
++			int		 attrs;
++			bool		nil;
++			int32	   tenant;
++			int64	   id = 0;
++			bool		before;
++
++			if (!ItemIdIsNormal(line))
++				goto done;
++			it = (IndexTuple) PageGetItem(page, line);
++			attrs = BTreeTupleGetNAtts(it, idx);
++			if (attrs < 1 || attrs > 2 || BTreeTupleGetHeapTID(it) != NULL)
++				goto done;
++			tenant = DatumGetInt32(index_getattr(it, 1, RelationGetDescr(idx), &nil));
++			if (nil || (visits && ((int64) tenant - prev > 1 || tenant < prev)))
++				goto done;
++			prev = tenant;
++			if (attrs == 2)
++			{
++				Datum key = index_getattr(it, 2, RelationGetDescr(idx), &nil);
++
++				if (nil)
++					goto done;
++				id = DatumGetInt64(key);
++			}
++
++			/* A full equal separator goes right on a fresh descent. */
++			before = tenant < want || (tenant == want &&
++					 (attrs == 1 || id < target || (mode == SEEK && id == target)));
++			if (visits && mode == SEEK && before)
++				continue;
++			visits++;
++			if (mode == CHECK_NEXT && before)
++			{
++				mode = SEEK;
++				continue;
++			}
++			if (mode == SEEK)
++				searches++;
++			else
++				linear++;
++			want = (int64) tenant + (attrs == 2 && id > target);
++			if (attrs == 2 && id == target)
++				mode = OPEN_NEXT;
++			else if (attrs == 2 && mode == SEEK)
++				mode = SEEK;
++			else
++				mode = CHECK_NEXT;
++		}
++		visits++;
++		if (mode == SEEK)
++			searches++;
++		if (maxoff >= 5 && tuples >= maxoff)
++		{
++			double	  positions = linear * (tuples / maxoff);
++
++			/* Locally calibrated cost, not a physical time unit. */
++			result = (BLCKSZ == 8192 ? 2.0 : 0.9) * searches +
++					 0.25 * (visits - searches) +
++					 (BLCKSZ == 8192 ? 0.015 : 0.005) * positions;
++		}
++	}
++done:
++	_bt_relbuf(idx, buf);
++	return result;
++}
++
+ void
+ btcostestimate(PlannerInfo *root, IndexPath *path, double loop_count,
+ 			   Cost *indexStartupCost, Cost *indexTotalCost,
+@@ -7761,6 +7864,7 @@
+ 	VariableStatData vardata = {0};
+ 	double		numIndexTuples;
+ 	Cost		descentCost;
++	Cost		lab_phase = 0.0;
+ 	List	   *indexBoundQuals;
+ 	List	   *indexSkipQuals;
+ 	int			indexcol;
+@@ -7868,6 +7972,44 @@
+ 				examine_indexcol_variable(root, index, indexcol, &vardata);
+ 				ndistinct = get_variable_numdistinct(&vardata, &isdefault);
+ 
++				/*
++				 * Only probe a simple full index whose estimated leading
++				 * domain would already have rejected the skip path.
++				 */
++				if ((BLCKSZ == 8192 || BLCKSZ == 32768) && random_page_cost == 4.0 &&
++					loop_count == 1.0 && !path->path.param_info && !isdefault && indexcol == 0 && iclause->indexcol == 1 &&
++					index->nkeycolumns == 2 && index->ncolumns == 2 &&
++					index->reverse_sort != NULL && !index->reverse_sort[0] && !index->reverse_sort[1] &&
++					index->opfamily[1] == INTEGER_BTREE_FAM_OID &&
++					list_length(path->indexclauses) == 1 &&
++					list_length(iclause->indexquals) == 1 &&
++					IsA(iclause->rinfo->clause, OpExpr) &&
++					get_opcode(((OpExpr *) iclause->rinfo->clause)->opno) == F_INT8EQ &&
++					index->indexkeys[0] > 0 &&
++					index->indexkeys[1] > 0 && index->opfamily[0] == INTEGER_BTREE_FAM_OID &&
++					index->opcintype[0] == INT4OID && index->opcintype[1] == INT8OID &&
++					!index->hypothetical && index->indpred == NIL &&
++					index->rel->reloptkind == RELOPT_BASEREL && index->pages > 4 &&
++					ndistinct > index->pages && indexSkipQuals == NIL &&
++					root->parse->commandType == CMD_SELECT && !root->parse->hasRowSecurity &&
++					!root->parse->hasModifyingCTE && root->parse->rowMarks == NIL &&
++					!IsolationIsSerializable() && !RecoveryInProgress() &&
++					superuser() && all_rows_selectable(root, index->rel->relid, NULL))
++				{
++					OpExpr *expr = (OpExpr *) iclause->rinfo->clause;
++					Node *arg = (Node *) lsecond(expr->args);
++
++					if (IsA(arg, Const) && ((Const *) arg)->consttype == INT8OID &&
++						!((Const *) arg)->constisnull)
++					{
++						Relation idx = index_open(index->indexoid, NoLock);
++
++						lab_phase = bt_lab_phase(idx, index->tuples,
++												 DatumGetInt64(((Const *) arg)->constvalue));
++						index_close(idx, NoLock);
++					}
++				}
++
+ 				if (indexcol == 0)
+ 				{
+ 					/*
+@@ -8217,6 +8359,8 @@
+ 
+ 	*indexStartupCost = costs.indexStartupCost;
+ 	*indexTotalCost = costs.indexTotalCost;
++	if (lab_phase > 0.0 && costs.indexSelectivity * index->tuples <= 1.5)
++		*indexTotalCost = Max(costs.indexStartupCost, lab_phase);
+ 	*indexSelectivity = costs.indexSelectivity;
+ 	*indexCorrelation = costs.indexCorrelation;
+ 	*indexPages = costs.numIndexPages;

@@ -1,0 +1,79 @@
+--- a/src/backend/commands/analyze.c
++++ b/src/backend/commands/analyze.c
+@@ -29,6 +29,7 @@
+ #include "catalog/index.h"
+ #include "catalog/indexing.h"
+ #include "catalog/pg_inherits.h"
++#include "catalog/pg_type_d.h"
+ #include "commands/progress.h"
+ #include "commands/tablecmds.h"
+ #include "commands/vacuum.h"
+@@ -2599,6 +2600,10 @@
+ 	int			track_cnt = 0;
+ 	int			num_mcv = stats->attstattarget;
+ 	int			num_bins = stats->attstattarget;
++	bool		wide_ok = stats->attrtypid == TEXTOID &&
++		stats->attstattarget >= 2 && samplerows <= 32768;
++	Datum		wide_examples[2];
++	int			nwide = 0;
+ 	StdAnalyzeData *mystats = (StdAnalyzeData *) stats->extra_data;
+ 
+ 	values = palloc_array(ScalarItem, samplerows);
+@@ -2656,6 +2661,39 @@
+ 			 */
+ 			if (toast_raw_datum_size(value) > WIDTH_THRESHOLD)
+ 			{
++				/*
++				 * Experiment: retain references to at most two bytewise
++				 * distinct, uncompressed inline text values in an otherwise
++				 * unusable sample. Reuse the unsorted array until any narrow
++				 * value arrives. Never fetch external data for this test.
++				 */
++				if (wide_ok && values_cnt == 0)
++				{
++					if (VARATT_IS_EXTENDED(DatumGetPointer(value)) ||
++						VARSIZE_ANY(DatumGetPointer(value)) > 2 * WIDTH_THRESHOLD)
++						wide_ok = false;
++					else
++					{
++						int			j;
++
++						for (j = 0; j < nwide; j++)
++							if (datumIsEqual(value, wide_examples[j], false, -1))
++								break;
++						if (j == nwide)
++						{
++							if (nwide == lengthof(wide_examples))
++								wide_ok = false;
++							else
++								wide_examples[nwide++] = value;
++						}
++					}
++					if (wide_ok)
++					{
++						values[toowide_cnt].value = value;
++						values[toowide_cnt].tupno = toowide_cnt;
++						tupnoLink[toowide_cnt] = toowide_cnt;
++					}
++				}
+ 				toowide_cnt++;
+ 				continue;
+ 			}
+@@ -2672,6 +2710,17 @@
+ 		values[values_cnt].tupno = values_cnt;
+ 		tupnoLink[values_cnt] = values_cnt;
+ 		values_cnt++;
++	}
++
++	/*
++	 * Accept only a complete non-null sample. Bytewise equality is only
++	 * a work limit; sorting and grouping use the original collation.
++	 */
++	if (wide_ok && values_cnt == 0 && toowide_cnt > nwide)
++	{
++		Assert(nonnull_cnt == toowide_cnt);
++		values_cnt = toowide_cnt;
++		toowide_cnt = 0;
+ 	}
+ 
+ 	/* We can only compute real stats if we found some sortable values. */
