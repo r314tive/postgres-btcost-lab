@@ -1,0 +1,990 @@
+{
+ "binaries": {
+  "guard": "7dc1ec5c90a38730343c0e5ff3bd722852d6eb0ac71c8c1205dc1fbb8b8c709f",
+  "project": "d72a433e1a0d32e5108cee9d0acbe80ce3a8668e0a1ca20590199f07db52147c",
+  "pulse": "74b3c557c05d02eec5c34a34cb4ff05b91765c8a2b69febfa210062506da21be",
+  "trace": "7147f50710acda0402f6048cb313889a54b4e484705d6c6063a5ff58cafca8ca"
+ },
+ "fixtures": {
+  "s00": {
+   "bloat": 0,
+   "family": "versions",
+   "include": false,
+   "mode": "generic",
+   "n": 1599,
+   "padding": 2400,
+   "rpc": 1.1,
+   "updates": 335
+  },
+  "s01": {
+   "bloat": 3000,
+   "family": "versions",
+   "include": false,
+   "mode": "generic",
+   "n": 1632,
+   "padding": 0,
+   "rpc": 4,
+   "updates": 380
+  },
+  "s02": {
+   "bloat": 0,
+   "family": "versions",
+   "include": false,
+   "mode": "custom",
+   "n": 1806,
+   "padding": 2400,
+   "rpc": 4,
+   "updates": 429
+  },
+  "s03": {
+   "bloat": 0,
+   "family": "versions",
+   "include": true,
+   "mode": "generic",
+   "n": 1475,
+   "padding": 2400,
+   "rpc": 4,
+   "updates": 473
+  },
+  "s04": {
+   "bloat": 0,
+   "family": "versions",
+   "include": false,
+   "mode": "generic",
+   "n": 1175,
+   "padding": 2400,
+   "rpc": 4,
+   "updates": 1201
+  },
+  "s05": {
+   "bloat": 3000,
+   "family": "versions",
+   "include": false,
+   "mode": "generic",
+   "n": 1636,
+   "padding": 2400,
+   "rpc": 1.1,
+   "updates": 1105
+  },
+  "s06": {
+   "bloat": 3000,
+   "family": "versions",
+   "include": false,
+   "mode": "custom",
+   "n": 1944,
+   "padding": 2400,
+   "rpc": 4,
+   "updates": 873
+  },
+  "s07": {
+   "bloat": 0,
+   "family": "versions",
+   "include": true,
+   "mode": "generic",
+   "n": 980,
+   "padding": 0,
+   "rpc": 1.1,
+   "updates": 1009
+  },
+  "s08": {
+   "bloat": 3000,
+   "family": "versions",
+   "include": false,
+   "mode": "generic",
+   "n": 1243,
+   "padding": 0,
+   "rpc": 1.1,
+   "updates": 1447
+  },
+  "s09": {
+   "bloat": 0,
+   "family": "versions",
+   "include": false,
+   "mode": "generic",
+   "n": 1053,
+   "padding": 2400,
+   "rpc": 4,
+   "updates": 1646
+  },
+  "s10": {
+   "bloat": 0,
+   "family": "versions",
+   "include": false,
+   "mode": "custom",
+   "n": 876,
+   "padding": 0,
+   "rpc": 1.1,
+   "updates": 1906
+  },
+  "s11": {
+   "bloat": 0,
+   "family": "versions",
+   "include": true,
+   "mode": "generic",
+   "n": 1201,
+   "padding": 2400,
+   "rpc": 4,
+   "updates": 1456
+  },
+  "s12": {
+   "bloat": 3000,
+   "family": "versions",
+   "include": false,
+   "mode": "generic",
+   "n": 1201,
+   "padding": 2400,
+   "rpc": 4,
+   "updates": 2413
+  },
+  "s13": {
+   "bloat": 3000,
+   "family": "versions",
+   "include": false,
+   "mode": "generic",
+   "n": 868,
+   "padding": 2400,
+   "rpc": 4,
+   "updates": 2549
+  },
+  "s14": {
+   "bloat": 3000,
+   "family": "versions",
+   "include": false,
+   "mode": "custom",
+   "n": 847,
+   "padding": 0,
+   "rpc": 4,
+   "updates": 2467
+  },
+  "s15": {
+   "bloat": 0,
+   "family": "versions",
+   "include": true,
+   "mode": "generic",
+   "n": 771,
+   "padding": 0,
+   "rpc": 4,
+   "updates": 2744
+  }
+ },
+ "patches_and_code": {
+  "../../snapshot/project.patch": "56c70ba0f8e24743a189c47f7f9ab36afda309994cdc2744466624788b190e5a",
+  "../../snapshot/versions_sweep.py": "3ee3adb7754b3e75bdb159b7d32f89563a4d098e9857137a9b1e1de12869226d",
+  "../design.py": "dc9852013d922e3ec9781c1d26d908942da2ed71694b88bee6d32b99898fe359",
+  "../seen_design.py": "49123fcbd8cc1791d489ba25581a97ab4379963ed41e136ce89f8c6fd4e8913d",
+  "../trial.py": "32bcda29ba586e475cd52b7feb52afc2fb475ae851bbf440a4becf88fc356ab4",
+  "aliasing.py": "4268123f44ff474c0094d62fbc1392edd2984c58e04de2017e61204d3976abf9",
+  "fixtures.py": "afac3dd15723c1ff3db167c38b4e99c048d4bdc9de057257b135ba4684ca4bb4",
+  "generate.py": "87e2acedfb5545ba2288921cd628c4722d766b9088089eb6314ee043bb7e5f84",
+  "guard.py": "da8e1acb5be8c5799a765803602adb256398025e6884a754f20baca9163d2467",
+  "patches/guard.patch": "537cbbe0fa85d65130e230241fda9dd84f7ba6373c3648d599a481af89a6ebd6",
+  "patches/pulse.patch": "2de3d1869cce42c4cb0816312e8a88c52a77a66b16f47844c0af48d57db356be",
+  "patches/trace.patch": "2cf6b8cd58b5644922047d9652dd9ccc7bc6811476d8db12d30b9bdcd73572c4",
+  "run_signal.py": "5921a9cbefc6a12258f295465dc0461a03ac91bd0b76a47f7ec3627ce168739f"
+ },
+ "queue": [
+  [
+   "s14",
+   "pinned-before",
+   "pulse",
+   0
+  ],
+  [
+   "s14",
+   "pinned-before",
+   "project",
+   0
+  ],
+  [
+   "s14",
+   "pinned-before",
+   "guard",
+   0
+  ],
+  [
+   "s14",
+   "pinned-before",
+   "trace",
+   0
+  ],
+  [
+   "s09",
+   "pinned-after",
+   "trace",
+   0
+  ],
+  [
+   "s09",
+   "pinned-after",
+   "guard",
+   0
+  ],
+  [
+   "s09",
+   "pinned-after",
+   "project",
+   0
+  ],
+  [
+   "s09",
+   "pinned-after",
+   "pulse",
+   0
+  ],
+  [
+   "s13",
+   "pinned-before",
+   "trace",
+   0
+  ],
+  [
+   "s13",
+   "pinned-before",
+   "pulse",
+   0
+  ],
+  [
+   "s13",
+   "pinned-before",
+   "project",
+   0
+  ],
+  [
+   "s13",
+   "pinned-before",
+   "guard",
+   0
+  ],
+  [
+   "s07",
+   "pinned-after",
+   "trace",
+   0
+  ],
+  [
+   "s07",
+   "pinned-after",
+   "guard",
+   0
+  ],
+  [
+   "s07",
+   "pinned-after",
+   "project",
+   0
+  ],
+  [
+   "s07",
+   "pinned-after",
+   "pulse",
+   0
+  ],
+  [
+   "s15",
+   "pinned-after",
+   "trace",
+   0
+  ],
+  [
+   "s15",
+   "pinned-after",
+   "pulse",
+   0
+  ],
+  [
+   "s15",
+   "pinned-after",
+   "guard",
+   0
+  ],
+  [
+   "s15",
+   "pinned-after",
+   "project",
+   0
+  ],
+  [
+   "s00",
+   "pinned-before",
+   "trace",
+   0
+  ],
+  [
+   "s00",
+   "pinned-before",
+   "pulse",
+   0
+  ],
+  [
+   "s00",
+   "pinned-before",
+   "project",
+   0
+  ],
+  [
+   "s00",
+   "pinned-before",
+   "guard",
+   0
+  ],
+  [
+   "s01",
+   "pinned-before",
+   "project",
+   0
+  ],
+  [
+   "s01",
+   "pinned-before",
+   "guard",
+   0
+  ],
+  [
+   "s01",
+   "pinned-before",
+   "trace",
+   0
+  ],
+  [
+   "s01",
+   "pinned-before",
+   "pulse",
+   0
+  ],
+  [
+   "s11",
+   "pinned-before",
+   "pulse",
+   0
+  ],
+  [
+   "s11",
+   "pinned-before",
+   "guard",
+   0
+  ],
+  [
+   "s11",
+   "pinned-before",
+   "trace",
+   0
+  ],
+  [
+   "s11",
+   "pinned-before",
+   "project",
+   0
+  ],
+  [
+   "s09",
+   "pinned-before",
+   "guard",
+   0
+  ],
+  [
+   "s09",
+   "pinned-before",
+   "trace",
+   0
+  ],
+  [
+   "s09",
+   "pinned-before",
+   "pulse",
+   0
+  ],
+  [
+   "s09",
+   "pinned-before",
+   "project",
+   0
+  ],
+  [
+   "s08",
+   "pinned-after",
+   "guard",
+   0
+  ],
+  [
+   "s08",
+   "pinned-after",
+   "pulse",
+   0
+  ],
+  [
+   "s08",
+   "pinned-after",
+   "project",
+   0
+  ],
+  [
+   "s08",
+   "pinned-after",
+   "trace",
+   0
+  ],
+  [
+   "s02",
+   "pinned-after",
+   "guard",
+   0
+  ],
+  [
+   "s02",
+   "pinned-after",
+   "project",
+   0
+  ],
+  [
+   "s02",
+   "pinned-after",
+   "trace",
+   0
+  ],
+  [
+   "s02",
+   "pinned-after",
+   "pulse",
+   0
+  ],
+  [
+   "s03",
+   "pinned-before",
+   "guard",
+   0
+  ],
+  [
+   "s03",
+   "pinned-before",
+   "trace",
+   0
+  ],
+  [
+   "s03",
+   "pinned-before",
+   "pulse",
+   0
+  ],
+  [
+   "s03",
+   "pinned-before",
+   "project",
+   0
+  ],
+  [
+   "s10",
+   "pinned-before",
+   "trace",
+   0
+  ],
+  [
+   "s10",
+   "pinned-before",
+   "project",
+   0
+  ],
+  [
+   "s10",
+   "pinned-before",
+   "guard",
+   0
+  ],
+  [
+   "s10",
+   "pinned-before",
+   "pulse",
+   0
+  ],
+  [
+   "s00",
+   "pinned-after",
+   "guard",
+   0
+  ],
+  [
+   "s00",
+   "pinned-after",
+   "trace",
+   0
+  ],
+  [
+   "s00",
+   "pinned-after",
+   "pulse",
+   0
+  ],
+  [
+   "s00",
+   "pinned-after",
+   "project",
+   0
+  ],
+  [
+   "s13",
+   "pinned-after",
+   "trace",
+   0
+  ],
+  [
+   "s13",
+   "pinned-after",
+   "guard",
+   0
+  ],
+  [
+   "s13",
+   "pinned-after",
+   "project",
+   0
+  ],
+  [
+   "s13",
+   "pinned-after",
+   "pulse",
+   0
+  ],
+  [
+   "s04",
+   "pinned-before",
+   "guard",
+   0
+  ],
+  [
+   "s04",
+   "pinned-before",
+   "project",
+   0
+  ],
+  [
+   "s04",
+   "pinned-before",
+   "pulse",
+   0
+  ],
+  [
+   "s04",
+   "pinned-before",
+   "trace",
+   0
+  ],
+  [
+   "s04",
+   "pinned-after",
+   "project",
+   0
+  ],
+  [
+   "s04",
+   "pinned-after",
+   "pulse",
+   0
+  ],
+  [
+   "s04",
+   "pinned-after",
+   "guard",
+   0
+  ],
+  [
+   "s04",
+   "pinned-after",
+   "trace",
+   0
+  ],
+  [
+   "s05",
+   "pinned-after",
+   "project",
+   0
+  ],
+  [
+   "s05",
+   "pinned-after",
+   "trace",
+   0
+  ],
+  [
+   "s05",
+   "pinned-after",
+   "guard",
+   0
+  ],
+  [
+   "s05",
+   "pinned-after",
+   "pulse",
+   0
+  ],
+  [
+   "s03",
+   "pinned-after",
+   "pulse",
+   0
+  ],
+  [
+   "s03",
+   "pinned-after",
+   "project",
+   0
+  ],
+  [
+   "s03",
+   "pinned-after",
+   "trace",
+   0
+  ],
+  [
+   "s03",
+   "pinned-after",
+   "guard",
+   0
+  ],
+  [
+   "s07",
+   "pinned-before",
+   "pulse",
+   0
+  ],
+  [
+   "s07",
+   "pinned-before",
+   "trace",
+   0
+  ],
+  [
+   "s07",
+   "pinned-before",
+   "project",
+   0
+  ],
+  [
+   "s07",
+   "pinned-before",
+   "guard",
+   0
+  ],
+  [
+   "s11",
+   "pinned-after",
+   "guard",
+   0
+  ],
+  [
+   "s11",
+   "pinned-after",
+   "pulse",
+   0
+  ],
+  [
+   "s11",
+   "pinned-after",
+   "trace",
+   0
+  ],
+  [
+   "s11",
+   "pinned-after",
+   "project",
+   0
+  ],
+  [
+   "s12",
+   "pinned-after",
+   "pulse",
+   0
+  ],
+  [
+   "s12",
+   "pinned-after",
+   "guard",
+   0
+  ],
+  [
+   "s12",
+   "pinned-after",
+   "trace",
+   0
+  ],
+  [
+   "s12",
+   "pinned-after",
+   "project",
+   0
+  ],
+  [
+   "s10",
+   "pinned-after",
+   "project",
+   0
+  ],
+  [
+   "s10",
+   "pinned-after",
+   "trace",
+   0
+  ],
+  [
+   "s10",
+   "pinned-after",
+   "guard",
+   0
+  ],
+  [
+   "s10",
+   "pinned-after",
+   "pulse",
+   0
+  ],
+  [
+   "s02",
+   "pinned-before",
+   "project",
+   0
+  ],
+  [
+   "s02",
+   "pinned-before",
+   "trace",
+   0
+  ],
+  [
+   "s02",
+   "pinned-before",
+   "pulse",
+   0
+  ],
+  [
+   "s02",
+   "pinned-before",
+   "guard",
+   0
+  ],
+  [
+   "s14",
+   "pinned-after",
+   "project",
+   0
+  ],
+  [
+   "s14",
+   "pinned-after",
+   "trace",
+   0
+  ],
+  [
+   "s14",
+   "pinned-after",
+   "pulse",
+   0
+  ],
+  [
+   "s14",
+   "pinned-after",
+   "guard",
+   0
+  ],
+  [
+   "s05",
+   "pinned-before",
+   "pulse",
+   0
+  ],
+  [
+   "s05",
+   "pinned-before",
+   "project",
+   0
+  ],
+  [
+   "s05",
+   "pinned-before",
+   "trace",
+   0
+  ],
+  [
+   "s05",
+   "pinned-before",
+   "guard",
+   0
+  ],
+  [
+   "s15",
+   "pinned-before",
+   "trace",
+   0
+  ],
+  [
+   "s15",
+   "pinned-before",
+   "guard",
+   0
+  ],
+  [
+   "s15",
+   "pinned-before",
+   "project",
+   0
+  ],
+  [
+   "s15",
+   "pinned-before",
+   "pulse",
+   0
+  ],
+  [
+   "s06",
+   "pinned-before",
+   "guard",
+   0
+  ],
+  [
+   "s06",
+   "pinned-before",
+   "project",
+   0
+  ],
+  [
+   "s06",
+   "pinned-before",
+   "pulse",
+   0
+  ],
+  [
+   "s06",
+   "pinned-before",
+   "trace",
+   0
+  ],
+  [
+   "s08",
+   "pinned-before",
+   "trace",
+   0
+  ],
+  [
+   "s08",
+   "pinned-before",
+   "guard",
+   0
+  ],
+  [
+   "s08",
+   "pinned-before",
+   "pulse",
+   0
+  ],
+  [
+   "s08",
+   "pinned-before",
+   "project",
+   0
+  ],
+  [
+   "s01",
+   "pinned-after",
+   "project",
+   0
+  ],
+  [
+   "s01",
+   "pinned-after",
+   "guard",
+   0
+  ],
+  [
+   "s01",
+   "pinned-after",
+   "trace",
+   0
+  ],
+  [
+   "s01",
+   "pinned-after",
+   "pulse",
+   0
+  ],
+  [
+   "s06",
+   "pinned-after",
+   "pulse",
+   0
+  ],
+  [
+   "s06",
+   "pinned-after",
+   "trace",
+   0
+  ],
+  [
+   "s06",
+   "pinned-after",
+   "guard",
+   0
+  ],
+  [
+   "s06",
+   "pinned-after",
+   "project",
+   0
+  ],
+  [
+   "s12",
+   "pinned-before",
+   "project",
+   0
+  ],
+  [
+   "s12",
+   "pinned-before",
+   "trace",
+   0
+  ],
+  [
+   "s12",
+   "pinned-before",
+   "guard",
+   0
+  ],
+  [
+   "s12",
+   "pinned-before",
+   "pulse",
+   0
+  ]
+ ],
+ "seed": 935711,
+ "sql": {
+  "s00-pinned-after.sql": "4a9afe92fb0e75871a672015a4f1e812f7bafb017ba7fa52d3964a9994c2dce1",
+  "s00-pinned-before.sql": "a6d550caf8214305bdbb16e249d1bfa77d06bf76a9cbbc82b5029fdd539e150f",
+  "s01-pinned-after.sql": "3c288d91996f68a64e3e40257a0f527aec100210d6139bd05fa42a536b515fc0",
+  "s01-pinned-before.sql": "0fbf083bfd840628c06c5604731c4d81e12896a34d724af4ddc078e2ddef1ac5",
+  "s02-pinned-after.sql": "693fe326ee2f197980ecd413da8c69174ded0e6625051c8b69fe71cb802e059f",
+  "s02-pinned-before.sql": "24ec10f3c0e92414910f4f45c0d73c47094083ea98f4bbd1eb42259602e4ff33",
+  "s03-pinned-after.sql": "b9e0a8770dd6f1fdede8f90a764c6b2c1646dbaaaf116f022cfbb03c4986cb70",
+  "s03-pinned-before.sql": "45f44b61803c30a9ca232cea0202ac5a74bced374f0fe93358db3ffb0503b396",
+  "s04-pinned-after.sql": "8cad24ccde1ba60e4b274a22d9e898a5590a63d23b5ea3bb47eaf795391fe220",
+  "s04-pinned-before.sql": "81b04ea9919ba8974f75f84ec621dc914add924d0c52ce37146c9b565babd20f",
+  "s05-pinned-after.sql": "4398ee89d2e86a67cbd2372cc4eb1b855dc9e33871bd9d0d46732247355716d2",
+  "s05-pinned-before.sql": "faa74278f0f2a3f72cffd1deb9c60cadf1a3512cebea71ceb2ca869dbd5f87fd",
+  "s06-pinned-after.sql": "5594bc162240db75d19989a09100a55f184a87e1484d1a0d8580f2aba1fddc49",
+  "s06-pinned-before.sql": "71284c91618250b32670a7370af3a4545e934ca356c0dad21ac5aeb4c408f872",
+  "s07-pinned-after.sql": "60dbeff4735a2c5e78672266c9fc0add3c8d213af30e0555f8f96bf7d4aa516a",
+  "s07-pinned-before.sql": "7fe631a05faa17061168bcef269e03e77856ca8d993f4d5a36b9f0863de8f93e",
+  "s08-pinned-after.sql": "4d0f6c4e35e5da96705432963eb2d0fe72d8824727c04b40a6bc962f362b9e8a",
+  "s08-pinned-before.sql": "7a6d6e53e957e44ee197a3738b644724d0e12a5054de6254627d69e904d5503b",
+  "s09-pinned-after.sql": "af20e49ad189c618df56cea98977f4b57f8f2c5b776876d92543b3c796d60fb2",
+  "s09-pinned-before.sql": "8bea953a6f92b16be0e139c33b98d734df9111889d8c99147332bfd54f3bc3b6",
+  "s10-pinned-after.sql": "58607bf2d31e0279140eb694adb3edbe261874c4cf22ef4ab2dbe168c2ea8da1",
+  "s10-pinned-before.sql": "9bba72f4da0fe3bc2e58324788cbc32cf41a1facec0015743975ed0f1a05af00",
+  "s11-pinned-after.sql": "f57dd0ebbadfcc24aae2107b077fdd3a16182a6e606832e9271db1dd656d22d0",
+  "s11-pinned-before.sql": "30a51132c0b4249c5608840ef0a6c768037d0038f74b874f782d4bd3b1c87c7a",
+  "s12-pinned-after.sql": "de278ee5d25ef919dee224c9b029d9f3dfefebcd3347ae9d0c2f200928a481d4",
+  "s12-pinned-before.sql": "53e14dbc253a08edca2ed48cc92391ef0effbc8bad27cbeec35d2f22b0662605",
+  "s13-pinned-after.sql": "ed6b256abc7a385e46a75287dfe1a325c81491c6e0f005f71e03e58b1c9f6d6c",
+  "s13-pinned-before.sql": "283bec74b957eaf26be4d881bff5f686f9f74b872228d59dd973c21a4826a32d",
+  "s14-pinned-after.sql": "7f3b3b7669d7ab96d2a12bfd6ce3f402a24fd4a1d1961a5d6d2c9887b65b43f5",
+  "s14-pinned-before.sql": "530abb931ec275684622537c62eeb5b9f7a32baa0f2d0eee30102477a7e20666",
+  "s15-pinned-after.sql": "b6863fec49e018f02629042bc7d0f8cf2d95053bf7aafd141679b139c56b2cd7",
+  "s15-pinned-before.sql": "f26471a0be6a4e3763b178ad4481cd93627c7e2a7e52e4334078222c8d6c08c2"
+ }
+}

@@ -1,0 +1,60 @@
+--- a/src/backend/access/nbtree/nbtree.c
++++ b/src/backend/access/nbtree/nbtree.c
+@@ -37,6 +37,18 @@
+ #include "utils/index_selfuncs.h"
+ #include "utils/memutils.h"
+ #include "utils/wait_event.h"
++
++#include "access/transam.h"
++
++/* Experimental feedback. One backend only. No relation or tuple pointers. */
++extern bool lab_recent_mark(Oid indexid);
++static Oid lab_marked;
++
++bool
++lab_recent_mark(Oid indexid)
++{
++	return lab_marked == indexid;
++}
+ 
+ 
+ /*
+@@ -334,6 +346,8 @@
+ 	/* no order by operators allowed */
+ 	Assert(norderbys == 0);
+ 
++	if (OidIsValid(lab_marked) && RelationGetRelid(rel) >= FirstNormalObjectId)
++		lab_marked = InvalidOid;
+ 	/* get the scan */
+ 	scan = RelationGetIndexScan(rel, nkeys, norderbys);
+ 
+@@ -536,6 +550,8 @@
+ 	{
+ 		opaque->btpo_flags |= BTP_HAS_GARBAGE;
+ 		BufferFinishSetHintBits(buf, true, true);
++		if (RelationGetRelid(rel) >= FirstNormalObjectId && rel->rd_index->indisunique)
++			lab_marked = RelationGetRelid(rel);
+ 	}
+ 
+ 	_bt_relbuf(rel, buf);
+--- a/src/backend/utils/adt/selfuncs.c
++++ b/src/backend/utils/adt/selfuncs.c
+@@ -136,6 +136,8 @@
+ #include "utils/memutils.h"
+ #include "utils/pg_locale.h"
+ #include "utils/pgstat_internal.h"
++
++extern bool lab_recent_mark(Oid indexid);
+ #include "utils/rel.h"
+ #include "utils/selfuncs.h"
+ #include "utils/snapmgr.h"
+@@ -7858,6 +7860,9 @@
+ 
+ 					dead = Min(local.dead_tuples,
+ 							   local.tuples_updated - local.tuples_hot_updated);
++					/* Upper test of one-bit feedback. Only discounts heap work. */
++					if (index->nkeycolumns == 1 && lab_recent_mark(index->indexoid))
++						dead = 0;
+ 					pages = ceil(dead / Max(1.0, density));
+ 					get_tablespace_page_costs(rel->reltablespace, NULL, &pagecost);
+ 					*heap_work = Min(unmarked, pages) * pagecost;
