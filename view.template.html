@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>btcostestimate() · цена выбора</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#142d37;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1070px;margin:auto;padding:28px 4vw}header{display:flex;justify-content:space-between;border-bottom:1px solid #b7c8c8;padding:12px 0;font:14px ui-monospace,monospace}h1{font-size:clamp(28px,4vw,47px);line-height:1.12;letter-spacing:-.04em;max-width:780px;margin:32px 0 16px}h2{font-size:20px;letter-spacing:-.025em;line-height:1.3;margin:0 0 14px}p{max-width:800px}small,.hint{color:#47626b;font-size:14px}label,output{font-weight:650}output{color:#00615e;font-size:22px;margin-left:12px}
+section{padding:21px;border:1px solid #cdd9d7;border-radius:12px;background:white}section p:last-child{margin-bottom:0}.controls{margin:25px 0 15px;display:grid;grid-template-columns:1fr 240px;gap:12px 26px;align-items:center}input[type=range]{display:block;width:100%;margin:16px 0;accent-color:#097970}select,button{padding:7px 12px;border:1px solid #b8caca;background:white;color:inherit;font:inherit;border-radius:6px;cursor:pointer}select{display:block;width:100%;margin:8px 0}button{padding:4px 11px;font-size:14px;margin:3px 4px 0 0}button:hover{background:#e2f5ee}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:15px;margin-bottom:15px}.big{font-size:32px;font-weight:650;color:#00615e;letter-spacing:-.03em}.row{display:grid;grid-template-columns:70px 1fr 65px;align-items:center;gap:9px;font:14px ui-monospace,monospace;margin:14px 0}.bar{height:13px;border-radius:2px;background:#a4b9bf}.winner{background:#007569}.right{text-align:right}svg{display:block;width:100%;margin:12px auto 0}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right}th,td{padding:9px 5px;border-bottom:1px solid #e1e9e9;white-space:nowrap}th:first-child,td:first-child{text-align:left}.scroll{overflow:auto}footer{margin:20px 0 40px}a{color:#00615e}code{font-size:.94em}
+@media(max-width:780px){.controls,.grid{grid-template-columns:1fr}section{padding:15px}header{font-size:12px}}
+</style>
+<main>
+<header><span>PostgreSQL / btcostestimate()</span><span>20devel · 9a96fa1</span></header>
+<h1>Как часто запрос попадает в обновлённый ключ?</h1>
+<p>Одна таблица, два ключа. Для ключа 7 генератор задаёт серию обновлений, для ключа 8 её нет. Доля обращений к первому ключу меняет цену выбора плана. Ниже можно менять состав запросов, сохраняя измерения.</p>
+<section class="controls">
+<div><label for="p">Доля запросов к ключу 7</label> <output id="share" for="p"></output>
+<input id="p" min="0" max="10000" value="200" step="1" type="range">
+<button data-p="0">0 %</button><button data-p="50">0,5 %</button><button data-p="200">2 %</button><button data-p="400">4 %</button><button data-p="5000">50 %</button><button data-p="10000">100 %</button></div>
+<div><label for="group">Состояние при проверке</label>
+<select id="group"><option value="all">Все загрузки</option><option value="held">Удержание + VACUUM</option><option value="dirty">Снятие + ANALYZE</option><option value="clean">Снятие + VACUUM</option></select><small id="count"></small></div>
+</section>
+<div class="grid">
+<section><h2>Средние обращения на запрос</h2><div id="ranking"></div><p class="hint">Зелёным отмечен минимум при одинаковой доле запросов к ключу 7 в каждой загрузке. Считаем попадания и чтения буферов у корня плана.</p></section>
+<section><h2>Если запросы распределены неравномерно</h2><div class="hint">Разность B(project) − B(v2) при одинаковой доле</div><div class="big" id="uniform"></div>
+<svg viewBox="0 0 400 98" role="img" aria-label="Возможный диапазон разности при той же общей доле" id="plot"></svg>
+<div id="span"></div><p id="outcome"></p><p class="hint">Сохраняем общий процент и равный вес загрузок. Переносим запросы между загрузками до двух крайних значений. Точка показывает равномерный вариант. Отрицательная разность выгодна project.</p></section>
+</div>
+<section><h2>Где выбор влияет сильнее всего</h2><div class="scroll"><table>
+<thead><tr><th>Загрузка</th><th>Режим</th><th>v2 · 8 / 7</th><th>project · 8 / 7</th><th>Разность при заданной доле</th></tr></thead>
+<tbody id="cases"></tbody></table></div><p class="hint">До шести самых больших разностей по модулю. В каждой паре первым указан неизменённый ключ 8. Режимы могут отличаться и по другим параметрам. Переключение фильтра не доказывает причинного влияния VACUUM.</p></section>
+<footer class="hint">Чувствительность к составу нагрузки в исходной серии versions. Учитываются фиксированные замеры, включая случаи с нулём обновлений. Повторный запуск может менять состояние страниц. Границы показывают возможное перевзвешивание этих наблюдений. Переносить их на задержку нельзя.</footer>
+</main>
+<script id="data" type="application/json">@PAIRS@</script>
+<script>
+"use strict";
+const by=id=>document.getElementById(id);
+const [names,data]=JSON.parse(by("data").textContent);
+const v=names.indexOf("v2"), j=names.indexOf("project");
+const fmt=(x,n=3)=>(Math.abs(x)<0.0000001?0:x).toFixed(n).replace(".",",");
+function calc(p,group){
+ const rows=data.filter(x=>group==="all"||x[1]===group), n=rows.length;
+ const value=z=>(1-p)*z[0]+p*z[1];
+ const ranking=names.map((name,i)=>[name,rows.reduce((s,x)=>s+value(x[2][i]),0)/n]).sort((a,b)=>a[1]-b[1]);
+ const cases=rows.map(([key,h,x])=>[key,h,x[v],x[j],value(x[j])-value(x[v])]).sort((a,b)=>Math.abs(b[4])-Math.abs(a[4]));
+ const intercept=cases.reduce((s,x)=>s+x[3][0]-x[2][0],0);
+ const slopes=cases.map(x=>x[3][1]-x[2][1]-x[3][0]+x[2][0]).sort((a,b)=>a-b);
+ const edge=a=>(intercept+a.reduce((s,b,i)=>s+b*Math.max(0,Math.min(1,p*n-i)),0))/n;
+ const lo=edge(slopes),hi=edge(slopes.slice().reverse()),mean=cases.reduce((s,x)=>s+x[4],0)/n;
+ return {lo,hi,mean,ranking,cases,n};
+}
+function render(){
+ const p=by("p").value/10000,{lo,hi,mean,ranking,cases,n}=calc(p,by("group").value);
+ by("count").textContent="Загрузок "+n+" · парных запросов "+(2*n);
+ by("share").textContent=fmt(100*p,2)+" %";
+ by("ranking").innerHTML=ranking.map(([name,c])=>'<div class="row"><span>'+name+'</span><div class="bar '+(c-ranking[0][1]<1e-9?'winner':'')+'" style="width:'+100*c/ranking[7][1]+'%"></div><span class="right">'+fmt(c)+'</span></div>').join("");
+ by("uniform").textContent=fmt(mean);
+ const min=Math.min(lo,0),max=Math.max(hi,0),x=a=>max-min<1e-9?200:22+356*(a-min)/(max-min);
+ by("plot").innerHTML='<path d="M22 46H378" stroke="#deded7" stroke-width="8"/><path d="M'+x(lo)+' 46H'+x(hi)+'" stroke="#82b3aa" stroke-width="12" stroke-linecap="round"/><path d="M'+x(0)+' 14V70" stroke="#183640" stroke-dasharray="3 2"/><circle cx="'+x(mean)+'" cy="46" r="7" stroke="white" stroke-width="2" fill="#00574e"/><text x="'+x(0)+'" y="88" text-anchor="middle" fill="#36525e" font-size="14">0</text>';
+ by("span").textContent="Диапазон от "+fmt(lo)+" до "+fmt(hi)+" обращения.";
+ by("outcome").textContent=lo<-1e-9&&hi>1e-9?"При этом же проценте каждая из двух сборок может оказаться дешевле.":hi<-1e-9?"При любом таком распределении project дешевле.":lo>1e-9?"При любом таком распределении v2 дешевле.":(Math.abs(lo)+Math.abs(hi)<1e-9)?"Обе сборки равны по этой метрике.":"На границе возможно равенство.";
+ by("cases").innerHTML=cases.slice(0,6).map(([key,h,a,b,d])=>'<tr><td>'+key+'</td><td>'+h+'</td><td>'+a.join(" / ")+'</td><td>'+b.join(" / ")+'</td><td>'+fmt(d)+'</td></tr>').join("");
+}
+by("p").oninput=by("group").onchange=render;
+document.querySelectorAll("button[data-p]").forEach(b=>b.onclick=()=>{by("p").value=b.dataset.p;render()});
+render();
+</script></html>
