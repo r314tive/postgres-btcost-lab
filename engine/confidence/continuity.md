@@ -1,28 +1,81 @@
-# Что предыдущие опыты меняют в выборе второго индекса
+# Why I kept these controls
 
-**Задача.** Для точечного поиска по code и ver PostgreSQL уже выбрал уникальный B-tree U. Вопрос в том, стоит ли после получения параметров открыть ещё и B-tree V(tenant, ver). Нужна экономия времени для клиента с оплатой поиска признаков, ошибочных проб и завершения обоих сканирований. У этого вопроса несколько отдельных частей.
+For `code = $1 AND ver = $2` the planner has already chosen the unique
+index U. Now that I have the parameters, would I pay to open V(tenant,
+ver) too? I count the cost of looking, declining and ending the scans.
 
-| Что проверяли раньше | Что это меняет в новой проверке |
-|---|---|
-| [Формулы планировщика](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/formulas.md), [2 991 загрузка](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/conclusion.md), [365 контрольных загрузок и 919 запросов](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/holdout-results.md). Оптимум по обращениям к буферам зависит от сравниваемой сборки | В качестве исходного варианта взята чистая закреплённая ревизия. Буферы, счётчики событий и микросекунды показываем отдельно. Результаты прежних сборок не смешиваем с новыми |
-| [Два состояния](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/twins.md) с разными победителями при одинаковых доступных признаках. [Штраф за версии](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/seq-minimax.md) мог перевести точечный поиск на Seq Scan | Работаем только с готовым выбором U для запроса с двумя условиями. Отклонение эксперимента оставляет дочерний узел PostgreSQL. В kpair измеряем цену ошибки при совпадающем признаке |
-| [Статистика](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/prefix-results.md) и оценка 8,55 сохранялись при 5 и 4 014 обращениях. [Переоценка](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/refresh-results.md) после ANALYZE меняла порядок путей | Частота ver и число префиксов tenant дают дешёвый повод для отказа. Когда статистика устарела, проверяем реальные пакеты, включая новые значения после ANALYZE. В измерениях нет бесплатного обновления статистики на каждом вызове |
-| [Порог LIMIT](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/budget-results.md). Ровно два кандидата могли стоить 144 обращения вместо пяти. [Первый лист](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/first-results.md) скрывал 40 или 21 020 проверок на соседних | В kproof проверяем продолжение V. В ksparse выяснилось, что доказательство конца обхода само дорого. В klimit и kleaves ввели предел работы и проверили путь постранично |
-| [Плотность страниц](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/density-results.md), [разделители](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/separator-results.md), [позиции внутри листа](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/jointleaf-results.md) и [фаза поиска](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/phase-results.md). Точный счёт событий на 208 случаях сосуществовал с ограничениями оценки по корню. При смене id время росло с 53 до 341 мкс | Для kleaves отдельно измеряем логические старты, посещения листьев и вызовы проверки ключа. Четыре шага ограничивают только часть событий. Даже при таком пределе число сравнений и ожидание страницы не фиксированы |
-| [Цена skip scan](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/tid-results.md) росла в 8,34 раза и при неизменных 48 поисках. [Положение TID](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/edge-results.md) меняло число обращений с 28 до 1 585 | Первая порция TID не сообщает общую мощность V. В kpair, ksparse и klimit меняем распределение по префиксам. Отсутствие пересечения первых порций не даёт права вернуть пустой ответ |
-| [Видимость](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/cold-results.md) и [локальность версий](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/horizon-results.md). Одно чтение меняет последующие обращения, два одинаковых по числу указателей ключа стоили 4 и 66 обращений | Отдельно проверяем удержание старого снимка, незавершённую запись, откат, смену видимости и повторный поиск. Положительная подсказка ограничена по сроку и транзакции. Возвращаемые строки заново проходят обычную проверку |
-| [Пересечение](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/run-results.md), [локальность heap](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/heap-results.md) и [ошибка порядка Index Scan и Bitmap Heap Scan](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/stride-results.md). На 28 таблицах снижение обращений на 8,34% сопровождалось ростом времени на 5,16% | Проверяем два конкретных IndexScan. Эта работа не исправляет выбор BitmapAnd и не оценивает оптимальность среди всех планов. Увеличение точности одного множителя btcostestimate не решает задачу в целом |
-| [Первые восемь вызовов](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/reuse-results.md) меняли время хвоста с 4,496 до 39,706 мс. [Первые десять](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/cacheflip-results.md) меняли другие 32 с 8,22 до 19,92 мс | Помимо принудительного общего плана проверяем auto, новые соединения, разный порядок параметров и длину жизни запроса. Для каждого подготовленного имени записываем фактические счётчики generic и custom |
-| [Первые и повторные чтения](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/resident-results.md) имели разную цену. [После перезапуска](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/clock-results.md) прежний победитель проиграл в 1,61 раза | Все крупные выигрышные оценки в этой серии ограничены прогретыми данными. Новый сеанс khorizon создаёт новый план и процесс на уже прогретой базе. Холодный диск, вытеснение и конкуренцию эти цифры не описывают |
-| [Пропущенные обращения на инициализации](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/tail-results.md) и [сокращение буферов на 43% с проигрышем во всех трёх режимах клиента](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/quota-results.md) | Таймер клиента охватывает получение и проверку результата. kdiff и kmechanism раскладывают стоимость по фазам. kperf повторяет измерение без диагностических таймеров. khorizon добавляет подготовку и подключение |
-| [LP_DEAD и compact](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/engine/signal/README.md), [две сессии и десять байт](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/engine/budget/README.md). Сжатая подсказка сохранила и ошибки длинной | Подсказка о выборе пути не заменяет проверку видимости. В вариантах со сроком жизни она не содержит строк, TID или снимка. Повторный выигрыш проверяется также на 4 и 8 разных ключах |
-| [202 запуска со статистикой V](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/engine/dispatch/README.md). Частота уменьшила время с 38,56 до 25,66 мкс в popular относительно plain. Старая статистика пропускала дорогой переход | В kvalid воспроизводим идею частот как самостоятельный контроль khint на чистой базе. Выигрыш 33,5% в popular относится к прежней паре алгоритмов. Новая оценка сравнивается также с PostgreSQL без изменений |
+The links below point to the earlier records at the revision I used.
+The original notebooks are in Russian.
 
-## Как читать доказательства
+## Cost and alternatives
 
-- **Замороженная проверка.** В ktrain оценивалась возможность сэкономить свыше 5% при оплате обоих первых пакетов. Сравнение на kvalid отделено от проектирования следующих правил.
-- **Поиск причин.** Истории с одинаковым наблюдением и разной ценой показывают, почему одной частоты успеха мало. Трасса листьев и фазы ExecutorEnd помогают понять, куда ушло время. Эти эксперименты не увеличивают число независимых контрольных примеров.
-- **Последующие проверки.** Для решения после исправлений есть новые проверки kheld, kfrontier и kperf. У каждой свой состав данных. Сравнение внутри одной серии важнее, чем изменение среднего при смене набора. khorizon повторно использует часть kperf.
-- **Условия переноса.** Рабочие доли ключей, распределение между таблицами, длительность транзакций и способ отправки запросов могут изменить знак выгоды. Новая модель потребовала бы повторной калибровки и отдельного теста. Каждый дополнительный признак должен окупить своё чтение.
+- The [formulas](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/formulas.md), [2,991 loads](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/conclusion.md) and [919 queries on 365 held-out
+  loads](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/holdout-results.md) gave different buffer rankings across builds. I use the
+  pinned unmodified server as the reference and report buffers, events
+  and time separately.
+- [Two histories](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/twins.md) with the same observations had different winners.
+  A [version penalty](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/seq-minimax.md) could turn a point lookup into a sequential
+  scan. I only wrap U when it already won. In kpair I measure the loss
+  from choosing with insufficient information.
+- The [same statistics](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/prefix-results.md) and cost of 8.55 went with 5 or 4,014
+  accesses. [ANALYZE](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/refresh-results.md) could reverse the ranking. I use version
+  frequency and prefix count as reasons to decline, then test stale
+  statistics and new values. I assume no free refresh per call.
+- Two [LIMIT candidates](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/budget-results.md) could take 144 accesses instead of five.
+  The [first leaf](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/first-results.md) could hide 40 or 21,020 further checks. In kproof
+  I looked for another batch. In ksparse, proving its absence was
+  expensive. I capped work in klimit and traced it in kleaves.
 
-Подробные цифры приведены в [отчёте](results.md). Инструменты и заимствованные идеи перечислены в [списке источников](references.md). Ссылки на предыдущие результаты закреплены на конкретной ревизии и доступны также в полной копии Git.
+## What happens inside the scan?
+
+- [Density](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/density-results.md), [separators](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/separator-results.md), [position in the leaf](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/jointleaf-results.md) and
+  [search phase](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/phase-results.md) matter. Exact event counts on 208 cases still
+  left limits on what the root could predict. Changing id took time
+  from 53 to 341 µs. I count starts, leaf visits and key checks
+  separately. A four-step limit leaves comparisons and waits variable.
+- [Skip scan cost](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/tid-results.md) rose 8.34 times with the same 48 searches.
+  [TID position](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/edge-results.md) moved the count from 28 to 1,585 accesses.
+  In kpair, ksparse and klimit I vary prefixes. Disjoint first batches
+  cannot establish an empty result.
+- [Visibility](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/cold-results.md) and [version locality](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/horizon-results.md) let the same TID count
+  cost 4 or 66 accesses. I test old snapshots, pending writes, rollback
+  and later reads. Positive hints expire inside a transaction. PostgreSQL
+  rechecks every returned row.
+- [Intersection](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/run-results.md), [heap locality](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/heap-results.md) and [plan order](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/stride-results.md) gave
+  8.34% fewer accesses but 5.16% more time across 28 tables. Here I
+  compare two plain index scans. BitmapAnd and the cheapest plan among
+  all alternatives are separate questions.
+
+## How long is the query history?
+
+- The [first eight calls](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/reuse-results.md) changed the remaining time from 4.496 to
+  39.706 ms. The [first ten](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/cacheflip-results.md) changed the next 32 from 8.22 to
+  19.92 ms. I test forced generic plans, auto mode, new sessions,
+  argument order and statement lifetime. I record generic and custom
+  counts per name.
+- [First and repeated reads](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/resident-results.md) differed. [After a restart](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/clock-results.md) an
+  earlier winner lost by a factor of 1.61. The large gains here assume
+  warm data. Even khorizon starts a fresh backend on a warm database.
+- [Startup work](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/tail-results.md) was easy to miss. [A 43% drop in accesses](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/snapshot/notes/quota-results.md)
+  lost time in three client modes. I time replies and checks, inspect
+  phases in kdiff and kmechanism, turn off instrumentation in kperf
+  and add preparation and connection in khorizon.
+- [LP_DEAD and compact](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/engine/signal/README.md) led to [two sessions and ten bytes](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/engine/budget/README.md).
+  The smaller hint kept the earlier errors too. I cache a path choice
+  without rows, TIDs or a saved snapshot, and test four and eight keys.
+- [202 earlier Workbench runs](https://github.com/r314tive/postgres-btcost-lab/blob/8f353a538cac7c570c51d2e022b1b0c67e39c055/engine/dispatch/README.md) included a frequency check that
+  reduced 38.56 to 25.66 µs in popular. Stale statistics missed the
+  expensive switch. The 33.5% saving was over plain. In kvalid I
+  rebuilt khint on clean source and also compared with PostgreSQL.
+
+## Which runs count as new evidence?
+
+ktrain asks whether both probes can save more than 5%. kvalid tests
+the frozen rule. The equal-batch pair, leaf traces and ExecutorEnd
+breakdown help explain failures without adding independent validation
+cases. kheld, kfrontier and kperf use different mixes. khorizon repeats
+a subset of kperf. Compare builds within a series.
+
+Key frequencies, table weights, transaction length and client protocol
+can each reverse a result. A new model needs calibration and another
+test. [Report](results.md) · [References](references.md)

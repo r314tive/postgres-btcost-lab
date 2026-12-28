@@ -83,25 +83,25 @@ def note(d):
     from costreport import TITLE
     from report import num
     data=rows(Path(d)/'kperf-contrasts.csv')
-    lines=['### Как связаны два изменения и влияет ли порядок измерений\n']
+    lines=['### Storage, selection and order\n']
     add=lines.append
-    add('В каждом сценарии вычислена экономия от выбора с обычным выделением памяти (PG минус kcache) и с повторным использованием блоков (kpool минус kplus). Разница второй и первой оценок показывает взаимодействие в микросекундах. Положительное число означает, что при повторном использовании памяти переключаться выгоднее. Сравнение четырёх сборок не выделяет конкретную функцию, которая за это отвечает.\n')
-    add('| Режим | Доля 7 | Обычная память | С повторным использованием | Разница и интервал | Случаев с разницей > 0 |')
+    add('For each history I compared selection savings with ordinary allocation (PG − kcache) and with reuse (kpool − kplus). The second saving minus the first is their interaction in µs. A positive value favours selection with reuse. This comparison alone cannot isolate any one function.\n')
+    add('| Mode | Key 7 | Original storage | Reuse | Difference and interval | Positive differences |')
     add('|---|---:|---:|---:|---:|---:|')
     def fmt(x):return num(float(x),2)
     def band(r,k):return fmt(r[k])+' ('+fmt(r[k+'_low'])+' … '+fmt(r[k+'_high'])+')'
     for r in data:
         if r['pct'] in ('10','100'):
-            add('| '+TITLE[r['mode']]+' | '+r['pct']+'% | '+fmt(r['stock'])+' | '+fmt(r['pooled'])+' | '+band(r,'interaction')+' | '+r['interaction_positive']+' из 12 |')
+            add('| '+TITLE[r['mode']]+' | '+r['pct']+'% | '+fmt(r['stock'])+' | '+fmt(r['pooled'])+' | '+band(r,'interaction')+' | '+r['interaction_positive']+' of 12 |')
     add('')
-    add('Для дополнительной проверки на kplus сравнили два имени запроса внутри процесса. Из экономии вычли разницу между теми же именами на kpool, где оба запроса используют один и тот же алгоритм. Это проверка чувствительности к систематическому сдвигу. Разные сборки могут иметь разный сдвиг. При разбиении на пары AB и BA сравниваются блоки с одинаковым порядком ключей. A вызывает исходный путь, B включает выбор на kplus. Отдельные таймеры инициализируются для каждого блока из 120 запросов.\n')
-    add('| Режим | Доля 7 | Парный эффект | Контроль A/A | После вычитания и интервал | Порядок AB | Порядок BA |')
+    add('I compared two statement names in one backend on kplus, then subtracted the same comparison on kpool, where both run the same algorithm. The bias may differ by build. AB and BA pair blocks with the same key order. A keeps the original path and B enables selection. Each 120-call block has its own timer.\n')
+    add('| Mode | Key 7 | Paired effect | A/A | Adjusted and interval | AB | BA |')
     add('|---|---:|---:|---:|---:|---:|---:|')
     for r in data:
         if r['mode'] in ('autocommit','pipe120'):
             add('| '+TITLE[r['mode']]+' | '+r['pct']+'% | '+fmt(r['paired'])+' | '+fmt(r['aa'])+' | '+band(r,'adjusted')+' | '+fmt(r['ab'])+' | '+fmt(r['ba'])+' |')
     add('')
-    add('Все числа в двух таблицах даны в микросекундах на вызов. Столбцы AB и BA также учитывают свой контроль. Они приведены после отдельных медиан и могут не усредняться точно в общую оценку. Интервалы показывают центральные 95% из 2 000 перевыборок четырёх раундов внутри каждой истории с сохранением соответствия сборок. Порядок долей 0, 10, 50, 100% оставался постоянным. Разбиение AB и BA не проверяет перенос состояния между долями. Полные данные есть в kperf-contrasts.csv и kperf-contrasts-by-case.csv.\n')
+    add('Both tables use µs per call. AB and BA use their own controls and separate medians, so their average can differ from the combined estimate. Intervals use the central 95% of 2,000 resamples of four rounds within each history, keeping builds together. Shares always ran in the order 0, 10, 50, 100%. AB and BA cannot test carryover between shares. See kperf-contrasts.csv and kperf-contrasts-by-case.csv.\n')
     return '\n'.join(lines)
 if __name__=='__main__':
     import sys

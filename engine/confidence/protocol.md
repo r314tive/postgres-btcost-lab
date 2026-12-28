@@ -1,26 +1,52 @@
-# Критерий уверенности
+# When would I try V?
 
-В обучающей выборке каждая история даёт одну метку. Время истории — среднее двух независимых запусков Workbench на каждом варианте. Метка равна единице, когда путь через V с оплатой U и V сократил время больше чем на 5% относительно исходного пути PostgreSQL. Ключ 8 служит контролем и не участвует в обучении.
+I gave each training history one vote. I averaged two Workbench runs
+per build. A win meant a saving of more than 5% over the original
+PostgreSQL path on key 7, after paying for both U and V. I kept key 8
+out of training.
 
-Если в ячейке n историй и доля успешных равна p, используем нижнюю границу Уилсона
+For n histories and win fraction p in one cell I used the lower end
+of the Wilson interval.
 
-    L = (p + z²/(2n) − z sqrt(p(1−p)/n + z²/(4n²))) / (1 + z²/n)
-    z = 1.959963984540054
+```text
+L = (p + z²/(2n) − z sqrt(p(1−p)/n + z²/(4n²))) / (1 + z²/n)
+z = 1.959963984540054
+```
 
-Берём целую часть от 10000 L. При n < 8 оценка равна нулю. Разрешаем V при результате не меньше 6000. Это правило на сетке синтетических историй. Оно не означает 60% гарантии на рабочей базе. Если во всей строке нет проходящих ячеек, V не открывается. Когда уже оплачены два пакета и порог не пройден, U продолжает свой исходный проход. Отказ не возвращает потраченное время.
+The score is `floor(10000 L)`, or zero below eight histories. I permit V
+at 6000 or above. This is a rule fitted to a synthetic grid. It cannot
+promise a 60% success rate on a live server. If no cell in the row
+qualifies I skip V entirely. After a failed check of V I resume U.
+The time spent on V still counts.
 
-## Как читать результаты
+## Timing
 
-В сравнении по времени каждое число относится к правильному результату запроса. Для подготовленного плана усредняются три блока по 500 вызовов на ключ в каждом кластере. В новой подготовке измеряются блоки из 48 циклов PREPARE, EXECUTE и DEALLOCATE с прогретыми каталогами. Во всех вариантах одинаковые проверки результата. Время сервера включает PL/pgSQL, SPI и принятие решения. Оно не включает сеть, начальную загрузку базы или обучение. Первая строка EXPLAIN не используется как секундомер.
+For a prepared plan I average three blocks of 500 calls per key and
+cluster. The preparation test uses blocks of 48 PREPARE, EXECUTE and
+DEALLOCATE cycles with warm catalogs. Each build checks the same
+values. The server timer includes PL/pgSQL, SPI and the decision.
+Network, loading and training are outside it. I use EXPLAIN to check
+the plan.
 
-На этапе проверки сравниваем медианы кластерных средних, отдельно по каждому ключу. Сначала усредняем затраты по историям, затем считаем относительное сокращение. Интервалы в summary.json — описательная повторная выборка парных раундов внутри каждой фиксированной истории. Она не характеризует произвольную смесь запросов или другое оборудование. Порядок испытаний зеркальный. Повторы в одной VM не гарантируют статистической независимости.
+I take the median of cluster means for each key. I average costs across
+histories before computing percentage savings. The summary.json
+intervals resample paired rounds within each fixed history. Orders are
+mirrored. Runs in one VM need not be independent. The intervals cover
+neither new workloads nor other hardware.
 
-В ранних историях смена снимка и LP_DEAD могут изменить цену повторного чтения. Они проверяются отдельной серией kold, без переноса прогретых задержек на первый доступ.
+In kold I treat first reads separately. Changes in visibility and
+LP_DEAD can affect the next read.
 
-## Переносимость оценки
+## Checks
 
-kcounter измеряет путь через оба пакета независимо от решения классификатора на тех же SQL. Считаем пропущенные выигрыши относительно собственной чистой базы этой серии. При одном TID U пилотный выбор не пробует V, и такую точку не называем подтверждённым проигрышем V.
-
-Для режима повторов есть отдельный контроль ktx. Внутри одного сеанса PostgreSQL сохраняет подготовленный запрос, но каждые 1, 4 или 16 вызовов происходит COMMIT. Время включает COMMIT, работу цикла и проверку результата. Другой сеанс удерживает незавершённое обновление. Все три размера группы делят 192 без остатка. В разных сериях состав историй различается.
-
-В mix.csv порог числа исполнений — расчёт из двух задержек. Если разница затрат первого цикла равна a, а прогретого вызова b, расчётная экономия за N исполнений равна a + (N−1)b. Случайные переходы состояния кэша могут нарушать эту линейную модель. Порог не использовался при обучении.
+- kcounter tries both batches on the same SQL independently of the
+  classifier. I count missed gains against that series' own clean
+  control. With one U TID the pilot skips V, so its cost is unknown.
+- ktx keeps a prepared statement in one session and commits every
+  1, 4 or 16 calls out of 192. The timer includes COMMIT, the loop and
+  the result check. Another session holds an uncommitted update.
+  The set of histories varies by series.
+- In mix.csv let a be the saving for the first cycle and b the saving
+  per warmed call. Estimated savings over N calls are
+  `a + (N − 1)b`. Cache transitions can invalidate this approximation.
+  I did not use this threshold for training.

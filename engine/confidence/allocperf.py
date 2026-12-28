@@ -10,7 +10,7 @@ BUILDS=('native','kcache','kpool','kplus')
 MODES=('autocommit','sequential','pipe8','pipe120')
 SHARES=(0,10,50,100)
 def pool(b):
-    return b in ('kpool','kplus','kplusassert')
+    return b in ('kpool','kplus','kplusassert','kfixed','klinear')
 def check_storage(x,b,why,active=False):
     require(len(x)==3 and all(isinstance(z,int) and z>=0 for z in x),(why,x))
     n,size,blocks=x
@@ -52,7 +52,7 @@ def errors(root,out):
 def check_client(x,b,job):
     n=x['n']
     require(n==120 and x['libpq']>=190000,job)
-    require(x['source']==digest(Path('wire.c').read_bytes()+Path('perf.c').read_bytes()),job)
+    require(x['source']==digest(Path(__file__).with_name('wire.c').read_bytes()+Path(__file__).with_name('perf.c').read_bytes()),job)
     require(x['memory0']==[0,0,0],job)
     for tag in ('memory1','memory2','memory3'):
         check_storage(x[tag],b,(job,tag))
@@ -63,7 +63,7 @@ def check_client(x,b,job):
     require(len(x['plans'])==2,job)
     p,q=[v[0]['Plan'] for v in x['plans']]
     require('Route' not in p and route(p)=='U',job)
-    require(('Route' in q)==(b in ('kcache','kplus','kplusassert')),(job,q.get('Decision')))
+    require(('Route' in q)==(b in ('kcache','kplus','kplusassert','kfixed','klinear')),(job,q.get('Decision')))
     require(all(v['Actual Rows']==v['Actual Loops']==1 for v in (p,q)),job)
     expected=[[(m+w+j)%4,pct,arm] for w,pct in enumerate(SHARES) for j,arm in enumerate((0,1,1,0,1,0,0,1)) for m in range(4)]
     require([r[:3] for r in x['batches']]==expected and all(len(r)==4 and math.isfinite(r[3]) and r[3]>0 for r in x['batches']),job)

@@ -99,19 +99,19 @@ def note(d):
     from report import num
     data=read(Path(d)/'deployment.csv')
     changes=read(Path(d)/'deployment-bands.csv')
-    lines=['### Какую одну сборку выбрать при неизвестном составе обращений\n']
+    lines=['### Which build would I keep for the whole run?\n']
     add=lines.append
-    add('Рассмотрим задачу выбора одной сборки из четырёх на весь срок. Известны протокол, число обращений и общая доля ключа 7. Каждая из 12 историй получает одну и ту же долю трафика. Внутри истории ключ 7 занимает 0, 10, 50 или 100%. За kcache и kplus один раз платим весь интервал обучения и пересчёт таблицы. Стоимость разработки и сборки в эту задачу не входит. Время подготовки соединений исключено, как в kperf.\n')
-    add('Для каждого размещения запросов можно задним числом назвать самую быструю из четырёх сборок на весь поток. Переплата — разница времени с этой сборкой в мкс на запрос. Ищем вариант, у которого наибольшая переплата по всем допустимым размещениям минимальна. В последнем столбце показано, при каком количестве запросов этот выбор меняется с kpool на kplus. Точка перехода рассчитана на измеренной сетке, без поправки на шум.\n')
-    add('| Режим | Доля 7 | Размещений | При 100 млн | Макс. переплата | Худшая разница к PG | Переход на kplus, млн |')
+    add('Choose one of four builds given a protocol, call count and overall share of key 7. Each of the 12 histories has equal weight and a local share of 0, 10, 50 or 100%. Charge kcache and kplus once for training and fitting. Exclude development, compiling and connection setup as in kperf.\n')
+    add('For each assignment I compare with the fastest single build in hindsight. Regret is the extra µs per call. I minimize the largest regret over all assignments. The last column gives the volume at which this choice changes from kpool to kplus on the measured grid. It ignores timing noise.\n')
+    add('| Mode | Key 7 | Assignments | At 100M | Worst regret | Worst difference vs PG | Switch to kplus, M |')
     add('|---|---:|---:|---|---:|---:|---:|')
     for r in data:
         if r['chosen']!='1' or r['million']!='100':continue
         periods=[p for p in changes if (p['mode'],p['pct'])==(r['mode'],r['pct'])]
         require([p['selected'] for p in periods] == (['kpool'] if r['pct']=='0' else ['kplus','kpool']),periods)
-        cutoff=num(float(periods[0]['calls_million_above']),1) if r['pct']!='0' else 'нет'
+        cutoff=num(float(periods[0]['calls_million_above']),1) if r['pct']!='0' else 'none'
         add('| '+TITLE[r['mode']]+' | '+r['pct']+'% | '+r['assignments']+' | '+r['build']+' | '+num(float(r['regret_us']),3)+' | '+num(float(r['max_excess_pg_us']),3)+' | '+cutoff+' |')
     add('')
-    add('Положительная худшая разница к PG означает, что даже выбранный минимум может проиграть штатной сборке. Пример при 10% ключа 7 в автокоммите показателен. Если локальные доли равны, выбор относительно kpool в среднем проигрывает и при бесплатном обучении. Если известна только общая доля, kplus при очень длинном горизонте уменьшает худшую переплату за упущенный выигрыш. Эти критерии отвечают на разные вопросы. Гарантии отсутствия регрессий такой критерий не даёт.\n')
-    add('Полная матрица разностей, размещения с наибольшей переплатой и границы по стоимости даны в deployment-pairs.csv, deployment.csv и deployment-bands.csv. Метод и проверка малым перебором описаны в decision.md. Сравнение предполагает постоянство измеренных затрат внутри истории. В нём нет переобучения, разных весов самих историй или переключения сборок во время работы.\n')
+    add('A positive worst difference means the chosen build can lose to PostgreSQL. At 10% key 7 in autocommit with equal local shares, selection loses to kpool on average even with training paid. With just the overall share known, kplus reduces worst regret over very long runs. Minimizing regret allows regressions.\n')
+    add('See deployment-pairs.csv, deployment.csv and deployment-bands.csv for differences, worst assignments and fee boundaries. [The method](decision.md) includes an enumeration check on small grids. The comparison fixes history costs, weights and the selected build throughout, without retraining.\n')
     return '\n'.join(lines)

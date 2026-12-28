@@ -34,15 +34,15 @@ def data(d):
     if (d/'kperf.csv').exists():
         with (d/'kperf.csv').open() as f:raw=list(csv.DictReader(f))
         names=sorted({x['case'] for x in raw})
-        for mode,label in [('autocommit','Автокоммит'),('sequential','120 синхронных'),('pipe8','Конвейер по 8'),('pipe120','Конвейер по 120')]:
+        for mode,label in [('autocommit','Autocommit'),('sequential','120 sequential'),('pipe8','Pipeline of 8'),('pipe120','Pipeline of 120')]:
             matrix={(r['case'],int(r['pct']),r['build']):float(r['tested_us']) for r in raw if r['mode']==mode}
             records=[dict(hot=q,cases=[dict(case=c,**{b:matrix[c,q,b] for b in ('native','kcache','kpool','kplus')}) for c in names]) for q in (0,10,50,100)]
-            title='Два фактора · '+label
-            note='Локальный libpq с автоматическим выбором плана. Время блока с получением и проверкой каждой строки, делённое на 120.'+(' Каждый вызов в своей транзакции. ' if mode=='autocommit' else ' Время включает BEGIN и COMMIT. ')
+            title='Storage and selection · '+label
+            note='Local libpq in auto mode. Time to receive and check a block divided by 120.'+(' One transaction per call. ' if mode=='autocommit' else ' Includes BEGIN and COMMIT. ')
             output.append(dict(name='kperf_'+mode,label=title,default='kplus',records=records,wire=True,note=note))
             attach_limits(d,output[-1],'kperf',mode)
 
-    for name,title,build in [('kwire','Клиент libpq · проверка продолжения','kauto'),('kwirelimit','Клиент libpq · лимит работы V','kcache'),('kwireedge','Клиент libpq · граница выбора','kline')]:
+    for name,title,build in [('kwire','libpq · continuation check','kauto'),('kwirelimit','libpq · limit V','kcache'),('kwireedge','libpq · near the threshold','kline')]:
         if not (d/(name+'.csv')).exists():continue
         with (d/(name+'.csv')).open() as f:raw=list(csv.DictReader(f))
         for mode,tx in [('auto','0'),('auto','1'),('generic','0'),('generic','1')]:
@@ -54,10 +54,10 @@ def data(d):
                 records.append(dict(hot=q,cases=[dict(
                     case=c,**{b:next(float(x['tested_us']) for x in options if x['build']==b and x['case']==c and int(x['pct'])==q)
                     for b in selected}) for c in names]))
-            label=('авто' if mode=='auto' else 'общий план')+' · '+('по одному запросу' if tx=='0' else 'по 160 запросов')
+            label=('auto' if mode=='auto' else 'generic plan')+' · '+('one call' if tx=='0' else '160 calls')
             output.append(dict(name=name+'_'+mode+tx,label=title+' · '+label,default=build,records=records,wire=True))
             attach_limits(d,output[-1],name,mode+tx)
-    for stage,file,title,build in [('kmixed','kmixed','Разные ключи · лёгкая обёртка','kfast'),('kstream','stream','Разные ключи · проверка продолжения','kproof'),('kmany','kmany','Одновременно от 1 до 8 разных горячих ключей','kcache')]:
+    for stage,file,title,build in [('kmixed','kmixed','Mixed keys · lighter wrapper','kfast'),('kstream','stream','Mixed keys · continuation check','kproof'),('kmany','kmany','One to eight updated keys','kcache')]:
         if not (d/(file+'.csv')).exists():continue
         with (d/(file+'.csv')).open() as f:raw=list(csv.DictReader(f))
         names=sorted({x['case'] for x in raw})

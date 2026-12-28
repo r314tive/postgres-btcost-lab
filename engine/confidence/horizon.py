@@ -12,7 +12,7 @@ FIELDS=('connect','prepare','execute','deallocate','total','with_connect','gener
 
 def check(x,job):
     require(x['libpq']>=190000,job)
-    require(x['source']==digest(Path('wire.c').read_bytes()+Path('horizon.c').read_bytes()),job)
+    require(x['source']==digest(Path(__file__).with_name('wire.c').read_bytes()+Path(__file__).with_name('horizon.c').read_bytes()),job)
     expected=[]
     for h,n in enumerate(POINTS):
         for j,arm in enumerate((0,1,1,0)):

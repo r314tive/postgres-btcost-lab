@@ -1,68 +1,174 @@
-# Дополнительная проверка стоимости решения
+# What did the decision cost?
 
-Серии ниже спланированы после основного сравнения. Таблица из ktrain зафиксирована. Результаты всех серий считаются раздельно.
+I planned these runs after the first comparison. I held the ktrain table
+fixed and kept each series separate.
 
-## Состав запросов
+## Alternating keys
 
-kstream и kmixed выполняют одни и те же SQL. В каждом блоке 400 запросов с заранее построенной перестановкой параметров. Доля горячих ключей выбирается из 0, 5, 10, 25, 50, 100 процентов. Один ключ с длинной цепочкой в пяти сценариях, два в dual. При двух ключах однопозиционная память может вытесняться. Сравнение включает это вытеснение. Между блоками состояние не сбрасывается.
+kstream and kmixed use identical SQL. Each 400-call block uses a fixed
+permutation of parameters with 0, 5, 10, 25, 50 or 100% of calls on
+keys with long chains. Five histories have one such key. Dual has two,
+so a single slot can be evicted. State persists between blocks.
 
-У каждого сценария одинаковое число запросов. Для шести сценариев перебираются все 6⁶ = 46 656 распределений долей из указанной сетки. Для каждой достижимой суммы выбираем худшую и лучшую экономию. Границы точны для комбинаций измеренных медиан. Это анализ чувствительности к распределению, который не описывает случайные ошибки измерения. Варианты в JSON используют один и тот же порядок сценариев, записанный в поле order.
+Each history has the same number of calls. I enumerated all 46,656
+assignments of six shares to six histories. For each attainable total
+I kept the worst and best saving. These are exact over the measured
+medians. They leave timing noise out. JSON uses the history order in
+`order`.
 
-## Инициализация
+## Starting the wrapper
 
-В kproof оболочка и её дочерние узлы создают собственные контексты выражений и слоты результата. В kfast у верхнего узла нет своих выражений. Он передаёт слот реального дочернего узла. Специальный путь инициализации применяется только для лабораторного CustomScan. Обёртка сохраняет описание результата верхнего плана. В первой пробной реализации вместо него использовался дочерний дескриптор. На четвёртом задании проверка kverifyothercommit не нашла колонку ver в типе record. Три начатых успешных задания и эта ошибка в серии разработки исключены из замеров. После возврата описания верхнего узла вся последовательность запускается с начала. Состав и порядок проверки прежние. ksimple заменяет только таблицу допуска условием U ≥ 384 и V ≤ 128. Числа 0 и 10 000 в поле Confidence bp для ksimple обозначают ложь и истину. Интерпретировать их как проценты нельзя. Обе версии проверяют продолжение V и ограничивают повтор выбора. kauto разрешает такой же выбор без принудительного режима плана, когда на этапе планирования нет значений параметров.
+In kproof the wrapper and its children each create expression contexts
+and result slots. In kfast the top node has no expressions of its own.
+It passes through the active child's slot and keeps the top-level result
+description. Only the lab CustomScan gets this initialization.
 
-kheld использует 24 дополнительных SQL, 12 таблиц на 2 тысячи и 12 на 20 тысяч строк. Дополнительные строки имеют отдельный диапазон ver. Таблицы содержат один и тот же запрос и различаются распределением нагрузки и историей транзакций. Это набор для дополнительной проверки разработанных правил. В некоторых сценариях V массово встречается в данных, в других поменялась статистика обеих колонок. Сравниваем native, khint, kproof, kfast, ksimple в четырёх раундах. Сопоставляем счётчики фактического исполнения между kproof и kfast.
+In an earlier attempt I used the child's descriptor. On job four,
+kverifyothercommit could not find column ver in the record. I excluded
+the first three development jobs and that error, restored the top-level
+descriptor and restarted the same checks in the same order.
 
-## Разреженные префиксы
+ksimple replaces the table with U ≥ 384 and V ≤ 128. Confidence bp
+is a Boolean encoded as 0 or 10000 here. Both builds check continuation
+and limit reuse. kauto also permits the switch when auto mode selects
+an eligible generic plan with no parameter values at planning.
 
-ksparse меняет число tenant при одном совпадении ver = 7 на 2 и 20 тысячах строк. Изменение tenant происходит после ANALYZE. В i20kfresh проводится ещё один ANALYZE. Поиск следующего непустого пакета может просмотреть много листьев. Важно, сколько стоило убедиться, что продолжения нет.
+kheld adds 24 workloads, 12 with 2,000 rows and 12 with 20,000. Extra
+rows use a disjoint ver range. The query stays fixed. The cases include
+frequent versions and stale statistics on both columns. I compared native,
+khint, kproof, kfast and ksimple in four rounds and checked kproof against
+kfast on execution counters.
 
-## Клиентская задержка
+## Sparse prefixes
 
-Для kwire Workbench запускает SQL на том же одноразовом кластере и удерживает транзакцию писателя. Локальный клиент wire.c открывает отдельное соединение через Unix-сокет того же кластера. В SQL есть вызов внешнего исполняемого файла из лабораторного каталога через psql. Сначала собирается локальный клиент из проверенного исходного текста. Используйте изолированный стенд.
+ksparse varies tenant count with one match on ver = 7 and 2,000 or
+20,000 rows. Tenant changes follow ANALYZE. In i20kfresh I run ANALYZE
+again. Looking for the next nonempty batch may visit many leaves even
+when there is no second match.
 
-В одном соединении сопоставляем baseq с отключённой оптимизацией и testq с её разрешением. SQL совпадает. Запросы передаются через PQexecPrepared с двумя параметрами без конвейера. Перед таймером выполняются по 12 вызовов и один EXPLAIN на каждый подготовленный запрос. В каждом блоке 160 последовательных вызовов. Каждый результат проверяется на точное число и содержимое полей. Используются восемь блоков ABBABAAB на сочетание условий. Доля запросов к ключу 7 равна 0, 10, 50 или 100 процентам, остальные идут к 8. Каждая соседняя пара получает одинаковую последовательность параметров. Учитывается полное время синхронного запроса и получения строки на локальном клиенте. Во втором режиме в общее время блока входят BEGIN и COMMIT. Измерение пропускает подключение, подготовку двух запросов, прогрев и переключение имени приложения перед блоком.
+## Synchronous client
 
-Сначала проходит принудительный общий план. Затем выполняется DEALLOCATE ALL и в том же сеансе с теми же именами заново создаются два запроса в режиме auto. Начальные вызовы каждого плана проходят до таймера. Отрицательная подсказка процесса может пережить смену режима.
+In kwire the Workbench session holds the writer open. psql invokes a
+local executable built from [wire.c](wire.c). It opens another Unix
+socket to the same disposable cluster. Use only a trusted build on an
+isolated host.
 
-В каждом режиме снимаются счётчики custom_plans и generic_plans. На исходной сборке A/A обе стороны используют штатный планировщик. На kfast в автоматическом режиме также ожидается A/A. kauto разрешает оптимизацию в автоматическом режиме при выборе подходящего generic-плана. Для вывода используем медиану разностей по кластерам каждого сценария. Отдельно проверяем абсолютную цену в сравнении с исходной сборкой. P95 в таблицах — медиана внутриблочных p95, которые не включают внешние BEGIN и COMMIT. Это не p95 совокупности всех вызовов.
+I prepare identical SQL under baseq and testq, with selection off and
+on. PQexecPrepared sends two parameters. Each name gets 12 warm-up
+calls and one EXPLAIN. For each condition I time eight blocks of 160
+synchronous calls in AB BA BA AB order, checking field counts and
+values. Each adjacent pair gets identical parameters. Key 7 receives
+0, 10, 50 or 100% and key 8 the remainder. I use autocommit or include
+BEGIN and COMMIT for the block. The timer excludes connection, setup,
+warm-up and changing application name.
 
-Проверки на сборках с Assert учитываются отдельно. Штатные регрессионные тесты преимущественно покрывают исполнение без разрешения экспериментального маршрута. Специальные тесты Workbench проверяют ветви с включённым маршрутом, пустые результаты и изменения в активном плане.
+First I force generic plans. After DEALLOCATE ALL I prepare both names
+again in auto mode in the same session. A negative hint can survive.
+I record custom_plans and generic_plans in both modes. Native is A/A.
+In auto mode kfast should also be A/A, while kauto allows a switch on
+an eligible generic plan.
 
-## Где расходуется время
+I take the median paired difference across clusters per history and
+also compare with a separate native build. Reported p95 is the median
+of within-block p95 values excluding the outer BEGIN and COMMIT.
 
-В kphase и kdiff на шести SQL из kwire с теми же исходными данными запускается другой клиент. Кластеры новые. На каждом из двух вариантов PostgreSQL выполнены четыре раунда. В соединении включён auto. Имена baseq и testq сохранены. Для каждого значения и варианта запроса сравниваются обращения по одному, группа из 256 обращений через libpq в режиме pipeline с единственным Sync и 256 вызовов через SPI внутри DO. Подготовленный запрос один и тот же. В каждом случае проверяется точный результат. BEGIN и COMMIT вынесены за границы измерения. Время подготовки DO учитывается в третьем варианте.
+Core regression tests mostly exercise the disabled path. Separate
+Workbench controls enable it and check missing rows and changes to an
+active plan. Assertion runs stay separate.
 
-Динамическая библиотека phase.c загружается только в этот сеанс через временную функцию. Она ставит таймеры вокруг ExecutorStart, ExecutorRun, ExecutorFinish и ExecutorEnd для SELECT с корневым IndexScan или CustomScan. За каждый блок обязаны пройти ровно 256 запусков и завершений. В эту сумму входит вывод результата на стороне исполнителя, если он происходит внутри измеренной функции. Время CPU процесса PostgreSQL получено через CLOCK_PROCESS_CPUTIME_ID, в счётчик добровольных переключений входит ru_nvcsw. Границы этих двух счётчиков захватывают также небольшую часть контрольных запросов вокруг блока. Изменения счётчиков обоих индексов проверяются в текущей транзакции. При прерванной пробе число поисков может увеличиться без возврата TID.
+## Where did the time go?
 
-В первой серии kphase записали показания pg_stat_get_xact_idx_* только в конце каждого блока. На данном сервере они включили и другие обращения сеанса. Например, на чистой сборке счётчик поисков U показывал 282 после 256 запросов и 26 предварительных вызовов, затем 538. Эти показания не использованы в расчётах. Отдельно оставлены времена kphase. В kdiff на новых кластерах записали показания до и после блока внутри той же транзакции. Расчёт проверяет разности, ровно 256 поисков U в контроле и совпадение источника TID с выбранным путём. Для kdiff используется diffclient.c.
+kphase and kdiff use six kwire inputs on fresh clusters. Each of two
+builds gets four rounds. In auto mode I keep baseq and testq and compare
+one call at a time, 256 calls in a pipeline with one Sync, and 256 SPI
+calls inside DO. All use the same prepared query and check the result.
+BEGIN and COMMIT are outside the timer. DO setup is included.
 
-На первом шаге берётся среднее четырёх блоков по 256 с каждой стороны, затем парные разности testq − baseq. Итог по сценарию — медиана четырёх раундов, по набору — равновесное среднее шести медиан. Время приведено в микросекундах на вызов. Столбцы с переключениями, поисками и TID — количество на вызов. Затраты на получение параметров, передачу управления, приём ответа и исполнение частично перекрываются в конвейере. Разность двух таймеров не равна цене сети. Эта серия служит для диагностики и не смешивается с основным замером без этих таймеров.
+A temporary function loads [phase.c](phase.c) in the measuring session.
+It times ExecutorStart, ExecutorRun, ExecutorFinish and ExecutorEnd for
+SELECT with an IndexScan or CustomScan root. Each block must have 256
+starts and ends. This covers any result delivery inside those calls.
+I read CLOCK_PROCESS_CPUTIME_ID and ru_nvcsw for the backend. These
+also cover parts of the surrounding control queries. I check the index
+counters in the same transaction. An aborted probe can add a search
+without returning a TID.
 
-## Лимит шагов в B-tree
+In kphase I took `pg_stat_get_xact_idx_*` readings only at the end.
+They included prior calls on this server. Native showed 282 U searches
+after 26 setup calls and 256 queries, then 538. I kept kphase times
+separate and dropped those counts. In kdiff I used
+[diffclient.c](diffclient.c) to read both ends of a block in one
+transaction. I verify the difference, 256 control U searches and the
+source of the TIDs delivered.
 
-В klimitchecks у исходной сборки сначала отсутствовали файлы pageinspect. Один запрос настройки остановился до измерений. Для native установили отсутствующие файлы pageinspect, amcheck и pgstattuple из той же сборки, проверили неизменный SHA256 программы postgres и продолжили неизменный порядок с первого непрошедшего задания. Повторный запуск штатных тестов kautoassert также прошёл полностью. В комплекте сохранён последний журнал.
+I average four blocks per arm, subtract baseq from testq, take the
+median of four rounds and then the mean across six histories. Rates
+are per call. Client and server work overlap in a pipeline. Subtracting
+two timers cannot isolate network cost. I keep instrumented runs out
+of the main timing comparison.
 
-У kbound и kcache на каждый новый пробный V выделяется бюджет в четыре операции. Единица списывается при старте элементарного прохода через _bt_first или при попытке прочесть соседний лист через _bt_readnextpage. Нулевое значение служебного поля отключает эту логику. Положительные значения кодируют остаток плюс единица. Минус единица означает прерванную проверку.
+## Four steps in the B-tree
 
-При исчерпании бюджета низкоуровневый вызов может вернуть NULL. На этом пути NULL нельзя считать доказательством конца индекса. Именно поэтому исполнитель проверяет флаг и уничтожает весь пробный V, даже если на первой странице были подходящие кандидаты. Строки к этому моменту ещё не передавались. Продолжается U с его первым пакетом. При успешном принятии V лимит снимается до обычной выдачи строк. Исходный U не ограничивается. На повторных вызовах с действующей положительной подсказкой обычный V выполняется без прерывания.
+One setup query in klimitchecks stopped before timing because native
+lacked pageinspect files. I installed pageinspect, amcheck and pgstattuple
+from the same build, checked the postgres SHA-256 and resumed at the
+first unfinished job with the same order. The kautoassert core rerun
+passed again. The archive keeps the last log.
 
-Лимит выбран как проверка гипотезы после ksparse. Отдельно повторяются её девять SQL и запускаются двенадцать других историй на 4 и 28 тысячах строк. У подсказки единственная позиция в kbound и четыре с циклической заменой в kcache. Это однопроцессный прототип. Он не задаёт верхней границы числа обращений к буферам, времени чтения, работы сравнения внутри листа или ожидания других процессов.
+In kbound and kcache each new V probe gets four operations in total.
+I charge one at a primitive start in `_bt_first` or an attempted
+neighbour read in `_bt_readnextpage`. Zero disables the mechanism.
+A positive field holds remaining work plus one. Minus one means aborted.
 
-В klimitchecks и klimitassert за контроль результата отвечают отдельные запросы. В early нужная строка в начале индекса, в late она лежит в позднем префиксе. В decoy совпадение по ver ещё в начале принадлежит другому code. Дополнительно проверяем пустой ответ и NULL. В сборке с Assert точная форма плана, размер пробного пакета и другие величины могут зависеть от проверок. Время с включённым Assert не попадает в сводные сравнения.
+A low-level NULL on exhaustion cannot certify end of scan. The executor
+checks the flag and drops V even if the first page had matches. No
+rows have been returned yet. It continues U from its first batch.
+Accepting V removes the limit before ordinary row delivery. U and
+a V scan started from a positive hint run without the cap.
 
-## Листовые страницы
+I set four after ksparse, repeated its nine queries and tried 12 more
+histories on 4,000 and 28,000 rows. kbound keeps one slot. kcache has
+four with circular replacement. The cap places no upper bound on
+buffer accesses, internal comparisons, latency or waits.
 
-В kleaves сначала выполняются bt_index_check и запросы pageinspect, затем диагностическая версия запроса. Для каждой страницы V восстанавливаются номер блока и ссылки на соседей. Проверяются совпадение числа листьев с pgstatindex, наличие единственной левой границы, отсутствие циклов и обратная ссылка для каждого перехода. Ранг листа в leaves.json отсчитывается от единицы в порядке дерева. Номер физического блока не задаёт этот порядок.
+klimitchecks and klimitassert check results separately. The requested
+row is early in early and in a later prefix in late. In decoy an early
+version match belongs to another code. I also test empty and NULL cases.
+Assertions can affect plan shape and probe size. I exclude their times.
 
-Отдельные сборки kmap и kmapcap содержат счётчики только для диагностики. Фиксируются входы в _bt_first, переходы направо в _bt_readnextpage, страницы, обработанные _bt_readpage, и прямые вызовы _bt_checkkeys из неё, включая проверку разделяющего ключа. Это не число сравнений машинных инструкций. Для каждого случая усечённый путь должен совпасть с префиксом полного пути. Размер массива 192 страницы. Анализ прекращается с ошибкой, если получена неполная последовательность.
+## Leaf order
 
-## Влияет ли контрольное чтение на сам объект
+In kleaves I ran bt_index_check and pageinspect before the diagnostic
+query. For each V page I recovered block number and sibling links.
+I checked the leaf count against pgstatindex, one left boundary,
+no cycles and the backlink on each move. Ranks in leaves.json start
+at one in tree order. Physical block numbers can differ from that order.
 
-В kleaves обнаружено расхождение числа помеченных элементов по двум чтениям, разделённым запросом count(DISTINCT tenant). Этот запрос также считает видимые соответствия ver и читает статистику. По этой причине объявлены дополнительные контроли. Они не входят в сравнение времён.
+kmap and kmapcap log starts in `_bt_first`, right moves in
+`_bt_readnextpage`, pages in `_bt_readpage` and direct `_bt_checkkeys`
+calls including the high key. Each capped walk must match a prefix
+of the full one. The array holds 192 pages. An incomplete trace fails
+analysis.
 
-- В kpristine первая и контрольная выдача выполняются до создания диагностических расширений. До команды завершения второго EXPLAIN включительно SQL побайтно совпадает с соответствующим входом из ksparse, kpair или klimitchecks. Карту собираем после обеих выдач. В момент получения основной трассы не было ни измерения плотности, ни подсчёта видимых строк. Сам обычный ход истории и предварительное чтение U на ключе 9 остаются.
-- В kobserve перед чтением ключа 7 выполняем агрегат из исходного опыта под EXPLAIN ANALYZE. До и после этого одного агрегата считаем отдельно пометки LP_DEAD через bt_page_stats и bt_page_items. Сверяем размер и связи листьев, число позиций и свободные байты, определяем фактически выбранный метод чтения. После контрольных запросов повторяем агрегат для получения количества видимых строк.
-- В kheap запрещаем индексные планы только на период контрольного агрегата и включаем Seq Scan. Предыдущие настройки восстанавливаются до выполнения основного запроса. Для каждой таблицы проверяем фактический план. В каждой из двух серий свой кластер на историю.
-- Имена пометок LP_DEAD в таблицах относятся к элементам листа. Число TID в списке может быть больше единицы. В старом kleaves поле check_items_marked снимается до агрегата, marked_at_survey — после. В kpristine оба поля измерены после двух поисков и до агрегата. Старые квитанции сохранены неизменными. Записи счётчиков не объединяются с временными квитанциями других серий.
+## Did counting rows change the scan?
+
+Two inspections in kleaves disagreed on dead marks. Between them I
+ran `count(DISTINCT tenant)` along with a count of visible version
+matches and statistics. I added three controls outside the timing runs.
+
+- kpristine runs both lookups before installing diagnostic extensions.
+  The SQL through the second EXPLAIN matches ksparse, kpair or
+  klimitchecks byte for byte. I map leaves afterwards. The original
+  history and earlier U lookup of key 9 stay in place.
+- kobserve runs the aggregate under EXPLAIN ANALYZE before key 7.
+  I count LP_DEAD via bt_page_stats and bt_page_items immediately
+  before and after, check links, sizes, item counts, free bytes and
+  plan type, then repeat the aggregate for the visible count.
+- kheap allows only a sequential plan during the aggregate and restores
+  settings before the main query. I verify the actual plan per table.
+  Each case and series gets its own cluster.
+
+A dead mark counts a leaf item, which can contain several TIDs.
+In kleaves, check_items_marked precedes the aggregate and marked_at_survey
+follows it. In kpristine both come after the two lookups and before the
+aggregate. The old receipts stay unchanged and separate from timings.

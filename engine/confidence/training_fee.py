@@ -100,29 +100,29 @@ def text(d):
     from report import num,change
     fee=json.loads((d/'training-cost.json').read_bytes())
     data=read(d/'payback.csv')
-    lines=['### Если учитывать весь интервал обучения и пересчёт таблицы\n']
+    lines=['### Charging for training and fitting\n']
     add=lines.append
-    add('По журналу между началом первой и концом последней обучающей нагрузки прошло около '+num(fee['workbench_seconds'],0)+' с. Метки Workbench имеют точность до секунды. Девять раз в новом процессе Python '+fee['python']+' под Windows на хосте выполнили fit.py, включая запуск интерпретатора, чтение и проверки 324 результатов, вычисление правила и запись обоих файлов модели. Медиана '+num(fee['fit_seconds'],3)+' с, от '+num(fee['fit_min'],3)+' до '+num(fee['fit_max'],3)+' с. Результаты всех запусков совпали побайтно. Это отдельное измерение повторного расчёта на сохранённых данных. Однократная сумма далее составляет примерно '+num(fee['total_s'],1)+' с. Она включает уже упомянутые запуски SQL, прибавлять их ещё раз не нужно.\n')
-    add('Для альтернативного линейного прогноза kline дополнительно измерен запуск linear.py с готовым model.json. Девять повторов снова дали одинаковые файлы. Медиана '+num(fee['linear_seconds']*1000,1)+' мс. Этот расход добавлен только к строкам kline в payback.csv.\n')
-    add('| Условие | Выигрыш за вызов, мкс | Интервал экономии | До окупаемости, млн | Баланс за 100 млн, с |')
+    add('The Workbench timestamps, rounded to seconds, span about '+num(fee['workbench_seconds'],0)+' s. I ran fit.py in nine fresh Python '+fee['python']+' processes on the Windows host. Including startup, checking 324 records, fitting and writing both model files, the median was '+num(fee['fit_seconds'],3)+' s, ranging from '+num(fee['fit_min'],3)+' to '+num(fee['fit_max'],3)+' s. All files matched byte for byte. Including that local refit gives a one-time cost of about '+num(fee['total_s'],1)+' s. This already includes the SQL runs.\n')
+    add('I also timed linear.py with model.json available. All nine runs produced identical files, with a median of '+num(fee['linear_seconds']*1000,1)+' ms. Only kline pays this extra charge in payback.csv.\n')
+    add('| Condition | Saved per call, µs | Interval | To recover, M calls | Net at 100M, s |')
     add('|---|---:|---:|---:|---:|')
     def include(r):
         if r['method']!='separate':return None
         k=int(r['key7_pct'])
         b=r['build']
         if r['stage']=='khorizon' and k==100 and b=='kplus' and r['baseline']=='kpool' and r['includes_connection']=='1' and r['calls_per_connection'] in ('64','256'):
-            return ('Автокоммит' if r['mode']=='autocommit' else 'Конвейер')+' · '+r['calls_per_connection']+' на соединение · выбор при той же памяти, с подключением'
+            return ('Autocommit' if r['mode']=='autocommit' else 'Pipeline')+' · '+r['calls_per_connection']+' calls per connection · same storage, including connection'
         if r['stage']=='kvalid' and r['mode']=='SPI_us' and k==100:
-            return 'SPI · '+('уверенность' if b=='kgate' else 'ранний отказ')
+            return 'SPI · '+('confidence' if b=='kgate' else 'early veto')
         if r['stage']=='kperf' and r['mode'] in ('autocommit','pipe120') and b=='kplus' and r['baseline']=='kpool' and k in (10,100):
-            return ('Автокоммит' if r['mode']=='autocommit' else 'Конвейер по 120')+' · выбор при той же памяти · '+str(k)+'%'
+            return ('Autocommit' if r['mode']=='autocommit' else 'Pipeline of 120')+' · selection with storage fixed · '+str(k)+'%'
     for r in data:
         label=include(r)
         if label:
-            pay=num(float(r['payback_million']),1) if r['payback_million'] else 'не окупается'
+            pay=num(float(r['payback_million']),1) if r['payback_million'] else 'no payback'
             if r['earlier_million'] and r['later_million']:
                 pay+=' ('+num(float(r['earlier_million']),1)+' … '+num(float(r['later_million']),1)+')'
             add('| '+label+' | '+num(float(r['net_per_call_us']),3)+' | '+change(float(r['low_gain_pct']))+' … '+change(float(r['high_gain_pct']))+' | '+pay+' | '+num(float(r['balance_100M_seconds']),1)+' |')
     add('')
-    add('Баланс в секундах равен числу миллионов запросов, умноженному на экономию в микросекундах, за вычетом однократных расходов. Положительное значение соответствует чистой экономии времени. В скобках для kperf и khorizon даны сроки при границах интервала абсолютной экономии, если обе границы выше нуля. Для интервала, пересекающего ноль, конечный срок по точечной оценке ненадёжен. Числа описывают условный повтор этой лабораторной нагрузки при неизменных затратах. Покупка оборудования, компиляция патча, его сопровождение и изменения распределения здесь не оценены. В payback.csv указаны также парные сравнения и результаты для коротких соединений.\n')
+    add('Multiply millions of calls by µs saved, then subtract the one-time cost in seconds. Positive means time saved. Parentheses use the absolute savings interval for kperf and khorizon when both ends are positive. If the interval includes zero, finite payback is uncertain. I hold the lab costs fixed and exclude hardware, compilation, maintenance and distribution changes. See payback.csv for paired estimates and short connections.\n')
     return '\n'.join(lines)

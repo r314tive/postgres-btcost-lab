@@ -56,10 +56,10 @@ def run(out):
 def note(out):
     from report import labels,change
     rows=read(Path(out)/'transfer-summary.csv')
-    result=['### Сохраняется ли ускорение на одних и тех же шести сценариях\n']
+    result=['### Does the gain survive on the same six cases?\n']
     add=result.append
-    add('Из kfrontier взяты только шесть историй, которые повторили в kwireedge. На ключе 7 подтверждено совпадение проверяемого пути между SPI и контрольным EXPLAIN клиента во всех раундах. Сопоставлены одинаковые сборки при одинаковом весе этих шести сценариев. Все обращения в строке относятся к ключу 7. В SPI используется общий план внутри транзакции. Для клиентов даны три варианта исполнения. В столбцах экономии контроль — отдельный кластер с исходным PostgreSQL в том же режиме.\n')
-    add('| Вариант | Переходов V из 6 | SPI | Общий план, 160 | Авто, 160 | Авто, 1 | Побед в SPI ≥5% | Из них побед ≥5% в авто, 1 | Из них проигрышей в авто, 1 ≥5% |')
+    add('I used just the six kfrontier histories repeated in kwireedge. On key 7 the SPI and client EXPLAIN paths matched in every round. The same builds and histories have equal weight. SPI forces a generic plan inside a transaction. The other three columns use the client. Each reference is PostgreSQL in a separate cluster in the same mode.\n')
+    add('| Build | V out of 6 | SPI | Generic, 160 | Auto, 160 | Auto, 1 | SPI wins ≥5% | Of those, auto wins ≥5% | Of those, auto losses ≥5% |')
     add('|---|---:|---:|---:|---:|---:|---:|---:|---:|')
     for b in ('kcache','ksmall','kline'):
         cells={(r['mode'],r['tx']):r for r in rows if r['build']==b and r['key']=='7'}
@@ -68,6 +68,6 @@ def note(out):
             ' | '.join(change(float(cells[k]['wire_gain'])) for k in [('generic','1'),('auto','1'),('auto','0')])+' | '+
             ' | '.join(x[v] for v in ('spi_wins5','also_wire_wins5','opposite5'))+' |')
     add('')
-    add('160 означает одну транзакцию на 160 отдельных синхронных обращений. В автокоммите у каждого обращения собственная транзакция. Группировка по запросам, работа SPI и протокол клиента различаются. Сравнение не разделяет эти причины. В transfer.csv есть парная проверка в одном сеансе и данные о контрольном ключе 8.\n')
+    add('The 160-call mode uses one transaction with synchronous replies. Autocommit uses one transaction per call. The comparison mixes grouping, SPI and protocol changes. See transfer.csv for the paired check and control key 8.\n')
     return '\n'.join(result)
 if __name__=='__main__':run(sys.argv[1])

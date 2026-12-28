@@ -55,20 +55,20 @@ def report(d):
     from costreport import TITLE
     vals=read(Path(d)/'kperf-paths.csv')
     item=vals[0]
-    lines=['### Кто оплачивает отказ от смены пути · kperf\n']
+    lines=['### What does it cost to stay on U? kperf\n']
     add=lines.append
-    add('По отдельному контрольному EXPLAIN для ключа 7 до таймера разделили сценарии на группы. В обеих сборках с переключением и всех четырёх раундах U сохранился на '+item['U_n']+' историях, V выбран на '+item['V_n']+'. Неоднозначных историй — '+item['mixed_n']+'. В таблице показана средняя экономия в мкс на запрос при переходе от kpool к kplus. Во всех сравнениях свободная память используется повторно.\n')
-    add('| Режим | Доля 7 | Остался U | Выбран V | Все истории | Когда есть выигрыш |')
+    add('I grouped histories by a separate EXPLAIN for key 7 before timing. On both selecting builds across all four rounds, '+item['U_n']+' histories kept U and '+item['V_n']+' chose V. Mixed observations accounted for '+item['mixed_n']+' histories. These are mean µs saved per call going from kpool to kplus with reuse on both sides.\n')
+    add('| Mode | Key 7 | Kept U | Chose V | All | When selection saves time |')
     add('|---|---:|---:|---:|---:|---|')
     for r in vals:
         if r['build']!='kplus' or r['baseline']!='kpool' or int(r['pct']) not in (10,100):continue
         bound=r['savings_if_V_weight']
         if bound in ('above','below'):
-            rule='Доля историй V '+('>' if bound=='above' else '<')+' '+num(float(r['tie_pct']),1)+'%'
-        else:rule=dict(any='В обеих группах',none='Ни в одной группе',undefined='Не определено')[bound]
+            rule='V histories '+('>' if bound=='above' else '<')+' '+num(float(r['tie_pct']),1)+'%'
+        else:rule=dict(any='Both groups',none='Neither group',undefined='Undetermined')[bound]
         add('| '+TITLE[r['mode']]+' | '+r['pct']+'% | '+' | '.join(num(float(r[k]),3) if r[k] else '—' for k in ('U_us','V_us','overall_us'))+' | '+rule+' |')
     add('')
-    add('Доля историй V — доля обращений к сценариям с этим наблюдаемым выбором на ключе 7. Внутри каждой группы вес отдельных сценариев одинаков. Это другая величина, чем доля самого ключа 7. Условие рассчитано из средних двух групп. Регистрации маршрута каждого исполнения в этом таймере нет. Данные не дают готового правила, которое могло бы заранее и бесплатно отличать группы. Парная проверка приведена в kperf-paths.csv.\n')
+    add('The V share counts calls to histories where this choice was observed on key 7. Histories have equal weight within each group. This share differs from the fraction of requests for key 7. The condition uses two group means. The timer logs no per-call paths. Group membership may itself cost time to learn. See kperf-paths.csv for the paired check.\n')
     return '\n'.join(lines)
 if __name__=='__main__':
     import sys

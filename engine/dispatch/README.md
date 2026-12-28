@@ -56,7 +56,7 @@ midhot. All runs included key 8 as a control.
 
 ## Check the records
 
-From this directory with Python 3.10 or later,
+Run these in this directory with Python 3.10 or later.
 
 ```sh
 mkdir evidence

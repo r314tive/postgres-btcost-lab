@@ -1,85 +1,75 @@
-# Отказ от спекулятивного перехода между индексами
+# Should I look at the other index?
 
-Исследование на чистой базе PostgreSQL 9a96fa1 с неизменённым Workbench 165b9ed. [Выводы и числа](results.md) · [Сравнение при разном составе запросов](explorer.html) · [Как принимается решение](rule.md) · [Модель](model.json) · [Прогноз времени](linear.json) · [Цена дополнительной информации](decision.md) · [Таблица задержек](tables/latency.csv) · [Выбор порога](design.md) · [Методика](protocol.md) · [Новые серии и libpq](extended.md) · [Цена управления памятью](allocation.md) · [Связь с прошлыми опытами](continuity.md) · [Источники](references.md)
+PostgreSQL has already opened the unique index on `code`. I can count
+the TIDs in its first batch. Would I pay to check `(tenant, ver)` too?
 
-## Проверить числа локально
+I tried a small [table](model.json) fitted on 81 update histories. If
+the evidence is weak, I keep the original scan. Doing that after opening
+the second index still costs time.
 
-Из папки engine/confidence на Python 3.10+ без сторонних пакетов выполните
+I also changed how PostgreSQL allocates a B-tree batch. Here is why
+I measured that change separately.
 
-~~~sh
+| Warmed calls on key 7 | PostgreSQL | Storage alone | Storage and selection |
+| --- | ---: | ---: | ---: |
+| Autocommit, µs | 123.44 | 121.49 | 114.65 |
+| Pipeline of 120, µs per call | 31.48 | 30.58 | 20.49 |
+
+On these 12 histories selection alone **lost 4.7%** in autocommit.
+With the same batch storage on both sides it saved 5.6%. A pipeline
+entry is the time for the transaction divided by 120. It says little
+about how long a single request waits.
+
+[Results](results.md) · [Change the mix offline](explorer.html) · [Try simpler rules](../rules/README.md)
+
+## Check the numbers
+
+In this directory with Python 3.10 or later and its standard library,
+choose a fresh output directory.
+
+```sh
 python3 -B -m unittest -q
 python3 -B regenerate.py
 python3 -B verify.py checked
 python3 -B report.py checked checked/results.md
 python3 -B explorer.py checked checked/explorer.html
-~~~
+```
 
-На Windows замените python3 на py. Для расчёта не нужен работающий PostgreSQL. Скрипт проверяет манифесты, соответствие SQL, индексов, пути и хешей сборкам, заново обучает таблицу в памяти и сверяет её с model.h. Первичные результаты и все SQL находятся в runs.tar.gz. Числа из дополнительных диагностических запусков не добавляются к основной средней.
+On Windows use `py -X utf8` in place of `python3`. No database is
+needed. [regenerate.py](regenerate.py) checks 612 SQL files, including
+repeats of 381 distinct bodies. [verify.py](verify.py) reads the
+[archive](runs.tar.gz), checks schedules, SQL, plans and hashes,
+refits the table and compares it with [model.h](model.h). Diagnostic
+runs stay separate.
 
-Для дополнительной проверки HTML из того же каталога выполните команду `node check_explorer.js`. Она сравнивает расчёты для четырёх сборок с deployment.csv, проверяет точки коротких соединений и перебирает настройки визуализации без сетевых обращений. В проверке использован Node.js 24. Основной пересчёт таблиц от Node.js не зависит.
+Optionally run `node check_explorer.js`. It checks the four builds against
+deployment.csv, short connections and the interactive controls offline.
+I used Node.js 24.
 
-## Где смотреть
+## Notes
 
-- В checks.json и журналах TAP проверяются тесты сборок с Assert и набор из 19 контрольных SQL. В training-stability.json сравниваются метки двух раундов обучения.
-- Для основной карты используйте pristine-leaves.json. Трасса снята до диагностических запросов. В observation-effect.csv и inspections.csv сравнивается влияние агрегата на пометки LP_DEAD.
-- В leaves.json собраны порядок листьев, номера посещённых страниц и число вызовов проверки ключей в отдельных диагностических сборках. Файл leaves.csv даёт итоговые счётчики.
-- В frontier-candidates.csv и frontier-decisions.csv сравниваются пропущенные и лишние переходы при двух разных критериях и простом пороге. Переход через V оценивается по измеренному времени с полной стоимостью выбора.
-- В kperf-contrasts.csv показано взаимодействие памяти и выбора пути в микросекундах. Сопоставлены порядки AB и BA с поправкой на результаты A/A. Срез каждой истории находится в kperf-contrasts-by-case.csv.
-- В deployment.csv показано минимальное значение худшей переплаты при выборе одной сборки из четырёх с учётом оплаты обучения. В deployment-pairs.csv и deployment-bands.csv можно проверить худшие размещения запросов и смену решения при изменении объёма нагрузки.
-- В таблицах latency.csv, mix.csv и summary.json собраны медианы, экономия при разном весе ключа 7 и сравнения внутри каждой серии.
-- В counterfactual.csv проверяются упущенные переходы. В value.json вычисляется цена дополнительного наблюдения для пары с одинаковыми первыми пакетами.
-- В kold.csv воспроизведены прежние случаи. В kaudit.json и kpages.json сохранены результаты pageinspect и счётчики pgstatindex. Диагностические запросы отделены от временных серий.
-- В transitions.json показан выбор по шагам одного запроса, включая изменения видимости. Файлы с окончанием -routes.csv содержат счётчики обоих индексов в блоках исполнения.
-- В transactions.csv сопоставлены группы по 1, 4 и 16 вызовов на транзакцию. В stream.csv измерены чередующиеся значения параметров. В cross.csv сопоставлены два подготовленных плана одного сервера с симметричным чередованием.
-- В kwire.csv, kwire-plans.csv и kmixed.csv собраны клиентские замеры, счётчики индивидуальных и общих планов и повторная проверка чередующихся ключей. Распределения долей в kstream-mix.json и kmixed-mix.json пересчитываются без моделирования промежуточных значений.
-- В transfer.csv для шести одинаковых историй сопоставлены SPI, синхронный клиент с принудительным общим планом и автоматический режим. В transfer-summary.csv приведены числа выигрышей, дошедших до клиента.
-- В kdiff.csv и kdiff-summary.csv сопоставлены три способа вызова запроса. Для каждой стороны показаны время на клиенте, четыре этапа исполнения, время CPU процесса PostgreSQL, добровольные переключения и счётчики индексов.
-- В kmechanism.csv и kperf-summary.csv проверены раздельные эффекты памяти и выбора индекса. В kperf-paths.csv сравниваются случаи сохранения U и выбора V перед замером. В kperf-plans.csv записаны путь и объём контекстов, в kpoolerror.csv — наблюдения при ошибках и откате.
-- В файлах с окончанием -weights.csv посчитано, какое перераспределение обращений между историями стирает разницу во времени. В kperf-effects.csv дана добавочная экономия каждого изменения при наличии и отсутствии другого.
-- Файлы с окончанием -bounds.csv содержат точные границы экономии на сетке измеренных клиентских нагрузок и примеры достигающих их распределений. В khorizon-summary.csv отдельно показана цена жизни от одного до 256 вызовов нового запроса.
-- В input-overlap.csv приведены совпадения исходной части SQL до замены таймера. first-use.csv проверяет, сохраняется ли выигрыш на семи историях kperf без предварительных запусков даже при тестировании ошибок.
-- В payback.csv указано, когда измеренная разница окупит полный интервал обучающей серии и последующую локальную обработку. В training-fit.json записаны девять замеров работы fit.py. Для дополнительного линейного прогноза kline девять запусков linear.py сохранены в linear-fit.json. Повторить их можно через linear_fee.py с новым именем файла. Скрипт training_fee.py принимает путь к каталогу с распакованными results и sql и новое имя файла замеров. Скрипт запускается из engine/confidence. Для обычного пересчёта повторно измерять время не требуется.
-- В timed-calls.csv записано, сколько исполнений действительно попало в каждый тип таймера. Счётчик bench_blocks_seconds относится только к основному замеру внутри SPI. В runs.csv, experiment_time.csv и binaries.json перечислены серии, границы измерений и идентификаторы сборок. Скрипт report.py создаёт отчёт. Скрипт explorer.py принимает каталог таблиц и имя выходного файла.
+- [Design](design.md), [score](protocol.md) and [execution](rule.md)
+- [What the next batch tells us](decision.md) and [the fitted time estimate](linear.json)
+- [Client tests](extended.md), [allocation](allocation.md) and [file guide](files.md)
+- [Earlier experiments](continuity.md) and [related work](references.md)
 
-## Какие варианты сравнивались
+## Run it again
 
-| Сборка | Действие |
-|---|---|
-| native | Бинарный файл из исходной ревизии без патчей |
-| kstock | Дополнительное планирование и CustomScan, который всегда вызывает исходный узел |
-| khint | Предыдущий выбор по первому пакету U и порогу частоты ver в 1%, перенесённый на чистую базу |
-| kpilot | Получить и использовать пакет V при нескольких TID U |
-| kgate | Сравнить оценку по двум пакетам с порогом 60%, иначе продолжить U |
-| kloose | Тот же расчёт с порогом 10% |
-| kguard | Проверить число префиксов и высокую частоту до возможного перехода |
-| kmemory | Временно не повторять провалившуюся проверку |
-| klease | Дополнительно повторять сильное положительное решение не более семи раз |
-| kproof | Проверить наличие следующего пакета V, временно запоминать и отказы после V |
-| kfast | Тот же выбор, что у kproof. Обёртка сохраняет собственные имена колонок и передаёт слот готового дочернего узла |
-| ksimple | Та же реализация, но с простым допуском U ≥ 384, V ≤ 128 до проверки продолжения |
-| kauto | Аналог kfast с допуском при автоматическом выборе generic-плана без переданных значений на стадии планирования |
-| kbound | Прерывание предварительного чтения V после четырёх шагов B-tree, в остальном как kauto |
-| kcache | Лимит работы V и четыре позиции положительной памяти в транзакции |
-| kmap, kmapcap | Отдельные сборки с порядком посещения листьев без лимита и с ним. Время в сравнения не идёт |
-| ksmall | Четыре позиции памяти и лимит работы V с фиксированным правилом ksimple |
-| kline | Четыре позиции памяти, лимит V и оценка экономии в микросекундах с поправкой на ошибку |
-| kpool | Повторное использование свободных блоков памяти пакетов B-tree без смены плана |
-| kplus | Те же свободные блоки вместе с решением kcache |
-| kplusassert | Тот же патч kplus с Assert |
-| kcacheassert | Тот же патч kcache с включёнными Assert |
-| kautoassert | Тот же патч kauto с включёнными Assert |
-| kassert | Тот же патч kproof в отдельной сборке с включёнными проверками Assert |
+I used [PostgreSQL](https://github.com/postgres/postgres/tree/9a96fa1fb5bb237355a81ae9580365c4193bb0fe)
+and unmodified [Workbench](https://github.com/r314tive/postgres-experiment-workbench/tree/165b9eded991c9604c072c9f0d8580ec822b023e).
+Apply [patches](patches/) separately to clean source. These prototypes
+assume one lab SELECT. The SQL installs extensions, changes tables and
+prepares transactions. Use a disposable Linux x86-64 host with the
+[build prerequisites](../README.md#fresh-linux-replay), clean local
+checkouts, downloaded Go modules, an unprivileged user and free port
+15633.
 
-Патчи в patches/ применяются по одному к чистой версии PostgreSQL. Это прототипы для одноразовой базы и конкретной формы SELECT. Не устанавливайте их на рабочий сервер. SQL создаёт расширения, меняет таблицы и использует подготовленные транзакции. Внутренние API планировщика и исполнителя зависят от ревизии.
-
-## Повторить запуск
-
-Для повторной сборки используйте одноразовую машину Linux x86-64 с зависимостями из [описания стенда](https://github.com/r314tive/postgres-btcost-lab/tree/8f353a538cac7c570c51d2e022b1b0c67e39c055/engine). Из папки engine/confidence выполните команду ниже. Нужны чистые локальные репозитории PostgreSQL и Workbench с закреплёнными ревизиями и уже загруженными зависимостями Go.
-
-~~~sh
+```sh
 bash replay.sh /path/to/postgres /path/to/postgres-experiment-workbench /tmp/bt-exclusive
-~~~
+```
 
-Сценарий предполагает пользователя без прав root и свободный локальный порт 15633. Сборка использует сохранённую таблицу model.h. Для версий с лимитом применяются готовые патчи из комплекта. Новый замер обучения на другом хосте может дать другой порог фактического решения. Замеренные этапы выполнялись по отдельности. Полный сценарий развёртывания одной командой не проверялся с нуля.
+The replay uses the saved model and prebuilt patches for the capped
+variants. Retraining elsewhere can change decisions. I ran each stage
+separately. The combined wrapper has not had a fresh end-to-end run.
 
-Генераторы историй cases.py, follow.py и связанные с ними файлы используют соседние модули из [исходного проекта](https://github.com/r314tive/postgres-btcost-lab/tree/8f353a538cac7c570c51d2e022b1b0c67e39c055). Архив содержит также используемые файлы из той ревизии. Команда regenerate.py создаёт все 612 SQL заново во временном каталоге и проверяет побайтовое совпадение, включая повторные применения одного SQL в разных сериях. Всего 381 уникальный текст. Для воспроизведения готовых SQL через replay.sh и проверки чисел эти генераторы запускать не требуется. Права на исходники PostgreSQL сохранены в COPYRIGHT.postgresql в корне архива.
+[PostgreSQL copyright](../../COPYRIGHT.postgresql)

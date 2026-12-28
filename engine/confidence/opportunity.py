@@ -66,14 +66,14 @@ def report(d):
     cases=getcsv(d,'frontier-candidates.csv')
     eligible=[r for r in cases if r['eligible']=='1']
     tied=sum(int(r['wins5_in_four'])==2 for r in eligible)
-    text=['### Какие переходы отсеяли правила · kfrontier\n']
+    text=['### Which switches did the rules decline? kfrontier\n']
     add=text.append
-    add('В '+str(len(eligible))+' из 24 историй ksmall действительно перешёл на V с оплатой обоих пакетов и прочих проверок. В остальных нет замеренной альтернативы в этой серии. В таблице победа означает, что медианное время ksmall сократилось более чем на 5% относительно PostgreSQL. Поражение означает рост как минимум на 5%. Метка для всех правил берётся из одной и той же пары ksmall и PostgreSQL. Время правила — его собственный замер со всеми расходами. Группы с малой разницей не попадают в победы и поражения.\n')
-    add('| Правило | Выбрано V | Побед среди выбранных | Поражений среди выбранных | Побед упущено | Поражений избегнуто | Оплата V и отказ | Время правила |')
+    add('In '+str(len(eligible))+' of 24 histories ksmall actually switched to V, paying for both batches and all checks. The others have no measured alternative here. For each rule I label a win using the same ksmall saving of more than 5% against PostgreSQL. Losses start at 5% slower. Smaller differences count as neither. Each rule has its own measured time with all costs included.\n')
+    add('| Rule | Chose V | Wins chosen | Losses chosen | Wins missed | Losses avoided | Paid for V then declined | Rule time |')
     add('|---|---:|---:|---:|---:|---:|---:|---:|')
     for r in rows:
         if r['subset']!='all':continue
         add('| '+labels[r['build']]+' | '+' | '.join(r[x] for x in ('accepted','wins5','accepted_losses5','missed_wins5','avoided_losses5','paid_then_abstained'))+' | '+num(float(r['actual_us']))+' |')
     add('')
-    add('В '+str(tied)+' случаях при раздельной проверке четырёх раундов метка делится поровну. В frontier-decisions.csv также есть срез без этих споров. Указанная доля успехов не является вероятностью будущих выигрышей. Случаи с зафиксированной альтернативой могут отличаться от всей нагрузки. Итоги включают отказ после уже оплаченной пробы, поэтому одних правильных классификаций для экономии недостаточно.\n')
+    add('In '+str(tied)+' cases the four individual rounds split evenly on the label. See frontier-decisions.csv for results without those cases. The observed switches can differ from other traffic. Counting correct decisions alone misses the cost of checking and declining.\n')
     return '\n'.join(text)

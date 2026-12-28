@@ -146,20 +146,20 @@ def note(d):
     def item(data,b):return next(r for r in data if r['case']==z['case'] and r['build']==b)
     prior=item(original,'kmapcap')
     after=item(fresh,'kmapcap')
-    lines=['### Влияет ли на B-tree подсчёт видимых строк · kobserve и kheap\n']
+    lines=['### Can counting rows change the index? kobserve and kheap\n']
     add=lines.append
-    add('В первом варианте диагностики kleaves между двумя чтениями pageinspect выполнялся агрегат с count(DISTINCT tenant). Для 4 096 префиксов при старой статистике первый снимок содержал '+prior['check_items_marked']+' пометок LP_DEAD, второй — '+prior['marked_at_survey']+'. Проверили план агрегата на новом кластере и повторили с принудительным последовательным чтением таблицы. Время наших основных серий этот агрегат не включает. В таблице приведены количества помеченных элементов листьев V до и после одного агрегата, затем вызовы проверки ключа при выборе индекса в основном запросе без лимита.\n')
-    add('| Случай | Как считали строки | До | После | Δ при Seq Scan | Проверки без подсчёта | Проверки после подсчёта |')
+    add('In kleaves I ran count(DISTINCT tenant) between two pageinspect readings. At 4,096 prefixes with stale statistics the number of LP_DEAD marks went from '+prior['check_items_marked']+' to '+prior['marked_at_survey']+'. I checked the aggregate plan on fresh clusters and repeated it with a forced sequential scan. The main timer excludes the aggregate. The table counts marked V leaf items before and after the aggregate, then key checks on an uncapped probe.\n')
+    add('| Case | Count plan | Before | After | Δ with Seq Scan | Checks without count | Checks after count |')
     add('|---|---|---:|---:|---:|---:|---:|')
     for r in rows:
         add('| '+r['case']+' | '+r['aggregate']+' '+r['index_name']+' | '+' | '.join(r[x] for x in ('dead_before','dead_after','heap_increase','raw_calls','inspected_calls'))+' |')
     add('')
     plus=sum(int(r['dead_after'])>int(r['dead_before']) for r in rows)
     def equal(key):return str(sum(int(r[key]) for r in rows))
-    add('Пометок стало больше на '+str(plus)+' из 10 историй. При последовательном чтении на всех десяти разность равна нулю. Числа помеченных элементов после повторения исходного подсчёта совпали с kleaves в '+equal('repeated_marks')+' случаях. Сравнение полных трасс без предварительного подсчёта и с исходным подсчётом дало '+equal('same_trace_before_after')+' совпадений, без подсчёта и с Seq Scan — '+equal('same_as_seq')+'. Сравниваются путь, число обращений у корня EXPLAIN, старты, боковые переходы, порядок листьев и вызовы проверки ключей. Это отдельные кластеры, точное время не сравнивается.\n')
-    add('Влияние на решение видно в истории late. Во всех трёх условиях видима одна строка с ver = 7. Первые пакеты U и V содержат 1 120 и 1 TID соответственно, балл равен 70,08%. Без предварительного чтения и после Seq Scan поиск без лимита обнаруживает ещё один пакет V и остаётся на U. После агрегата через индекс выбирается V. Лимит в четыре шага оставляет U в обеих версиях карты. Все запросы выдали по одной строке. Поэтому контрольный подсчёт до выбора способен изменить само решение.\n')
-    add('В истории single счётчики листьев, ключей и итоговый путь V одинаковы. У корня 26 попаданий в буфер до агрегата и 18 после агрегата обоими способами. В дочернем узле V счётчик меняется с 17 до 9. Уменьшение наблюдается и без новых LP_DEAD, поэтому по одной разности обращений влияние этих пометок выделить нельзя.\n')
-    add('При 4 096 префиксах на данных до проверки агрегатом без лимита зафиксировано '+z['raw_visits']+' посещений листьев и '+z['raw_calls']+' вызовов проверки ключей, с лимитом '+after['leaf_visits']+' и '+after['tests']+'. После предварительного агрегата соответствующие числа проверок — '+z['inspected_calls']+' и '+prior['tests']+'. Для основной карты оставлена серия без предварительного подсчёта. Номера страниц и обе версии трасс доступны в архиве.\n')
+    add('Marks increased on '+str(plus)+' of ten histories. With a sequential scan all ten changes were zero. Repeat counts reproduced the kleaves marks in '+equal('repeated_marks')+' cases. Compared with no prior count, the original count left '+equal('same_trace_before_after')+' complete traces unchanged and the sequential scan left '+equal('same_as_seq')+'. I checked path, root accesses, starts, lateral moves, leaf order and key checks on separate clusters.\n')
+    add('In late, all three cases had one visible match, first batches of 1,120 on U and one on V and a score of 70.08%. With no count or a sequential count, the uncapped scan found another V batch and stayed on U. After an index count it chose V. The four-step limit kept U in both maps. Each query returned one row. The diagnostic count could change the choice.\n')
+    add('In single, the leaf and key counts and final V path agreed. Root hits fell from 26 to 18 after either count. V fell from 17 to 9. This also happened without new marks. The change in accesses alone cannot isolate LP_DEAD.\n')
+    add('At 4,096 prefixes before counting I recorded '+z['raw_visits']+' leaf visits and '+z['raw_calls']+' key checks without the cap, then '+after['leaf_visits']+' and '+after['tests']+' with it. After the aggregate, check counts were '+z['inspected_calls']+' and '+prior['tests']+'. I use the map without the earlier count. Both traces and page numbers are in the archive.\n')
     return '\n'.join(lines)
 
 

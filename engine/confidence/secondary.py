@@ -10,8 +10,8 @@ def mixture(d,stage,b):
     vals=data['by_total_percentage_points'][b]
     desc=[]
     add=desc.append
-    add('Для шести сценариев перебраны все 46 656 распределений долей из измеренной сетки. Число запросов на каждый сценарий одинаково. Допускается, что длинные цепочки чаще встречаются в одних сценариях, чем в других. Экономия относится к той же комбинации долей на чистом PostgreSQL.\n')
-    add('| Общая доля | Худшее сочетание | Доли равны | Лучшее сочетание | Число сочетаний |')
+    add('I enumerated 46,656 assignments of the measured shares across six equally busy histories. Some histories can receive more lookups of long version chains. I compare with the same assignment on PostgreSQL.\n')
+    add('| Overall share | Worst | Equal shares | Best | Assignments |')
     add('|---:|---:|---:|---:|---:|')
     for p in (5,10,25,50):
         v=vals[str(6*p)]
@@ -19,24 +19,24 @@ def mixture(d,stage,b):
     v=vals['60']
     def options(key):
         return ', '.join(c+' '+str(x)+'%' for c,x in zip(data['order'],v[key]) if x)
-    add('\nДля общей доли 10% худшее размещение — '+options('worst_pct')+'. Лучшее — '+options('best_pct')+'. В остальных сценариях нет запросов к длинным цепочкам. Это границы комбинаций замеренных медиан. Они не являются доверительными интервалами.\n')
+    add('\nAt 10% overall the worst assignment is '+options('worst_pct')+'. The best is '+options('best_pct')+'. The other histories receive no requests for long chains. These are attainable limits on the observed medians. Sampling uncertainty is separate.\n')
     return '\n'.join(desc)
 def followup(d,rows):
     from report import num,change,labels
     desc=[]
     add=desc.append
     if (d/'kstream-mix.json').exists():
-        add('### Почему средней доли мало · kstream\n')
+        add('### Is the average share enough? kstream\n')
         add(mixture(d,'kstream','kproof'))
         stream=getcsv(d,'stream.csv')
         def rate(c):
             return float(next(r['bypass_U_pct'] for r in stream if r['build']=='kproof' and int(r['pct'])==100 and r['case']==c))
-        add('При запросах только к горячим ключам в rare пропущено '+num(rate('rare'),2)+'% поисков U, а в dual — '+num(rate('dual'),2)+'%. Чередование двух значений вытесняет их из единственной позиции памяти. Ускорение при одном повторяющемся значении нельзя переносить на множество разных значений.\n')
+        add('With only updated keys, rare skipped '+num(rate('rare'),2)+'% of U searches and dual skipped '+num(rate('dual'),2)+'%. Alternating two keys evicts them from a single slot. The gain for one repeated value can disappear.\n')
     if (d/'kmixed.csv').exists():
-        add('### Стоимость обёртки в потоке запросов · kmixed\n')
+        add('### Wrapper cost in a stream, kmixed\n')
         stream=getcsv(d,'kmixed.csv')
-        add('Те же шесть SQL и шесть новых раундов. Лёгкая обёртка передаёт слот готового дочернего узла. Упрощённое правило задаёт U ≥ 384 и V ≤ 128 и так же проверяет продолжение. Все три модификации ограничивают повторное использование решения.\n')
-        add('| Горячие ключи | PostgreSQL | Проверка продолжения | Лёгкая обёртка | Два ограничения | Экономия лёгкой обёртки |')
+        add('I ran the same six queries in six new rounds. The lighter wrapper passes through the child slot. The simpler rule checks U ≥ 384, V ≤ 128 and continuation. All three builds limit reuse.\n')
+        add('| Updated keys | PG | Continuation | Lighter wrapper | Two thresholds | Lighter wrapper saving |')
         add('|---:|---:|---:|---:|---:|---:|')
         for q in (0,5,10,25,50,100):
             vals=[st.mean(float(r['us']) for r in stream if int(r['pct'])==q and r['build']==b) for b in ('native','kproof','kfast','ksimple')]
@@ -46,15 +46,15 @@ def followup(d,rows):
     if (d/'kwire.csv').exists():
         wire=getcsv(d,'kwire.csv')
         meta=getcsv(d,'kwire-plans.csv')
-        add('### Сколько получает клиент · kwire\n')
-        add('Десять сценариев по шесть кластеров на сборку. Клиент libpq открывает один Unix-сокет на отдельном кластере Workbench. Одинаковый SQL выполняется с разными именами подготовленных запросов. Измеряется синхронное исполнение с передачей параметров и проверкой каждой строки. В одном режиме каждый запрос выполняется в своей транзакции. Во втором в замер блока входят BEGIN и COMMIT на 160 запросов. На каждое условие и каждое плечо приходится четыре блока. Подключение, PREPARE и прогрев вне таймера.\n')
+        add('### What reaches the client? kwire\n')
+        add('Ten histories, six clusters per build. A synchronous libpq client uses one Unix socket per cluster. I prepared the same SQL under two names. Each condition and arm has four blocks. The timer includes parameters, replies and row checks. I used autocommit or included BEGIN and COMMIT once per 160 calls. Connection, preparation and warm-up are outside the timer.\n')
         auto=[r for r in meta if r['mode']=='auto' and r['build']=='kauto']
         used=[r for r in auto if r['choice']!='unwrapped']
-        add('При автоматическом выборе плана экспериментальный узел обнаружен в '+str(len(used))+' из '+str(len(auto))+' прогретых планов kauto. Число исполнений общих планов с включённым выбором по счётчикам — '+str(sum(int(r['probe_generic']) for r in auto))+', индивидуальных — '+str(sum(int(r['probe_custom']) for r in auto))+'. Счётчики включают прогрев и EXPLAIN.\n')
-        add('Справа две проверки выгоды. Парное сравнение использует медиану разностей внутри одного соединения, затем среднее по сценариям. Независимое сравнение использует медианы на двух отдельных сборках. A/A показывает разницу между двумя названиями одного запроса без патча.\n')
-        add('| План | Запросов в транзакции | Доля 7 | Чистый PG, мкс | kauto, мкс | Парная экономия | К чистому PG | A/A |')
+        add('In auto mode the experimental node appeared in '+str(len(used))+' of '+str(len(auto))+' warmed kauto plans. With selection enabled I counted '+str(sum(int(r['probe_generic']) for r in auto))+' generic and '+str(sum(int(r['probe_custom']) for r in auto))+' custom executions, including warm-up and EXPLAIN.\n')
+        add('The paired estimate averages median differences within one connection over histories. The other estimate compares medians on separate builds. A/A compares two names for the query on unmodified PostgreSQL.\n')
+        add('| Plan | Calls per transaction | Key 7 | PG, µs | kauto, µs | Paired saving | vs PG | A/A |')
         add('|---|---:|---:|---:|---:|---:|---:|---:|')
-        for mode,txt in [('generic','Общий')]:
+        for mode,txt in [('generic','Generic')]:
             for tx in (0,1):
                 for weight in (0,10,50,100):
                     def avg(b,col):
@@ -65,5 +65,5 @@ def followup(d,rows):
                     test=avg('kauto','tested_us')
                     add(f"| {txt} | {160 if tx else 1} | {weight}% | {num(base)} | {num(test)} | {change(paired('kauto'))} | {change(pct(base,test))} | {change(paired('native'))} |")
         add('')
-        add('При оценке эффекта в несколько процентов стоит сопоставить A/A и обе оценки выигрыша. Близость к уровню A/A или расхождение знаков оставляют вывод о преимуществе открытым. Результат ограничен локальным синхронным клиентом и этой виртуальной машиной.\n')
+        add('Compare small differences with A/A and both estimates. Opposite signs or results close to A/A leave the order open. This test used a local synchronous client on one VM.\n')
     return '\n'.join(desc)

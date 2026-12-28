@@ -127,7 +127,7 @@ python3 -B snapshot/replay.py snapshot/records/t002854.json.gz
 ```
 
 The last command checks the inputs without running SQL. To run a query
-again see the [Linux replay](snapshot/replay.md) and the separate
+again see the [Linux replay](replay.md) and the separate
 [Workbench experiments](engine/README.md). Use a new disposable cluster
 per case. The SQL prepares transactions, creates fixtures and changes
 which indexes are available. Apply patches separately to clean source.

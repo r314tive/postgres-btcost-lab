@@ -1,27 +1,67 @@
-# Правило, которое измерено на клиенте
+# Which index does the client get?
 
-Сборки [kcache](patches/kcache.patch) и [kplus](patches/kplus.patch) выбирают одинаково. Дополнительное изменение во второй сборке касается [места под пакеты B-tree](allocation.md). Только оно присутствует в [kpool](patches/kpool.patch).
+[kcache](patches/kcache.patch) and [kplus](patches/kplus.patch) choose
+the same path. The latter also changes [batch storage](allocation.md).
+[kpool](patches/kpool.patch) changes storage alone.
 
-## До исполнения
+## Planning
 
-Прототип включается для отдельного приложения btprobe и узкой формы подготовленного запроса к одной heap-таблице с двумя индексами. Условие поиска — code = $1 AND ver = $2. Планировщик уже выбрал обычный IndexScan по уникальному U(code). Если исходным оказался другой план, оставляем его. Индивидуальные планы в auto не получают экспериментальную обёртку.
+I limited the prototype to application `btprobe` and a prepared lookup
+on one lab heap with two indexes.
 
-По pg_statistic требуется ровно одно различное значение tenant. Из списка частых значений ver сохраняются те, чья оценка превышает 128 строк. Возможный альтернативный IndexScan по V(tenant, ver) строит планировщик. Дополнительная работа планировщика оплачивается один раз при построении плана. В отчёте она попадает в замеры с подготовкой и в khorizon.
+```sql
+SELECT * FROM acct WHERE code = $1 AND ver = $2;
+```
 
-## Во время исполнения
+PostgreSQL must already have chosen a plain index scan on the unique
+U(code). I leave other plans alone, including custom plans in auto mode.
 
-1. Если совпали индексы, параметры и проверяемые признаки снимка в действующей положительной подсказке, начинаем обычный поиск V. При этом таблица и видимость проверяются заново. Для нового выбора читаем первый пакет U. В нём считаются физические указатели TID.
-2. Если в U меньше 640 TID, продолжаем U. Также оставляем U при частом ver или действующем отказе для данного индекса V и ver.
-3. Начинаем проверку V. На начало элементарного прохода и попытку перейти на соседний лист списывается по одной единице из четырёх. По зафиксированной таблице порог проходят две области. При 640–895 TID в U требуется от 1 до 16 в V. При 896 и более допустимы от 1 до 128. Это результат обучения на конкретной сетке.
-4. Даже при достаточном балле проверяем, закончился ли V одним пакетом. При дополнительном пакете, отсутствии подтверждения или исчерпании бюджета до выдачи строк закрываем пробный V. У U сохраняется уже полученный пакет. Прерванный поиск никогда не трактуется как пустой результат запроса.
-5. Если все условия выполнены, отключаем лимит, завершаем U и отдаём исполнителю уже открытый V. Оставшиеся предикаты и видимость проверяет PostgreSQL. Отказ после второго спуска сохраняет путь U, но не возвращает потраченное время.
+I require `pg_statistic.stadistinct = 1` on tenant. I save the frequent
+values of ver with estimates above 128 rows. The planner builds a possible
+scan of V(tenant, ver). The preparation tests and khorizon include this
+planning work. The warmed calls use the existing plan.
 
-Есть четыре позиции для положительной подсказки внутри транзакции. Для неё требуется сильный исходный сигнал, включая не менее 896 TID в U, не более 16 в V и не более двух элементарных поисков V. Срок — до семи повторов. Проверяются xmin, xmax, curcid и счётчик завершившихся транзакций. Это эвристика цены. Отрицательная подсказка привязана к индексу V и значению ver, временно подавляет до 31 подходящей повторной пробы и может пережить границу транзакции в сеансе.
+## Execution
 
-## Какие затраты кому относятся
+1. A matching positive hint starts a fresh scan on V. Otherwise read
+   the first batch from U and count its physical tuple identifiers.
+2. Keep U below 640 TIDs, on a frequent ver or on a current negative
+   hint for this V and ver.
+3. Try V. Each primitive scan start and each attempt to move to a
+   neighbouring leaf uses one of four steps. The fitted table accepts
+   1 to 16 TIDs in V for 640 to 895 in U. At 896 or more in U it
+   accepts 1 to 128 in V.
+4. Check that V ended in one batch. If another batch exists, proof is
+   missing or the budget runs out, close V before returning a row and
+   resume the buffered U scan. A stopped probe cannot establish an
+   empty result.
+5. On success remove the limit, end U and continue with the open V.
+   PostgreSQL checks visibility and remaining predicates. Time already
+   spent checking either path stays in the measurement.
 
-- Чистый PostgreSQL против kcache показывает стоимость всего решения при исходном выделении памяти.
-- Чистый PostgreSQL против kpool показывает отдельно изменение выделения памяти при сохранённом плане.
-- Чистый PostgreSQL против kplus показывает их общий эффект. kplus против kpool отделяет выбор при одинаковом управлении памятью.
-- Два подготовленных имени на kplus дают дополнительное сравнение с выбором и без него в одном сеансе. Переключение имени приложения перед блоком — служебное действие эксперимента вне таймера. Сравнение вызовов, получение параметров, чтение U и V, отказ, выдача строки и завершение сканирований входят в таймер.
-- Для kperf и khorizon измерена работа через локальный сокет. Другая библиотека памяти, сеть, физические чтения с диска и конкурирующие клиенты могут изменить и величину, и знак выигрыша. Оценивать политику нужно на той границе, время которой требуется сократить.
+The four positive slots are transaction local. They require a stronger
+initial signal including at least 896 TIDs in U, at most 16 in V and
+at most two primitive V searches. I allow up to seven reuses and check
+the indexes, parameters, xmin, xmax, curcid and transaction completion
+counter. This predicts cost. No row or visibility result is cached.
+A negative hint can skip 31 eligible rechecks of a V index and ver.
+It can survive a transaction boundary in the same backend.
+
+## What is in the difference?
+
+| Compared with unmodified PostgreSQL | Change |
+| --- | --- |
+| kcache | Selection with the original allocator |
+| kpool | Batch storage with the original plan |
+| kplus | Both changes |
+
+Compare kplus with kpool to hold the allocator fixed. Two statement
+names on kplus also let me compare selection on and off in one session.
+Changing application name before each block is outside the timer.
+Parameter access, the decision, U and V work, fallback, returning the row
+and ending the scans are inside it.
+
+kperf and khorizon used a local socket. Memory allocation, network,
+physical reads and concurrent clients can change the size or sign of
+the result. The [next test](../rules/README.md) holds storage constant
+across three decision rules.

@@ -25,4 +25,4 @@ if (d/'deployment-pairs.csv').exists():
     with (d/'deployment-pairs.csv').open() as f:
         pairs=[[x['mode'],int(x['pct']),x['build'],x['other'],float(x['us']),int(x['slope']),x['shares']] for x in csv.DictReader(f)]
 s=Path('viewer.template.html').read_text(encoding='utf8')
-Path(sys.argv[2]).write_bytes(s.replace('DATA_PLACEHOLDER',js(rows)).replace('LABEL_PLACEHOLDER',js({**labels,'kcache':'Четыре позиции и лимит'})).replace('OBSERVED_PLACEHOLDER',js(observed.data(d))).replace('PAGES_PLACEHOLDER',js(pages)).replace('LIFE_PLACEHOLDER',js(life)).replace('BUDGET_PLACEHOLDER',js(budget)).replace('PAIR_PLACEHOLDER',js(pairs)).encode())
+Path(sys.argv[2]).write_bytes(s.replace('DATA_PLACEHOLDER',js(rows)).replace('LABEL_PLACEHOLDER',js({**labels,'kcache':'Four slots and cap'})).replace('OBSERVED_PLACEHOLDER',js(observed.data(d))).replace('PAGES_PLACEHOLDER',js(pages)).replace('LIFE_PLACEHOLDER',js(life)).replace('BUDGET_PLACEHOLDER',js(budget)).replace('PAIR_PLACEHOLDER',js(pairs)).encode())

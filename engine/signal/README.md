@@ -102,7 +102,7 @@ The tested compact binary passed 243 PostgreSQL core tests.
 
 ## Reproduction
 
-From the repository root with Python 3.10 or later,
+Run these from the repository root with Python 3.10 or later.
 
 ```sh
 cd engine/signal

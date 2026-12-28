@@ -32,7 +32,7 @@ def make(dest):
             names[name]=hashlib.sha256(blob).hexdigest()
             store(name,blob)
         store('SHA256SUMS',''.join(h+'  '+name+'\n' for name,h in names.items()))
-        store('START.txt','Откройте engine/confidence/results.md. Инструкции для проверки в engine/confidence/README.md.\n')
+        store('START.txt','Open engine/confidence/results.md. See engine/confidence/README.md to reproduce the measurements.\n')
     with ZipFile(dest) as z:
         assert z.testzip() is None
         for name,h in names.items():assert hashlib.sha256(z.read(name)).hexdigest()==h

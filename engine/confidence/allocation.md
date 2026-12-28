@@ -1,45 +1,102 @@
-# Откуда взялась цена завершения запроса
+# Why did ending the scan take longer?
 
-В первой серии libpq клиенту стало хуже даже там, где цикл SPI показывал экономию. На тех же SQL в kphase и kdiff заметная часть разницы приходилась на ExecutorEnd. При чтении V уже прочитанный U может требовать отдельной памяти, а поиск следующего пакета V может дать ещё одно выделение. Поэтому проверяем гипотезу о стоимости управления памятью. Накладные расходы пользовательского распределителя памяти и гипервизора отдельно не измеряем.
+The SPI loop got faster in cases where the libpq client got slower.
+In kphase and kdiff much of the difference appeared in ExecutorEnd.
+Opening V can leave U's batch allocated. Checking V for another batch
+can require one more allocation.
 
-## Изменение в B-tree
+I changed how batches get their memory and kept a build that changes
+nothing else. I did not isolate libc or the hypervisor.
 
-В этой ревизии PostgreSQL подсистема batchscan сначала пытается найти свободный пакет в состоянии текущего поиска. В отсутствие свободного пакета она выделяет непрерывный участок памяти, достаточный для служебных структур и массива TID. При завершении работы table AM освобождает текущие и отложенные пакеты. Наша модификация сохраняет этот протокол. Для выделения применяется штатный SlabContext. После нормального окончания поиска свободную область можно повторно использовать в следующем поиске другого запроса.
+## What stays in the backend?
 
-- Целевые индексы названы acct_u и acct_ver. Включение только по имени приложения btmemory или btprobe. Допускаются последовательные проходы IndexScan с пакетами, без возврата индексного кортежа и без параллельного поиска. Размеры областей должны совпадать.
-- Контекст активного поиска подчинён контексту, владеющему BTScanOpaqueData. Пока поиск активен, другой поиск получить этот контекст не может. При прерывании запроса освобождением занимается штатная иерархия контекстов.
-- После освобождения пакетов и штатной проверки их счётчика в index_endscan свободный SlabContext может стать дочерним у TopMemoryContext. На процесс PostgreSQL оставляем максимум две свободные области, по одному блоку в 48 КиБ плюс служебные заголовки. Это не предел пиковой памяти активного запроса. Для другой длины пакета, большого объёма или при избытке свободных контекстов работают обычные пути выделения или освобождения.
-- Сохраняется место под будущие пакеты. Содержимое индекса, снимки, найденные строки и позиции поиска между запросами через этот механизм не передаются. Отдельно в сборках с выбором индекса существует память о принятом решении. Действия при изменениях данных проверяются отдельно.
-- Объём контекстов снимается через pg_backend_memory_contexts. Для данной реализации SlabStats учитывает свободные блоки в total_bytes и не добавляет полностью пустые блоки к total_nblocks. Значение total_nblocks = 0 при ненулевом total_bytes после выполнения согласуется с оставленными свободными блоками. Здесь не оцениваем RSS.
+In the tested revision batchscan first looks for a free batch in the
+current scan. Otherwise it allocates one contiguous region for metadata
+and TIDs. The table AM releases current and pending batches at the end.
+I kept that sequence, allocated with SlabContext and allowed a later
+scan to reuse the free region.
 
-## Серии
+- The test covers `acct_u` and `acct_ver` in applications `btmemory`
+  and `btprobe`. It requires a serial batched index scan without an
+  index tuple return. Sizes must match.
+- An active context belongs to the owner of BTScanOpaqueData. Another
+  scan cannot acquire it. On error the ordinary context hierarchy
+  handles cleanup.
+- After batch release and the check in index_endscan, a free context
+  may move under TopMemoryContext. I retain at most two free regions
+  per backend, one 48 KiB block each plus headers. Active scans can use
+  more. Other sizes and excess contexts use the ordinary paths.
+- Only space is reusable. This mechanism passes no index contents,
+  snapshot, row or scan position to the next query. Selection builds
+  have separate cost hints.
+- In this version SlabStats includes fully free blocks in total_bytes
+  but omits them from total_nblocks. A reading of zero active blocks
+  and positive bytes in pg_backend_memory_contexts is consistent with
+  free storage. RSS is separate.
 
-В kmechanism повторно прогоняются шесть SQL из kdiff на четырёх сборках, по четыре раунда. Подготовленный базовый запрос работает без изменений. При включении btprobe на kpool меняется только выделение памяти. На kcache действует проверка обоих пакетов и лимит работы V, на kplus действуют обе модификации. На native ничего не включается. Все измерители kdiff включены и здесь. По ключу 7 сравниваем разности таймеров между двумя режимами одного процесса. Отклонения от контрольного A/A полезны для локализации эффекта, но не отделяют системные вызовы от эффектов кеша процессора.
+## Which comparison isolates the decision?
 
-В kperf сравнили 12 историй на 6 и 16 тысячах строк. Из них семь впервые запускались в kperf, остальные пять ранее прошли контрольные запуски при разработке. Это проверяется по совпадению начальных фрагментов SQL в input-overlap.csv. Измерители исполнителя отключены. Строки с разреженными префиксами, частой версией, длинной цепочкой у соседнего кода и устаревшей статистикой дополняют выгодные случаи. Полный состав в kperf.json и allocator.py. По четыре раунда в разном порядке на каждую из четырёх сборок.
+| Build | A, btmemory | B, btprobe |
+| --- | --- | --- |
+| native | PostgreSQL | PostgreSQL |
+| kcache | Original path | Selection |
+| kpool | Reuse | Reuse |
+| kplus | Reuse | Reuse and selection |
 
-| Сборка | Базовый запрос btmemory | Проверяемый запрос btprobe |
-|---|---|---|
-| native | штатный PostgreSQL | штатный PostgreSQL |
-| kcache | штатный путь | выбор индекса |
-| kpool | повторное выделение из свободного блока | то же самое |
-| kplus | повторное выделение из свободного блока | тот же механизм и выбор индекса |
+In kmechanism I repeated six kdiff queries in four rounds on all four
+builds with diagnostic timers. I compared the two statement names in
+one backend on key 7. A/A helps locate a difference. It cannot separate
+system calls from CPU cache effects.
 
-В kperf сравнение внутри одного сеанса kplus измеряет добавочный эффект решения при одинаковом управлении памятью. Сравнение kplus с kpool на отдельных кластерах проверяет тот же вопрос другим способом. Сравнение с native показывает суммарное изменение. Разложение по двум факторам описывает этот стенд. Эффекты могут взаимодействовать.
+In kperf I disabled the executor timers. I used 12 histories on 6,000
+and 16,000 rows. [SQL prefixes](tables/input-overlap.csv) show seven
+first ran here. Five had already run in controls. The cases include
+sparse prefixes, frequent ver, a long chain on another code and stale
+statistics. See [kperf.json](kperf.json) and [allocator.py](allocator.py).
+Each build had four rounds in different orders.
 
-Каждое соединение прогревает два запроса и использует plan_cache_mode = auto. На каждом из 16 сочетаний параметров исполняются 8 блоков по 120 обращений в порядке ABBABAAB. Повторы ключа 7 составляют 0, 10, 50 или 100 процентов. Проверяются синхронные запросы с отдельными транзакциями, синхронные запросы в одной транзакции, группы по 8 и 120 запросов с общим Sync. Для трёх последних вариантов BEGIN и COMMIT обрамляют 120 обращений и входят в таймер. Перестановка ключей фиксирована для пары, порядок методов циклически сдвигается. Всего 15 360 проверенных вызовов на кластер без учёта прогрева. Засекается время на клиенте до получения и проверки всех строк. Внутри конвейера деление на число запросов оценивает пропускную способность. Ожидание одного произвольного ответа этим числом не измеряется.
+Comparing B and A on kplus keeps allocation fixed. Comparing kplus and
+kpool on separate clusters tests that question again. Comparing kplus
+with native gives the combined effect. Selection and storage can interact.
 
-В kpoolcheck и kplusassert повторяются 24 SQL из klimitchecks. В kpoolerror проверяются 96 обработанных ошибок выражения с повторными поисками, три одновременно открытых курсора, закрытие одного из них и откат к точке сохранения для двух оставшихся. Объём свободных контекстов проверяется после ошибок и после отката. kperftest проверяет четыре клиентских случая с включённым Assert. Измерения с Assert в сравнения времени не входят.
+Each connection warms two statements in auto mode. For each of 16
+conditions I use eight 120-call blocks in AB BA BA AB order. Key 7
+receives 0, 10, 50 or 100% of calls. Methods are synchronous autocommit,
+synchronous inside one transaction and pipelines of 8 or 120 per Sync.
+The last three include BEGIN and COMMIT around 120 calls. Each pair gets
+the same keys. The method order rotates.
 
-Изменение способа выделения памяти — отдельный лабораторный патч для указанного среза исходников. Здесь нет проверок на большом числе соединений, замеров под длительной нагрузкой или на других библиотеках malloc. Для оценки вклада выбора индекса нужны обе контрольные сборки. Даже крупная экономия в kplus относительно native может быть следствием только другого выделения памяти.
+That gives 15,360 timed and checked calls per cluster after warm-up.
+The client waits for all results. For a pipeline, dividing by block
+length measures throughput. A particular reply may take longer.
 
+kpoolcheck and kplusassert repeat 24 klimitchecks programs. kpoolerror
+covers 96 caught expression errors, rescans and three live cursors.
+I close one cursor and roll back to a savepoint with two remaining.
+I check free contexts after errors and rollback. kperftest checks four
+cases under assertions. I exclude assertion timings.
 
-## Короткая жизнь подготовленного запроса
+The patch applies to this source revision and lab workload. I have yet
+to test sustained loads, many concurrent connections or other allocators.
 
-Все предыдущие замеры libpq начинались после подготовки и прогрева. В khorizon отдельный серверный процесс создаётся на каждый срок жизни запроса, каждый ключ и каждое плечо. Выбраны восемь сценариев kperf до появления результатов этой серии. Выполняются 1, 5, 6, 16, 64 или 256 вызовов с одинаковыми параметрами. Второй ключ проверяется отдельно. Никаких предварительных обращений к acct из этого соединения нет. Сами данные прогреты другими клиентами.
+## A fresh statement
 
-- Один вариант работает синхронно с автоматической фиксацией после каждого запроса. Второй использует одну явную транзакцию на весь срок, один конвейер и Sync в его конце.
-- Время измеряется отдельно от входа в PQprepare до его завершения, далее до получения и проверки всех строк, отдельно от отправки DEALLOCATE ALL до получения подтверждения. Сумма образует полную стоимость подготовленного запроса. В автоматическом режиме часть работы планировщика оплачивается на первой и последующих привязках параметров. Её таймер тоже учитывает.
-- Время PQconnectdb сохраняется отдельно. Второй вариант полной стоимости включает его. Проверка принадлежности соединения лабораторному кластеру и запрос счётчиков планов находятся вне таймера. Протокол с дополнительным чтением счётчиков может влиять на измерение времени последующего DEALLOCATE. Закрытие сокета не измеряется.
-- Восемь историй, четыре сборки, четыре раунда. На каждое условие четыре отдельных подключения в порядке ABBA. Свободная память накапливается только внутри одного такого подключения. К режимам btmemory и btprobe применяются те же правила, что в kperf.
-- Оценка для каждой точки измерена напрямую. Соседние точки получены в разных соединениях. Изменение знака между ними не устанавливает точный срок окупаемости. Учитывается фактическое число общих и индивидуальных планов. Разброс оценивается по 1 200 повторным выборкам парных раундов при фиксированных сценариях.
+In khorizon I chose eight kperf histories before measurement. Each arm,
+key and lifetime gets a new backend. I make 1, 5, 6, 16, 64 or 256
+calls with fixed parameters and no previous access to acct from that
+connection. Other clients have warmed the data.
+
+- One mode waits for every autocommitted call. The other uses a single
+  explicit transaction, one pipeline and one Sync at the end.
+- I time PQprepare, all calls through receipt and checking of rows, and
+  DEALLOCATE ALL through acknowledgement. The sum includes planning
+  work done at bind time in auto mode.
+- I also record PQconnectdb separately and show a second total with it
+  included. Checking cluster identity and reading plan counts are outside
+  the timer. Reading counters may affect the following DEALLOCATE.
+  I exclude socket close.
+- Four builds, four rounds, four connections per condition in ABBA
+  order. Reuse lasts only for the life of one connection.
+- I record actual generic and custom plan counts and resample paired
+  rounds 1,200 times for fixed histories. Different connections supply
+  adjacent points. A change of sign leaves the exact crossing unknown.

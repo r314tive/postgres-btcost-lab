@@ -10,10 +10,10 @@ def write(d):
     if (d/'leaves.json').exists():
         new=(d/'pristine-leaves.json').exists()
         data=json.loads((d/('pristine-leaves.json' if new else 'leaves.json')).read_bytes())
-        add('### Сколько листьев действительно посетил V · '+('kpristine' if new else 'kleaves')+'\n')
-        if new:add('Здесь измерены проходы, выполненные до установки диагностических расширений и до подсчёта видимых строк. Для каждой истории проверено точное совпадение исходной части SQL до второго контрольного чтения с ksparse, kpair или klimitchecks. Карту связей между листьями получили уже после этих чтений.\n')
-        add('Только диагностические сборки. Трасса записывает номера посещённых страниц в _bt_readpage и вызовы _bt_checkkeys непосредственно из этой функции. Сопоставлены двусторонние ссылки между листьями по pageinspect и счётчики листьев pgstatindex. Последовательность при включённом лимите сверяется с началом соответствующего прохода без лимита. Числа относятся к первой проверке V до получения строк из таблицы.\n')
-        add('| История | Совпадений ver | Листьев V | Без лимита, посещено | С лимитом | Проверки ключей до → после | Путь после |')
+        add('### How many leaves did V visit? '+('kpristine' if new else 'kleaves')+'\n')
+        if new:add('I recorded the scans before installing diagnostic extensions or counting visible rows. Each SQL prefix through the second control read matched ksparse, kpair or klimitchecks. I mapped leaf links afterwards.\n')
+        add('The diagnostic builds log page numbers in `_bt_readpage` and direct calls to `_bt_checkkeys`. I compared both directions of the pageinspect links with pgstatindex counts and checked that a capped walk matched the start of the uncapped one. The table covers the first V probe before heap fetches.\n')
+        add('| History | Matches | V leaves | Uncapped visits | Capped | Key checks before → after | Final path |')
         add('|---|---:|---:|---:|---:|---:|---|')
         for c,r in sorted(data.items()):
             x,y=[r['profiles'][k] for k in ('kmap','kmapcap')]
@@ -21,12 +21,12 @@ def write(d):
         add('')
         x=data['h20k4096']['profiles']['kmap']
         y=data['h20k4096']['profiles']['kmapcap']
-        add('Для 4096 префиксов без ограничения было '+str(x['starts'])+' начала элементарного поиска и '+str(x['hops'])+' переходов по листьям. С ограничением — '+str(y['starts'])+' и '+str(y['hops'])+'. В i20kfresh обновлённая статистика исключает обёртку до запуска. В decoy совпадение ver в начале индекса принадлежит другой строке. Нужная строка находится дальше.\n')
+        add('At 4,096 prefixes the uncapped scan made '+str(x['starts'])+' primitive starts and '+str(x['hops'])+' lateral moves. The capped counts were '+str(y['starts'])+' and '+str(y['hops'])+'. Refreshing statistics in i20kfresh prevented the wrapper. In decoy the early match belonged to another row. The requested one came later.\n')
     if (d/'kmany.csv').exists():
         rows=getcsv(d,'kmany.csv')
-        add('### Сколько решений хранить · kmany\n')
-        add('В одной транзакции чередуются ключи с открытыми конкурентными обновлениями. У каждой записи до семи повторов. Проверяется полное совпадение параметров, индексов и признаков снимка. Обе версии ограничивают работу B-tree. В таблице поток целиком состоит из горячих ключей. Все шесть долей нагрузки находятся в kmany.csv.\n')
-        add('| Разных ключей | PG | Одна позиция | Четыре позиции | Пропущено U, одна | Пропущено U, четыре | Экономия четырёх к PG |')
+        add('### How many choices should I keep? kmany\n')
+        add('Within one transaction I alternated keys with concurrent uncommitted changes. Each entry allows seven reuses with matching parameters, indexes and snapshot fields. Both builds cap B-tree work. This table uses only updated keys. See kmany.csv for all six shares.\n')
+        add('| Keys | PG | One slot | Four slots | U skipped, one | U skipped, four | Four vs PG |')
         add('|---:|---:|---:|---:|---:|---:|---:|')
         for n in (1,2,3,4,5,8):
             z={r['build']:r for r in rows if r['case']=='set'+str(n) and int(r['pct'])==100}
@@ -38,11 +38,11 @@ def write(d):
         if not (d/(stage+'-summary.csv')).exists():continue
         rows=getcsv(d,stage+'-summary.csv')
         meta=getcsv(d,stage+'-plans.csv')
-        title='защита от продолжения' if stage=='kwire' else 'лимит и четыре позиции'
-        add('### Клиент, автоматический режим · '+title+' · '+stage+'\n')
+        title='continuation check' if stage=='kwire' else 'limit and four slots'
+        add('### Client in auto mode, '+title+' · '+stage+'\n')
         if stage=='kwirelimit':
-            add('Восемь выбранных сценариев и четыре раунда. Здесь есть разреженные префиксы, частое значение после обновления и случай с небольшой ценой V. Состав отличается от kwire. На каждой сборке отдельно проверяется исполнение двух идентичных запросов с разрешённым и отключённым выбором.\n')
-        add('| Транзакция | Доля 7 | PG, мкс | Вариант, мкс | К PG | Парная экономия | Интервал парной экономии | A/A | Потерь ≥ 5% |')
+            add('I used eight cases and four rounds including sparse prefixes, a newly frequent value and a cheap V. The cases differ from kwire. Each build runs identical SQL with selection enabled and disabled.\n')
+        add('| Calls per transaction | Key 7 | PG, µs | Test, µs | vs PG | Paired saving | Paired interval | A/A | Losses ≥5% |')
         add('|---:|---:|---:|---:|---:|---:|---:|---:|---:|')
         for tx in ('0','1'):
             for q in (0,10,50,100):
@@ -51,7 +51,7 @@ def write(d):
                 def f(k):return float(z[k])
                 add(f"| {160 if tx=='1' else 1} | {q}% | {num(f('native_us'))} | {num(f('tested_us'))} | {change(f('versus_native'))} | {change(f('paired_gain'))} | {change(f('paired_low'))} … {change(f('paired_high'))} | {change(float(cells['native']['paired_gain']))} | {z['lost5']} / {z['scenarios']} |")
         add('')
-        add('Первый столбец — запросы на транзакцию. Для интервала 1500 раз повторно выбирались парные раунды внутри каждой истории без изменения её веса. Интервал описывает разброс по фиксированным заданиям. Столбец потерь считает сценарии по парному изменению. Для отдельных сборок и принудительного общего плана полный набор оценок в '+stage+'-summary.csv.\n')
+        add('I resampled paired rounds 1,500 times within each equally weighted history. Losses use the within-session difference per history. For separate builds and forced generic plans see '+stage+'-summary.csv.\n')
     return '\n'.join(text)
 
 
@@ -61,11 +61,11 @@ def phases(d):
     add=text.append
     rows=getcsv(d,'kdiff.csv')
     summary=getcsv(d,'kdiff-summary.csv')
-    modes={'sync':'По одному','pipeline':'Конвейер','spi':'Цикл SPI'}
-    add('### Один план через три способа вызова · kdiff\n')
-    add('На шести повторно выбранных сценариях kwire сравниваем исполнение с включённым и выключенным переключателем kauto в одном сеансе. Для каждой сборки и истории — четыре новых кластера. Везде по 256 запросов на транзакцию. BEGIN и COMMIT вне таймера. Библиотека с измерителями подключена только в диагностических сериях kphase, kdiff и kmechanism. Сумма четырёх стадий исполнителя охватывает запуск, исполнение, завершение и освобождение ресурсов. Время CPU — весь процесс сервера в пределах блока. Счётчики пересекаются и не складываются.\n')
-    add('Числа со знаком — изменение в микросекундах на вызов при включении решения, отрицательное означает ускорение. A/A показывает разницу на чистой сборке. Группы с конвейером и SPI показывают время блока, делённое на 256. Это средняя цена, по ней нельзя судить о времени ожидания каждого ответа.\n')
-    add('| Ключ | Вызов | Клиент без | Клиент с | Δ клиента | Δ исполнителя | Δ CPU | Δ клиента A/A |')
+    modes={'sync':'Sequential','pipeline':'Pipeline','spi':'SPI loop'}
+    add('### The same plan through three interfaces, kdiff\n')
+    add('I turned kauto on and off in one session on six kwire cases, with four new clusters per build and history. Each transaction has 256 calls. BEGIN and COMMIT are outside the timer. Only kphase, kdiff and kmechanism use the timing extension. Executor time covers start, run, finish and end. CPU time covers the backend over the block. The measures overlap.\n')
+    add('Signed values are changes in µs per call when enabling selection. A negative value saves time. A/A uses unmodified PostgreSQL. Pipeline and SPI values divide a block by 256. A single reply can take longer.\n')
+    add('| Key | Method | Client off | Client on | Δ client | Δ executor | Δ CPU | Δ client A/A |')
     add('|---:|---|---:|---:|---:|---:|---:|---:|')
     def item(b,k,m):
         return next(r for r in summary if (r['build'],r['key'],r['mode'])==(b,str(k),m))
@@ -76,8 +76,8 @@ def phases(d):
             r=item('kauto',k,m)
             add('| '+str(k)+' | '+name+' | '+' | '.join(num(float(r[f])) for f in ('off_elapsed','on_elapsed'))+' | '+' | '.join(diff(r[f]) for f in ('delta_elapsed','delta_executor','delta_cpu'))+' | '+diff(item('native',k,m)['delta_elapsed'])+' |')
     add('')
-    add('По ключу 7 сравниваем отдельно каждую историю. Для синхронного режима приведены поиски U и реально переданные исполнителю TID обоих индексов на запрос при включённом выборе. При проверке первого пакета возможно прочитать U и затем вернуть TID только из V.\n')
-    add('| Сценарий | Поисков U | TID U | TID V | Δ по одному | Δ конвейером | Δ SPI | Δ ExecutorRun по одному |')
+    add('For key 7 these are U searches and TIDs actually passed to the executor per synchronous call with selection on. A scan can read the first batch from U and then return only V TIDs.\n')
+    add('| Case | U searches | U TIDs | V TIDs | Δ sync | Δ pipeline | Δ SPI | Δ sync ExecutorRun |')
     add('|---|---:|---:|---:|---:|---:|---:|---:|')
     for case in sorted({r['case'] for r in rows}):
         z={r['mode']:r for r in rows if r['build']=='kauto' and r['case']==case and r['key']=='7'}

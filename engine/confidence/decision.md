@@ -1,87 +1,157 @@
-# Сколько стоит различить два состояния индекса
+# What would I pay to tell two index states apart?
 
-## Что можно решить при одинаковых наблюдениях
+In kpair I found two histories with the same first batches but different
+winners. [witness.py](witness.py) checks 48 traces and lists the matching
+fields in [witness.json](tables/witness.json). They include the two batch
+sizes, U's endpoint distance and initial buffer cost, plan estimates,
+table and snapshot fields. The parameters are identical.
 
-Зафиксируем запрос, параметры, среду, два способа исполнения и вектор наблюдений X. В kpair выбранные компоненты X совпадают в двух историях. Проверка 48 трасс через witness.py сравнивает значения, а список полей хранится в [witness.json](tables/witness.json). В X входят размеры первых пакетов, расстояние между крайними блоками пакета U, начальная цена U в обращениях к буферам, оценки двух планов, признаки таблицы и снимка. Рассмотрена одна и та же пара code и ver. В X нет сведений о следующих листовых страницах V.
+Call these observations X. They omit the following leaves of V.
+A rule that sees only X must give the same answer twice. It cannot pick
+both winners. Another observation may distinguish them.
 
-У любой функции f(X) выход на этих историях одинаков. Если победители различаются, ни одна такая функция не выберет победителя в обоих случаях. Это утверждение относится к заданному X. У другого набора наблюдений может быть иная различающая способность.
+## How expensive is a mistake?
 
-## Время и максимальная переплата
+I compared unmodified PostgreSQL, U, with klease, L, over a sequence of
+repeated calls. L includes its own reuse policy.
 
-Пусть S обозначает single, M — multiple. Сравним две измеренные стратегии. U всегда исполняет чистый PostgreSQL. L исполняет klease с его внутренней памятью решений. За ориентир в каждой истории возьмём меньшую из двух зафиксированных затрат.
+| History | U, µs | L, µs | Check for another batch, µs |
+| --- | ---: | ---: | ---: |
+| Single | 28.809 | 10.186 | 10.317 |
+| Multiple | 28.724 | 77.808 | 29.118 |
 
-| История | U, мкс | L, мкс | С проверкой продолжения, мкс |
-|---|---:|---:|---:|
-| S | 28,809 | 10,186 | 10,317 |
-| M | 28,724 | 77,808 | 29,118 |
+Against the cheaper of U and L, U loses a = 18.624 µs in single and L
+loses b = 49.084 µs in multiple. With share p for multiple, the expected
+losses are `(1 − p)a` and `pb`. The tie is at `a/(a+b)`, about 27.51%.
+I use the unrounded observations in [value.py](value.py).
 
-Переплата U в S равна a = 18,624 мкс. Переплата L в M равна b = 49,084 мкс. Если доля M равна p, ожидаемая переплата U равна (1−p)a, а L — pb. Равенство получается при p = a/(a+b) ≈ 27,51%. Чем выше цена ошибки в M, тем меньше доля M, при которой U уже оправдан.
+Without a distribution the best fixed choice risks 18.624 µs. Choosing
+L with probability t gives losses `(1 − t)a` and `tb`. Their maximum
+is smallest where they meet.
 
-Если распределение не задано, фиксированное решение в худшем случае теряет минимум min(a,b) = 18,624 мкс. Для рандомизированного выбора L с вероятностью t переплаты по состояниям равны (1−t)a и tb. Первая функция убывает, вторая растёт. Их максимум минимален на пересечении.
+```text
+t* = a / (a + b)
+R* = ab / (a + b) = 13.501 µs
+```
 
-    t* = a / (a + b)
-    R* = ab / (a + b) = 13,501 мкс
+I randomize once per sequence. Interleaving calls could change the
+cache and reuse history.
 
-Здесь выбор рандомизируется перед всей серией одинаковых запросов. Перемежение внутри серии может изменить кэш и статистику повторов. Затраты двух стратегий считаются заданными. Это расчёт для двух точек и двух действий. Числа округлены, вычисления выполняются до округления.
+Checking for another batch adds an observation and changes what the
+executor can do. On this pair its worst observed excess over the better
+of U and L was 0.394 µs. At equal weights it saved 9.049 µs over the
+best fixed choice. The first read took 26 buffer accesses in both cases,
+up from 19. The time and buffer results point in different directions.
 
-Проверка следующего пакета добавляет новое наблюдение и изменяет множество доступных действий. На этой паре её максимальная наблюдаемая переплата относительно двух исходных стратегий равна 0,394 мкс. При равных весах она экономит 9,049 мкс относительно лучшего фиксированного решения. На первом чтении обе истории стоят по 26 обращений к буферам вместо 19. Сравнение по времени и по буферам приводит к разным выводам.
+## Before and after the probe
 
-## Цена информации до и после наблюдения
+Let C₀ be the full cost of the original choice, Z the new observation
+and Cₐ the remaining cost of action a after it. D includes opening and
+starting the alternative and all work omitted from Cₐ. Count a batch
+reused by the executor only once.
 
-Обозначим через C₀ полную условную цену исходного выбора, через Z ответ дополнительной проверки, через Cₐ(X,Z) остаточную цену действия a после неё. D включает открытие альтернативы, подготовку пробного чтения и всё, что не вошло в остаточную цену. Сохранённый первый пакет удешевляет продолжение, поэтому цену этого пакета нельзя включать дважды.
+```text
+G(X) = E[C₀ | X] − E[D + minₐ E[Cₐ | X,Z] | X]
+```
 
-    G(X) = E[C₀ | X] − E[D + minₐ E[Cₐ | X,Z] | X]
+Before probing, look for a positive G. After paying D, compare remaining
+costs. Resuming U keeps the old batch. It cannot recover D. With repeat
+calls, hint lifetime, snapshot changes and frequency also matter.
 
-До проверки условие выгодности — положительное G(X). После уже оплаченной проверки сравниваются оставшиеся затраты. Отказ позволяет использовать ранее открытый путь U, но потраченная часть D остаётся. Когда возможны повторные исполнения, в состояние решения также входят срок жизни подсказки, смена снимка и частота повторов.
+A Wilson score counts successes on the training grid. It ignores the
+size of a loss and the price of getting Z. A long scan without matches
+can change the result at the same score. I measured elapsed time with
+the actual rule. The minimum in the formula is a reference.
 
-Нижняя граница Уилсона описывает число удачных исходов на заданной сетке. Размер ущерба в редких случаях и цену получения Z она не отражает. Из-за этого даже постоянный выбор с одинаковым баллом может дать противоположные результаты при разной длине обхода без совпадений. В эксперименте время измеряется у фактически выполненной политики с учётом её затрат. Идеальный минимум в формуле — ориентир для сравнения.
+Run `python3 -B verify.py checked` here to regenerate
+[value.json](tables/value.json) and [witness.json](tables/witness.json)
+and check the pairs and candidate counts. I picked these histories
+after finding a failure. The loss bounds hold for their measured costs.
 
-## Как проверить
+## Same overall share, different tables
 
-Из каталога engine/confidence выполните команду `python3 -B verify.py checked`. Таблицы [value.json](tables/value.json) и [witness.json](tables/witness.json) восстанавливаются из квитанций. Выводы о минимаксе пересчитываются функцией analyze в [value.py](value.py). Отдельно проверяются наличие всех пар и фактическое число кандидатов.
+For m equally busy histories let each local share of key 7 be
+`wᵢ ∈ {0, 10, 50, 100}`. Fix their sum at mp, with p in percent.
+For a given assignment let xᵢ and yᵢ be positive measured medians for
+the reference and alternative. I want the extremes of
 
-Измеренные медианы зависят от стенда. Граница на переплату относится к фиксированной матрице затрат. Две истории выбраны после обнаружения ошибки, частота этих историй на рабочей базе неизвестна.
+```text
+100 (1 − Σ yᵢ / Σ xᵢ).
+```
 
+For a trial ratio `a/b` with positive b, optimize the sum of
+`a xᵢ − b yᵢ`. For each prefix length and share sum keep only the best
+score and assignment. Prefixes with the same sum have the same possible
+continuations. Maximizing gives a candidate for the smallest time ratio,
+minimizing for the largest. Use the resulting ratio as the next trial.
+After the first iteration, a nonzero optimum strictly improves the ratio
+on a finite set. Zero certifies the bound. I save both assignments.
 
-## Как получить границы при заданной общей доле обращений
+[bounds.py](bounds.py) works in units of 1/800,000 µs to reproduce
+five printed decimals, the mean of four blocks and the midpoint of two
+means. Timer precision is coarser. I compare with enumeration on small
+grids. A separate count gives 10,213 assignments for ten histories at
+50%. Twelve histories allow 16,777,216 before fixing the share.
 
-Для клиентских серий используются только измеренные точки сетки W = {0, 10, 50, 100}. Дано m сценариев с равным числом запросов. В каждом выбирается собственная доля wᵢ ∈ W. Сумма должна равняться mp, где p — заданная общая доля в процентах. Для сценария i и выбранной доли берём медианы времени исходного варианта xᵢ и проверяемого yᵢ. Обе величины положительны. Ищем минимум и максимум
+The columns worst_us and best_us give absolute differences at the
+percentage extremes. Absolute time can have its own extrema elsewhere.
 
-    100 · (1 − Σ yᵢ / Σ xᵢ).
+## Change the frequency of the histories
 
-Перебирать все 4ᵐ сочетаний не требуется. Для пробной дроби r = a/b, b > 0, оптимизируем сумму a xᵢ − b yᵢ. Для каждого числа взятых сценариев и достигнутой суммы долей сохраняем только лучший результат и путь к нему. Это допустимо, потому что продолжение к любому фиксированному остатку одинаково для всех префиксов с той же суммой. Максимум даёт свидетеля нижнего отношения Σ yᵢ / Σ xᵢ, минимум — верхнего. В качестве следующей дроби берём отношение на найденном пути. При ненулевом экстремуме после первой итерации дробь строго улучшается, а число вариантов конечно. Нуль означает, что равенство достигнуто и лучшего отношения нет. Так получаем конкретные распределения для обеих границ.
+This time I fix the local share in each history and vary the weight qᵢ
+of each history. Let sᵢ be its measured saving in µs per call.
 
-В bounds.py время сравнивается на целочисленной сетке. Пять знаков исходной записи, среднее четырёх блоков и полусумма двух средних дают общий знаменатель 800 000 для времени в микросекундах. Смысл знаменателя — воспроизвести округлённые записи, реальное разрешение таймера ниже. Корректность на малых сетках сверяется с полным перебором. Сочетания считаются отдельной динамической программой. Например, для 10 историй и p = 50% допустимы 10 213 размещений. Для 12 историй всего 16 777 216 размещений до фиксации p.
+```text
+g(q) = Σ qᵢ sᵢ
+D(q) = ½ Σ |qᵢ − 1/n|
+```
 
-Границы остаются описанием конкретной таблицы измерений. Они не учитывают изменение частоты самих сценариев, неизвестные запросы и случайный разброс при повторном измерении. Столбцы worst_us и best_us содержат абсолютную разность в точках экстремальной процентной экономии. Экстремумы абсолютного времени могут достигаться при другом распределении.
+Find the least D that makes g zero. If all savings have the same strict
+sign, the tie is unreachable. An initial tie needs no movement.
 
-## Если разную долю занимают сами сценарии
+Orient the savings so their mean is positive. Move weight to the smallest
+saving, taking it from the largest remaining sources first. Substituting
+a larger available donor for a smaller one can only increase the reduction
+at the same distance. The last donor may contribute a fraction.
+[weights.py](weights.py) uses rational arithmetic and checks the witness
+against enumeration on small grids.
 
-Выше при фиксированном числе вызовов на случай менялись доли двух параметров. В файлах с окончанием -weights.csv задача другая. Фиксируем долю ключа 7 на каждом сценарии, меняем частоты самих сценариев. Сначала все n имеют равный вес, sᵢ — измеренная экономия времени в мкс на запрос на i-м сценарии.
+In -weights.csv the one_out_low_us and one_out_high_us columns give the
+range after dropping any one case. The mass_pct column is D in percent.
+Tie weights follow the cases column. Blank means unreachable. Separate
+compares binaries. Paired uses the within-build median difference.
+The kplus_off arm retains kplus storage. The interaction in
+kperf-effects.csv subtracts the saving without reuse from the saving
+with reuse.
 
-    g(q) = Σ qᵢ sᵢ
-    D(q) = ½ Σ |qᵢ − 1/n|
+## Choose one build for the workload
 
-Ищем наименьшее D(q), при котором g(q) = 0. Эта величина даёт долю запросов, которую придётся перераспределить между сценариями, чтобы стереть наблюдаемый выигрыш или проигрыш. Если у всех sᵢ один и тот же строгий знак, примера на этой сетке нет. При исходной ничьей ответ равен нулю.
+For kperf I keep the same share constraints and choose one of four
+builds before serving any calls. Let Tᵦ(w) be its mean client time at
+assignment w. Set Iᵦ to one for kcache and kplus, zero otherwise.
+C seconds of training over N million calls cost λ = C/N µs per call.
+Charge each eligible build once, including the reference.
 
-Умножим все sᵢ на знак средней экономии. Среднее положительно. При фиксированной переносимой массе наибольшее уменьшение даст её перевод в сценарий с наименьшим значением. Забирать массу нужно в порядке убывания экономии. Если убрать часть у меньшего источника, оставив неиспользованный больший, обмен только усилит уменьшение при тех же затратах. Приёмник способен принять все чужие доли. На последнем шаге достаточно части массы. Получаем минимум и точное распределение при равенстве. В weights.py расчёт и проверка выполняются в рациональных числах. Тесты сверяют результат с перебором малых сеток.
+```text
+Rᵦ(λ) = max_w [ Tᵦ(w) + Iᵦ λ − min_a ( Tₐ(w) + Iₐ λ ) ]
+       = max_a [ Dᵦₐ + (Iᵦ − Iₐ) λ ]
+Dᵦₐ   = max_w [ Tᵦ(w) − Tₐ(w) ]
+```
 
-Столбцы one_out_low_us и one_out_high_us дают диапазон при удалении одной любой истории и одинаковом весе остальных. mass_pct хранит D в процентах, tie_weights — веса по порядку из cases. Пустое поле указывает, что равенство на измеренной сетке недостижимо. Метод separate сравнивает две сборки, paired использует медиану парной разности в одной сборке. У kplus_off включена та же работа с памятью, что и у kplus, но сохранён исходный выбор пути. В kperf-effects.csv дополнительно записана величина взаимодействия двух изменений. Она равна экономии от выбора при повторном использовании памяти минус экономия от выбора без этого изменения.
+The two finite maxima commute. Comparing with itself ensures nonnegative
+regret. I use the share-sum calculation for each ordered pair with
+objective Tᵦ − Tₐ and check the worst assignment against all four builds.
+The largest loss to PostgreSQL can be negative.
 
-Числа относятся к фиксированным измеренным медианам. Они не оценивают погрешность секундомера или вероятность встретить такое распределение. Проверка не экстраполирует время при ином порядке запросов, конкуренции или на новом оборудовании.
+I minimize R over the four builds. The 16 lines have rational intercepts
+and slopes −1, 0 or 1. Their order stays fixed between intersections.
+I check each nonnegative intersection and one point between neighbours.
+In deployment-bands.csv, selected applies to the open interval.
+The ties_at_lower_penalty column includes exact ties at the upper end
+of the corresponding volume interval. Sunk means training is already
+paid. Tests check enumeration and an exact tie.
 
-## Одна сборка на весь поток при неизвестном расположении горячих ключей
-
-Сохраняем ограничения на доли из расчёта bounds.py. Выбор делается между четырьмя измеренными сборками kperf, один раз для всех обращений. Сам выбор индекса внутри запроса остаётся частью измеренного алгоритма. Эта постановка использует простои и работу клиента так, как они вошли в таймер kperf. Мы считаем стоимость обучения один раз за весь горизонт. Если обучение уже оплачено, можно отдельно рассмотреть нулевую надбавку. Затраты на сопровождение и на килобайты свободных блоков в эту величину не переводятся.
-
-Обозначим Tᵦ(w) среднее время на обращение по всем m историям для сборки b и конкретного размещения w. Пусть Iᵦ равно 1 для kcache и kplus, 0 для двух остальных. Если обучение заняло C секунд, а впереди N миллионов обращений, надбавка λ = C/N имеет размерность микросекунд на запрос. Каждая допустимая сборка получает свою надбавку один раз, включая ту, с которой происходит сравнение. Для фиксированного b переплата относительно лучшей общей сборки задним числом в худшем случае равна
-
-    Rᵦ(λ) = max_w [ Tᵦ(w) + Iᵦ λ − min_a ( Tₐ(w) + Iₐ λ ) ]
-           = max_a [ Dᵦₐ + (Iᵦ − Iₐ) λ ],
-    Dᵦₐ = max_w [ Tᵦ(w) − Tₐ(w) ].
-
-Переход следует из перестановки двух максимумов по конечным множествам. Участие a = b даёт Rᵦ ≥ 0. Для каждой упорядоченной пары используем ту же динамическую программу по сумме долей с целевой функцией Tᵦ − Tₐ. Она возвращает значение Dᵦₐ и конкретное размещение. В итоговой таблице переплата дополнительно проверяется прямым сравнением всех четырёх вариантов на найденном размещении. Худшая разница к PG равна Dᵦ,ₙₐₜᵢᵥₑ + Iᵦ λ и может быть отрицательной.
-
-Ищем минимум Rᵦ по четырём значениям b. По λ рассматриваются 16 прямых с рациональными свободными членами и наклонами −1, 0, 1. Между соседними точками пересечения их порядок не меняется. Поэтому достаточно проверить все неотрицательные точки пересечения и по одной внутренней точке каждого интервала. В deployment-bands.csv границы штрафа оставлены точными дробями, соответствующие границы объёма переведены в миллионы обращений. Столбец selected относится к открытому интервалу, ties_at_lower_penalty даёт все лучшие варианты точно на нижней границе штрафа. Это верхняя граница числа обращений. Значение sunk в deployment.csv означает, что расходы на обучение уже понесены. В test_deployment результаты сравниваются с полным перебором малых сеток. В test_bands проверена точка равенства двух сборок.
-
-Критерий минимизирует максимальную упущенную экономию. Даже его победитель может оказаться медленнее PostgreSQL на отдельных размещениях. Результат ограничен четырьмя реально исполненными сборками и точечными оценками времени. Переключаться между сборками бесплатно, подбирать разную сборку по истории, интерполировать новые значения доли и гарантировать время на другой базе этот расчёт не позволяет.
+The winner can still lose to PostgreSQL on some assignments. This
+calculation uses fixed medians and the four measured choices. It
+does not price ongoing maintenance or retained memory, interpolate
+new shares or estimate the chance of a workload on other hardware.

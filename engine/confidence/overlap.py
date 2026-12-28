@@ -67,16 +67,16 @@ def note(d):
     d=Path(d)
     rows=read(d/'input-overlap.csv')
     stages=read(d/'input-counts.csv')
-    items=['### Какие входные данные использовались повторно\n']
+    items=['### Which histories ran before?\n']
     add=items.append
-    add('В '+str(len(stages))+' сериях найдено '+str(len(rows))+' входных файлов, '+str(len({r['full_sha256'] for r in rows}))+' разных полных SQL и '+str(len({r['prefix_sha256'] for r in rows}))+' разных начальных фрагментов до второго контрольного EXPLAIN включительно. Начальный фрагмент содержит создание таблицы, историю обновлений и контрольное чтение. Для сравнения использовано точное совпадение байтов. Смена таймера после этого места не делает историю новой. Различие текста не гарантирует независимости двух физических состояний.\n')
-    add('В kvalid, klimit и kfrontier все такие фрагменты встречаются впервые в этом архиве. Один случай kheld до основного замера прошёл проверку клиента kwarm. Два случая kproofset встречались в kspot. Все шесть входов kwireedge намеренно повторяют kfrontier. Ведомость по каждому SQL приведена в input-overlap.csv.\n')
+    add('I found '+str(len(stages))+' stages with '+str(len(rows))+' input files, '+str(len({r['full_sha256'] for r in rows}))+' distinct SQL bodies and '+str(len({r['prefix_sha256'] for r in rows}))+' different prefixes through the second control EXPLAIN. The prefix covers setup, updates and the control read. I compare bytes. Replacing a timer later in the script leaves the same history. Different SQL can still create similar physical states.\n')
+    add('All kvalid, klimit and kfrontier prefixes first appeared in those stages. One kheld case ran in kwarm, two kproofset cases in kspot. All six kwireedge inputs deliberately repeat kfrontier. See input-overlap.csv.\n')
     if (d/'first-use.csv').exists():
-        add('Из двенадцати историй для проверки памяти пять использовались перед kperf при проверках ошибок или в клиентском прогоне с включённым Assert. Остальные семь впервые исполнены в kperf. В таблице показана чувствительность к этому делению. Сравниваем добавочную экономию в мкс от выбора при одинаковом управлении памятью на двух сборках. Разные группы имеют разный состав и не являются повторной случайной выборкой.\n')
+        add('Five kperf histories had run during error checks or an assertion-enabled client test. Seven first ran in kperf. I compare the added saving in µs from selection on two builds with the same storage. The groups differ in composition.\n')
         rows=read(d/'first-use.csv')
-        add('| Протокол | Доля 7 | Семь без предварительного запуска | Пять после контрольных запусков |')
+        add('| Protocol | Key 7 | Seven new | Five previously used |')
         add('|---|---:|---:|---:|')
-        for mode,txt in [('autocommit','Автокоммит'),('pipe120','Конвейер по 120')]:
+        for mode,txt in [('autocommit','Autocommit'),('pipe120','Pipeline of 120')]:
             for q in (10,100):
                 a={t['subset']:t for t in rows if t['mode']==mode and int(t['pct'])==q}
                 add('| '+txt+' | '+str(q)+'% | '+' | '.join(num(float(a[key]['decision_after_memory_us']),3) for key in ('first','controls'))+' |')

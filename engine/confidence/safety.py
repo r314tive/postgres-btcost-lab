@@ -11,17 +11,18 @@ def upstream(tap):
     require(b'1..243\n# All 243 tests passed.' in b,tap)
     return dict(n=len(ids),sha256=ev.digest(b))
 
-def check(root,out):
+def check(root,out,*,extra_checks=()):
     inputs={}
     records=[]
     tests={}
     tracks=[('kassertions','core.tap'),('kchecks',None),('kfastassert','auto.tap'),('klimitchecks',None),('klimitassert','limit.tap'),('kpoolcheck',None),('kplusassert','plus.tap')]
+    tracks.extend((s,None) for s in extra_checks)
     for stage,tap in tracks:
         d=Path(root)/'results'/stage
         if not d.exists():continue
         s=json.loads((d/'schedule.json').read_bytes())
         if tap:tests[tap]=upstream(tap)
-        extra=stage in ('klimitchecks','klimitassert','kpoolcheck','kplusassert')
+        extra=stage in extra_checks or stage in ('klimitchecks','klimitassert','kpoolcheck','kplusassert')
         require(len(s['sql'])==(24 if extra else 19) and s['reps']==1,stage)
         for i,(c,a,b,q) in enumerate(s['queue']):
             r=json.loads((d/f'{i:04d}.json').read_bytes())
