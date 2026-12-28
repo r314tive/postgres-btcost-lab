@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Do I need the confidence table?</title>
+<style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#17292e;--muted:#4d6265;--rule:#d8e1de;--gain:#00665b;--loss:#aa411f}
+@media(prefers-color-scheme:dark){:root{--paper:#131615;--ink:#ecf0ef;--muted:#bac5c1;--rule:#3b4745;--gain:#69d4bb;--loss:#ffab91}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:930px;padding:36px 26px 56px}
+h1,h2{line-height:1.21;letter-spacing:-.025em;font-weight:625;margin:11px 0}
+h1{font-size:clamp(24px,3.8vw,32px)}h2{font-size:20px}p{margin:9px 0;max-width:73ch}
+header>small,code{font:14px/1.45 ui-monospace,monospace}
+.note,small{font-size:14px;color:var(--muted)}
+section{border-top:1px solid var(--rule);padding-top:15px;margin-top:24px}
+.controls{display:flex;flex-wrap:wrap;gap:12px 16px;margin:6px 0 19px}
+label{font-size:14px;font-weight:600;min-width:0}
+select,input{font:15px/1.4 system-ui,sans-serif;border-radius:4px;border:1px solid var(--muted);background:var(--paper);color:var(--ink);padding:7px;min-height:39px}
+select{display:block;width:100%;margin-top:4px;cursor:pointer}
+input{width:7em;margin-left:10px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px}
+th,td{font-weight:400;padding:9px 6px;border-bottom:1px solid var(--rule)}
+th{font-size:14px;color:var(--muted);font-weight:550}
+th:first-child,td:first-child{text-align:left;padding-left:0}th:last-child,td:last-child{padding-right:0}
+.gain{color:var(--gain)}.loss{color:var(--loss)}
+b,output{font-weight:620}
+#bill{display:block;margin:10px 0;font-size:18px}
+details{border-bottom:1px solid var(--rule);padding:14px 0}summary{cursor:pointer;font-weight:600}
+.bar{width:23%}.track{display:block;position:relative;height:7px}
+.track:before{content:"";position:absolute;left:50%;height:13px;border-left:1px solid var(--muted);top:-3px}
+.track>i{position:absolute;height:7px;background:currentColor}
+@media(max-width:600px){
+ main{padding:21px 14px}section{margin-top:19px;padding-top:10px}
+ .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ label:first-child{grid-column:1/-1}
+ select{font-size:14px;padding:6px 4px}table{font-size:13px}th,td{padding:8px 3px}th{font-size:12px}
+ .bar{display:none}#rates th:first-child{width:23%}#rates td:nth-child(4),#rates th:nth-child(4){padding-right:0}
+}
+@media(max-width:360px){table,th{font-size:12px}.controls{display:flex;flex-direction:column}main{padding:16px 10px}}
+</style></head>
+<body><main>
+<header><small>PostgreSQL / Workbench / 9a96fa1</small>
+<h1>Do I need the confidence table?</h1>
+<p>I tried two thresholds. Open the second index if the first batch has at least 384 entries. Keep it if it has 1 to 128 matches in a single batch. How much does fitting a rule save?</p>
+<p class="note">I timed the query on the client. A failed probe and the return to the first index are part of the time.</p>
+</header>
+<noscript>Enable JavaScript to compare the saved measurements.</noscript>
+<section>
+<div class="controls">
+<label>Test against reference<select id="pair"></select></label>
+<label>Connection<select id="kind"><option value="warm">Warmed up</option><option value="short">New</option></select></label>
+<label>Protocol<select id="mode"></select></label>
+<label id="shares">Key 7<select id="pct"><option value="100">100%</option><option value="50">50%</option><option value="10">10%</option><option value="0">0%</option></select></label>
+<label id="keys" hidden>Key<select id="key"><option>7</option><option>8</option></select></label>
+<label id="count" hidden>Calls<select id="calls"><option>1</option><option>5</option><option>6</option><option>16</option><option>64</option><option>256</option></select></label>
+</div>
+<p class="note" id="method"></p>
+<table id="rates"><thead><tr><th>Per call</th><th id="a"></th><th id="b"></th><th>Saving</th></tr></thead><tbody></tbody></table>
+<p id="interval" aria-live="polite"></p>
+<p class="note">The intervals resample paired runs within each history. The histories are fixed. A positive saving means the test took less time.</p>
+<details><summary>What changed between builds?</summary>
+<p><code>native</code> is unmodified PostgreSQL. <code>kpool</code> reuses memory for the B-tree batch and runs the same plan.</p>
+<p>The other three builds also reuse memory. They check column statistics and limit the probe. <code>kfixed</code> uses the two thresholds, <code>kplus</code> uses a lower confidence bound and <code>klinear</code> estimates time saved.</p>
+</details>
+</section>
+<section>
+<h2>Does training pay for itself?</h2>
+<p><label>Millions of calls<input id="volume" type="number" step="any" min="0" max="1000000" inputmode="decimal" value="100"></label></p>
+<output id="bill" for="volume"></output>
+<p class="note" id="charge"></p>
+</section>
+<section>
+<h2>Which histories cost more?</h2>
+<p class="note">Each row is a median in µs per call. I gave each history the same weight. The largest slowdowns come first.</p>
+<div class="controls"><label id="selectRun">Run<select id="run"></select></label></div>
+<table id="history"><thead><tr><th>History</th><th id="ha"></th><th id="hb"></th><th>Saving</th><th class="bar" aria-hidden="true"></th></tr></thead><tbody></tbody></table>
+</section>
+<p class="note">One reader on a local socket in a Linux VM. These examples were chosen to distinguish the rules. I don't know how often they occur elsewhere.</p>
+</main>
+<script type="application/json" id="data">@OBSERVATIONS@</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const {runs,pairs,fees}=JSON.parse(el('data').textContent);
+const names=['First run','Repeat'];
+const modes={autocommit:'Autocommit',sequential:'One transaction',pipe8:'Pipeline of 8',pipe120:'Pipeline of 120',pipeline:'Pipeline'};
+const fmt=(x,n=2)=>x.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n});
+const signed=(x,n=2)=>(x>0?'+':'')+fmt(x,n);
+const shade=x=>x>0?'gain':x<0?'loss':'';
+const td=(x,c='')=>'<td class="'+c+'">'+x+'</td>';
+const tag=(s,v)=>el(s).textContent=v;
+const choice=(s,k,v)=>el(s).add(new Option(v,k));
+for(const [a,b] of pairs) choice('pair',a+'/'+b,b+' vs '+a);
+el('pair').value='kfixed/kplus';
+runs.forEach((v,i)=>choice('run',i,names[i]));
+el('selectRun').hidden=runs.length<2;
+function setup(){
+  const warm=el('kind').value==='warm';
+  el('keys').hidden=el('count').hidden=warm;
+  el('shares').hidden=!warm;
+  el('mode').replaceChildren();
+  for(const k of (warm?['autocommit','sequential','pipe8','pipe120']:['autocommit','pipeline']))choice('mode',k,modes[k]);
+  show();
+}
+function show(){
+  const pick=el('pair').value,[a,b]=pick.split('/'),warm=el('kind').value==='warm';
+  const condition=(warm?['kind','mode','pct']:['kind','mode','key','calls']).map(s=>el(s).value).join('/');
+  const rows=runs.map(r=>r[condition].d[pick]);
+  const unit=el('mode').value==='autocommit'?'Each call ran in its own transaction.':'I divided the time for the transaction by the number of calls.';
+  tag('method',(warm?'30 histories, six clusters per build and history. Each block contains 120 calls. ':'Ten histories, four clusters per build and history. Includes connection, preparation and deallocation. ')+unit);
+  tag('a',a+' (µs)');tag('b',b+' (µs)');tag('ha',a);tag('hb',b);
+  el('rates').tBodies[0].innerHTML=rows.map(([x,y,p],i)=>'<tr>'+td(names[i])+td(fmt(x))+td(fmt(y))+td(signed(p)+'%',shade(p))+'</tr>').join('');
+  tag('interval',rows.map(([x,y,p,lo,hi],i)=>names[i]+' 95% interval, '+signed(lo)+'% to '+signed(hi)+'%').join('. ')+'.');
+  const n=el('volume').valueAsNumber, cost=fees[b]-fees[a];
+  tag('bill',!el('volume').validity.valid||!Number.isFinite(n)?'Enter a number from 0 to 1,000,000.':
+    rows.map(([x,y],i)=>names[i]+' net saving, '+signed(n*(x-y)-cost,1)+' s').join('. ')+'.');
+  tag('charge','I charged '+fmt(fees[a],3)+' s for '+a+' and '+fmt(fees[b],3)+' s for '+b+' once. This covers the measured training procedure. Development and future refits are excluded. The calculation uses the observed means.');
+  const times=runs[+el('run').value][condition].t;
+  const list=Object.entries(times).map(([c,v])=>[c,v[a],v[b],100*(v[a]-v[b])/v[a]]).sort((a,b)=>a[3]-b[3]);
+  const scale=49/Math.max(1,...list.map(row=>Math.abs(row[3])));
+  el('history').tBodies[0].innerHTML=list.map(([c,x,y,p])=>'<tr>'+td(c)+td(fmt(x))+td(fmt(y))+td(signed(p)+'%',shade(p))+
+    td('<span class="track"><i style="left:'+(50+Math.min(0,p*scale))+'%;width:'+Math.abs(p*scale)+'%"></i></span>','bar '+shade(p))+'</tr>').join('');
+}
+for(const s of document.querySelectorAll('select'))s.onchange=s.id==='kind'?setup:show;
+el('volume').oninput=show;
+setup();
+</script></body></html>

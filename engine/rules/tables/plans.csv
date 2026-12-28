@@ -1,0 +1,901 @@
+case,build,run,path,decision,u,v,after_deallocate
+s11,native,0,U,unwrapped,,,0
+s11,klinear,0,U,abstain before V,434,-1,49328
+s11,kfixed,0,V,confident V,434,3,98656
+s11,kplus,0,U,abstain before V,434,-1,49328
+s11,kpool,0,U,unwrapped,,,49328
+hidden,kfixed,0,U,recent negative evidence,1122,-1,98656
+hidden,kplus,0,U,recent negative evidence,1122,-1,98656
+hidden,native,0,U,unwrapped,,,0
+hidden,klinear,0,U,recent negative evidence,1122,-1,98656
+hidden,kpool,0,U,unwrapped,,,49328
+s64,kpool,0,U,unwrapped,,,49328
+s64,klinear,0,V,confident V,998,109,98656
+s64,kfixed,0,V,confident V,998,109,98656
+s64,native,0,U,unwrapped,,,0
+s64,kplus,0,V,confident V,998,109,98656
+s53,kfixed,0,V,confident V,838,62,98656
+s53,kplus,0,U,recent negative evidence,838,-1,98656
+s53,native,0,U,unwrapped,,,0
+s53,kpool,0,U,unwrapped,,,49328
+s53,klinear,0,V,confident V,838,62,98656
+s52,kpool,0,U,unwrapped,,,49328
+s52,kfixed,0,V,confident V,838,15,98656
+s52,klinear,0,V,confident V,838,15,98656
+s52,native,0,U,unwrapped,,,0
+s52,kplus,0,V,confident V,838,15,98656
+s63,kplus,0,V,confident V,998,62,98656
+s63,klinear,0,V,confident V,998,62,98656
+s63,native,0,U,unwrapped,,,0
+s63,kfixed,0,V,confident V,998,62,98656
+s63,kpool,0,U,unwrapped,,,49328
+s62,kpool,0,U,unwrapped,,,49328
+s62,kfixed,0,V,confident V,998,15,98656
+s62,kplus,0,V,confident V,998,15,98656
+s62,klinear,0,V,confident V,998,15,98656
+s62,native,0,U,unwrapped,,,0
+s23,kplus,0,U,abstain before V,522,-1,49328
+s23,native,0,U,unwrapped,,,0
+s23,kpool,0,U,unwrapped,,,49328
+s23,kfixed,0,V,confident V,522,62,98656
+s23,klinear,0,U,recent negative evidence,522,-1,98656
+s51,kplus,0,V,confident V,838,3,98656
+s51,kpool,0,U,unwrapped,,,49328
+s51,native,0,U,unwrapped,,,0
+s51,klinear,0,V,confident V,838,3,98656
+s51,kfixed,0,V,confident V,838,3,98656
+s13,native,0,U,unwrapped,,,0
+s13,klinear,0,U,abstain before V,434,-1,49328
+s13,kplus,0,U,abstain before V,434,-1,49328
+s13,kpool,0,U,unwrapped,,,49328
+s13,kfixed,0,V,confident V,434,62,98656
+drift,kpool,0,U,unwrapped,,,49328
+drift,klinear,0,U,recent negative evidence,1122,-1,98656
+drift,native,0,U,unwrapped,,,0
+drift,kfixed,0,U,recent negative evidence,1122,-1,98656
+drift,kplus,0,U,recent negative evidence,1122,-1,98656
+neighbor,kplus,0,U,small or unavailable U,1,-1,49328
+neighbor,kfixed,0,U,small or unavailable U,1,-1,49328
+neighbor,native,0,U,unwrapped,,,0
+neighbor,klinear,0,U,small or unavailable U,1,-1,49328
+neighbor,kpool,0,U,unwrapped,,,49328
+s34,native,0,U,unwrapped,,,0
+s34,kplus,0,U,abstain before V,607,-1,49328
+s34,kfixed,0,V,confident V,607,109,98656
+s34,kpool,0,U,unwrapped,,,49328
+s34,klinear,0,U,recent negative evidence,607,-1,98656
+s12,kfixed,0,V,confident V,434,15,98656
+s12,kpool,0,U,unwrapped,,,49328
+s12,kplus,0,U,abstain before V,434,-1,49328
+s12,native,0,U,unwrapped,,,0
+s12,klinear,0,U,abstain before V,434,-1,49328
+s24,klinear,0,U,recent negative evidence,522,-1,98656
+s24,kplus,0,U,abstain before V,522,-1,49328
+s24,kfixed,0,V,confident V,522,109,98656
+s24,kpool,0,U,unwrapped,,,49328
+s24,native,0,U,unwrapped,,,0
+s22,kplus,0,U,abstain before V,522,-1,49328
+s22,kpool,0,U,unwrapped,,,49328
+s22,native,0,U,unwrapped,,,0
+s22,kfixed,0,V,confident V,522,15,98656
+s22,klinear,0,U,recent negative evidence,522,-1,98656
+s32,kplus,0,U,abstain before V,607,-1,49328
+s32,kpool,0,U,unwrapped,,,49328
+s32,native,0,U,unwrapped,,,0
+s32,klinear,0,V,confident V,607,15,98656
+s32,kfixed,0,V,confident V,607,15,98656
+s42,kpool,0,U,unwrapped,,,49328
+s42,klinear,0,V,confident V,703,15,98656
+s42,native,0,U,unwrapped,,,0
+s42,kfixed,0,V,confident V,703,15,98656
+s42,kplus,0,V,confident V,703,15,98656
+s14,native,0,U,unwrapped,,,0
+s14,kfixed,0,V,confident V,434,109,98656
+s14,kpool,0,U,unwrapped,,,49328
+s14,kplus,0,U,abstain before V,434,-1,49328
+s14,klinear,0,U,abstain before V,434,-1,49328
+s44,kpool,0,U,unwrapped,,,49328
+s44,klinear,0,U,recent negative evidence,703,-1,98656
+s44,kfixed,0,V,confident V,703,109,98656
+s44,kplus,0,U,recent negative evidence,703,-1,98656
+s44,native,0,U,unwrapped,,,0
+s33,kfixed,0,V,confident V,607,62,98656
+s33,native,0,U,unwrapped,,,0
+s33,kplus,0,U,abstain before V,607,-1,49328
+s33,klinear,0,U,recent negative evidence,607,-1,98656
+s33,kpool,0,U,unwrapped,,,49328
+s21,kpool,0,U,unwrapped,,,49328
+s21,native,0,U,unwrapped,,,0
+s21,kplus,0,U,abstain before V,522,-1,49328
+s21,klinear,0,V,confident V,522,3,98656
+s21,kfixed,0,V,confident V,522,3,98656
+cheap,kplus,0,U,abstain before V,137,-1,49328
+cheap,klinear,0,U,abstain before V,137,-1,49328
+cheap,native,0,U,unwrapped,,,0
+cheap,kpool,0,U,unwrapped,,,49328
+cheap,kfixed,0,U,abstain before V,137,-1,49328
+s31,kfixed,0,V,confident V,607,3,98656
+s31,klinear,0,V,confident V,607,3,98656
+s31,kpool,0,U,unwrapped,,,49328
+s31,kplus,0,U,abstain before V,607,-1,49328
+s31,native,0,U,unwrapped,,,0
+s41,kplus,0,V,confident V,703,3,98656
+s41,kfixed,0,V,confident V,703,3,98656
+s41,native,0,U,unwrapped,,,0
+s41,kpool,0,U,unwrapped,,,49328
+s41,klinear,0,V,confident V,703,3,98656
+s43,kplus,0,U,recent negative evidence,703,-1,98656
+s43,kfixed,0,V,confident V,703,62,98656
+s43,klinear,0,V,confident V,703,62,98656
+s43,kpool,0,U,unwrapped,,,49328
+s43,native,0,U,unwrapped,,,0
+s54,klinear,0,V,confident V,838,109,98656
+s54,kplus,0,U,recent negative evidence,838,-1,98656
+s54,native,0,U,unwrapped,,,0
+s54,kpool,0,U,unwrapped,,,49328
+s54,kfixed,0,V,confident V,838,109,98656
+common,kfixed,0,U,abstain on frequent value,1122,-1,49328
+common,kplus,0,U,abstain on frequent value,1122,-1,49328
+common,native,0,U,unwrapped,,,0
+common,kpool,0,U,unwrapped,,,49328
+common,klinear,0,U,abstain on frequent value,1122,-1,49328
+sparse,kfixed,0,U,recent negative evidence,1117,-1,98656
+sparse,native,0,U,unwrapped,,,0
+sparse,klinear,0,U,recent negative evidence,1117,-1,98656
+sparse,kpool,0,U,unwrapped,,,49328
+sparse,kplus,0,U,recent negative evidence,1117,-1,98656
+s61,klinear,0,V,confident V,998,3,98656
+s61,native,0,U,unwrapped,,,0
+s61,kfixed,0,V,confident V,998,3,98656
+s61,kplus,0,V,confident V,998,3,98656
+s61,kpool,0,U,unwrapped,,,49328
+s61,kpool,1,U,unwrapped,,,49328
+s61,kplus,1,V,confident V,998,3,98656
+s61,kfixed,1,V,confident V,998,3,98656
+s61,native,1,U,unwrapped,,,0
+s61,klinear,1,V,confident V,998,3,98656
+sparse,kplus,1,U,recent negative evidence,1117,-1,98656
+sparse,kpool,1,U,unwrapped,,,49328
+sparse,klinear,1,U,recent negative evidence,1117,-1,98656
+sparse,native,1,U,unwrapped,,,0
+sparse,kfixed,1,U,recent negative evidence,1117,-1,98656
+common,klinear,1,U,abstain on frequent value,1122,-1,49328
+common,kpool,1,U,unwrapped,,,49328
+common,native,1,U,unwrapped,,,0
+common,kplus,1,U,abstain on frequent value,1122,-1,49328
+common,kfixed,1,U,abstain on frequent value,1122,-1,49328
+s54,kfixed,1,V,confident V,838,109,98656
+s54,kpool,1,U,unwrapped,,,49328
+s54,native,1,U,unwrapped,,,0
+s54,kplus,1,U,recent negative evidence,838,-1,98656
+s54,klinear,1,V,confident V,838,109,98656
+s43,native,1,U,unwrapped,,,0
+s43,kpool,1,U,unwrapped,,,49328
+s43,klinear,1,V,confident V,703,62,98656
+s43,kfixed,1,V,confident V,703,62,98656
+s43,kplus,1,U,recent negative evidence,703,-1,98656
+s41,klinear,1,V,confident V,703,3,98656
+s41,kpool,1,U,unwrapped,,,49328
+s41,native,1,U,unwrapped,,,0
+s41,kfixed,1,V,confident V,703,3,98656
+s41,kplus,1,V,confident V,703,3,98656
+s31,native,1,U,unwrapped,,,0
+s31,kplus,1,U,abstain before V,607,-1,49328
+s31,kpool,1,U,unwrapped,,,49328
+s31,klinear,1,V,confident V,607,3,98656
+s31,kfixed,1,V,confident V,607,3,98656
+cheap,kfixed,1,U,abstain before V,137,-1,49328
+cheap,kpool,1,U,unwrapped,,,49328
+cheap,native,1,U,unwrapped,,,0
+cheap,klinear,1,U,abstain before V,137,-1,49328
+cheap,kplus,1,U,abstain before V,137,-1,49328
+s21,kfixed,1,V,confident V,522,3,98656
+s21,klinear,1,V,confident V,522,3,98656
+s21,kplus,1,U,abstain before V,522,-1,49328
+s21,native,1,U,unwrapped,,,0
+s21,kpool,1,U,unwrapped,,,49328
+s33,kpool,1,U,unwrapped,,,49328
+s33,klinear,1,U,recent negative evidence,607,-1,98656
+s33,kplus,1,U,abstain before V,607,-1,49328
+s33,native,1,U,unwrapped,,,0
+s33,kfixed,1,V,confident V,607,62,98656
+s44,native,1,U,unwrapped,,,0
+s44,kplus,1,U,recent negative evidence,703,-1,98656
+s44,kfixed,1,V,confident V,703,109,98656
+s44,klinear,1,U,recent negative evidence,703,-1,98656
+s44,kpool,1,U,unwrapped,,,49328
+s14,klinear,1,U,abstain before V,434,-1,49328
+s14,kplus,1,U,abstain before V,434,-1,49328
+s14,kpool,1,U,unwrapped,,,49328
+s14,kfixed,1,V,confident V,434,109,98656
+s14,native,1,U,unwrapped,,,0
+s42,kplus,1,V,confident V,703,15,98656
+s42,kfixed,1,V,confident V,703,15,98656
+s42,native,1,U,unwrapped,,,0
+s42,klinear,1,V,confident V,703,15,98656
+s42,kpool,1,U,unwrapped,,,49328
+s32,kfixed,1,V,confident V,607,15,98656
+s32,klinear,1,V,confident V,607,15,98656
+s32,native,1,U,unwrapped,,,0
+s32,kpool,1,U,unwrapped,,,49328
+s32,kplus,1,U,abstain before V,607,-1,49328
+s22,klinear,1,U,recent negative evidence,522,-1,98656
+s22,kfixed,1,V,confident V,522,15,98656
+s22,native,1,U,unwrapped,,,0
+s22,kpool,1,U,unwrapped,,,49328
+s22,kplus,1,U,abstain before V,522,-1,49328
+s24,native,1,U,unwrapped,,,0
+s24,kpool,1,U,unwrapped,,,49328
+s24,kfixed,1,V,confident V,522,109,98656
+s24,kplus,1,U,abstain before V,522,-1,49328
+s24,klinear,1,U,recent negative evidence,522,-1,98656
+s12,klinear,1,U,abstain before V,434,-1,49328
+s12,native,1,U,unwrapped,,,0
+s12,kplus,1,U,abstain before V,434,-1,49328
+s12,kpool,1,U,unwrapped,,,49328
+s12,kfixed,1,V,confident V,434,15,98656
+s34,klinear,1,U,recent negative evidence,607,-1,98656
+s34,kpool,1,U,unwrapped,,,49328
+s34,kfixed,1,V,confident V,607,109,98656
+s34,kplus,1,U,abstain before V,607,-1,49328
+s34,native,1,U,unwrapped,,,0
+neighbor,kpool,1,U,unwrapped,,,49328
+neighbor,klinear,1,U,small or unavailable U,1,-1,49328
+neighbor,native,1,U,unwrapped,,,0
+neighbor,kfixed,1,U,small or unavailable U,1,-1,49328
+neighbor,kplus,1,U,small or unavailable U,1,-1,49328
+drift,kplus,1,U,recent negative evidence,1122,-1,98656
+drift,kfixed,1,U,recent negative evidence,1122,-1,98656
+drift,native,1,U,unwrapped,,,0
+drift,klinear,1,U,recent negative evidence,1122,-1,98656
+drift,kpool,1,U,unwrapped,,,49328
+s13,kfixed,1,V,confident V,434,62,98656
+s13,kpool,1,U,unwrapped,,,49328
+s13,kplus,1,U,abstain before V,434,-1,49328
+s13,klinear,1,U,abstain before V,434,-1,49328
+s13,native,1,U,unwrapped,,,0
+s51,kfixed,1,V,confident V,838,3,98656
+s51,klinear,1,V,confident V,838,3,98656
+s51,native,1,U,unwrapped,,,0
+s51,kpool,1,U,unwrapped,,,49328
+s51,kplus,1,V,confident V,838,3,98656
+s23,klinear,1,U,recent negative evidence,522,-1,98656
+s23,kfixed,1,V,confident V,522,62,98656
+s23,kpool,1,U,unwrapped,,,49328
+s23,native,1,U,unwrapped,,,0
+s23,kplus,1,U,abstain before V,522,-1,49328
+s62,native,1,U,unwrapped,,,0
+s62,klinear,1,V,confident V,998,15,98656
+s62,kplus,1,V,confident V,998,15,98656
+s62,kfixed,1,V,confident V,998,15,98656
+s62,kpool,1,U,unwrapped,,,49328
+s63,kpool,1,U,unwrapped,,,49328
+s63,kfixed,1,V,confident V,998,62,98656
+s63,native,1,U,unwrapped,,,0
+s63,klinear,1,V,confident V,998,62,98656
+s63,kplus,1,V,confident V,998,62,98656
+s52,kplus,1,V,confident V,838,15,98656
+s52,native,1,U,unwrapped,,,0
+s52,klinear,1,V,confident V,838,15,98656
+s52,kfixed,1,V,confident V,838,15,98656
+s52,kpool,1,U,unwrapped,,,49328
+s53,klinear,1,V,confident V,838,62,98656
+s53,kpool,1,U,unwrapped,,,49328
+s53,native,1,U,unwrapped,,,0
+s53,kplus,1,U,recent negative evidence,838,-1,98656
+s53,kfixed,1,V,confident V,838,62,98656
+s64,kplus,1,V,confident V,998,109,98656
+s64,native,1,U,unwrapped,,,0
+s64,kfixed,1,V,confident V,998,109,98656
+s64,klinear,1,V,confident V,998,109,98656
+s64,kpool,1,U,unwrapped,,,49328
+hidden,kpool,1,U,unwrapped,,,49328
+hidden,klinear,1,U,recent negative evidence,1122,-1,98656
+hidden,native,1,U,unwrapped,,,0
+hidden,kplus,1,U,recent negative evidence,1122,-1,98656
+hidden,kfixed,1,U,recent negative evidence,1122,-1,98656
+s11,kpool,1,U,unwrapped,,,49328
+s11,kplus,1,U,abstain before V,434,-1,49328
+s11,kfixed,1,V,confident V,434,3,98656
+s11,klinear,1,U,abstain before V,434,-1,49328
+s11,native,1,U,unwrapped,,,0
+s24,klinear,2,U,recent negative evidence,522,-1,98656
+s24,kfixed,2,V,confident V,522,109,98656
+s24,kpool,2,U,unwrapped,,,49328
+s24,kplus,2,U,abstain before V,522,-1,49328
+s24,native,2,U,unwrapped,,,0
+s14,kplus,2,U,abstain before V,434,-1,49328
+s14,kpool,2,U,unwrapped,,,49328
+s14,native,2,U,unwrapped,,,0
+s14,klinear,2,U,abstain before V,434,-1,49328
+s14,kfixed,2,V,confident V,434,109,98656
+s44,native,2,U,unwrapped,,,0
+s44,kplus,2,U,recent negative evidence,703,-1,98656
+s44,kfixed,2,V,confident V,703,109,98656
+s44,kpool,2,U,unwrapped,,,49328
+s44,klinear,2,U,recent negative evidence,703,-1,98656
+hidden,klinear,2,U,recent negative evidence,1122,-1,98656
+hidden,kfixed,2,U,recent negative evidence,1122,-1,98656
+hidden,kpool,2,U,unwrapped,,,49328
+hidden,kplus,2,U,recent negative evidence,1122,-1,98656
+hidden,native,2,U,unwrapped,,,0
+cheap,kplus,2,U,abstain before V,137,-1,49328
+cheap,klinear,2,U,abstain before V,137,-1,49328
+cheap,kpool,2,U,unwrapped,,,49328
+cheap,kfixed,2,U,abstain before V,137,-1,49328
+cheap,native,2,U,unwrapped,,,0
+sparse,kfixed,2,U,recent negative evidence,1117,-1,98656
+sparse,kplus,2,U,recent negative evidence,1117,-1,98656
+sparse,kpool,2,U,unwrapped,,,49328
+sparse,native,2,U,unwrapped,,,0
+sparse,klinear,2,U,recent negative evidence,1117,-1,98656
+s53,native,2,U,unwrapped,,,0
+s53,kplus,2,U,recent negative evidence,838,-1,98656
+s53,kfixed,2,V,confident V,838,62,98656
+s53,klinear,2,V,confident V,838,62,98656
+s53,kpool,2,U,unwrapped,,,49328
+s32,kfixed,2,V,confident V,607,15,98656
+s32,native,2,U,unwrapped,,,0
+s32,kplus,2,U,abstain before V,607,-1,49328
+s32,klinear,2,V,confident V,607,15,98656
+s32,kpool,2,U,unwrapped,,,49328
+s21,klinear,2,V,confident V,522,3,98656
+s21,kfixed,2,V,confident V,522,3,98656
+s21,kplus,2,U,abstain before V,522,-1,49328
+s21,kpool,2,U,unwrapped,,,49328
+s21,native,2,U,unwrapped,,,0
+s33,kplus,2,U,abstain before V,607,-1,49328
+s33,native,2,U,unwrapped,,,0
+s33,klinear,2,U,recent negative evidence,607,-1,98656
+s33,kfixed,2,V,confident V,607,62,98656
+s33,kpool,2,U,unwrapped,,,49328
+s51,kpool,2,U,unwrapped,,,49328
+s51,kfixed,2,V,confident V,838,3,98656
+s51,native,2,U,unwrapped,,,0
+s51,kplus,2,V,confident V,838,3,98656
+s51,klinear,2,V,confident V,838,3,98656
+s31,kplus,2,U,abstain before V,607,-1,49328
+s31,kfixed,2,V,confident V,607,3,98656
+s31,kpool,2,U,unwrapped,,,49328
+s31,klinear,2,V,confident V,607,3,98656
+s31,native,2,U,unwrapped,,,0
+common,kplus,2,U,abstain on frequent value,1122,-1,49328
+common,kpool,2,U,unwrapped,,,49328
+common,native,2,U,unwrapped,,,0
+common,klinear,2,U,abstain on frequent value,1122,-1,49328
+common,kfixed,2,U,abstain on frequent value,1122,-1,49328
+s64,kpool,2,U,unwrapped,,,49328
+s64,kplus,2,V,confident V,998,109,98656
+s64,klinear,2,V,confident V,998,109,98656
+s64,kfixed,2,V,confident V,998,109,98656
+s64,native,2,U,unwrapped,,,0
+neighbor,kplus,2,U,small or unavailable U,1,-1,49328
+neighbor,native,2,U,unwrapped,,,0
+neighbor,klinear,2,U,small or unavailable U,1,-1,49328
+neighbor,kfixed,2,U,small or unavailable U,1,-1,49328
+neighbor,kpool,2,U,unwrapped,,,49328
+s42,klinear,2,V,confident V,703,15,98656
+s42,kfixed,2,V,confident V,703,15,98656
+s42,native,2,U,unwrapped,,,0
+s42,kpool,2,U,unwrapped,,,49328
+s42,kplus,2,V,confident V,703,15,98656
+s63,native,2,U,unwrapped,,,0
+s63,kpool,2,U,unwrapped,,,49328
+s63,kplus,2,V,confident V,998,62,98656
+s63,klinear,2,V,confident V,998,62,98656
+s63,kfixed,2,V,confident V,998,62,98656
+s62,kplus,2,V,confident V,998,15,98656
+s62,native,2,U,unwrapped,,,0
+s62,kfixed,2,V,confident V,998,15,98656
+s62,klinear,2,V,confident V,998,15,98656
+s62,kpool,2,U,unwrapped,,,49328
+s12,kplus,2,U,abstain before V,434,-1,49328
+s12,kfixed,2,V,confident V,434,15,98656
+s12,native,2,U,unwrapped,,,0
+s12,kpool,2,U,unwrapped,,,49328
+s12,klinear,2,U,abstain before V,434,-1,49328
+s11,kplus,2,U,abstain before V,434,-1,49328
+s11,kfixed,2,V,confident V,434,3,98656
+s11,klinear,2,U,abstain before V,434,-1,49328
+s11,native,2,U,unwrapped,,,0
+s11,kpool,2,U,unwrapped,,,49328
+s22,kpool,2,U,unwrapped,,,49328
+s22,native,2,U,unwrapped,,,0
+s22,klinear,2,U,recent negative evidence,522,-1,98656
+s22,kplus,2,U,abstain before V,522,-1,49328
+s22,kfixed,2,V,confident V,522,15,98656
+s23,kfixed,2,V,confident V,522,62,98656
+s23,klinear,2,U,recent negative evidence,522,-1,98656
+s23,kplus,2,U,abstain before V,522,-1,49328
+s23,native,2,U,unwrapped,,,0
+s23,kpool,2,U,unwrapped,,,49328
+s34,kfixed,2,V,confident V,607,109,98656
+s34,kpool,2,U,unwrapped,,,49328
+s34,native,2,U,unwrapped,,,0
+s34,klinear,2,U,recent negative evidence,607,-1,98656
+s34,kplus,2,U,abstain before V,607,-1,49328
+s54,klinear,2,V,confident V,838,109,98656
+s54,native,2,U,unwrapped,,,0
+s54,kfixed,2,V,confident V,838,109,98656
+s54,kplus,2,U,recent negative evidence,838,-1,98656
+s54,kpool,2,U,unwrapped,,,49328
+s43,kpool,2,U,unwrapped,,,49328
+s43,kplus,2,U,recent negative evidence,703,-1,98656
+s43,native,2,U,unwrapped,,,0
+s43,klinear,2,V,confident V,703,62,98656
+s43,kfixed,2,V,confident V,703,62,98656
+drift,native,2,U,unwrapped,,,0
+drift,klinear,2,U,recent negative evidence,1122,-1,98656
+drift,kpool,2,U,unwrapped,,,49328
+drift,kfixed,2,U,recent negative evidence,1122,-1,98656
+drift,kplus,2,U,recent negative evidence,1122,-1,98656
+s52,kfixed,2,V,confident V,838,15,98656
+s52,kplus,2,V,confident V,838,15,98656
+s52,klinear,2,V,confident V,838,15,98656
+s52,native,2,U,unwrapped,,,0
+s52,kpool,2,U,unwrapped,,,49328
+s61,kplus,2,V,confident V,998,3,98656
+s61,native,2,U,unwrapped,,,0
+s61,kfixed,2,V,confident V,998,3,98656
+s61,kpool,2,U,unwrapped,,,49328
+s61,klinear,2,V,confident V,998,3,98656
+s13,kplus,2,U,abstain before V,434,-1,49328
+s13,native,2,U,unwrapped,,,0
+s13,kfixed,2,V,confident V,434,62,98656
+s13,kpool,2,U,unwrapped,,,49328
+s13,klinear,2,U,abstain before V,434,-1,49328
+s41,klinear,2,V,confident V,703,3,98656
+s41,kfixed,2,V,confident V,703,3,98656
+s41,kplus,2,V,confident V,703,3,98656
+s41,native,2,U,unwrapped,,,0
+s41,kpool,2,U,unwrapped,,,49328
+s41,kpool,3,U,unwrapped,,,49328
+s41,native,3,U,unwrapped,,,0
+s41,kplus,3,V,confident V,703,3,98656
+s41,kfixed,3,V,confident V,703,3,98656
+s41,klinear,3,V,confident V,703,3,98656
+s13,klinear,3,U,abstain before V,434,-1,49328
+s13,kpool,3,U,unwrapped,,,49328
+s13,kfixed,3,V,confident V,434,62,98656
+s13,native,3,U,unwrapped,,,0
+s13,kplus,3,U,abstain before V,434,-1,49328
+s61,klinear,3,V,confident V,998,3,98656
+s61,kpool,3,U,unwrapped,,,49328
+s61,kfixed,3,V,confident V,998,3,98656
+s61,native,3,U,unwrapped,,,0
+s61,kplus,3,V,confident V,998,3,98656
+s52,kpool,3,U,unwrapped,,,49328
+s52,native,3,U,unwrapped,,,0
+s52,klinear,3,V,confident V,838,15,98656
+s52,kplus,3,V,confident V,838,15,98656
+s52,kfixed,3,V,confident V,838,15,98656
+drift,kplus,3,U,recent negative evidence,1122,-1,98656
+drift,kfixed,3,U,recent negative evidence,1122,-1,98656
+drift,kpool,3,U,unwrapped,,,49328
+drift,klinear,3,U,recent negative evidence,1122,-1,98656
+drift,native,3,U,unwrapped,,,0
+s43,kfixed,3,V,confident V,703,62,98656
+s43,klinear,3,V,confident V,703,62,98656
+s43,native,3,U,unwrapped,,,0
+s43,kplus,3,U,recent negative evidence,703,-1,98656
+s43,kpool,3,U,unwrapped,,,49328
+s54,kpool,3,U,unwrapped,,,49328
+s54,kplus,3,U,recent negative evidence,838,-1,98656
+s54,kfixed,3,V,confident V,838,109,98656
+s54,native,3,U,unwrapped,,,0
+s54,klinear,3,V,confident V,838,109,98656
+s34,kplus,3,U,abstain before V,607,-1,49328
+s34,klinear,3,U,recent negative evidence,607,-1,98656
+s34,native,3,U,unwrapped,,,0
+s34,kpool,3,U,unwrapped,,,49328
+s34,kfixed,3,V,confident V,607,109,98656
+s23,kpool,3,U,unwrapped,,,49328
+s23,native,3,U,unwrapped,,,0
+s23,kplus,3,U,abstain before V,522,-1,49328
+s23,klinear,3,U,recent negative evidence,522,-1,98656
+s23,kfixed,3,V,confident V,522,62,98656
+s22,kfixed,3,V,confident V,522,15,98656
+s22,kplus,3,U,abstain before V,522,-1,49328
+s22,klinear,3,U,recent negative evidence,522,-1,98656
+s22,native,3,U,unwrapped,,,0
+s22,kpool,3,U,unwrapped,,,49328
+s11,kpool,3,U,unwrapped,,,49328
+s11,native,3,U,unwrapped,,,0
+s11,klinear,3,U,abstain before V,434,-1,49328
+s11,kfixed,3,V,confident V,434,3,98656
+s11,kplus,3,U,abstain before V,434,-1,49328
+s12,klinear,3,U,abstain before V,434,-1,49328
+s12,kpool,3,U,unwrapped,,,49328
+s12,native,3,U,unwrapped,,,0
+s12,kfixed,3,V,confident V,434,15,98656
+s12,kplus,3,U,abstain before V,434,-1,49328
+s62,kpool,3,U,unwrapped,,,49328
+s62,klinear,3,V,confident V,998,15,98656
+s62,kfixed,3,V,confident V,998,15,98656
+s62,native,3,U,unwrapped,,,0
+s62,kplus,3,V,confident V,998,15,98656
+s63,kfixed,3,V,confident V,998,62,98656
+s63,klinear,3,V,confident V,998,62,98656
+s63,kplus,3,V,confident V,998,62,98656
+s63,kpool,3,U,unwrapped,,,49328
+s63,native,3,U,unwrapped,,,0
+s42,kplus,3,V,confident V,703,15,98656
+s42,kpool,3,U,unwrapped,,,49328
+s42,native,3,U,unwrapped,,,0
+s42,kfixed,3,V,confident V,703,15,98656
+s42,klinear,3,V,confident V,703,15,98656
+neighbor,kpool,3,U,unwrapped,,,49328
+neighbor,kfixed,3,U,small or unavailable U,1,-1,49328
+neighbor,klinear,3,U,small or unavailable U,1,-1,49328
+neighbor,native,3,U,unwrapped,,,0
+neighbor,kplus,3,U,small or unavailable U,1,-1,49328
+s64,native,3,U,unwrapped,,,0
+s64,kfixed,3,V,confident V,998,109,98656
+s64,klinear,3,V,confident V,998,109,98656
+s64,kplus,3,V,confident V,998,109,98656
+s64,kpool,3,U,unwrapped,,,49328
+common,kfixed,3,U,abstain on frequent value,1122,-1,49328
+common,klinear,3,U,abstain on frequent value,1122,-1,49328
+common,native,3,U,unwrapped,,,0
+common,kpool,3,U,unwrapped,,,49328
+common,kplus,3,U,abstain on frequent value,1122,-1,49328
+s31,native,3,U,unwrapped,,,0
+s31,klinear,3,V,confident V,607,3,98656
+s31,kpool,3,U,unwrapped,,,49328
+s31,kfixed,3,V,confident V,607,3,98656
+s31,kplus,3,U,abstain before V,607,-1,49328
+s51,klinear,3,V,confident V,838,3,98656
+s51,kplus,3,V,confident V,838,3,98656
+s51,native,3,U,unwrapped,,,0
+s51,kfixed,3,V,confident V,838,3,98656
+s51,kpool,3,U,unwrapped,,,49328
+s33,kpool,3,U,unwrapped,,,49328
+s33,kfixed,3,V,confident V,607,62,98656
+s33,klinear,3,U,recent negative evidence,607,-1,98656
+s33,native,3,U,unwrapped,,,0
+s33,kplus,3,U,abstain before V,607,-1,49328
+s21,native,3,U,unwrapped,,,0
+s21,kpool,3,U,unwrapped,,,49328
+s21,kplus,3,U,abstain before V,522,-1,49328
+s21,kfixed,3,V,confident V,522,3,98656
+s21,klinear,3,V,confident V,522,3,98656
+s32,kpool,3,U,unwrapped,,,49328
+s32,klinear,3,V,confident V,607,15,98656
+s32,kplus,3,U,abstain before V,607,-1,49328
+s32,native,3,U,unwrapped,,,0
+s32,kfixed,3,V,confident V,607,15,98656
+s53,kpool,3,U,unwrapped,,,49328
+s53,klinear,3,V,confident V,838,62,98656
+s53,kfixed,3,V,confident V,838,62,98656
+s53,kplus,3,U,recent negative evidence,838,-1,98656
+s53,native,3,U,unwrapped,,,0
+sparse,klinear,3,U,recent negative evidence,1117,-1,98656
+sparse,native,3,U,unwrapped,,,0
+sparse,kpool,3,U,unwrapped,,,49328
+sparse,kplus,3,U,recent negative evidence,1117,-1,98656
+sparse,kfixed,3,U,recent negative evidence,1117,-1,98656
+cheap,native,3,U,unwrapped,,,0
+cheap,kfixed,3,U,abstain before V,137,-1,49328
+cheap,kpool,3,U,unwrapped,,,49328
+cheap,klinear,3,U,abstain before V,137,-1,49328
+cheap,kplus,3,U,abstain before V,137,-1,49328
+hidden,native,3,U,unwrapped,,,0
+hidden,kplus,3,U,recent negative evidence,1122,-1,98656
+hidden,kpool,3,U,unwrapped,,,49328
+hidden,kfixed,3,U,recent negative evidence,1122,-1,98656
+hidden,klinear,3,U,recent negative evidence,1122,-1,98656
+s44,klinear,3,U,recent negative evidence,703,-1,98656
+s44,kpool,3,U,unwrapped,,,49328
+s44,kfixed,3,V,confident V,703,109,98656
+s44,kplus,3,U,recent negative evidence,703,-1,98656
+s44,native,3,U,unwrapped,,,0
+s14,kfixed,3,V,confident V,434,109,98656
+s14,klinear,3,U,abstain before V,434,-1,49328
+s14,native,3,U,unwrapped,,,0
+s14,kpool,3,U,unwrapped,,,49328
+s14,kplus,3,U,abstain before V,434,-1,49328
+s24,native,3,U,unwrapped,,,0
+s24,kplus,3,U,abstain before V,522,-1,49328
+s24,kpool,3,U,unwrapped,,,49328
+s24,kfixed,3,V,confident V,522,109,98656
+s24,klinear,3,U,recent negative evidence,522,-1,98656
+s33,native,4,U,unwrapped,,,0
+s33,kpool,4,U,unwrapped,,,49328
+s33,klinear,4,U,recent negative evidence,607,-1,98656
+s33,kplus,4,U,abstain before V,607,-1,49328
+s33,kfixed,4,V,confident V,607,62,98656
+s54,kfixed,4,V,confident V,838,109,98656
+s54,kplus,4,U,recent negative evidence,838,-1,98656
+s54,kpool,4,U,unwrapped,,,49328
+s54,native,4,U,unwrapped,,,0
+s54,klinear,4,V,confident V,838,109,98656
+s63,kplus,4,V,confident V,998,62,98656
+s63,kpool,4,U,unwrapped,,,49328
+s63,klinear,4,V,confident V,998,62,98656
+s63,native,4,U,unwrapped,,,0
+s63,kfixed,4,V,confident V,998,62,98656
+s11,klinear,4,U,abstain before V,434,-1,49328
+s11,kplus,4,U,abstain before V,434,-1,49328
+s11,kpool,4,U,unwrapped,,,49328
+s11,native,4,U,unwrapped,,,0
+s11,kfixed,4,V,confident V,434,3,98656
+hidden,native,4,U,unwrapped,,,0
+hidden,kpool,4,U,unwrapped,,,49328
+hidden,kplus,4,U,recent negative evidence,1122,-1,98656
+hidden,klinear,4,U,recent negative evidence,1122,-1,98656
+hidden,kfixed,4,U,recent negative evidence,1122,-1,98656
+s52,native,4,U,unwrapped,,,0
+s52,klinear,4,V,confident V,838,15,98656
+s52,kplus,4,V,confident V,838,15,98656
+s52,kfixed,4,V,confident V,838,15,98656
+s52,kpool,4,U,unwrapped,,,49328
+s41,native,4,U,unwrapped,,,0
+s41,kfixed,4,V,confident V,703,3,98656
+s41,kpool,4,U,unwrapped,,,49328
+s41,klinear,4,V,confident V,703,3,98656
+s41,kplus,4,V,confident V,703,3,98656
+drift,native,4,U,unwrapped,,,0
+drift,kfixed,4,U,recent negative evidence,1122,-1,98656
+drift,kplus,4,U,recent negative evidence,1122,-1,98656
+drift,klinear,4,U,recent negative evidence,1122,-1,98656
+drift,kpool,4,U,unwrapped,,,49328
+s43,kplus,4,U,recent negative evidence,703,-1,98656
+s43,native,4,U,unwrapped,,,0
+s43,kfixed,4,V,confident V,703,62,98656
+s43,klinear,4,V,confident V,703,62,98656
+s43,kpool,4,U,unwrapped,,,49328
+s62,kplus,4,V,confident V,998,15,98656
+s62,klinear,4,V,confident V,998,15,98656
+s62,native,4,U,unwrapped,,,0
+s62,kfixed,4,V,confident V,998,15,98656
+s62,kpool,4,U,unwrapped,,,49328
+s12,klinear,4,U,abstain before V,434,-1,49328
+s12,kpool,4,U,unwrapped,,,49328
+s12,kfixed,4,V,confident V,434,15,98656
+s12,kplus,4,U,abstain before V,434,-1,49328
+s12,native,4,U,unwrapped,,,0
+s24,native,4,U,unwrapped,,,0
+s24,kfixed,4,V,confident V,522,109,98656
+s24,klinear,4,U,recent negative evidence,522,-1,98656
+s24,kpool,4,U,unwrapped,,,49328
+s24,kplus,4,U,abstain before V,522,-1,49328
+s23,kfixed,4,V,confident V,522,62,98656
+s23,native,4,U,unwrapped,,,0
+s23,kpool,4,U,unwrapped,,,49328
+s23,klinear,4,U,recent negative evidence,522,-1,98656
+s23,kplus,4,U,abstain before V,522,-1,49328
+s32,kplus,4,U,abstain before V,607,-1,49328
+s32,kfixed,4,V,confident V,607,15,98656
+s32,kpool,4,U,unwrapped,,,49328
+s32,native,4,U,unwrapped,,,0
+s32,klinear,4,V,confident V,607,15,98656
+cheap,klinear,4,U,abstain before V,137,-1,49328
+cheap,kpool,4,U,unwrapped,,,49328
+cheap,kplus,4,U,abstain before V,137,-1,49328
+cheap,kfixed,4,U,abstain before V,137,-1,49328
+cheap,native,4,U,unwrapped,,,0
+s44,kfixed,4,V,confident V,703,109,98656
+s44,kplus,4,U,recent negative evidence,703,-1,98656
+s44,klinear,4,U,recent negative evidence,703,-1,98656
+s44,kpool,4,U,unwrapped,,,49328
+s44,native,4,U,unwrapped,,,0
+s34,kpool,4,U,unwrapped,,,49328
+s34,klinear,4,U,recent negative evidence,607,-1,98656
+s34,native,4,U,unwrapped,,,0
+s34,kfixed,4,V,confident V,607,109,98656
+s34,kplus,4,U,abstain before V,607,-1,49328
+s13,kpool,4,U,unwrapped,,,49328
+s13,native,4,U,unwrapped,,,0
+s13,kplus,4,U,abstain before V,434,-1,49328
+s13,klinear,4,U,abstain before V,434,-1,49328
+s13,kfixed,4,V,confident V,434,62,98656
+s53,kplus,4,U,recent negative evidence,838,-1,98656
+s53,kfixed,4,V,confident V,838,62,98656
+s53,native,4,U,unwrapped,,,0
+s53,klinear,4,V,confident V,838,62,98656
+s53,kpool,4,U,unwrapped,,,49328
+s51,kplus,4,V,confident V,838,3,98656
+s51,native,4,U,unwrapped,,,0
+s51,kfixed,4,V,confident V,838,3,98656
+s51,kpool,4,U,unwrapped,,,49328
+s51,klinear,4,V,confident V,838,3,98656
+common,klinear,4,U,abstain on frequent value,1122,-1,49328
+common,kplus,4,U,abstain on frequent value,1122,-1,49328
+common,native,4,U,unwrapped,,,0
+common,kpool,4,U,unwrapped,,,49328
+common,kfixed,4,U,abstain on frequent value,1122,-1,49328
+s42,kplus,4,V,confident V,703,15,98656
+s42,native,4,U,unwrapped,,,0
+s42,kpool,4,U,unwrapped,,,49328
+s42,kfixed,4,V,confident V,703,15,98656
+s42,klinear,4,V,confident V,703,15,98656
+sparse,kplus,4,U,recent negative evidence,1117,-1,98656
+sparse,klinear,4,U,recent negative evidence,1117,-1,98656
+sparse,kfixed,4,U,recent negative evidence,1117,-1,98656
+sparse,native,4,U,unwrapped,,,0
+sparse,kpool,4,U,unwrapped,,,49328
+s61,kpool,4,U,unwrapped,,,49328
+s61,kfixed,4,V,confident V,998,3,98656
+s61,native,4,U,unwrapped,,,0
+s61,klinear,4,V,confident V,998,3,98656
+s61,kplus,4,V,confident V,998,3,98656
+s21,kpool,4,U,unwrapped,,,49328
+s21,klinear,4,V,confident V,522,3,98656
+s21,kplus,4,U,abstain before V,522,-1,49328
+s21,native,4,U,unwrapped,,,0
+s21,kfixed,4,V,confident V,522,3,98656
+neighbor,kplus,4,U,small or unavailable U,1,-1,49328
+neighbor,native,4,U,unwrapped,,,0
+neighbor,klinear,4,U,small or unavailable U,1,-1,49328
+neighbor,kfixed,4,U,small or unavailable U,1,-1,49328
+neighbor,kpool,4,U,unwrapped,,,49328
+s14,kfixed,4,V,confident V,434,109,98656
+s14,kpool,4,U,unwrapped,,,49328
+s14,kplus,4,U,abstain before V,434,-1,49328
+s14,klinear,4,U,abstain before V,434,-1,49328
+s14,native,4,U,unwrapped,,,0
+s31,kpool,4,U,unwrapped,,,49328
+s31,klinear,4,V,confident V,607,3,98656
+s31,native,4,U,unwrapped,,,0
+s31,kfixed,4,V,confident V,607,3,98656
+s31,kplus,4,U,abstain before V,607,-1,49328
+s22,klinear,4,U,recent negative evidence,522,-1,98656
+s22,native,4,U,unwrapped,,,0
+s22,kplus,4,U,abstain before V,522,-1,49328
+s22,kfixed,4,V,confident V,522,15,98656
+s22,kpool,4,U,unwrapped,,,49328
+s64,klinear,4,V,confident V,998,109,98656
+s64,kpool,4,U,unwrapped,,,49328
+s64,kfixed,4,V,confident V,998,109,98656
+s64,kplus,4,V,confident V,998,109,98656
+s64,native,4,U,unwrapped,,,0
+s64,native,5,U,unwrapped,,,0
+s64,kplus,5,V,confident V,998,109,98656
+s64,kfixed,5,V,confident V,998,109,98656
+s64,kpool,5,U,unwrapped,,,49328
+s64,klinear,5,V,confident V,998,109,98656
+s22,kpool,5,U,unwrapped,,,49328
+s22,kfixed,5,V,confident V,522,15,98656
+s22,kplus,5,U,abstain before V,522,-1,49328
+s22,native,5,U,unwrapped,,,0
+s22,klinear,5,U,recent negative evidence,522,-1,98656
+s31,kplus,5,U,abstain before V,607,-1,49328
+s31,kfixed,5,V,confident V,607,3,98656
+s31,native,5,U,unwrapped,,,0
+s31,klinear,5,V,confident V,607,3,98656
+s31,kpool,5,U,unwrapped,,,49328
+s14,native,5,U,unwrapped,,,0
+s14,klinear,5,U,abstain before V,434,-1,49328
+s14,kplus,5,U,abstain before V,434,-1,49328
+s14,kpool,5,U,unwrapped,,,49328
+s14,kfixed,5,V,confident V,434,109,98656
+neighbor,kpool,5,U,unwrapped,,,49328
+neighbor,kfixed,5,U,small or unavailable U,1,-1,49328
+neighbor,klinear,5,U,small or unavailable U,1,-1,49328
+neighbor,native,5,U,unwrapped,,,0
+neighbor,kplus,5,U,small or unavailable U,1,-1,49328
+s21,kfixed,5,V,confident V,522,3,98656
+s21,native,5,U,unwrapped,,,0
+s21,kplus,5,U,abstain before V,522,-1,49328
+s21,klinear,5,V,confident V,522,3,98656
+s21,kpool,5,U,unwrapped,,,49328
+s61,kplus,5,V,confident V,998,3,98656
+s61,klinear,5,V,confident V,998,3,98656
+s61,native,5,U,unwrapped,,,0
+s61,kfixed,5,V,confident V,998,3,98656
+s61,kpool,5,U,unwrapped,,,49328
+sparse,kpool,5,U,unwrapped,,,49328
+sparse,native,5,U,unwrapped,,,0
+sparse,kfixed,5,U,recent negative evidence,1117,-1,98656
+sparse,klinear,5,U,recent negative evidence,1117,-1,98656
+sparse,kplus,5,U,recent negative evidence,1117,-1,98656
+s42,klinear,5,V,confident V,703,15,98656
+s42,kfixed,5,V,confident V,703,15,98656
+s42,kpool,5,U,unwrapped,,,49328
+s42,native,5,U,unwrapped,,,0
+s42,kplus,5,V,confident V,703,15,98656
+common,kfixed,5,U,abstain on frequent value,1122,-1,49328
+common,kpool,5,U,unwrapped,,,49328
+common,native,5,U,unwrapped,,,0
+common,kplus,5,U,abstain on frequent value,1122,-1,49328
+common,klinear,5,U,abstain on frequent value,1122,-1,49328
+s51,klinear,5,V,confident V,838,3,98656
+s51,kpool,5,U,unwrapped,,,49328
+s51,kfixed,5,V,confident V,838,3,98656
+s51,native,5,U,unwrapped,,,0
+s51,kplus,5,V,confident V,838,3,98656
+s53,kpool,5,U,unwrapped,,,49328
+s53,klinear,5,V,confident V,838,62,98656
+s53,native,5,U,unwrapped,,,0
+s53,kfixed,5,V,confident V,838,62,98656
+s53,kplus,5,U,recent negative evidence,838,-1,98656
+s13,kfixed,5,V,confident V,434,62,98656
+s13,klinear,5,U,abstain before V,434,-1,49328
+s13,kplus,5,U,abstain before V,434,-1,49328
+s13,native,5,U,unwrapped,,,0
+s13,kpool,5,U,unwrapped,,,49328
+s34,kplus,5,U,abstain before V,607,-1,49328
+s34,kfixed,5,V,confident V,607,109,98656
+s34,native,5,U,unwrapped,,,0
+s34,klinear,5,U,recent negative evidence,607,-1,98656
+s34,kpool,5,U,unwrapped,,,49328
+s44,native,5,U,unwrapped,,,0
+s44,kpool,5,U,unwrapped,,,49328
+s44,klinear,5,U,recent negative evidence,703,-1,98656
+s44,kplus,5,U,recent negative evidence,703,-1,98656
+s44,kfixed,5,V,confident V,703,109,98656
+cheap,native,5,U,unwrapped,,,0
+cheap,kfixed,5,U,abstain before V,137,-1,49328
+cheap,kplus,5,U,abstain before V,137,-1,49328
+cheap,kpool,5,U,unwrapped,,,49328
+cheap,klinear,5,U,abstain before V,137,-1,49328
+s32,klinear,5,V,confident V,607,15,98656
+s32,native,5,U,unwrapped,,,0
+s32,kpool,5,U,unwrapped,,,49328
+s32,kfixed,5,V,confident V,607,15,98656
+s32,kplus,5,U,abstain before V,607,-1,49328
+s23,kplus,5,U,abstain before V,522,-1,49328
+s23,klinear,5,U,recent negative evidence,522,-1,98656
+s23,kpool,5,U,unwrapped,,,49328
+s23,native,5,U,unwrapped,,,0
+s23,kfixed,5,V,confident V,522,62,98656
+s24,kplus,5,U,abstain before V,522,-1,49328
+s24,kpool,5,U,unwrapped,,,49328
+s24,klinear,5,U,recent negative evidence,522,-1,98656
+s24,kfixed,5,V,confident V,522,109,98656
+s24,native,5,U,unwrapped,,,0
+s12,native,5,U,unwrapped,,,0
+s12,kplus,5,U,abstain before V,434,-1,49328
+s12,kfixed,5,V,confident V,434,15,98656
+s12,kpool,5,U,unwrapped,,,49328
+s12,klinear,5,U,abstain before V,434,-1,49328
+s62,kpool,5,U,unwrapped,,,49328
+s62,kfixed,5,V,confident V,998,15,98656
+s62,native,5,U,unwrapped,,,0
+s62,klinear,5,V,confident V,998,15,98656
+s62,kplus,5,V,confident V,998,15,98656
+s43,kpool,5,U,unwrapped,,,49328
+s43,klinear,5,V,confident V,703,62,98656
+s43,kfixed,5,V,confident V,703,62,98656
+s43,native,5,U,unwrapped,,,0
+s43,kplus,5,U,recent negative evidence,703,-1,98656
+drift,kpool,5,U,unwrapped,,,49328
+drift,klinear,5,U,recent negative evidence,1122,-1,98656
+drift,kplus,5,U,recent negative evidence,1122,-1,98656
+drift,kfixed,5,U,recent negative evidence,1122,-1,98656
+drift,native,5,U,unwrapped,,,0
+s41,kplus,5,V,confident V,703,3,98656
+s41,klinear,5,V,confident V,703,3,98656
+s41,kpool,5,U,unwrapped,,,49328
+s41,kfixed,5,V,confident V,703,3,98656
+s41,native,5,U,unwrapped,,,0
+s52,kpool,5,U,unwrapped,,,49328
+s52,kfixed,5,V,confident V,838,15,98656
+s52,kplus,5,V,confident V,838,15,98656
+s52,klinear,5,V,confident V,838,15,98656
+s52,native,5,U,unwrapped,,,0
+hidden,kfixed,5,U,recent negative evidence,1122,-1,98656
+hidden,klinear,5,U,recent negative evidence,1122,-1,98656
+hidden,kplus,5,U,recent negative evidence,1122,-1,98656
+hidden,kpool,5,U,unwrapped,,,49328
+hidden,native,5,U,unwrapped,,,0
+s11,kfixed,5,V,confident V,434,3,98656
+s11,native,5,U,unwrapped,,,0
+s11,kpool,5,U,unwrapped,,,49328
+s11,kplus,5,U,abstain before V,434,-1,49328
+s11,klinear,5,U,abstain before V,434,-1,49328
+s63,kfixed,5,V,confident V,998,62,98656
+s63,native,5,U,unwrapped,,,0
+s63,klinear,5,V,confident V,998,62,98656
+s63,kpool,5,U,unwrapped,,,49328
+s63,kplus,5,V,confident V,998,62,98656
+s54,klinear,5,V,confident V,838,109,98656
+s54,native,5,U,unwrapped,,,0
+s54,kpool,5,U,unwrapped,,,49328
+s54,kplus,5,U,recent negative evidence,838,-1,98656
+s54,kfixed,5,V,confident V,838,109,98656
+s33,kfixed,5,V,confident V,607,62,98656
+s33,kplus,5,U,abstain before V,607,-1,49328
+s33,klinear,5,U,recent negative evidence,607,-1,98656
+s33,kpool,5,U,unwrapped,,,49328
+s33,native,5,U,unwrapped,,,0

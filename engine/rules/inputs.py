@@ -10,6 +10,8 @@ HERE = Path(__file__).resolve().parent
 OLD = HERE.parent / 'confidence'
 sys.path.insert(0,str(OLD))
 import cases, old, outcomes, spread
+# Earlier generators prepend several directories, including their own verify.py.
+sys.path.insert(0, str(HERE))
 
 BUILDS = ['native', 'kpool', 'kfixed', 'kplus', 'klinear']
 SHORT = ('s11','s22','s34','s43','s52','s64','neighbor','common','drift','sparse')

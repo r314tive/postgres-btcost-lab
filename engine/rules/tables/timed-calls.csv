@@ -1,0 +1,8 @@
+stage,timer,clusters,blocks,timed_calls,timed_seconds
+rcheck,bench,4,24,12000,0.128968
+rcheck,life,4,24,1152,0.03394
+rfirst,perf,300,38400,4608000,269.895662
+rlifea,horizon,100,9600,556800,38.896189
+rlifeb,horizon,100,9600,556800,38.939473
+rsecond,perf,300,38400,4608000,262.440773
+rthird,perf,300,38400,4608000,260.679772

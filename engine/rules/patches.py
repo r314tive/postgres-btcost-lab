@@ -8,7 +8,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 OLD = ROOT.parent / "confidence"
-sys.path.insert(0, str(OLD))
+if str(OLD) not in sys.path:
+    sys.path.insert(1, str(OLD))
 from pool import bt, head, batch, pool
 
 PARENTS = {"kplus": "kcache", "kfixed": "ksmall", "klinear": "kline"}
