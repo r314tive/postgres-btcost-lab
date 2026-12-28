@@ -1,0 +1,344 @@
+{
+  "normal": {
+    "matched": true,
+    "observations": [
+      {
+        "prior_B": 22,
+        "slot_and_table": {
+          "count": 1199,
+          "deleted": 0,
+          "hot": 0,
+          "last_pages": 61,
+          "oid": 16436,
+          "pages": 61,
+          "table_dead": 1199,
+          "updated": 1199,
+          "xmax": 1897
+        },
+        "states": {
+          "priorstate": {
+            "dead": 1199,
+            "oid": "16436",
+            "pages": 61,
+            "prior_pages": 61,
+            "updates": 1199,
+            "writer": false,
+            "xmax": "1897",
+            "xmin": "1897"
+          },
+          "readstate": {
+            "dead": 1199,
+            "oid": "16436",
+            "pages": 61,
+            "prior_pages": 61,
+            "updates": 1199,
+            "writer": false,
+            "xmax": "1897",
+            "xmin": "1897"
+          }
+        },
+        "total_cost": 8.42
+      },
+      {
+        "prior_B": 22,
+        "slot_and_table": {
+          "count": 1199,
+          "deleted": 0,
+          "hot": 0,
+          "last_pages": 61,
+          "oid": 16436,
+          "pages": 61,
+          "table_dead": 1199,
+          "updated": 1199,
+          "xmax": 1897
+        },
+        "states": {
+          "priorstate": {
+            "dead": 1199,
+            "oid": "16436",
+            "pages": 61,
+            "prior_pages": 61,
+            "updates": 1199,
+            "writer": false,
+            "xmax": "1897",
+            "xmin": "1897"
+          },
+          "readstate": {
+            "dead": 1199,
+            "oid": "16436",
+            "pages": 61,
+            "prior_pages": 61,
+            "updates": 1199,
+            "writer": false,
+            "xmax": "1897",
+            "xmin": "1897"
+          }
+        },
+        "total_cost": 8.42
+      }
+    ],
+    "other_key": {
+      "U": {
+        "first": 3,
+        "sequence": 28
+      },
+      "V": {
+        "first": 8,
+        "sequence": 35
+      }
+    },
+    "reader_sha": "a548c5f0441120e3829bb21789eec6d55715cbf4002e9d5b6d17cbc577777f7b",
+    "target_key": {
+      "U": {
+        "first": 20,
+        "sequence": 45
+      },
+      "V": {
+        "first": 9,
+        "sequence": 36
+      }
+    },
+    "thresholds": {
+      "first": {
+        "gain": 5,
+        "loss": 11,
+        "max_target_probability": "5/16",
+        "minimax_regret": "55/16"
+      },
+      "sequence": {
+        "gain": 7,
+        "loss": 9,
+        "max_target_probability": "7/16",
+        "minimax_regret": "63/16"
+      }
+    }
+  },
+  "short": {
+    "matched": true,
+    "observations": [
+      {
+        "prior_B": 22,
+        "slot_and_table": {
+          "count": 1199,
+          "deleted": 0,
+          "hot": 0,
+          "last_pages": 53,
+          "oid": 16436,
+          "pages": 53,
+          "table_dead": 1199,
+          "updated": 1199,
+          "xmax": 1897
+        },
+        "states": {
+          "priorstate": {
+            "dead": 1199,
+            "oid": "16436",
+            "pages": 53,
+            "prior_pages": 53,
+            "updates": 1199,
+            "writer": false,
+            "xmax": "1897",
+            "xmin": "1897"
+          },
+          "readstate": {
+            "dead": 1199,
+            "oid": "16436",
+            "pages": 53,
+            "prior_pages": 53,
+            "updates": 1199,
+            "writer": false,
+            "xmax": "1897",
+            "xmin": "1897"
+          }
+        },
+        "total_cost": 8.39
+      },
+      {
+        "prior_B": 22,
+        "slot_and_table": {
+          "count": 1199,
+          "deleted": 0,
+          "hot": 0,
+          "last_pages": 53,
+          "oid": 16436,
+          "pages": 53,
+          "table_dead": 1199,
+          "updated": 1199,
+          "xmax": 1897
+        },
+        "states": {
+          "priorstate": {
+            "dead": 1199,
+            "oid": "16436",
+            "pages": 53,
+            "prior_pages": 53,
+            "updates": 1199,
+            "writer": false,
+            "xmax": "1897",
+            "xmin": "1897"
+          },
+          "readstate": {
+            "dead": 1199,
+            "oid": "16436",
+            "pages": 53,
+            "prior_pages": 53,
+            "updates": 1199,
+            "writer": false,
+            "xmax": "1897",
+            "xmin": "1897"
+          }
+        },
+        "total_cost": 8.39
+      }
+    ],
+    "other_key": {
+      "U": {
+        "first": 3,
+        "sequence": 28
+      },
+      "V": {
+        "first": 8,
+        "sequence": 35
+      }
+    },
+    "reader_sha": "a548c5f0441120e3829bb21789eec6d55715cbf4002e9d5b6d17cbc577777f7b",
+    "target_key": {
+      "U": {
+        "first": 12,
+        "sequence": 37
+      },
+      "V": {
+        "first": 9,
+        "sequence": 36
+      }
+    },
+    "thresholds": {
+      "first": {
+        "gain": 5,
+        "loss": 3,
+        "max_target_probability": "5/8",
+        "minimax_regret": "15/8"
+      },
+      "sequence": {
+        "gain": 7,
+        "loss": 1,
+        "max_target_probability": "7/8",
+        "minimax_regret": "7/8"
+      }
+    }
+  },
+  "silent": {
+    "matched": true,
+    "observations": [
+      {
+        "prior_B": 22,
+        "slot_and_table": {
+          "count": 1199,
+          "deleted": 0,
+          "hot": 0,
+          "last_pages": 61,
+          "oid": 16436,
+          "pages": 61,
+          "table_dead": 1199,
+          "updated": 1199,
+          "xmax": 1897
+        },
+        "states": {
+          "priorstate": {
+            "dead": 1199,
+            "oid": "16436",
+            "pages": 61,
+            "prior_pages": 61,
+            "updates": 1199,
+            "writer": false,
+            "xmax": "1897",
+            "xmin": "1897"
+          },
+          "readstate": {
+            "dead": 1199,
+            "oid": "16436",
+            "pages": 61,
+            "prior_pages": 61,
+            "updates": 1199,
+            "writer": false,
+            "xmax": "1897",
+            "xmin": "1897"
+          }
+        },
+        "total_cost": 8.42
+      },
+      {
+        "prior_B": 22,
+        "slot_and_table": {
+          "count": 1199,
+          "deleted": 0,
+          "hot": 0,
+          "last_pages": 61,
+          "oid": 16436,
+          "pages": 61,
+          "table_dead": 1199,
+          "updated": 1199,
+          "xmax": 1897
+        },
+        "states": {
+          "priorstate": {
+            "dead": 1199,
+            "oid": "16436",
+            "pages": 61,
+            "prior_pages": 61,
+            "updates": 1199,
+            "writer": false,
+            "xmax": "1897",
+            "xmin": "1897"
+          },
+          "readstate": {
+            "dead": 1199,
+            "oid": "16436",
+            "pages": 61,
+            "prior_pages": 61,
+            "updates": 1199,
+            "writer": false,
+            "xmax": "1897",
+            "xmin": "1897"
+          }
+        },
+        "total_cost": 8.42
+      }
+    ],
+    "other_key": {
+      "U": {
+        "first": 3,
+        "sequence": 28
+      },
+      "V": {
+        "first": 8,
+        "sequence": 35
+      }
+    },
+    "reader_sha": "a548c5f0441120e3829bb21789eec6d55715cbf4002e9d5b6d17cbc577777f7b",
+    "target_key": {
+      "U": {
+        "first": 20,
+        "sequence": 45
+      },
+      "V": {
+        "first": 9,
+        "sequence": 36
+      }
+    },
+    "thresholds": {
+      "first": {
+        "gain": 5,
+        "loss": 11,
+        "max_target_probability": "5/16",
+        "minimax_regret": "55/16"
+      },
+      "sequence": {
+        "gain": 7,
+        "loss": 9,
+        "max_target_probability": "7/16",
+        "minimax_regret": "63/16"
+      }
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # Что на самом деле стоит поиск по уникальному B-tree
 
+**[Как конкурентная запись ломает compact](engine/budget/README.md)** · [Цена ошибки и размер подсказки](engine/budget/encoding.md) · [Новые измерения](engine/budget/results.md)
+
 **[Как различить две истории по пометкам LP_DEAD](engine/signal/README.md)** · [614 запусков Workbench](engine/signal/results.md) · [Экспериментальный патч для PostgreSQL](engine/signal/compact-on-postgres.patch)
 
 **[Эксперименты через Workbench](engine/README.md)** · [Цена информации и пороги окупаемости](engine/MODEL.md) · [20 сценариев](engine/matrix.md) · [Решения по патчам и SQL](engine/results.md)

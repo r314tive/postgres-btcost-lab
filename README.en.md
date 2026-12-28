@@ -1,5 +1,7 @@
 # One visible row, 304 buffer accesses
 
+**[Concurrent writes, key switches and stale generic plans (Russian)](engine/budget/README.md)** · [Feedback size and paired measurements](engine/budget/results.md)
+
 **[B-tree instrumentation and LP_DEAD feedback (Russian)](engine/signal/README.md)** · [614 Workbench runs](engine/signal/results.md) · [Experimental PostgreSQL patch](engine/signal/compact-on-postgres.patch)
 
 [Workbench experiment engine](engine/README.md) · [Paired decisions and SQL reproductions](engine/results.md) · [Finite decision model](engine/history.json)

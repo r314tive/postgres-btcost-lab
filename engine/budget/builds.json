@@ -1,0 +1,140 @@
+{
+ "compact": {
+  "binary": "2f68c45c923bfb2db2623016aef0709c4269ee38010a4d8425b74e1c69049494",
+  "symbols": {
+   "lab_batch_dead": 4,
+   "lab_marked": 4,
+   "lab_xmax": 4
+  }
+ },
+ "early": {
+  "binary": "4b099269f48bf86a8d37bc9379668ca6f2ee2d45a765eb023860322cf8030c56",
+  "symbols": {
+   "lab_slot": 8
+  }
+ },
+ "earlyoid": {
+  "binary": "681e7f0cfd2f5504d6b0109d407504649eea8df15a78e1a0104dae3b683c8c03",
+  "symbols": {
+   "lab_slot": 4
+  }
+ },
+ "eight": {
+  "binary": "18a308b292a0280766b8bc36f77a2c9b43642f3ae2b459e7413991c15600f44b",
+  "symbols": {
+   "lab_slot": 8
+  }
+ },
+ "extent": {
+  "binary": "8096cb5b8c296cfa2c9f095b7d62f3ddfb3c66f570e2836e114b3e04cab3bba6",
+  "symbols": {
+   "lab_slot": 6
+  }
+ },
+ "fit": {
+  "binary": "eee69356bd46d1a8e2983521944d7d0102a3d9d414ffecb9bd78f572f29d2a2c",
+  "symbols": {
+   "lab_slot": 4
+  }
+ },
+ "fitten": {
+  "binary": "dab8f60e2e49e082de7c4c40b9fa20c1196be45f3ce180d2d6a60d331f06c56a",
+  "symbols": {
+   "lab_slot": 10
+  }
+ },
+ "four": {
+  "binary": "99d13a6e7b26194aa1ec55af9c4840c17ec2b99f65870a1ee5b89fc0d87580e0",
+  "symbols": {
+   "lab_slot": 4
+  }
+ },
+ "holdten": {
+  "binary": "c64515c737b876e8a63d105bed0944b34f64e67a96001e00262b39ce369ce6ef",
+  "symbols": {
+   "lab_slot": 10
+  }
+ },
+ "horizon": {
+  "binary": "d90b7e61118c789e5c631e3c74c894d3bde79a341446701b56075d86870f7821",
+  "symbols": {
+   "lab_slot": 6
+  }
+ },
+ "lease": {
+  "binary": "e16366df58d39cfe7d3550b04dfcc3f7130ba943a38d49cd4551fc1b62228ef9",
+  "symbols": {
+   "lab_slot": 6
+  }
+ },
+ "leasesmall": {
+  "binary": "7c2a677f227c18034cd62026c1ee94d21b3b6b17cb29d396f57c4269e46a6fe4",
+  "symbols": {
+   "lab_slot": 3
+  }
+ },
+ "one": {
+  "binary": "b683e904769091f45ddb3d340965efe16f3a8f866df8cc84ba384044095b44ef",
+  "symbols": {
+   "lab_slot": 1
+  }
+ },
+ "packed": {
+  "binary": "554965e6918072ed3c33a7bde3669c72df002f5a463c86e6fbf32e78ccb15541",
+  "symbols": {
+   "lab_slot": 4
+  }
+ },
+ "probe": {
+  "binary": "751aa4ba7beab4c003592d225c258f75c53680f3202b05dccc88e9936b0cfed2",
+  "symbols": {
+   "lab_batch_dead": 4,
+   "lab_marked": 4,
+   "lab_xmax": 4
+  }
+ },
+ "project": {
+  "binary": "b302aa158f4dc4f6ad04df164c51aa341c81342d828530f4960b715c3f10fe3a",
+  "symbols": {}
+ },
+ "six": {
+  "binary": "66a74571a12f6c34ab7481dbd56918dfd2619664b5da638da7d83694a4bf8e7a",
+  "symbols": {
+   "lab_slot": 6
+  }
+ },
+ "ten": {
+  "binary": "cc7ba8037a53dceb80c9b475f61afd6d9e0a2c1ebc9532f1fea8ca88e8ac6cee",
+  "symbols": {
+   "lab_slot": 10
+  }
+ },
+ "three": {
+  "binary": "cfce560125e1455155bf9e8f24964a418d19d2a22ab36f635d8a3211d377d33f",
+  "symbols": {
+   "lab_slot": 3
+  }
+ },
+ "tiny": {
+  "binary": "e883bd329e1c776c2f447d83c2dfe6288fb2b366610abbad80fca0cca46c809b",
+  "symbols": {
+   "lab_slot": 2
+  }
+ },
+ "two": {
+  "binary": "e078363bb4e0cb4c6d4759560bacff40745f22fa854df155cbce71e75adc5c4f",
+  "symbols": {
+   "lab_slot": 2
+  }
+ },
+ "xid": {
+  "binary": "49f1354337e6af38a1ab8a0d932a48884ad51dd37ed8c6cbb6ec9011a3460d77",
+  "symbols": {
+   "lab_slot": 8
+  }
+ },
+ "zero": {
+  "binary": "796c52633173d8d9936fff45afc10bae330c006f3653e893a6200168dad1352a",
+  "symbols": {}
+ }
+}

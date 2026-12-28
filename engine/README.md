@@ -1,5 +1,7 @@
 # Which B-tree path should pay for the first lookup?
 
+**[Failure of compact under concurrent writes](budget/README.md)** · [Byte budgets, plan generations and paired results](budget/results.md)
+
 **[Follow-up on B-tree batch hints (Russian)](signal/README.md)** · [Paired results and counterexamples](signal/results.md) · [Experimental PostgreSQL patch](signal/compact-on-postgres.patch)
 
 [Paired decisions](results.md) · [Machine-readable comparisons](results.json) · [20-cell matrix in Russian](matrix.md) · [Protocol](PROTOCOL.md) · [Evidence](evidence/) · [SQL witnesses](witnesses/)

@@ -1,0 +1,105 @@
+{
+ "binaries": {
+  "probe": "751aa4ba7beab4c003592d225c258f75c53680f3202b05dccc88e9936b0cfed2",
+  "project": "b302aa158f4dc4f6ad04df164c51aa341c81342d828530f4960b715c3f10fe3a"
+ },
+ "builds": [
+  "project",
+  "probe"
+ ],
+ "code": {
+  "detail.py": "b491fafcef5070cd51f4fbb229bde20e5a39b6f1fac6d0233fbf1f919a94f563",
+  "driver.py": "0828e7da5fe7ee5af7df3bba038e0a816e361bb83580687e7e934506df8f6f35",
+  "run_signal.py": "5921a9cbefc6a12258f295465dc0461a03ac91bd0b76a47f7ec3627ce168739f",
+  "trial.py": "32bcda29ba586e475cd52b7feb52afc2fb475ae851bbf440a4becf88fc356ab4"
+ },
+ "patches": {
+  "probe": "efb5632ec2afc2d85c5b66a3a37635d34c6065c984687eb12e854184a4cd217e",
+  "project": "56c70ba0f8e24743a189c47f7f9ab36afda309994cdc2744466624788b190e5a"
+ },
+ "queue": [
+  [
+   "silent",
+   "pinned-key6",
+   "probe",
+   0
+  ],
+  [
+   "silent",
+   "pinned-key6",
+   "project",
+   0
+  ],
+  [
+   "silent",
+   "pinned-key7",
+   "project",
+   0
+  ],
+  [
+   "silent",
+   "pinned-key7",
+   "probe",
+   0
+  ],
+  [
+   "short",
+   "pinned-key7",
+   "probe",
+   0
+  ],
+  [
+   "short",
+   "pinned-key7",
+   "project",
+   0
+  ],
+  [
+   "normal",
+   "pinned-key7",
+   "project",
+   0
+  ],
+  [
+   "normal",
+   "pinned-key7",
+   "probe",
+   0
+  ],
+  [
+   "normal",
+   "pinned-key6",
+   "project",
+   0
+  ],
+  [
+   "normal",
+   "pinned-key6",
+   "probe",
+   0
+  ],
+  [
+   "short",
+   "pinned-key6",
+   "project",
+   0
+  ],
+  [
+   "short",
+   "pinned-key6",
+   "probe",
+   0
+  ]
+ ],
+ "reps": 1,
+ "seed": 73460,
+ "sql": {
+  "normal-pinned-key6.sql": "2eebc659adf2611d80d2053125b02a31ef6e3f294be8cdcac6ae1f184a757c6a",
+  "normal-pinned-key7.sql": "51d6a3d996c078a4d9a1a212d2048ba8a9101ca0f3cbc829336a9c7c609613aa",
+  "short-pinned-key6.sql": "bf261bb2bc66e3e405531334ef5857da2f3a93d34b8547c72573a4411ca8bcec",
+  "short-pinned-key7.sql": "af922571cd7adc1e21eaa8ea0ae27690ac3717ba12c6678c4d09370f5da508bd",
+  "silent-pinned-key6.sql": "3316b91d44bc82d7d5e6e55c998b8dce5c804c69118c1141c39130f70895d4b0",
+  "silent-pinned-key7.sql": "6cff8ca28192efffd4576854de8d5bef3d2290a48ca2ae2e5ba4c150046207ef"
+ },
+ "stage": "detail"
+}

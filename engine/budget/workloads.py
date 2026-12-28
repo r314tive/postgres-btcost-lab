@@ -142,9 +142,9 @@ def repair():
         cases["stale%d-pinned-before.sql"%n]=body.encode()
     return cases
 
-def twins():
+def twins(spec=(("silent",1061),("normal",1061),("short",513))):
     cases={}
-    for mode,n in (("silent",1061),("normal",1061),("short",513)):
+    for mode,n in spec:
         for key in (6,7):
             body=concurrent("before",key=key,count=n,refresh=True).decode()
             start="SELECT dblink_exec('writer','BEGIN');"
@@ -159,6 +159,10 @@ def twins():
             # At read time the input digest of both reader suffixes is identical.
             cases[mode+"-pinned-key%d.sql"%key]=body.encode()
     return cases
+
+def fit():
+    extra=twins([("extra%d"%n,n) for n in (141,327,652,1284)])
+    return {**repair(),**twins(),**extra}
 
 def classic():
     return {f"{i}{name}":sql for i,group in enumerate((fixtures.controls(),compact.fresh(),regress.stretch(),compact.repair()))

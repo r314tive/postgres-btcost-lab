@@ -1,0 +1,790 @@
+--- a/src/backend/access/nbtree/nbtree.c
++++ b/src/backend/access/nbtree/nbtree.c
+@@ -37,6 +37,33 @@
+ #include "utils/index_selfuncs.h"
+ #include "utils/memutils.h"
+ #include "utils/wait_event.h"
++
++#include "access/transam.h"
++
++/* Experimental feedback. One backend only. No relation or tuple pointers. */
++extern bool lab_recent_mark(Oid indexid, double updates);
++#include "utils/snapmgr.h"
++#include "utils/snapshot.h"
++
++static uint16 lab_slot[5];
++StaticAssertDecl(sizeof(lab_slot) == 10, "feedback payload size");
++
++StaticAssertDecl(MaxTIDsPerBTreePage <= PG_UINT16_MAX, "batch count fits");
++bool
++lab_recent_mark(Oid indexid, double updates)
++{
++	Snapshot snap;
++
++	if (!lab_slot[0] || !ActiveSnapshotSet())
++		return false;
++	snap = GetActiveSnapshot();
++	return snap->snapshot_type == SNAPSHOT_MVCC && !snap->takenDuringRecovery &&
++		updates > 0 && updates <= PG_UINT16_MAX &&
++		lab_slot[0] == updates &&
++		(((uint32) lab_slot[2] << 16) | lab_slot[1]) == indexid &&
++		(((uint32) lab_slot[4] << 16) | lab_slot[3]) == snap->xmax;
++}
++
+ 
+ 
+ /*
+@@ -334,6 +361,8 @@
+ 	/* no order by operators allowed */
+ 	Assert(norderbys == 0);
+ 
++	if (lab_slot[0] && RelationGetRelid(rel) >= FirstNormalObjectId)
++		lab_slot[0] = 0;
+ 	/* get the scan */
+ 	scan = RelationGetIndexScan(rel, nkeys, norderbys);
+ 
+@@ -536,6 +565,30 @@
+ 	{
+ 		opaque->btpo_flags |= BTP_HAS_GARBAGE;
+ 		BufferFinishSetHintBits(buf, true, true);
++		/* Observed only in the cold branch after finishing the hint update.
++		 * numDead counts submitted TIDs. One successful hint is not a
++		 * certificate that all candidates fit complete posting lists.
++		 */
++		if (RelationGetRelid(rel) >= FirstNormalObjectId &&
++			rel->rd_index->indisunique && rel->rd_index->indnatts == 1 &&
++			scan->heapRelation != NULL && !scan->xs_want_itup &&
++			scan->parallel_scan == NULL && scan->numberOfKeys == 1 &&
++			scan->keyData[0].sk_strategy == BTEqualStrategyNumber &&
++			!(scan->keyData[0].sk_flags & (SK_SEARCHARRAY | SK_ISNULL | SK_ROW_HEADER)) &&
++			scan->xs_snapshot->snapshot_type == SNAPSHOT_MVCC &&
++			batch->lastItem - batch->firstItem == batch->numDead)
++		{
++			if (batch->numDead <= 0 || batch->numDead > PG_UINT16_MAX)
++				lab_slot[0] = 0;
++			else
++			{
++				lab_slot[0] = (uint16) batch->numDead;
++				lab_slot[1] = (uint16) RelationGetRelid(rel);
++				lab_slot[2] = (uint16) (RelationGetRelid(rel) >> 16);
++				lab_slot[3] = (uint16) scan->xs_snapshot->xmax;
++				lab_slot[4] = (uint16) (scan->xs_snapshot->xmax >> 16);
++			}
++		}
+ 	}
+ 
+ 	_bt_relbuf(rel, buf);
+--- a/src/backend/utils/adt/selfuncs.c
++++ b/src/backend/utils/adt/selfuncs.c
+@@ -100,12 +100,15 @@
+ #include "access/brin.h"
+ #include "access/brin_page.h"
+ #include "access/gin.h"
++#include "access/htup_details.h"
+ #include "access/table.h"
+ #include "access/tableam.h"
++#include "catalog/pg_am_d.h"
+ #include "catalog/pg_collation.h"
+ #include "catalog/pg_operator.h"
+ #include "catalog/pg_statistic.h"
+ #include "catalog/pg_statistic_ext.h"
++#include "catalog/pg_type.h"
+ #include "executor/nodeAgg.h"
+ #include "miscadmin.h"
+ #include "nodes/makefuncs.h"
+@@ -119,6 +122,7 @@
+ #include "parser/parse_clause.h"
+ #include "parser/parse_relation.h"
+ #include "parser/parsetree.h"
++#include "pgstat.h"
+ #include "rewrite/rewriteManip.h"
+ #include "statistics/statistics.h"
+ #include "utils/acl.h"
+@@ -131,6 +135,9 @@
+ #include "utils/lsyscache.h"
+ #include "utils/memutils.h"
+ #include "utils/pg_locale.h"
++#include "utils/pgstat_internal.h"
++
++extern bool lab_recent_mark(Oid indexid, double updates);
+ #include "utils/rel.h"
+ #include "utils/selfuncs.h"
+ #include "utils/snapmgr.h"
+@@ -7750,6 +7757,441 @@
+ 	return indexCorrelation;
+ }
+ 
++/*
++ * Experimental only. An upstream implementation should expose a narrow
++ * helper from pgstat_relation.c rather than including its private header.
++ * Avoid building or pinning a user-visible cumulative statistics snapshot.
++ * A busy entry is not a reason to wait for an optional costing hint.
++ */
++static bool
++btcost_try_stats(Relation heap, PgStat_StatTabEntry *out)
++{
++	Oid			dbid = heap->rd_rel->relisshared ? InvalidOid : MyDatabaseId;
++	PgStat_EntryRef *ref;
++	PgStatShared_Relation *shared;
++
++	ref = pgstat_get_entry_ref(PGSTAT_KIND_RELATION, dbid,
++							   RelationGetRelid(heap), false, NULL);
++	if (!ref || ref->shared_entry->dropped ||
++		!pgstat_lock_entry_shared(ref, true))
++		return false;
++	shared = (PgStatShared_Relation *) ref->shared_stats;
++	*out = shared->stats;
++	pgstat_unlock_entry(ref);
++	return true;
++}
++
++
++/* The discovery workload showed a second-key penalty after replanning.
++ * Accept only a simple ordinary point path with one external parameter.
++ * No comparison of key data, relation opening or extra stats lookup.
++ */
++static bool
++lab_parameter_point(IndexPath *path)
++{
++	IndexOptInfo *ix = path->indexinfo;
++	IndexClause *ic;
++	RestrictInfo *ri;
++	OpExpr *op;
++	Node *rhs;
++
++	if (ix->ncolumns != 1 || ix->nkeycolumns != 1 || ix->indexkeys[0] <= 0 ||
++		ix->indexprs != NIL || path->path.pathtype != T_IndexScan ||
++		path->path.param_info != NULL || list_length(path->indexclauses) != 1)
++		return false;
++	ic = linitial_node(IndexClause, path->indexclauses);
++	if (ic->lossy || ic->indexcol != 0 || list_length(ic->indexquals) != 1)
++		return false;
++	ri = linitial_node(RestrictInfo, ic->indexquals);
++	if (!IsA(ri->clause, OpExpr))
++		return false;
++	op = (OpExpr *) ri->clause;
++	if (list_length(op->args) != 2 || !IsA(linitial(op->args), Var))
++		return false;
++	rhs = lsecond(op->args);
++	return IsA(rhs, Param) && ((Param *) rhs)->paramkind == PARAM_EXTERN &&
++		op_strict(op->opno);
++}
++
++/*
++ * Stress candidate: consider one additional TID per unmarked heap page
++ * in excess of one packed live copy, concentrated on a single key.
++ * This is a stress scenario, not a per-key MVCC measurement.  The caller
++ * restricts it to point probes on non-partial, unique indexes.
++ */
++static double
++btcost_version_pressure(PlannerInfo *root, IndexPath *path,
++						Cost *heap_work)
++{
++	IndexOptInfo *index = path->indexinfo;
++	RelOptInfo *rel = index->rel;
++	RangeTblEntry *rte = planner_rt_fetch(rel->relid, root);
++	Relation	heap;
++	double		unmarked;
++	double		pressure = 1.0;
++
++	unmarked = rint(rel->pages * (1.0 - rel->allvisfrac));
++	if (unmarked <= 1.0)
++		return pressure;
++
++	/* The planner already holds a lock on this base relation. */
++	heap = table_open(rte->relid, NoLock);
++	if (heap->rd_rel->relam == HEAP_TABLE_AM_OID)
++	{
++		double		width;
++		double		density;
++		double		packed;
++		int32		oldpages = heap->rd_rel->relpages;
++		int			fillfactor;
++
++		/* Same packing convention as heapam_estimate_rel_size. */
++		width = get_rel_data_width(heap, NULL);
++		width += MAXALIGN(SizeofHeapTupleHeader) + sizeof(ItemIdData);
++		fillfactor = RelationGetFillFactor(heap, HEAP_DEFAULT_FILLFACTOR);
++		density = floor(((BLCKSZ - SizeOfPageHeaderData) * fillfactor / 100)
++						/ width);
++		packed = ceil(index->tuples / Max(1.0, density));
++
++		/*
++		 * The last page at ANALYZE may have been partly full. Scaling
++		 * that density to a larger heap magnifies the shortfall. Ignore
++		 * up to ceil(growth) - 1 pages of such apparent version pressure.
++		 */
++		if (oldpages > 1 && (double) rel->pages > oldpages)
++		{
++			double		shortfall = density * oldpages - heap->rd_rel->reltuples;
++
++			/* Require at least one full page and less than one page of slack. */
++			if (shortfall >= 0.0 && shortfall < density)
++				packed += ceil((double) rel->pages / oldpages) - 1.0;
++		}
++		pressure = 1.0 + Max(0.0, unmarked - packed);
++
++		/*
++		 * Stress test for retained versions concentrated on one key.
++		 * These are approximate, table-wide counters, not measurements
++		 * of a particular key. Do not trigger a full stats snapshot.
++		 */
++		if (heap_work != NULL && pgstat_track_counts)
++		{
++			PgStat_StatTabEntry local;
++
++			if (btcost_try_stats(heap, &local) && local.live_tuples > 0)
++			{
++				if (oldpages > 0 && (double) rel->pages > oldpages &&
++					local.live_tuples > heap->rd_rel->reltuples &&
++					local.tuples_inserted > 0 && local.mod_since_analyze > 0 &&
++					local.dead_tuples == 0 && local.tuples_updated == 0 &&
++					local.tuples_deleted == 0)
++					pressure = 1.0;
++				else if (local.dead_tuples > 0 &&
++						 local.tuples_updated > local.tuples_hot_updated)
++				{
++					double		dead;
++					double		pages;
++					double		pagecost;
++
++					dead = Min(local.dead_tuples,
++							   local.tuples_updated - local.tuples_hot_updated);
++					/* An indexed update does not account for a delete/reinsert chain. */
++					if (local.tuples_deleted == 0 &&
++						local.dead_tuples == local.tuples_updated - local.tuples_hot_updated &&
++						lab_recent_mark(index->indexoid, local.dead_tuples) &&
++						lab_parameter_point(path))
++						dead = 0;
++					pages = ceil(dead / Max(1.0, density));
++					get_tablespace_page_costs(rel->reltablespace, NULL, &pagecost);
++					*heap_work = Min(unmarked, pages) * pagecost;
++				}
++			}
++		}
++	}
++	table_close(heap, NoLock);
++
++	return pressure;
++}
++
++/*
++ * Only one strict equality on a simple attribute.  An explicit singleton
++ * array qualifies, but an estimated cardinality of one does not.  The
++ * caller checked the equality strategy and eligible key shape.  Skip
++ * arrays preceding that column are not explicit IndexClauses.
++ */
++static bool
++btcost_single_search_key(PlannerInfo *root, IndexPath *path, int indexcol)
++{
++	IndexClause *iclause;
++	RestrictInfo *rinfo;
++	Expr	   *clause;
++
++	if (list_length(path->indexclauses) != 1)
++		return false;
++
++	iclause = linitial_node(IndexClause, path->indexclauses);
++	if (iclause->indexcol != indexcol || list_length(iclause->indexquals) != 1)
++		return false;
++
++	rinfo = linitial_node(RestrictInfo, iclause->indexquals);
++	clause = rinfo->clause;
++	if (IsA(clause, OpExpr))
++		return op_strict(((OpExpr *) clause)->opno);
++	if (IsA(clause, ScalarArrayOpExpr))
++	{
++		ScalarArrayOpExpr *op = (ScalarArrayOpExpr *) clause;
++		Node	   *rhs = lsecond(op->args);
++
++		return op->useOr && op_strict(op->opno) &&
++			(IsA(rhs, Const) ||
++			 (IsA(rhs, ArrayExpr) && !((ArrayExpr *) rhs)->multidims)) &&
++			estimate_array_length(root, rhs) == 1;
++	}
++	return false;
++}
++
++/*
++ * If each value of this plain varlena column were stored separately, could
++ * its estimated payload fit in the entire file?  A contradiction can be
++ * evidence of B-tree deduplication.  For a skip search require that same
++ * contradiction in this very index.  A simple single-column lookup may
++ * also use another complete B-tree containing a compatible key.  For
++ * a leading prefix of a multicolumn index, including UNIQUE, require
++ * evidence from a different non-unique B-tree.  Uniqueness of the full
++ * tuple provides no upper bound of one on prefix matches.
++ *
++ * The ratio is a stress estimate of multiplicity, not a per-key bound.
++ * Stale row counts, unequal lengths or skew can defeat it.
++ */
++static double
++btcost_footprint(IndexOptInfo *index, int col, Form_pg_statistic stats)
++{
++	double		payload;
++	double		multiplicity = 1.0;
++	ListCell   *lc;
++
++	if (stats->stadistinct != -1.0 || stats->stanullfrac != 0 ||
++		stats->stakind1 != 0 || stats->stawidth <= 0)
++		return multiplicity;
++
++	payload = index->tuples * stats->stawidth;
++	foreach(lc, index->rel->indexlist)
++	{
++		IndexOptInfo *other = lfirst_node(IndexOptInfo, lc);
++		double		bytes;
++
++		if ((col > 0 && other != index) ||
++			(col == 0 && index->nkeycolumns > 1 && other == index) ||
++			other->unique || other->hypothetical || other->indpred != NIL ||
++			other->indexprs != NIL || other->ncolumns != other->nkeycolumns ||
++			other->relam != index->relam || other->pages == 0)
++			continue;
++
++		bytes = (double) other->pages * BLCKSZ;
++		if (payload <= bytes * multiplicity)
++			continue;
++
++		for (int k = 0; k < other->nkeycolumns; k++)
++		{
++			HeapTuple	tup;
++
++			if (other->indexkeys[k] != index->indexkeys[col] ||
++				other->opfamily[k] != index->opfamily[col] ||
++				other->opcintype[k] != index->opcintype[col] ||
++				other->indexcollations[k] != index->indexcollations[col])
++				continue;
++
++			tup = SearchSysCache2(ATTNUM, ObjectIdGetDatum(other->indexoid),
++								  Int16GetDatum(k + 1));
++			if (HeapTupleIsValid(tup))
++			{
++				Form_pg_attribute att = (Form_pg_attribute) GETSTRUCT(tup);
++
++				if (att->attlen == -1 && att->attstorage == TYPSTORAGE_PLAIN &&
++					att->atttypid == index->opcintype[col])
++					multiplicity = payload / bytes;
++				ReleaseSysCache(tup);
++			}
++		}
++	}
++	/*
++	 * Sensitivity experiment. Conditional on a present value, the
++	 * multiplicative minimax frequency estimate over [1,N] is sqrt(N).
++	 * The file ratio is a trigger only, not a lower bound for this key.
++	 */
++	return rint(multiplicity) > 1.0 ? rint(sqrt(index->tuples)) : 1.0;
++}
++
++/*
++ * Experimental skip-scan model for one strict suffix equality.  Under
++ * clustered update churn the dead entries can belong to very few leading
++ * values.  Approximate the leaf space occupied by live keys and cap the
++ * number of probes for the other groups at one per such page.  A large
++ * number of updates spread over the entire key space can defeat this.
++ * Keep tuple selectivity and the initial positioning probe separate.
++ */
++static double
++btcost_live_prefix_pages(PlannerInfo *root, IndexPath *path, double ndistinct)
++{
++	IndexOptInfo *index = path->indexinfo;
++	RelOptInfo *rel = index->rel;
++	RangeTblEntry *rte;
++	IndexClause *ic;
++	RestrictInfo *ri;
++	Relation	heap;
++	PgStat_StatTabEntry local;
++
++	if (!pgstat_track_counts || ndistinct <= 1.0 ||
++		index->pages <= 2 || index->tuples <= 1.0 ||
++		index->hypothetical || index->indpred != NIL ||
++		index->indexprs != NIL || index->nkeycolumns != 2 ||
++		index->ncolumns != 2 ||
++		rint(rel->pages * (1.0 - rel->allvisfrac)) <= 1.0 ||
++		list_length(path->indexclauses) != 1)
++		return ndistinct;
++
++	ic = linitial_node(IndexClause, path->indexclauses);
++	if (ic->indexcol != 1 || list_length(ic->indexquals) != 1)
++		return ndistinct;
++	ri = linitial_node(RestrictInfo, ic->indexquals);
++	if (!IsA(ri->clause, OpExpr) ||
++		get_op_opfamily_strategy(((OpExpr *) ri->clause)->opno,
++								 index->opfamily[1]) != BTEqualStrategyNumber ||
++		!op_strict(((OpExpr *) ri->clause)->opno))
++		return ndistinct;
++
++	rte = planner_rt_fetch(rel->relid, root);
++	heap = table_open(rte->relid, NoLock);
++	if (heap->rd_rel->relam == HEAP_TABLE_AM_OID &&
++		btcost_try_stats(heap, &local) && local.live_tuples > 0 &&
++		local.dead_tuples > 0 && local.tuples_updated > local.tuples_hot_updated)
++	{
++		double		dead;
++		double		live_pages;
++		double		transitions;
++		double		unmarked;
++
++		dead = Min(local.dead_tuples,
++				   local.tuples_updated - local.tuples_hot_updated);
++		live_pages = ceil((index->pages - 1.0) * index->tuples /
++						  (index->tuples + dead));
++		/*
++		 * With a single old horizon and a cyclic update workload,
++		 * changing to a new heap page can cause one cross-page update
++		 * for each active key. Estimate that count per unmarked page.
++		 * This is a workload hypothesis. A saturated counter cannot
++		 * distinguish a full rotation from a much larger active set.
++		 * Only assume that obsolete index entries cluster when there
++		 * are few inferred chains relative to the live leaf footprint.
++		 */
++		unmarked = rint(rel->pages * (1.0 - rel->allvisfrac));
++		transitions = ceil((double) local.tuples_newpage_updated / unmarked);
++		if (transitions <= live_pages &&
++			local.tuples_newpage_updated <
++			local.tuples_updated - local.tuples_hot_updated)
++			ndistinct = Min(ndistinct,
++							live_pages + Max(0.0, transitions - 1.0));
++	}
++	table_close(heap, NoLock);
++	return ndistinct;
++}
++
++/*
++ * Compare two distributions for an unknown external parameter.  Drawing
++ * a key uniformly gives 1/D. Drawing a row and using its key gives sum p^2.
++ * For the unlisted keys use the minimum possible sum of squares given their
++ * aggregate mass and the estimated number of keys.  The geometric mean
++ * balances relative error across mixtures of the two sampling models.
++ * This is a stress price for this path, not a workload measurement.
++ */
++static double
++btcost_parameter_mix(PlannerInfo *root, IndexPath *path, Selectivity baseline,
++					 int *keyno)
++{
++	IndexOptInfo *index = path->indexinfo;
++	IndexClause *ic;
++	RestrictInfo *ri;
++	OpExpr	   *op;
++	Var		   *var;
++	Param	   *param;
++	VariableStatData data;
++	double		result = 0.0;
++
++	if (list_length(path->indexclauses) != 1 || index->hypothetical ||
++		index->indpred != NIL || index->indexprs != NIL ||
++		index->ncolumns != index->nkeycolumns || index->tuples <= 1 ||
++		(index->unique && index->nkeycolumns == 1) || baseline <= 0.0)
++		return result;
++
++	ic = linitial_node(IndexClause, path->indexclauses);
++	if (ic->lossy || list_length(ic->indexquals) != 1 ||
++		index->opcintype[ic->indexcol] != TEXTOID)
++		return result;
++	ri = linitial_node(RestrictInfo, ic->indexquals);
++	if (!IsA(ri->clause, OpExpr))
++		return result;
++	op = (OpExpr *) ri->clause;
++	if (list_length(op->args) != 2 || !IsA(linitial(op->args), Var) ||
++		!IsA(lsecond(op->args), Param))
++		return result;
++	var = linitial_node(Var, op->args);
++	param = lsecond_node(Param, op->args);
++	if (param->paramkind != PARAM_EXTERN || param->paramtype != TEXTOID ||
++		var->vartype != TEXTOID || var->varattno <= 0 ||
++		var->varattno != index->indexkeys[ic->indexcol] ||
++		var->varno != index->rel->relid || !op_strict(op->opno) ||
++		get_op_opfamily_strategy(op->opno, index->opfamily[ic->indexcol]) !=
++		BTEqualStrategyNumber)
++		return result;
++
++	*keyno = ic->indexcol;
++	examine_variable(root, (Node *) var, index->rel->relid, &data);
++	if (data.acl_ok && HeapTupleIsValid(data.statsTuple))
++	{
++		Form_pg_statistic stats = (Form_pg_statistic) GETSTRUCT(data.statsTuple);
++		AttStatsSlot slot;
++
++		if (stats->stanullfrac == 0 &&
++			get_attstatsslot(&slot, data.statsTuple, STATISTIC_KIND_MCV,
++							 InvalidOid, ATTSTATSSLOT_NUMBERS))
++		{
++			bool		isdefault;
++			double		d = get_variable_numdistinct(&data, &isdefault);
++			double		mass = 0.0;
++			double		squares = 0.0;
++
++			for (int i = 0; i < slot.nnumbers; i++)
++			{
++				double		p = slot.numbers[i];
++
++				mass += p;
++				squares += p * p;
++			}
++			if (d > slot.nnumbers)
++				squares += (1.0 - mass) * (1.0 - mass) / (d - slot.nnumbers);
++
++			if (!isdefault && d > 1.0 && d >= slot.nnumbers &&
++				slot.staop == op->opno && slot.stacoll == op->inputcollid &&
++				mass <= 1.00001 && squares <= 1.00001 &&
++				fabs(d * baseline - 1.0) < 0.00001)
++			{
++				double		target = index->tuples * sqrt(Min(1.0, squares) / d);
++
++				/*
++				 * Among non-discounting estimates, prohibit any increase
++				 * in worst multiplicative error over all frequencies [1,N].
++				 * With A = N/D this is [A,max(A,D)]. Project the mixture
++				 * optimum onto it. The caller retains the old price when
++				 * this cannot increase the candidate count materially.
++				 */
++				result = Min(target, d);
++			}
++
++			free_attstatsslot(&slot);
++		}
++	}
++	ReleaseVariableStats(data);
++	return result;
++}
++
+ void
+ btcostestimate(PlannerInfo *root, IndexPath *path, double loop_count,
+ 			   Cost *indexStartupCost, Cost *indexTotalCost,
+@@ -7761,12 +8203,15 @@
+ 	VariableStatData vardata = {0};
+ 	double		numIndexTuples;
+ 	Cost		descentCost;
++	Cost		heap_work = 0.0;
++	bool		interval = false;
+ 	List	   *indexBoundQuals;
+ 	List	   *indexSkipQuals;
+ 	int			indexcol;
+ 	bool		eqQualHere;
+ 	bool		found_row_compare;
+ 	bool		found_array;
++	bool		point_arrays = true;
+ 	bool		found_is_null_op;
+ 	bool		have_correlation = false;
+ 	double		num_sa_scans;
+@@ -7859,6 +8304,7 @@
+ 				bool		isdefault = true;
+ 
+ 				found_array = true;
++				point_arrays = false;	/* generated skip array */
+ 
+ 				/*
+ 				 * A skipped attribute's ndistinct forms the basis of our
+@@ -7949,7 +8395,11 @@
+ 				 * primitive index scans: they're reliably very selective.
+ 				 */
+ 				if (indexSkipQuals == NIL)
++				{
++					if (indexcol == 0 && loop_count == 1.0)
++						ndistinct = btcost_live_prefix_pages(root, path, ndistinct);
+ 					ndistinct += 1;
++				}
+ 
+ 				/*
+ 				 * Update num_sa_scans estimate by multiplying by ndistinct.
+@@ -8032,6 +8482,11 @@
+ 
+ 				clause_op = saop->opno;
+ 				found_array = true;
++				if (!saop->useOr || alength != 1 ||
++					!(IsA(other_operand, Const) ||
++					  (IsA(other_operand, ArrayExpr) &&
++					   !((ArrayExpr *) other_operand)->multidims)))
++					point_arrays = false;
+ 				/* estimate SA descents by indexBoundQuals only */
+ 				if (alength > 1)
+ 					num_sa_scans *= alength;
+@@ -8167,7 +8622,141 @@
+ 	costs.num_sa_scans = num_sa_scans;
+ 	costs.numNonLeafPages = 1;
+ 
++	/*
++	 * Keep logical selectivity separate from physical scan work.  On a
++	 * sparse index model one leaf per candidate in the stress scenario.
++	 * genericcostestimate retains its bounds, cache model and CPU charge.
++	 */
++	if (index->unique && index->immediate && !index->hypothetical &&
++		index->indpred == NIL && indexcol == index->nkeycolumns - 1 &&
++		eqQualHere && !found_row_compare && point_arrays &&
++		(!found_is_null_op || index->nullsnotdistinct) &&
++		index->tuples > 1 && index->pages > 2)
++	{
++		double		pressure;
++
++		pressure = btcost_version_pressure(root, path,
++										   loop_count == 1.0 ? &heap_work : NULL);
++
++		interval = loop_count == 1.0 && num_sa_scans == 1.0 &&
++			costs.numIndexTuples <= 1.0 &&
++			(pressure > 1.0 || heap_work > 0.0);
++		costs.numIndexTuples = Max(costs.numIndexTuples, pressure);
++		if ((double) index->pages > index->tuples + 1)
++			costs.numNonLeafPages = index->pages -
++				(BlockNumber) index->tuples;
++	}
++
+ 	genericcostestimate(root, path, loop_count, &costs);
++
++	if (loop_count == 1.0 && path->path.param_info == NULL)
++	{
++		int			keyno = -1;
++		double		matches;
++
++		matches = btcost_parameter_mix(root, path, costs.indexSelectivity,
++									   &keyno);
++		if (matches > costs.indexSelectivity * index->tuples + 0.5)
++		{
++			double		per_scan = rint(matches / costs.num_sa_scans);
++
++			if (indexcol == keyno && eqQualHere &&
++				per_scan > costs.numIndexTuples)
++			{
++				costs.numIndexTuples = per_scan;
++				genericcostestimate(root, path, loop_count, &costs);
++			}
++			costs.indexSelectivity = matches / index->tuples;
++		}
++	}
++
++	/*
++	 * Unlike retained versions, false distinctness can also increase
++	 * the number of heap candidates.  Keep the original estimate unless
++	 * we have a strict one-key search, both estimates collapsed to one,
++	 * and a physical file contradicts the apparent distinctness.
++	 */
++	if (!index->hypothetical && index->indpred == NIL &&
++		index->indexprs == NIL && index->ncolumns == index->nkeycolumns &&
++		((!index->unique && indexcol == index->nkeycolumns - 1) ||
++		 (indexcol == 0 && index->nkeycolumns > 1 &&
++		  (!index->unique || index->immediate))) &&
++		index->indexkeys[indexcol] > 0 &&
++		eqQualHere && !found_row_compare && !found_is_null_op &&
++		index->tuples > 1 && costs.numIndexTuples == 1 &&
++		clamp_row_est(costs.indexSelectivity * index->tuples) == 1 &&
++		btcost_single_search_key(root, path, indexcol))
++	{
++		double		matches = 1.0;
++
++		examine_indexcol_variable(root, index, indexcol, &vardata);
++		if (HeapTupleIsValid(vardata.statsTuple))
++		{
++			Form_pg_statistic stats = (Form_pg_statistic)
++				GETSTRUCT(vardata.statsTuple);
++
++			matches = btcost_footprint(index, indexcol, stats);
++			if (indexcol == 0)
++				correlation = btcost_correlation(index, &vardata);
++		}
++		if (indexcol == 0)
++			have_correlation = true;
++		ReleaseVariableStats(vardata);
++
++		if (matches > 1.0)
++		{
++			double		per_scan = rint(matches / costs.num_sa_scans);
++
++			if (per_scan > costs.numIndexTuples)
++			{
++				costs.numIndexTuples = per_scan;
++				genericcostestimate(root, path, loop_count, &costs);
++			}
++			costs.indexSelectivity = Max(costs.indexSelectivity,
++										 matches / index->tuples);
++		}
++	}
++	else if (indexBoundQuals == NIL && !index->unique &&
++			 !index->hypothetical && index->indpred == NIL &&
++			 index->indexprs == NIL && index->ncolumns == index->nkeycolumns &&
++			 index->tuples > 1 && list_length(path->indexclauses) == 1 &&
++			 clamp_row_est(costs.indexSelectivity * index->tuples) == 1)
++	{
++		IndexClause *ic = linitial_node(IndexClause, path->indexclauses);
++		int			col = ic->indexcol;
++
++		/*
++		 * An unprofitable skip can leave no boundary quals.  A strict
++		 * equality on a later key still filters TIDs before the heap.
++		 * Leave the full index traversal cost intact.  Use the actual
++		 * key's operator family, not the column where skipping failed.
++		 */
++		if (col > 0 && col < index->nkeycolumns && index->indexkeys[col] > 0 &&
++			!ic->lossy && btcost_single_search_key(root, path, col))
++		{
++			RestrictInfo *ri = linitial_node(RestrictInfo, ic->indexquals);
++			Expr	   *expr = ri->clause;
++			Oid			op = IsA(expr, OpExpr) ? ((OpExpr *) expr)->opno :
++				((ScalarArrayOpExpr *) expr)->opno;
++
++			if (get_op_opfamily_strategy(op, index->opfamily[col]) ==
++				BTEqualStrategyNumber)
++			{
++				examine_indexcol_variable(root, index, col, &vardata);
++				if (HeapTupleIsValid(vardata.statsTuple))
++				{
++					Form_pg_statistic stats = (Form_pg_statistic)
++						GETSTRUCT(vardata.statsTuple);
++					double		matches = btcost_footprint(index, col, stats);
++
++					if (matches > 1.0)
++						costs.indexSelectivity = Max(costs.indexSelectivity,
++													 matches / index->tuples);
++				}
++				ReleaseVariableStats(vardata);
++			}
++		}
++	}
+ 
+ 	/*
+ 	 * Add a CPU-cost component to represent the costs of initial btree
+@@ -8216,7 +8805,44 @@
+ 	}
+ 
+ 	*indexStartupCost = costs.indexStartupCost;
+-	*indexTotalCost = costs.indexTotalCost;
++	*indexTotalCost = costs.indexTotalCost + heap_work;
++	if (interval && costs.num_sa_scans == 1.0)
++	{
++		Cost		start = costs.indexStartupCost;
++		Cost		rpc = costs.spc_random_page_cost;
++		Cost		item;
++		Cost		common = 0.0;
++		Cost		low;
++		Cost		high;
++
++		/*
++		 * Invert the single-scan generic cost to recover the CPU
++		 * charge for one entry.  No second selectivity pass is needed.
++		 * Include one heap fetch in both scenarios for a plain scan.
++		 * cost_index will charge it separately, so subtract it below.
++		 */
++		item = (costs.indexTotalCost - start - rpc * costs.numIndexPages)
++			/ costs.numIndexTuples;
++		if (path->path.pathtype == T_IndexScan)
++			get_tablespace_page_costs(index->rel->reltablespace,
++									  &common, NULL);
++		low = start + rpc + Max(0.0, item) + common;
++		/*
++		 * The two stress estimates are derived from the same history.
++		 * Compare the ordinary probe with the worse of two scenarios:
++		 * excess leaf accesses, or heap visibility work.  There is no
++		 * measured evidence here that both maxima occur on this key.
++		 */
++		high = Max(costs.indexTotalCost + common, low + heap_work);
++
++		/*
++		 * Under multiplicative regret, a fixed-price alternative beats
++		 * an uncertain path iff its cost is below the geometric mean.
++		 * Neither scenario is a guaranteed bound on a key's real cost.
++		 */
++		if (low > 0.0 && high > low)
++			*indexTotalCost = Max(start, sqrt(low) * sqrt(high) - common);
++	}
+ 	*indexSelectivity = costs.indexSelectivity;
+ 	*indexCorrelation = costs.indexCorrelation;
+ 	*indexPages = costs.numIndexPages;
