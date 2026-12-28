@@ -47,4 +47,4 @@ I tried that in the executor on a smaller example with a plain index
 scan. [The client test](engine/rules/README.md) includes the time spent
 checking the other index, even when PostgreSQL keeps its original plan.
 
-[Experiments](engine/README.md) · [Original review and patches](README.en.md#attribution) · [Reproduction](README.en.md#reproduction)
+[Experiments](engine/README.md) · [Notes](notes.md) · [Original review and patches](README.en.md#attribution) · [Reproduction](README.en.md#reproduction)

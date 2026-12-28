@@ -105,10 +105,10 @@ would need a fresh test. Project and btmiss passed 243 of 243 regression
 tests at 8 KiB. At 32 KiB they had the [same 30 differences](snapshot/notes/build-review.md)
 as the base build. These patches are experiments.
 
-[Browse the plans](plans.html) offline or see the
-[original results](snapshot/results.md). I kept the original notebooks
-in Russian and all 11,577 files listed in the manifest byte for byte for
-[verification](snapshot/SHA256SUMS).
+[Browse the plans](plans.html) offline or see the [English guide to the
+notes](notes.md). I kept the [original notebooks](snapshot/results.md)
+in Russian and all 11,577 files in the [manifest](snapshot/SHA256SUMS)
+byte for byte.
 
 ## Reproduction
 

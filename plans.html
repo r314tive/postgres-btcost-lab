@@ -8,6 +8,10 @@
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}.metrics div,article,.scroll{border-bottom:1px solid #dce1dc}.metrics div{padding:12px 0;font-size:13px}.metrics b{display:block;font-size:clamp(19px,2vw,24px);letter-spacing:-.04em;font-weight:630}.dist{display:flex;height:7px;overflow:hidden;background:#d3d9d4}.good{color:#096156}.bad{color:#ae3e24}.scroll{overflow:auto}table{border-collapse:collapse;min-width:810px;width:100%;text-align:right;font-size:14px}th,td{padding:9px 13px;border-bottom:1px solid #edf0ed;white-space:nowrap}th{font-size:12px;background:#f5f7f7}th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}td button{font:14px monospace;color:#09635e;padding:3px 6px;border-color:#c7e2db}tr:last-child td{border-bottom:0}tr.pick{background:#e8f4ec}
 article{padding:16px 0;margin-top:12px}code{overflow-wrap:anywhere;white-space:pre-wrap;color:#28434b}#detail{font-size:14px;overflow-wrap:anywhere}#detail p{margin:5px 0}#detail b{font-size:16px}input[type=range]{width:100%;accent-color:#125d59;margin:6px 0}#chart{width:100%;height:auto;max-height:300px}#chart text{fill:#4b6067;font:14px system-ui}#tally{font-weight:600;font-size:18px}#outcome{font-size:15px}.muted{color:#657b80}.rule{margin-top:20px}
 @media(max-width:750px){main{padding:24px 12px}.metrics{grid-template-columns:1fr 1fr}.metrics div{padding:9px 11px}article{padding:12px}.filter{gap:9px}#chart text{font-size:20px}}
+@media(max-width:900px){table{min-width:0}td,th{padding:9px 5px}}
+@media(max-width:720px){tr>:nth-child(3),tr>:nth-child(4),tr>:nth-child(5){display:none}td,th{font-size:13px;padding:8px 3px}td button{font-size:13px;padding:5px}}
+@media(max-width:460px){tr>:nth-child(9){display:none}}
+@media(max-width:345px){td,th{font-size:12px;padding:6px 1px}td button{font-size:12px;padding:4px 2px}}
 </style></head>
 <body><main>
 <div class="over">PostgreSQL 20devel / 9a96fa1fb5bb</div>
@@ -16,7 +20,7 @@ article{padding:16px 0;margin-top:12px}code{overflow-wrap:anywhere;white-space:p
 <aside id="stamp">Open this file locally with JavaScript enabled to filter the saved runs.</aside>
 <section>
 <h2>Held-out queries</h2>
-<p class="hint">Base is unmodified PostgreSQL. The btmiss patch adds a correction for group growth to project. Start with the largest losses, or choose another order.</p>
+<p class="hint">Base is unmodified PostgreSQL. I added a correction for group growth to the project patch and called it btmiss. Start with the largest losses, or choose another order.</p>
 <div class="filter">
 <label>Build<select id="test"></select></label><label>Reference<select id="ref"></select></label>
 <label>Query<select id="kind"><option value="">All</option><option>full</option><option>any1</option><option>prefix</option><option>hot</option><option>cold</option></select></label>
@@ -25,10 +29,10 @@ article{padding:16px 0;margin-top:12px}code{overflow-wrap:anywhere;white-space:p
 <label>Sort by<select id="sort"><option value="loss">Loss</option><option value="win">Saving</option><option value="risk">Ratio R</option><option value="mass">Accesses</option></select></label>
 </div>
 <div class="metrics" id="metrics"></div><div class="dist" id="dist"></div><p id="legend" class="hint"></p>
-<div class="scroll"><table><thead><tr><th>Load</th><th>Query</th><th>KiB</th><th>Plan</th><th>Path</th><th>B</th><th>Reference B</th><th>Difference</th><th>R</th></tr></thead><tbody id="results"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Load</th><th>Query</th><th>KiB</th><th>Plan</th><th>Path</th><th>B</th><th>Ref. B</th><th>Ratio</th><th>R</th></tr></thead><tbody id="results"></tbody></table></div>
 <div class="bar"><button id="prev">← Back</button><small id="range"></small><button id="next">Next →</button></div>
 <article id="detail"></article>
-<aside class="rule">Select a load for its parameters and costs. B counts hits and reads at the plan root. R divides B by the lowest measured cost on the same build. A ratio of 1 only covers the tested paths. Each time is a single EXPLAIN measurement without the client. Here I give each query equal weight. The original report also weights each load equally in G.</aside>
+<aside class="rule">Select a load for its parameters and costs. B counts hits and reads at the plan root. Ratio divides B by the reference count. R divides B by the lowest buffer count on the same build. A ratio of 1 only covers the tested paths. Each time is a single EXPLAIN measurement without the client. Here I give each query equal weight. The original report also weights each load equally in G.</aside>
 <p class="hint">Full and any1 match three text columns. Prefix adds an id filter to a prefix. Hot is the key used for updates and cold is its neighbour, regardless of cache state.</p>
 </section>
 <section>
@@ -68,7 +72,7 @@ function details(i){
   const f=Object.entries(z[6]).map(([a,b])=>esc(a)+' '+b).join(' · ');
   return '<p><b>'+esc(v)+'</b>  ·  '+esc(z[0])+'  ·  '+num(z[1])+' B  ·  best '+num(z[2])+'  ·  cost '+num(z[3],2)+'  ·  planning '+num(z[4],3)+' ms  ·  execution '+num(z[5],3)+' ms</p><p class="hint">Forced paths &nbsp; '+f+'</p>';
  }
- by('detail').innerHTML='<div class="over">'+esc(d.id)+' · '+esc(d.q)+'</div>'+info(by('test').value,d.x)+info(by('ref').value,d.y)+'<code>'+esc(JSON.stringify(d.p))+'</code><p class="hint">Saved plans &nbsp; snapshot/records/'+esc(d.id)+'.json.gz</p>';
+ by('detail').innerHTML='<div class="over">'+esc(d.id)+' · '+esc(d.q)+' · '+d.block+' KiB · '+esc(d.p.mode)+' · R '+ratio(d.r)+'</div>'+info(by('test').value,d.x)+info(by('ref').value,d.y)+'<code>'+esc(JSON.stringify(d.p))+'</code><p class="hint">Saved plans &nbsp; snapshot/records/'+esc(d.id)+'.json.gz</p>';
 }
 function page(){
  const end=Math.min(all.length,offset+steps);
