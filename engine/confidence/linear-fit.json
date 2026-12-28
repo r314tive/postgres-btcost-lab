@@ -1,0 +1,22 @@
+{
+  "source": {
+    "linear.py": "97f9a25d94ba76a8a5b8fec198b2ef9de63cf705e57ff49de875c895b4f990ae",
+    "evidence.py": "efc8f00bc789e74e9db871bdbfee10430961e54a002cf32747c3a747b432c4df",
+    "model.json": "2dd7114b4f779743ea1e7a8ee35d8ee8f04c3363eff7249fb00158a165f35ec9",
+    "linear.h": "b32869bb7d7240f0625ac6a783764624ec1b12d30ede802f5aee391e47762a52",
+    "linear.json": "22906ea2719d77fa32d9c89af53aa5bec86482b2d46652081d539d26ff505c43"
+  },
+  "platform": "win32",
+  "python": "3.10.11",
+  "wall_ns": [
+    45780800,
+    47256100,
+    45061300,
+    45284300,
+    45907500,
+    47344200,
+    44506600,
+    44864600,
+    46744700
+  ]
+}

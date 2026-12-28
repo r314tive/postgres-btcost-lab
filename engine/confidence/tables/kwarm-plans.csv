@@ -1,0 +1,5 @@
+case,build,rep,mode,plain,probe,choice,plain_generic,plain_custom,probe_generic,probe_custom
+moderate2,kauto,0,generic,U,V,confident V,5133,0,5133,0
+moderate2,kauto,0,auto,U,V,confident V,5128,5,5128,5
+moderate2,native,0,generic,U,U,unwrapped,5133,0,5133,0
+moderate2,native,0,auto,U,U,unwrapped,5128,5,5128,5

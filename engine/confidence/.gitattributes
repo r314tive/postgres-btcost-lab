@@ -1,0 +1,6 @@
+# Preserve byte-for-byte evidence and unified diffs across platforms.
+# Recorded CSV uses the csv module's standard CRLF terminator.
+*.csv -text whitespace=cr-at-eol
+# The leading space on unified diff context lines is part of the patch.
+*.patch -text -whitespace
+*.tap -text

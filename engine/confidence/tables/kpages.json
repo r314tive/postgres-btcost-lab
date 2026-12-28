@@ -1,0 +1,282 @@
+[
+ {
+  "case": "single",
+  "arm": "pinned-live",
+  "build": "kproof",
+  "rep": 0,
+  "path": "V",
+  "b": 18,
+  "cold": 3,
+  "u": 1141,
+  "v": 10,
+  "decision": "confident V",
+  "score": 7008,
+  "subsequent": [],
+  "pages": {
+   "acct_u": {
+    "density": 73.58,
+    "height": 1,
+    "items": {
+     "dead_entries": 9,
+     "entries": 3028,
+     "idx": "acct_u",
+     "killed_tids": 1199,
+     "largest_posting": 212,
+     "leaves": 48,
+     "physical_tids": 6327,
+     "posting_lists": 987
+    },
+    "leaf_pages": 48
+   },
+   "acct_ver": {
+    "density": 83.45,
+    "height": 1,
+    "items": {
+     "dead_entries": 0,
+     "entries": 5219,
+     "idx": "acct_ver",
+     "killed_tids": null,
+     "largest_posting": 2,
+     "leaves": 18,
+     "physical_tids": 6327,
+     "posting_lists": 1108
+    },
+    "leaf_pages": 18
+   }
+  },
+  "truth": {
+   "freq": null,
+   "mcv": null,
+   "prefixes": 1,
+   "rows": 2000,
+   "v7": 10
+  },
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "single",
+  "arm": "pinned-live",
+  "build": "kgate",
+  "rep": 0,
+  "path": "V",
+  "b": 18,
+  "cold": 3,
+  "u": 1141,
+  "v": 10,
+  "decision": "confident V",
+  "score": 7008,
+  "subsequent": [],
+  "pages": {
+   "acct_u": {
+    "density": 73.58,
+    "height": 1,
+    "items": {
+     "dead_entries": 9,
+     "entries": 3028,
+     "idx": "acct_u",
+     "killed_tids": 1199,
+     "largest_posting": 212,
+     "leaves": 48,
+     "physical_tids": 6327,
+     "posting_lists": 987
+    },
+    "leaf_pages": 48
+   },
+   "acct_ver": {
+    "density": 83.45,
+    "height": 1,
+    "items": {
+     "dead_entries": 0,
+     "entries": 5219,
+     "idx": "acct_ver",
+     "killed_tids": null,
+     "largest_posting": 2,
+     "leaves": 18,
+     "physical_tids": 6327,
+     "posting_lists": 1108
+    },
+    "leaf_pages": 18
+   }
+  },
+  "truth": {
+   "freq": null,
+   "mcv": null,
+   "prefixes": 1,
+   "rows": 2000,
+   "v7": 10
+  },
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "multiple",
+  "arm": "pinned-live",
+  "build": "kproof",
+  "rep": 0,
+  "path": "U",
+  "b": 26,
+  "cold": 3,
+  "u": 1141,
+  "v": 10,
+  "decision": "extra V batch",
+  "score": 7008,
+  "subsequent": [],
+  "pages": {
+   "acct_u": {
+    "density": 73.58,
+    "height": 1,
+    "items": {
+     "dead_entries": 9,
+     "entries": 3028,
+     "idx": "acct_u",
+     "killed_tids": 1199,
+     "largest_posting": 212,
+     "leaves": 48,
+     "physical_tids": 6327,
+     "posting_lists": 987
+    },
+    "leaf_pages": 48
+   },
+   "acct_ver": {
+    "density": 72.1,
+    "height": 1,
+    "items": {
+     "dead_entries": 0,
+     "entries": 6036,
+     "idx": "acct_ver",
+     "killed_tids": null,
+     "largest_posting": 9,
+     "leaves": 21,
+     "physical_tids": 6327,
+     "posting_lists": 63
+    },
+    "leaf_pages": 21
+   }
+  },
+  "truth": {
+   "freq": null,
+   "mcv": null,
+   "prefixes": 64,
+   "rows": 2000,
+   "v7": 510
+  },
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "multiple",
+  "arm": "pinned-live",
+  "build": "kgate",
+  "rep": 0,
+  "path": "V",
+  "b": 510,
+  "cold": 3,
+  "u": 1141,
+  "v": 10,
+  "decision": "confident V",
+  "score": 7008,
+  "subsequent": [],
+  "pages": {
+   "acct_u": {
+    "density": 73.58,
+    "height": 1,
+    "items": {
+     "dead_entries": 9,
+     "entries": 3028,
+     "idx": "acct_u",
+     "killed_tids": 1199,
+     "largest_posting": 212,
+     "leaves": 48,
+     "physical_tids": 6327,
+     "posting_lists": 987
+    },
+    "leaf_pages": 48
+   },
+   "acct_ver": {
+    "density": 72.1,
+    "height": 1,
+    "items": {
+     "dead_entries": 0,
+     "entries": 6036,
+     "idx": "acct_ver",
+     "killed_tids": null,
+     "largest_posting": 9,
+     "leaves": 21,
+     "physical_tids": 6327,
+     "posting_lists": 63
+    },
+    "leaf_pages": 21
+   }
+  },
+  "truth": {
+   "freq": null,
+   "mcv": null,
+   "prefixes": 64,
+   "rows": 2000,
+   "v7": 510
+  },
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ }
+]

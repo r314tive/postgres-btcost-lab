@@ -1,0 +1,17 @@
+case,build,before_contexts,before_bytes,before_active_blocks,errors_contexts,errors_bytes,errors_active_blocks,active_contexts,active_bytes,active_active_blocks,after_contexts,after_bytes,after_active_blocks,path
+sparse,native,0,0,0,0,0,0,0,0,0,0,0,0,U
+sparse,kplus,2,98656,0,2,98656,0,3,147984,3,1,49328,0,U
+sparse,kplusassert,2,98694,0,2,98694,0,3,148041,3,1,49347,0,U
+sparse,kpool,1,49328,0,1,49328,0,3,147984,3,1,49328,0,U
+neighbor,kplusassert,1,49347,0,1,49347,0,3,148041,3,1,49347,0,U
+neighbor,native,0,0,0,0,0,0,0,0,0,0,0,0,U
+neighbor,kplus,1,49328,0,1,49328,0,3,147984,3,1,49328,0,U
+neighbor,kpool,1,49328,0,1,49328,0,3,147984,3,1,49328,0,U
+many,kplusassert,2,98694,0,2,98694,0,3,148041,3,1,49347,0,U
+many,native,0,0,0,0,0,0,0,0,0,0,0,0,U
+many,kplus,2,98656,0,2,98656,0,3,147984,3,1,49328,0,U
+many,kpool,1,49328,0,1,49328,0,3,147984,3,1,49328,0,U
+rare,kplus,2,98656,0,2,98656,0,3,147984,3,1,49328,0,V
+rare,kplusassert,2,98694,0,2,98694,0,3,148041,3,1,49347,0,V
+rare,native,0,0,0,0,0,0,0,0,0,0,0,0,U
+rare,kpool,1,49328,0,1,49328,0,3,147984,3,1,49328,0,U

@@ -1,0 +1,361 @@
+case,build,rep,mode,plain,probe,choice,plain_generic,plain_custom,probe_generic,probe_custom
+split20,kfast,0,generic,U,U,recent negative evidence,5133,0,5133,0
+split20,kfast,0,auto,U,U,unwrapped,5128,5,5128,5
+split20,native,0,generic,U,U,unwrapped,5133,0,5133,0
+split20,native,0,auto,U,U,unwrapped,5128,5,5128,5
+split20,kauto,0,generic,U,U,recent negative evidence,5133,0,5133,0
+split20,kauto,0,auto,U,U,recent negative evidence,5128,5,5128,5
+wide20,native,0,generic,U,U,unwrapped,5133,0,5133,0
+wide20,native,0,auto,U,U,unwrapped,5128,5,5128,5
+wide20,kfast,0,generic,U,U,recent negative evidence,5133,0,5133,0
+wide20,kfast,0,auto,U,U,unwrapped,5128,5,5128,5
+wide20,kauto,0,generic,U,U,recent negative evidence,5133,0,5133,0
+wide20,kauto,0,auto,U,U,recent negative evidence,5128,5,5128,5
+hidden2,native,0,generic,U,U,unwrapped,5133,0,5133,0
+hidden2,native,0,auto,U,U,unwrapped,5128,5,5128,5
+hidden2,kfast,0,generic,U,U,recent negative evidence,5133,0,5133,0
+hidden2,kfast,0,auto,U,U,unwrapped,5128,5,5128,5
+hidden2,kauto,0,generic,U,U,recent negative evidence,5133,0,5133,0
+hidden2,kauto,0,auto,U,U,recent negative evidence,5128,5,5128,5
+other2,native,0,generic,U,U,unwrapped,5133,0,5133,0
+other2,native,0,auto,U,U,unwrapped,5128,5,5128,5
+other2,kfast,0,generic,U,U,small or unavailable U,5133,0,5133,0
+other2,kfast,0,auto,U,U,unwrapped,5128,5,5128,5
+other2,kauto,0,generic,U,U,small or unavailable U,5133,0,5133,0
+other2,kauto,0,auto,U,U,small or unavailable U,5128,5,5128,5
+rare2,native,0,generic,U,U,unwrapped,5133,0,5133,0
+rare2,native,0,auto,U,U,unwrapped,5128,5,5128,5
+rare2,kauto,0,generic,U,V,confident V,5133,0,5133,0
+rare2,kauto,0,auto,U,V,confident V,5128,5,5128,5
+rare2,kfast,0,generic,U,V,confident V,5133,0,5133,0
+rare2,kfast,0,auto,U,U,unwrapped,5128,5,5128,5
+popular20,native,0,generic,U,U,unwrapped,5133,0,5133,0
+popular20,native,0,auto,U,U,unwrapped,5128,5,5128,5
+popular20,kfast,0,generic,U,U,abstain on frequent value,5133,0,5133,0
+popular20,kfast,0,auto,U,U,unwrapped,5128,5,5128,5
+popular20,kauto,0,generic,U,U,abstain on frequent value,5133,0,5133,0
+popular20,kauto,0,auto,U,U,abstain on frequent value,5128,5,5128,5
+rare20,native,0,generic,U,U,unwrapped,5133,0,5133,0
+rare20,native,0,auto,U,U,unwrapped,5128,5,5128,5
+rare20,kauto,0,generic,U,V,confident V,5133,0,5133,0
+rare20,kauto,0,auto,U,V,confident V,5128,5,5128,5
+rare20,kfast,0,generic,U,V,confident V,5133,0,5133,0
+rare20,kfast,0,auto,U,U,unwrapped,5128,5,5128,5
+split2,kfast,0,generic,U,U,recent negative evidence,5133,0,5133,0
+split2,kfast,0,auto,U,U,unwrapped,5128,5,5128,5
+split2,native,0,generic,U,U,unwrapped,5133,0,5133,0
+split2,native,0,auto,U,U,unwrapped,5128,5,5128,5
+split2,kauto,0,generic,U,U,recent negative evidence,5133,0,5133,0
+split2,kauto,0,auto,U,U,recent negative evidence,5128,5,5128,5
+low2,native,0,generic,U,U,unwrapped,5133,0,5133,0
+low2,native,0,auto,U,U,unwrapped,5128,5,5128,5
+low2,kauto,0,generic,U,U,abstain before V,5133,0,5133,0
+low2,kauto,0,auto,U,U,abstain before V,5128,5,5128,5
+low2,kfast,0,generic,U,U,abstain before V,5133,0,5133,0
+low2,kfast,0,auto,U,U,unwrapped,5128,5,5128,5
+medium2,kfast,0,generic,U,V,confident V,5133,0,5133,0
+medium2,kfast,0,auto,U,U,unwrapped,5128,5,5128,5
+medium2,kauto,0,generic,U,V,confident V,5133,0,5133,0
+medium2,kauto,0,auto,U,V,confident V,5128,5,5128,5
+medium2,native,0,generic,U,U,unwrapped,5133,0,5133,0
+medium2,native,0,auto,U,U,unwrapped,5128,5,5128,5
+medium2,native,1,generic,U,U,unwrapped,5133,0,5133,0
+medium2,native,1,auto,U,U,unwrapped,5128,5,5128,5
+medium2,kauto,1,generic,U,V,confident V,5133,0,5133,0
+medium2,kauto,1,auto,U,V,confident V,5128,5,5128,5
+medium2,kfast,1,generic,U,V,confident V,5133,0,5133,0
+medium2,kfast,1,auto,U,U,unwrapped,5128,5,5128,5
+low2,kfast,1,generic,U,U,abstain before V,5133,0,5133,0
+low2,kfast,1,auto,U,U,unwrapped,5128,5,5128,5
+low2,kauto,1,generic,U,U,abstain before V,5133,0,5133,0
+low2,kauto,1,auto,U,U,abstain before V,5128,5,5128,5
+low2,native,1,generic,U,U,unwrapped,5133,0,5133,0
+low2,native,1,auto,U,U,unwrapped,5128,5,5128,5
+split2,kauto,1,generic,U,U,recent negative evidence,5133,0,5133,0
+split2,kauto,1,auto,U,U,recent negative evidence,5128,5,5128,5
+split2,native,1,generic,U,U,unwrapped,5133,0,5133,0
+split2,native,1,auto,U,U,unwrapped,5128,5,5128,5
+split2,kfast,1,generic,U,U,recent negative evidence,5133,0,5133,0
+split2,kfast,1,auto,U,U,unwrapped,5128,5,5128,5
+rare20,kfast,1,generic,U,V,confident V,5133,0,5133,0
+rare20,kfast,1,auto,U,U,unwrapped,5128,5,5128,5
+rare20,kauto,1,generic,U,V,confident V,5133,0,5133,0
+rare20,kauto,1,auto,U,V,confident V,5128,5,5128,5
+rare20,native,1,generic,U,U,unwrapped,5133,0,5133,0
+rare20,native,1,auto,U,U,unwrapped,5128,5,5128,5
+popular20,kauto,1,generic,U,U,abstain on frequent value,5133,0,5133,0
+popular20,kauto,1,auto,U,U,abstain on frequent value,5128,5,5128,5
+popular20,kfast,1,generic,U,U,abstain on frequent value,5133,0,5133,0
+popular20,kfast,1,auto,U,U,unwrapped,5128,5,5128,5
+popular20,native,1,generic,U,U,unwrapped,5133,0,5133,0
+popular20,native,1,auto,U,U,unwrapped,5128,5,5128,5
+rare2,kfast,1,generic,U,V,confident V,5133,0,5133,0
+rare2,kfast,1,auto,U,U,unwrapped,5128,5,5128,5
+rare2,kauto,1,generic,U,V,confident V,5133,0,5133,0
+rare2,kauto,1,auto,U,V,confident V,5128,5,5128,5
+rare2,native,1,generic,U,U,unwrapped,5133,0,5133,0
+rare2,native,1,auto,U,U,unwrapped,5128,5,5128,5
+other2,kauto,1,generic,U,U,small or unavailable U,5133,0,5133,0
+other2,kauto,1,auto,U,U,small or unavailable U,5128,5,5128,5
+other2,kfast,1,generic,U,U,small or unavailable U,5133,0,5133,0
+other2,kfast,1,auto,U,U,unwrapped,5128,5,5128,5
+other2,native,1,generic,U,U,unwrapped,5133,0,5133,0
+other2,native,1,auto,U,U,unwrapped,5128,5,5128,5
+hidden2,kauto,1,generic,U,U,recent negative evidence,5133,0,5133,0
+hidden2,kauto,1,auto,U,U,recent negative evidence,5128,5,5128,5
+hidden2,kfast,1,generic,U,U,recent negative evidence,5133,0,5133,0
+hidden2,kfast,1,auto,U,U,unwrapped,5128,5,5128,5
+hidden2,native,1,generic,U,U,unwrapped,5133,0,5133,0
+hidden2,native,1,auto,U,U,unwrapped,5128,5,5128,5
+wide20,kauto,1,generic,U,U,recent negative evidence,5133,0,5133,0
+wide20,kauto,1,auto,U,U,recent negative evidence,5128,5,5128,5
+wide20,kfast,1,generic,U,U,recent negative evidence,5133,0,5133,0
+wide20,kfast,1,auto,U,U,unwrapped,5128,5,5128,5
+wide20,native,1,generic,U,U,unwrapped,5133,0,5133,0
+wide20,native,1,auto,U,U,unwrapped,5128,5,5128,5
+split20,kauto,1,generic,U,U,recent negative evidence,5133,0,5133,0
+split20,kauto,1,auto,U,U,recent negative evidence,5128,5,5128,5
+split20,native,1,generic,U,U,unwrapped,5133,0,5133,0
+split20,native,1,auto,U,U,unwrapped,5128,5,5128,5
+split20,kfast,1,generic,U,U,recent negative evidence,5133,0,5133,0
+split20,kfast,1,auto,U,U,unwrapped,5128,5,5128,5
+split20,kfast,2,generic,U,U,recent negative evidence,5133,0,5133,0
+split20,kfast,2,auto,U,U,unwrapped,5128,5,5128,5
+split20,native,2,generic,U,U,unwrapped,5133,0,5133,0
+split20,native,2,auto,U,U,unwrapped,5128,5,5128,5
+split20,kauto,2,generic,U,U,recent negative evidence,5133,0,5133,0
+split20,kauto,2,auto,U,U,recent negative evidence,5128,5,5128,5
+wide20,native,2,generic,U,U,unwrapped,5133,0,5133,0
+wide20,native,2,auto,U,U,unwrapped,5128,5,5128,5
+wide20,kfast,2,generic,U,U,recent negative evidence,5133,0,5133,0
+wide20,kfast,2,auto,U,U,unwrapped,5128,5,5128,5
+wide20,kauto,2,generic,U,U,recent negative evidence,5133,0,5133,0
+wide20,kauto,2,auto,U,U,recent negative evidence,5128,5,5128,5
+hidden2,native,2,generic,U,U,unwrapped,5133,0,5133,0
+hidden2,native,2,auto,U,U,unwrapped,5128,5,5128,5
+hidden2,kfast,2,generic,U,U,recent negative evidence,5133,0,5133,0
+hidden2,kfast,2,auto,U,U,unwrapped,5128,5,5128,5
+hidden2,kauto,2,generic,U,U,recent negative evidence,5133,0,5133,0
+hidden2,kauto,2,auto,U,U,recent negative evidence,5128,5,5128,5
+other2,native,2,generic,U,U,unwrapped,5133,0,5133,0
+other2,native,2,auto,U,U,unwrapped,5128,5,5128,5
+other2,kfast,2,generic,U,U,small or unavailable U,5133,0,5133,0
+other2,kfast,2,auto,U,U,unwrapped,5128,5,5128,5
+other2,kauto,2,generic,U,U,small or unavailable U,5133,0,5133,0
+other2,kauto,2,auto,U,U,small or unavailable U,5128,5,5128,5
+rare2,native,2,generic,U,U,unwrapped,5133,0,5133,0
+rare2,native,2,auto,U,U,unwrapped,5128,5,5128,5
+rare2,kauto,2,generic,U,V,confident V,5133,0,5133,0
+rare2,kauto,2,auto,U,V,confident V,5128,5,5128,5
+rare2,kfast,2,generic,U,V,confident V,5133,0,5133,0
+rare2,kfast,2,auto,U,U,unwrapped,5128,5,5128,5
+popular20,native,2,generic,U,U,unwrapped,5133,0,5133,0
+popular20,native,2,auto,U,U,unwrapped,5128,5,5128,5
+popular20,kfast,2,generic,U,U,abstain on frequent value,5133,0,5133,0
+popular20,kfast,2,auto,U,U,unwrapped,5128,5,5128,5
+popular20,kauto,2,generic,U,U,abstain on frequent value,5133,0,5133,0
+popular20,kauto,2,auto,U,U,abstain on frequent value,5128,5,5128,5
+rare20,native,2,generic,U,U,unwrapped,5133,0,5133,0
+rare20,native,2,auto,U,U,unwrapped,5128,5,5128,5
+rare20,kauto,2,generic,U,V,confident V,5133,0,5133,0
+rare20,kauto,2,auto,U,V,confident V,5128,5,5128,5
+rare20,kfast,2,generic,U,V,confident V,5133,0,5133,0
+rare20,kfast,2,auto,U,U,unwrapped,5128,5,5128,5
+split2,kfast,2,generic,U,U,recent negative evidence,5133,0,5133,0
+split2,kfast,2,auto,U,U,unwrapped,5128,5,5128,5
+split2,native,2,generic,U,U,unwrapped,5133,0,5133,0
+split2,native,2,auto,U,U,unwrapped,5128,5,5128,5
+split2,kauto,2,generic,U,U,recent negative evidence,5133,0,5133,0
+split2,kauto,2,auto,U,U,recent negative evidence,5128,5,5128,5
+low2,native,2,generic,U,U,unwrapped,5133,0,5133,0
+low2,native,2,auto,U,U,unwrapped,5128,5,5128,5
+low2,kauto,2,generic,U,U,abstain before V,5133,0,5133,0
+low2,kauto,2,auto,U,U,abstain before V,5128,5,5128,5
+low2,kfast,2,generic,U,U,abstain before V,5133,0,5133,0
+low2,kfast,2,auto,U,U,unwrapped,5128,5,5128,5
+medium2,kfast,2,generic,U,V,confident V,5133,0,5133,0
+medium2,kfast,2,auto,U,U,unwrapped,5128,5,5128,5
+medium2,kauto,2,generic,U,V,confident V,5133,0,5133,0
+medium2,kauto,2,auto,U,V,confident V,5128,5,5128,5
+medium2,native,2,generic,U,U,unwrapped,5133,0,5133,0
+medium2,native,2,auto,U,U,unwrapped,5128,5,5128,5
+medium2,native,3,generic,U,U,unwrapped,5133,0,5133,0
+medium2,native,3,auto,U,U,unwrapped,5128,5,5128,5
+medium2,kauto,3,generic,U,V,confident V,5133,0,5133,0
+medium2,kauto,3,auto,U,V,confident V,5128,5,5128,5
+medium2,kfast,3,generic,U,V,confident V,5133,0,5133,0
+medium2,kfast,3,auto,U,U,unwrapped,5128,5,5128,5
+low2,kfast,3,generic,U,U,abstain before V,5133,0,5133,0
+low2,kfast,3,auto,U,U,unwrapped,5128,5,5128,5
+low2,kauto,3,generic,U,U,abstain before V,5133,0,5133,0
+low2,kauto,3,auto,U,U,abstain before V,5128,5,5128,5
+low2,native,3,generic,U,U,unwrapped,5133,0,5133,0
+low2,native,3,auto,U,U,unwrapped,5128,5,5128,5
+split2,kauto,3,generic,U,U,recent negative evidence,5133,0,5133,0
+split2,kauto,3,auto,U,U,recent negative evidence,5128,5,5128,5
+split2,native,3,generic,U,U,unwrapped,5133,0,5133,0
+split2,native,3,auto,U,U,unwrapped,5128,5,5128,5
+split2,kfast,3,generic,U,U,recent negative evidence,5133,0,5133,0
+split2,kfast,3,auto,U,U,unwrapped,5128,5,5128,5
+rare20,kfast,3,generic,U,V,confident V,5133,0,5133,0
+rare20,kfast,3,auto,U,U,unwrapped,5128,5,5128,5
+rare20,kauto,3,generic,U,V,confident V,5133,0,5133,0
+rare20,kauto,3,auto,U,V,confident V,5128,5,5128,5
+rare20,native,3,generic,U,U,unwrapped,5133,0,5133,0
+rare20,native,3,auto,U,U,unwrapped,5128,5,5128,5
+popular20,kauto,3,generic,U,U,abstain on frequent value,5133,0,5133,0
+popular20,kauto,3,auto,U,U,abstain on frequent value,5128,5,5128,5
+popular20,kfast,3,generic,U,U,abstain on frequent value,5133,0,5133,0
+popular20,kfast,3,auto,U,U,unwrapped,5128,5,5128,5
+popular20,native,3,generic,U,U,unwrapped,5133,0,5133,0
+popular20,native,3,auto,U,U,unwrapped,5128,5,5128,5
+rare2,kfast,3,generic,U,V,confident V,5133,0,5133,0
+rare2,kfast,3,auto,U,U,unwrapped,5128,5,5128,5
+rare2,kauto,3,generic,U,V,confident V,5133,0,5133,0
+rare2,kauto,3,auto,U,V,confident V,5128,5,5128,5
+rare2,native,3,generic,U,U,unwrapped,5133,0,5133,0
+rare2,native,3,auto,U,U,unwrapped,5128,5,5128,5
+other2,kauto,3,generic,U,U,small or unavailable U,5133,0,5133,0
+other2,kauto,3,auto,U,U,small or unavailable U,5128,5,5128,5
+other2,kfast,3,generic,U,U,small or unavailable U,5133,0,5133,0
+other2,kfast,3,auto,U,U,unwrapped,5128,5,5128,5
+other2,native,3,generic,U,U,unwrapped,5133,0,5133,0
+other2,native,3,auto,U,U,unwrapped,5128,5,5128,5
+hidden2,kauto,3,generic,U,U,recent negative evidence,5133,0,5133,0
+hidden2,kauto,3,auto,U,U,recent negative evidence,5128,5,5128,5
+hidden2,kfast,3,generic,U,U,recent negative evidence,5133,0,5133,0
+hidden2,kfast,3,auto,U,U,unwrapped,5128,5,5128,5
+hidden2,native,3,generic,U,U,unwrapped,5133,0,5133,0
+hidden2,native,3,auto,U,U,unwrapped,5128,5,5128,5
+wide20,kauto,3,generic,U,U,recent negative evidence,5133,0,5133,0
+wide20,kauto,3,auto,U,U,recent negative evidence,5128,5,5128,5
+wide20,kfast,3,generic,U,U,recent negative evidence,5133,0,5133,0
+wide20,kfast,3,auto,U,U,unwrapped,5128,5,5128,5
+wide20,native,3,generic,U,U,unwrapped,5133,0,5133,0
+wide20,native,3,auto,U,U,unwrapped,5128,5,5128,5
+split20,kauto,3,generic,U,U,recent negative evidence,5133,0,5133,0
+split20,kauto,3,auto,U,U,recent negative evidence,5128,5,5128,5
+split20,native,3,generic,U,U,unwrapped,5133,0,5133,0
+split20,native,3,auto,U,U,unwrapped,5128,5,5128,5
+split20,kfast,3,generic,U,U,recent negative evidence,5133,0,5133,0
+split20,kfast,3,auto,U,U,unwrapped,5128,5,5128,5
+split20,kfast,4,generic,U,U,recent negative evidence,5133,0,5133,0
+split20,kfast,4,auto,U,U,unwrapped,5128,5,5128,5
+split20,native,4,generic,U,U,unwrapped,5133,0,5133,0
+split20,native,4,auto,U,U,unwrapped,5128,5,5128,5
+split20,kauto,4,generic,U,U,recent negative evidence,5133,0,5133,0
+split20,kauto,4,auto,U,U,recent negative evidence,5128,5,5128,5
+wide20,native,4,generic,U,U,unwrapped,5133,0,5133,0
+wide20,native,4,auto,U,U,unwrapped,5128,5,5128,5
+wide20,kfast,4,generic,U,U,recent negative evidence,5133,0,5133,0
+wide20,kfast,4,auto,U,U,unwrapped,5128,5,5128,5
+wide20,kauto,4,generic,U,U,recent negative evidence,5133,0,5133,0
+wide20,kauto,4,auto,U,U,recent negative evidence,5128,5,5128,5
+hidden2,native,4,generic,U,U,unwrapped,5133,0,5133,0
+hidden2,native,4,auto,U,U,unwrapped,5128,5,5128,5
+hidden2,kfast,4,generic,U,U,recent negative evidence,5133,0,5133,0
+hidden2,kfast,4,auto,U,U,unwrapped,5128,5,5128,5
+hidden2,kauto,4,generic,U,U,recent negative evidence,5133,0,5133,0
+hidden2,kauto,4,auto,U,U,recent negative evidence,5128,5,5128,5
+other2,native,4,generic,U,U,unwrapped,5133,0,5133,0
+other2,native,4,auto,U,U,unwrapped,5128,5,5128,5
+other2,kfast,4,generic,U,U,small or unavailable U,5133,0,5133,0
+other2,kfast,4,auto,U,U,unwrapped,5128,5,5128,5
+other2,kauto,4,generic,U,U,small or unavailable U,5133,0,5133,0
+other2,kauto,4,auto,U,U,small or unavailable U,5128,5,5128,5
+rare2,native,4,generic,U,U,unwrapped,5133,0,5133,0
+rare2,native,4,auto,U,U,unwrapped,5128,5,5128,5
+rare2,kauto,4,generic,U,V,confident V,5133,0,5133,0
+rare2,kauto,4,auto,U,V,confident V,5128,5,5128,5
+rare2,kfast,4,generic,U,V,confident V,5133,0,5133,0
+rare2,kfast,4,auto,U,U,unwrapped,5128,5,5128,5
+popular20,native,4,generic,U,U,unwrapped,5133,0,5133,0
+popular20,native,4,auto,U,U,unwrapped,5128,5,5128,5
+popular20,kfast,4,generic,U,U,abstain on frequent value,5133,0,5133,0
+popular20,kfast,4,auto,U,U,unwrapped,5128,5,5128,5
+popular20,kauto,4,generic,U,U,abstain on frequent value,5133,0,5133,0
+popular20,kauto,4,auto,U,U,abstain on frequent value,5128,5,5128,5
+rare20,native,4,generic,U,U,unwrapped,5133,0,5133,0
+rare20,native,4,auto,U,U,unwrapped,5128,5,5128,5
+rare20,kauto,4,generic,U,V,confident V,5133,0,5133,0
+rare20,kauto,4,auto,U,V,confident V,5128,5,5128,5
+rare20,kfast,4,generic,U,V,confident V,5133,0,5133,0
+rare20,kfast,4,auto,U,U,unwrapped,5128,5,5128,5
+split2,kfast,4,generic,U,U,recent negative evidence,5133,0,5133,0
+split2,kfast,4,auto,U,U,unwrapped,5128,5,5128,5
+split2,native,4,generic,U,U,unwrapped,5133,0,5133,0
+split2,native,4,auto,U,U,unwrapped,5128,5,5128,5
+split2,kauto,4,generic,U,U,recent negative evidence,5133,0,5133,0
+split2,kauto,4,auto,U,U,recent negative evidence,5128,5,5128,5
+low2,native,4,generic,U,U,unwrapped,5133,0,5133,0
+low2,native,4,auto,U,U,unwrapped,5128,5,5128,5
+low2,kauto,4,generic,U,U,abstain before V,5133,0,5133,0
+low2,kauto,4,auto,U,U,abstain before V,5128,5,5128,5
+low2,kfast,4,generic,U,U,abstain before V,5133,0,5133,0
+low2,kfast,4,auto,U,U,unwrapped,5128,5,5128,5
+medium2,kfast,4,generic,U,V,confident V,5133,0,5133,0
+medium2,kfast,4,auto,U,U,unwrapped,5128,5,5128,5
+medium2,kauto,4,generic,U,V,confident V,5133,0,5133,0
+medium2,kauto,4,auto,U,V,confident V,5128,5,5128,5
+medium2,native,4,generic,U,U,unwrapped,5133,0,5133,0
+medium2,native,4,auto,U,U,unwrapped,5128,5,5128,5
+medium2,native,5,generic,U,U,unwrapped,5133,0,5133,0
+medium2,native,5,auto,U,U,unwrapped,5128,5,5128,5
+medium2,kauto,5,generic,U,V,confident V,5133,0,5133,0
+medium2,kauto,5,auto,U,V,confident V,5128,5,5128,5
+medium2,kfast,5,generic,U,V,confident V,5133,0,5133,0
+medium2,kfast,5,auto,U,U,unwrapped,5128,5,5128,5
+low2,kfast,5,generic,U,U,abstain before V,5133,0,5133,0
+low2,kfast,5,auto,U,U,unwrapped,5128,5,5128,5
+low2,kauto,5,generic,U,U,abstain before V,5133,0,5133,0
+low2,kauto,5,auto,U,U,abstain before V,5128,5,5128,5
+low2,native,5,generic,U,U,unwrapped,5133,0,5133,0
+low2,native,5,auto,U,U,unwrapped,5128,5,5128,5
+split2,kauto,5,generic,U,U,recent negative evidence,5133,0,5133,0
+split2,kauto,5,auto,U,U,recent negative evidence,5128,5,5128,5
+split2,native,5,generic,U,U,unwrapped,5133,0,5133,0
+split2,native,5,auto,U,U,unwrapped,5128,5,5128,5
+split2,kfast,5,generic,U,U,recent negative evidence,5133,0,5133,0
+split2,kfast,5,auto,U,U,unwrapped,5128,5,5128,5
+rare20,kfast,5,generic,U,V,confident V,5133,0,5133,0
+rare20,kfast,5,auto,U,U,unwrapped,5128,5,5128,5
+rare20,kauto,5,generic,U,V,confident V,5133,0,5133,0
+rare20,kauto,5,auto,U,V,confident V,5128,5,5128,5
+rare20,native,5,generic,U,U,unwrapped,5133,0,5133,0
+rare20,native,5,auto,U,U,unwrapped,5128,5,5128,5
+popular20,kauto,5,generic,U,U,abstain on frequent value,5133,0,5133,0
+popular20,kauto,5,auto,U,U,abstain on frequent value,5128,5,5128,5
+popular20,kfast,5,generic,U,U,abstain on frequent value,5133,0,5133,0
+popular20,kfast,5,auto,U,U,unwrapped,5128,5,5128,5
+popular20,native,5,generic,U,U,unwrapped,5133,0,5133,0
+popular20,native,5,auto,U,U,unwrapped,5128,5,5128,5
+rare2,kfast,5,generic,U,V,confident V,5133,0,5133,0
+rare2,kfast,5,auto,U,U,unwrapped,5128,5,5128,5
+rare2,kauto,5,generic,U,V,confident V,5133,0,5133,0
+rare2,kauto,5,auto,U,V,confident V,5128,5,5128,5
+rare2,native,5,generic,U,U,unwrapped,5133,0,5133,0
+rare2,native,5,auto,U,U,unwrapped,5128,5,5128,5
+other2,kauto,5,generic,U,U,small or unavailable U,5133,0,5133,0
+other2,kauto,5,auto,U,U,small or unavailable U,5128,5,5128,5
+other2,kfast,5,generic,U,U,small or unavailable U,5133,0,5133,0
+other2,kfast,5,auto,U,U,unwrapped,5128,5,5128,5
+other2,native,5,generic,U,U,unwrapped,5133,0,5133,0
+other2,native,5,auto,U,U,unwrapped,5128,5,5128,5
+hidden2,kauto,5,generic,U,U,recent negative evidence,5133,0,5133,0
+hidden2,kauto,5,auto,U,U,recent negative evidence,5128,5,5128,5
+hidden2,kfast,5,generic,U,U,recent negative evidence,5133,0,5133,0
+hidden2,kfast,5,auto,U,U,unwrapped,5128,5,5128,5
+hidden2,native,5,generic,U,U,unwrapped,5133,0,5133,0
+hidden2,native,5,auto,U,U,unwrapped,5128,5,5128,5
+wide20,kauto,5,generic,U,U,recent negative evidence,5133,0,5133,0
+wide20,kauto,5,auto,U,U,recent negative evidence,5128,5,5128,5
+wide20,kfast,5,generic,U,U,recent negative evidence,5133,0,5133,0
+wide20,kfast,5,auto,U,U,unwrapped,5128,5,5128,5
+wide20,native,5,generic,U,U,unwrapped,5133,0,5133,0
+wide20,native,5,auto,U,U,unwrapped,5128,5,5128,5
+split20,kauto,5,generic,U,U,recent negative evidence,5133,0,5133,0
+split20,kauto,5,auto,U,U,recent negative evidence,5128,5,5128,5
+split20,native,5,generic,U,U,unwrapped,5133,0,5133,0
+split20,native,5,auto,U,U,unwrapped,5128,5,5128,5
+split20,kfast,5,generic,U,U,recent negative evidence,5133,0,5133,0
+split20,kfast,5,auto,U,U,unwrapped,5128,5,5128,5

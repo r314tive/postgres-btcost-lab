@@ -1,0 +1,193 @@
+case,build,rep,mode,plain,probe,choice,plain_generic,plain_custom,probe_generic,probe_custom
+u1v4,ksmall,0,generic,U,V,confident V,5133,0,5133,0
+u1v4,ksmall,0,auto,U,V,confident V,5128,5,5128,5
+u1v4,native,0,generic,U,U,unwrapped,5133,0,5133,0
+u1v4,native,0,auto,U,U,unwrapped,5128,5,5128,5
+u1v4,kcache,0,generic,U,U,abstain before V,5133,0,5133,0
+u1v4,kcache,0,auto,U,U,abstain before V,5128,5,5128,5
+u1v4,kline,0,generic,U,U,abstain before V,5133,0,5133,0
+u1v4,kline,0,auto,U,U,abstain before V,5128,5,5128,5
+u5v4,ksmall,0,generic,U,V,confident V,5133,0,5133,0
+u5v4,ksmall,0,auto,U,V,confident V,5128,5,5128,5
+u5v4,kline,0,generic,U,U,recent negative evidence,5133,0,5133,0
+u5v4,kline,0,auto,U,U,recent negative evidence,5128,5,5128,5
+u5v4,native,0,generic,U,U,unwrapped,5133,0,5133,0
+u5v4,native,0,auto,U,U,unwrapped,5128,5,5128,5
+u5v4,kcache,0,generic,U,U,recent negative evidence,5133,0,5133,0
+u5v4,kcache,0,auto,U,U,recent negative evidence,5128,5,5128,5
+u3v3,kline,0,generic,U,U,recent negative evidence,5133,0,5133,0
+u3v3,kline,0,auto,U,U,recent negative evidence,5128,5,5128,5
+u3v3,ksmall,0,generic,U,V,confident V,5133,0,5133,0
+u3v3,ksmall,0,auto,U,V,confident V,5128,5,5128,5
+u3v3,native,0,generic,U,U,unwrapped,5133,0,5133,0
+u3v3,native,0,auto,U,U,unwrapped,5128,5,5128,5
+u3v3,kcache,0,generic,U,U,abstain before V,5133,0,5133,0
+u3v3,kcache,0,auto,U,U,abstain before V,5128,5,5128,5
+u6v1,native,0,generic,U,U,unwrapped,5133,0,5133,0
+u6v1,native,0,auto,U,U,unwrapped,5128,5,5128,5
+u6v1,kcache,0,generic,U,V,confident V,5133,0,5133,0
+u6v1,kcache,0,auto,U,V,confident V,5128,5,5128,5
+u6v1,ksmall,0,generic,U,V,confident V,5133,0,5133,0
+u6v1,ksmall,0,auto,U,V,confident V,5128,5,5128,5
+u6v1,kline,0,generic,U,V,confident V,5133,0,5133,0
+u6v1,kline,0,auto,U,V,confident V,5128,5,5128,5
+u2v1,kcache,0,generic,U,U,abstain before V,5133,0,5133,0
+u2v1,kcache,0,auto,U,U,abstain before V,5128,5,5128,5
+u2v1,native,0,generic,U,U,unwrapped,5133,0,5133,0
+u2v1,native,0,auto,U,U,unwrapped,5128,5,5128,5
+u2v1,kline,0,generic,U,V,confident V,5133,0,5133,0
+u2v1,kline,0,auto,U,V,confident V,5128,5,5128,5
+u2v1,ksmall,0,generic,U,V,confident V,5133,0,5133,0
+u2v1,ksmall,0,auto,U,V,confident V,5128,5,5128,5
+u4v2,ksmall,0,generic,U,V,confident V,5133,0,5133,0
+u4v2,ksmall,0,auto,U,V,confident V,5128,5,5128,5
+u4v2,kline,0,generic,U,V,confident V,5133,0,5133,0
+u4v2,kline,0,auto,U,V,confident V,5128,5,5128,5
+u4v2,kcache,0,generic,U,V,confident V,5133,0,5133,0
+u4v2,kcache,0,auto,U,V,confident V,5128,5,5128,5
+u4v2,native,0,generic,U,U,unwrapped,5133,0,5133,0
+u4v2,native,0,auto,U,U,unwrapped,5128,5,5128,5
+u4v2,native,1,generic,U,U,unwrapped,5133,0,5133,0
+u4v2,native,1,auto,U,U,unwrapped,5128,5,5128,5
+u4v2,kcache,1,generic,U,V,confident V,5133,0,5133,0
+u4v2,kcache,1,auto,U,V,confident V,5128,5,5128,5
+u4v2,kline,1,generic,U,V,confident V,5133,0,5133,0
+u4v2,kline,1,auto,U,V,confident V,5128,5,5128,5
+u4v2,ksmall,1,generic,U,V,confident V,5133,0,5133,0
+u4v2,ksmall,1,auto,U,V,confident V,5128,5,5128,5
+u2v1,ksmall,1,generic,U,V,confident V,5133,0,5133,0
+u2v1,ksmall,1,auto,U,V,confident V,5128,5,5128,5
+u2v1,kline,1,generic,U,V,confident V,5133,0,5133,0
+u2v1,kline,1,auto,U,V,confident V,5128,5,5128,5
+u2v1,native,1,generic,U,U,unwrapped,5133,0,5133,0
+u2v1,native,1,auto,U,U,unwrapped,5128,5,5128,5
+u2v1,kcache,1,generic,U,U,abstain before V,5133,0,5133,0
+u2v1,kcache,1,auto,U,U,abstain before V,5128,5,5128,5
+u6v1,kline,1,generic,U,V,confident V,5133,0,5133,0
+u6v1,kline,1,auto,U,V,confident V,5128,5,5128,5
+u6v1,ksmall,1,generic,U,V,confident V,5133,0,5133,0
+u6v1,ksmall,1,auto,U,V,confident V,5128,5,5128,5
+u6v1,kcache,1,generic,U,V,confident V,5133,0,5133,0
+u6v1,kcache,1,auto,U,V,confident V,5128,5,5128,5
+u6v1,native,1,generic,U,U,unwrapped,5133,0,5133,0
+u6v1,native,1,auto,U,U,unwrapped,5128,5,5128,5
+u3v3,kcache,1,generic,U,U,abstain before V,5133,0,5133,0
+u3v3,kcache,1,auto,U,U,abstain before V,5128,5,5128,5
+u3v3,native,1,generic,U,U,unwrapped,5133,0,5133,0
+u3v3,native,1,auto,U,U,unwrapped,5128,5,5128,5
+u3v3,ksmall,1,generic,U,V,confident V,5133,0,5133,0
+u3v3,ksmall,1,auto,U,V,confident V,5128,5,5128,5
+u3v3,kline,1,generic,U,U,recent negative evidence,5133,0,5133,0
+u3v3,kline,1,auto,U,U,recent negative evidence,5128,5,5128,5
+u5v4,kcache,1,generic,U,U,recent negative evidence,5133,0,5133,0
+u5v4,kcache,1,auto,U,U,recent negative evidence,5128,5,5128,5
+u5v4,native,1,generic,U,U,unwrapped,5133,0,5133,0
+u5v4,native,1,auto,U,U,unwrapped,5128,5,5128,5
+u5v4,kline,1,generic,U,U,recent negative evidence,5133,0,5133,0
+u5v4,kline,1,auto,U,U,recent negative evidence,5128,5,5128,5
+u5v4,ksmall,1,generic,U,V,confident V,5133,0,5133,0
+u5v4,ksmall,1,auto,U,V,confident V,5128,5,5128,5
+u1v4,kline,1,generic,U,U,abstain before V,5133,0,5133,0
+u1v4,kline,1,auto,U,U,abstain before V,5128,5,5128,5
+u1v4,kcache,1,generic,U,U,abstain before V,5133,0,5133,0
+u1v4,kcache,1,auto,U,U,abstain before V,5128,5,5128,5
+u1v4,native,1,generic,U,U,unwrapped,5133,0,5133,0
+u1v4,native,1,auto,U,U,unwrapped,5128,5,5128,5
+u1v4,ksmall,1,generic,U,V,confident V,5133,0,5133,0
+u1v4,ksmall,1,auto,U,V,confident V,5128,5,5128,5
+u1v4,ksmall,2,generic,U,V,confident V,5133,0,5133,0
+u1v4,ksmall,2,auto,U,V,confident V,5128,5,5128,5
+u1v4,native,2,generic,U,U,unwrapped,5133,0,5133,0
+u1v4,native,2,auto,U,U,unwrapped,5128,5,5128,5
+u1v4,kcache,2,generic,U,U,abstain before V,5133,0,5133,0
+u1v4,kcache,2,auto,U,U,abstain before V,5128,5,5128,5
+u1v4,kline,2,generic,U,U,abstain before V,5133,0,5133,0
+u1v4,kline,2,auto,U,U,abstain before V,5128,5,5128,5
+u5v4,ksmall,2,generic,U,V,confident V,5133,0,5133,0
+u5v4,ksmall,2,auto,U,V,confident V,5128,5,5128,5
+u5v4,kline,2,generic,U,U,recent negative evidence,5133,0,5133,0
+u5v4,kline,2,auto,U,U,recent negative evidence,5128,5,5128,5
+u5v4,native,2,generic,U,U,unwrapped,5133,0,5133,0
+u5v4,native,2,auto,U,U,unwrapped,5128,5,5128,5
+u5v4,kcache,2,generic,U,U,recent negative evidence,5133,0,5133,0
+u5v4,kcache,2,auto,U,U,recent negative evidence,5128,5,5128,5
+u3v3,kline,2,generic,U,U,recent negative evidence,5133,0,5133,0
+u3v3,kline,2,auto,U,U,recent negative evidence,5128,5,5128,5
+u3v3,ksmall,2,generic,U,V,confident V,5133,0,5133,0
+u3v3,ksmall,2,auto,U,V,confident V,5128,5,5128,5
+u3v3,native,2,generic,U,U,unwrapped,5133,0,5133,0
+u3v3,native,2,auto,U,U,unwrapped,5128,5,5128,5
+u3v3,kcache,2,generic,U,U,abstain before V,5133,0,5133,0
+u3v3,kcache,2,auto,U,U,abstain before V,5128,5,5128,5
+u6v1,native,2,generic,U,U,unwrapped,5133,0,5133,0
+u6v1,native,2,auto,U,U,unwrapped,5128,5,5128,5
+u6v1,kcache,2,generic,U,V,confident V,5133,0,5133,0
+u6v1,kcache,2,auto,U,V,confident V,5128,5,5128,5
+u6v1,ksmall,2,generic,U,V,confident V,5133,0,5133,0
+u6v1,ksmall,2,auto,U,V,confident V,5128,5,5128,5
+u6v1,kline,2,generic,U,V,confident V,5133,0,5133,0
+u6v1,kline,2,auto,U,V,confident V,5128,5,5128,5
+u2v1,kcache,2,generic,U,U,abstain before V,5133,0,5133,0
+u2v1,kcache,2,auto,U,U,abstain before V,5128,5,5128,5
+u2v1,native,2,generic,U,U,unwrapped,5133,0,5133,0
+u2v1,native,2,auto,U,U,unwrapped,5128,5,5128,5
+u2v1,kline,2,generic,U,V,confident V,5133,0,5133,0
+u2v1,kline,2,auto,U,V,confident V,5128,5,5128,5
+u2v1,ksmall,2,generic,U,V,confident V,5133,0,5133,0
+u2v1,ksmall,2,auto,U,V,confident V,5128,5,5128,5
+u4v2,ksmall,2,generic,U,V,confident V,5133,0,5133,0
+u4v2,ksmall,2,auto,U,V,confident V,5128,5,5128,5
+u4v2,kline,2,generic,U,V,confident V,5133,0,5133,0
+u4v2,kline,2,auto,U,V,confident V,5128,5,5128,5
+u4v2,kcache,2,generic,U,V,confident V,5133,0,5133,0
+u4v2,kcache,2,auto,U,V,confident V,5128,5,5128,5
+u4v2,native,2,generic,U,U,unwrapped,5133,0,5133,0
+u4v2,native,2,auto,U,U,unwrapped,5128,5,5128,5
+u4v2,native,3,generic,U,U,unwrapped,5133,0,5133,0
+u4v2,native,3,auto,U,U,unwrapped,5128,5,5128,5
+u4v2,kcache,3,generic,U,V,confident V,5133,0,5133,0
+u4v2,kcache,3,auto,U,V,confident V,5128,5,5128,5
+u4v2,kline,3,generic,U,V,confident V,5133,0,5133,0
+u4v2,kline,3,auto,U,V,confident V,5128,5,5128,5
+u4v2,ksmall,3,generic,U,V,confident V,5133,0,5133,0
+u4v2,ksmall,3,auto,U,V,confident V,5128,5,5128,5
+u2v1,ksmall,3,generic,U,V,confident V,5133,0,5133,0
+u2v1,ksmall,3,auto,U,V,confident V,5128,5,5128,5
+u2v1,kline,3,generic,U,V,confident V,5133,0,5133,0
+u2v1,kline,3,auto,U,V,confident V,5128,5,5128,5
+u2v1,native,3,generic,U,U,unwrapped,5133,0,5133,0
+u2v1,native,3,auto,U,U,unwrapped,5128,5,5128,5
+u2v1,kcache,3,generic,U,U,abstain before V,5133,0,5133,0
+u2v1,kcache,3,auto,U,U,abstain before V,5128,5,5128,5
+u6v1,kline,3,generic,U,V,confident V,5133,0,5133,0
+u6v1,kline,3,auto,U,V,confident V,5128,5,5128,5
+u6v1,ksmall,3,generic,U,V,confident V,5133,0,5133,0
+u6v1,ksmall,3,auto,U,V,confident V,5128,5,5128,5
+u6v1,kcache,3,generic,U,V,confident V,5133,0,5133,0
+u6v1,kcache,3,auto,U,V,confident V,5128,5,5128,5
+u6v1,native,3,generic,U,U,unwrapped,5133,0,5133,0
+u6v1,native,3,auto,U,U,unwrapped,5128,5,5128,5
+u3v3,kcache,3,generic,U,U,abstain before V,5133,0,5133,0
+u3v3,kcache,3,auto,U,U,abstain before V,5128,5,5128,5
+u3v3,native,3,generic,U,U,unwrapped,5133,0,5133,0
+u3v3,native,3,auto,U,U,unwrapped,5128,5,5128,5
+u3v3,ksmall,3,generic,U,V,confident V,5133,0,5133,0
+u3v3,ksmall,3,auto,U,V,confident V,5128,5,5128,5
+u3v3,kline,3,generic,U,U,recent negative evidence,5133,0,5133,0
+u3v3,kline,3,auto,U,U,recent negative evidence,5128,5,5128,5
+u5v4,kcache,3,generic,U,U,recent negative evidence,5133,0,5133,0
+u5v4,kcache,3,auto,U,U,recent negative evidence,5128,5,5128,5
+u5v4,native,3,generic,U,U,unwrapped,5133,0,5133,0
+u5v4,native,3,auto,U,U,unwrapped,5128,5,5128,5
+u5v4,kline,3,generic,U,U,recent negative evidence,5133,0,5133,0
+u5v4,kline,3,auto,U,U,recent negative evidence,5128,5,5128,5
+u5v4,ksmall,3,generic,U,V,confident V,5133,0,5133,0
+u5v4,ksmall,3,auto,U,V,confident V,5128,5,5128,5
+u1v4,kline,3,generic,U,U,abstain before V,5133,0,5133,0
+u1v4,kline,3,auto,U,U,abstain before V,5128,5,5128,5
+u1v4,kcache,3,generic,U,U,abstain before V,5133,0,5133,0
+u1v4,kcache,3,auto,U,U,abstain before V,5128,5,5128,5
+u1v4,native,3,generic,U,U,unwrapped,5133,0,5133,0
+u1v4,native,3,auto,U,U,unwrapped,5128,5,5128,5
+u1v4,ksmall,3,generic,U,V,confident V,5133,0,5133,0
+u1v4,ksmall,3,auto,U,V,confident V,5128,5,5128,5

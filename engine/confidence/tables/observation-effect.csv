@@ -1,0 +1,11 @@
+case,aggregate,index_name,dead_before,dead_after,changed_leaves,heap_increase,repeated_marks,repeat_same_trace,same_trace_before_after,same_as_seq,raw_path,inspected_path,seq_path,raw_decision,inspected_decision,seq_decision,seq_b,raw_v_hits,inspected_v_hits,seq_v_hits,raw_visits,inspected_visits,raw_calls,inspected_calls,raw_b,inspected_b,cap_visits,cap_calls,cap_path
+d20k1,Index Only Scan,acct_ver,0,7568,113,0,1,1,1,1,V,V,V,confident V,confident V,confident V,11,1,1,1,2,2,8,8,11,11,2,8,V
+decoy,Index Only Scan,acct_ver,0,21190,60,0,1,1,0,1,U,U,U,extra V batch,extra V batch,extra V batch,98,0,0,0,76,76,20427,20426,98,98,4,786,U
+e20k16,Index Only Scan,acct_ver,0,21188,59,0,1,1,1,1,V,V,V,confident V,confident V,confident V,41,1,1,1,17,17,23,23,41,41,4,11,U
+f20k128,Index Only Scan,acct_ver,0,21188,60,0,1,1,1,1,V,V,V,confident V,confident V,confident V,86,1,1,1,74,74,18679,18679,86,86,4,257,U
+g20k1024,Index Only Scan,acct_ver,0,21188,60,0,1,1,1,1,V,V,V,confident V,confident V,confident V,83,1,1,1,74,74,19851,19851,83,83,4,641,U
+h20k4096,Index Only Scan,acct_ver,0,21188,60,0,1,1,1,1,V,V,V,confident V,confident V,confident V,84,1,1,1,75,75,20058,20058,84,84,4,785,U
+i20kfresh,Seq Scan,,0,0,0,0,1,1,1,1,U,U,U,unwrapped,unwrapped,unwrapped,20,,,,0,0,0,0,20,20,0,0,U
+late,Index Only Scan,acct_ver,0,21189,60,0,1,1,0,1,U,V,U,extra V batch,confident V,extra V batch,101,0,1,0,76,78,20426,20425,101,88,4,785,U
+multiple,Index Only Scan,acct_ver,0,3187,10,0,1,1,1,1,U,U,U,extra V batch,extra V batch,extra V batch,26,0,0,0,2,2,67,67,26,26,2,67,U
+single,Index Only Scan,acct_ver,0,2080,15,0,1,1,0,0,V,V,V,confident V,confident V,confident V,18,17,9,9,2,2,16,16,26,18,2,16,V

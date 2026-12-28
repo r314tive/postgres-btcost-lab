@@ -1,0 +1,17 @@
+case,build,rep,mode,plain,probe,choice,plain_generic,plain_custom,probe_generic,probe_custom
+several4,kcacheassert,0,generic,U,U,recent negative evidence,5133,0,5133,0
+several4,kcacheassert,0,auto,U,U,recent negative evidence,5128,5,5128,5
+high28,kcacheassert,0,generic,U,U,recent negative evidence,5133,0,5133,0
+high28,kcacheassert,0,auto,U,U,recent negative evidence,5128,5,5128,5
+split20,kcacheassert,0,generic,U,U,recent negative evidence,5133,0,5133,0
+split20,kcacheassert,0,auto,U,U,recent negative evidence,5128,5,5128,5
+hidden2,kcacheassert,0,generic,U,U,recent negative evidence,5133,0,5133,0
+hidden2,kcacheassert,0,auto,U,U,recent negative evidence,5128,5,5128,5
+rare2,kcacheassert,0,generic,U,V,confident V,5133,0,5133,0
+rare2,kcacheassert,0,auto,U,V,confident V,5128,5,5128,5
+top28,kcacheassert,0,generic,U,U,recent negative evidence,5133,0,5133,0
+top28,kcacheassert,0,auto,U,U,recent negative evidence,5128,5,5128,5
+single28,kcacheassert,0,generic,U,V,confident V,5133,0,5133,0
+single28,kcacheassert,0,auto,U,V,confident V,5128,5,5128,5
+wide20,kcacheassert,0,generic,U,U,recent negative evidence,5133,0,5133,0
+wide20,kcacheassert,0,auto,U,U,recent negative evidence,5128,5,5128,5

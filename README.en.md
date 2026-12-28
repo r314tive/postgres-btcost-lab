@@ -1,5 +1,7 @@
 # One visible row, 304 buffer accesses
 
+**[Runtime index selection with fallback (Russian)](engine/confidence/README.md)** · [Measurements](engine/confidence/results.md) · [Cost of information](engine/confidence/decision.md) · [Interactive comparison](engine/confidence/explorer.html)
+
 **[Concurrent writes, key switches and stale generic plans (Russian)](engine/budget/README.md)** · [Feedback size and paired measurements](engine/budget/results.md)
 
 **[B-tree instrumentation and LP_DEAD feedback (Russian)](engine/signal/README.md)** · [614 Workbench runs](engine/signal/results.md) · [Experimental PostgreSQL patch](engine/signal/compact-on-postgres.patch)

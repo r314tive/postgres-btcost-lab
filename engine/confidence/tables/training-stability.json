@@ -1,0 +1,110 @@
+[
+ {
+  "row": 0,
+  "col": 0,
+  "confirmed": 4,
+  "wins0": 4,
+  "wins1": 4,
+  "discordant": 0,
+  "score0": 1887,
+  "score1": 1887,
+  "score": 1887,
+  "mean_saved_us": 1.1905185185185192
+ },
+ {
+  "row": 0,
+  "col": 1,
+  "confirmed": 1,
+  "wins0": 1,
+  "wins1": 1,
+  "discordant": 0,
+  "score0": 198,
+  "score1": 198,
+  "score": 198,
+  "mean_saved_us": -3.2566296296296287
+ },
+ {
+  "row": 0,
+  "col": 2,
+  "confirmed": 0,
+  "wins0": 0,
+  "wins1": 0,
+  "discordant": 0,
+  "score0": 0,
+  "score1": 0,
+  "score": 0,
+  "mean_saved_us": -16.190333333333335
+ },
+ {
+  "row": 1,
+  "col": 0,
+  "confirmed": 9,
+  "wins0": 9,
+  "wins1": 9,
+  "discordant": 0,
+  "score0": 7008,
+  "score1": 7008,
+  "score": 7008,
+  "mean_saved_us": 6.004851851851852
+ },
+ {
+  "row": 1,
+  "col": 1,
+  "confirmed": 4,
+  "wins0": 4,
+  "wins1": 4,
+  "discordant": 0,
+  "score0": 1887,
+  "score1": 1887,
+  "score": 1887,
+  "mean_saved_us": 1.5432222222222234
+ },
+ {
+  "row": 1,
+  "col": 2,
+  "confirmed": 0,
+  "wins0": 0,
+  "wins1": 0,
+  "discordant": 0,
+  "score0": 0,
+  "score1": 0,
+  "score": 0,
+  "mean_saved_us": -14.358555555555554
+ },
+ {
+  "row": 2,
+  "col": 0,
+  "confirmed": 9,
+  "wins0": 9,
+  "wins1": 9,
+  "discordant": 0,
+  "score0": 7008,
+  "score1": 7008,
+  "score": 7008,
+  "mean_saved_us": 14.164555555555555
+ },
+ {
+  "row": 2,
+  "col": 1,
+  "confirmed": 9,
+  "wins0": 9,
+  "wins1": 8,
+  "discordant": 1,
+  "score0": 7008,
+  "score1": 5650,
+  "score": 7008,
+  "mean_saved_us": 9.299444444444445
+ },
+ {
+  "row": 2,
+  "col": 2,
+  "confirmed": 2,
+  "wins0": 2,
+  "wins1": 2,
+  "discordant": 0,
+  "score0": 632,
+  "score1": 632,
+  "score": 632,
+  "mean_saved_us": -6.197925925925927
+ }
+]

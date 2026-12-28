@@ -1,0 +1,193 @@
+case,build,round,path,choice,warm_contexts,warm_bytes,end_contexts,end_bytes,active_blocks,retained_bytes
+neighbor,kpool,0,U,unwrapped,1,49328,1,49328,0,49328
+neighbor,kplus,0,U,small or unavailable U,1,49328,1,49328,0,49328
+neighbor,native,0,U,unwrapped,0,0,0,0,0,0
+neighbor,kcache,0,U,small or unavailable U,0,0,0,0,0,0
+many,kplus,0,U,recent negative evidence,2,98656,2,98656,0,98656
+many,kpool,0,U,unwrapped,1,49328,1,49328,0,49328
+many,kcache,0,U,recent negative evidence,0,0,0,0,0,0
+many,native,0,U,unwrapped,0,0,0,0,0,0
+stale,kpool,0,U,unwrapped,1,49328,1,49328,0,49328
+stale,kcache,0,U,recent negative evidence,0,0,0,0,0,0
+stale,native,0,U,unwrapped,0,0,0,0,0,0
+stale,kplus,0,U,recent negative evidence,2,98656,2,98656,0,98656
+broad,kcache,0,V,confident V,0,0,0,0,0,0
+broad,kpool,0,U,unwrapped,1,49328,1,49328,0,49328
+broad,native,0,U,unwrapped,0,0,0,0,0,0
+broad,kplus,0,V,confident V,2,98656,2,98656,0,98656
+deep,native,0,U,unwrapped,0,0,0,0,0,0
+deep,kplus,0,V,confident V,2,98656,2,98656,0,98656
+deep,kpool,0,U,unwrapped,1,49328,1,49328,0,49328
+deep,kcache,0,V,confident V,0,0,0,0,0,0
+known,kcache,0,U,abstain on frequent value,0,0,0,0,0,0
+known,native,0,U,unwrapped,0,0,0,0,0,0
+known,kplus,0,U,abstain on frequent value,1,49328,1,49328,0,49328
+known,kpool,0,U,unwrapped,1,49328,1,49328,0,49328
+small,kcache,0,U,abstain before V,0,0,0,0,0,0
+small,kplus,0,U,abstain before V,1,49328,1,49328,0,49328
+small,native,0,U,unwrapped,0,0,0,0,0,0
+small,kpool,0,U,unwrapped,1,49328,1,49328,0,49328
+rarelarge,native,0,U,unwrapped,0,0,0,0,0,0
+rarelarge,kpool,0,U,unwrapped,1,49328,1,49328,0,49328
+rarelarge,kplus,0,V,confident V,2,98656,2,98656,0,98656
+rarelarge,kcache,0,V,confident V,0,0,0,0,0,0
+sparse,native,0,U,unwrapped,0,0,0,0,0,0
+sparse,kpool,0,U,unwrapped,1,49328,1,49328,0,49328
+sparse,kplus,0,U,recent negative evidence,2,98656,2,98656,0,98656
+sparse,kcache,0,U,recent negative evidence,0,0,0,0,0,0
+moderate,kplus,0,V,confident V,2,98656,2,98656,0,98656
+moderate,native,0,U,unwrapped,0,0,0,0,0,0
+moderate,kpool,0,U,unwrapped,1,49328,1,49328,0,49328
+moderate,kcache,0,V,confident V,0,0,0,0,0,0
+middle,kcache,0,V,confident V,0,0,0,0,0,0
+middle,kplus,0,V,confident V,2,98656,2,98656,0,98656
+middle,kpool,0,U,unwrapped,1,49328,1,49328,0,49328
+middle,native,0,U,unwrapped,0,0,0,0,0,0
+rare,native,0,U,unwrapped,0,0,0,0,0,0
+rare,kcache,0,V,confident V,0,0,0,0,0,0
+rare,kpool,0,U,unwrapped,1,49328,1,49328,0,49328
+rare,kplus,0,V,confident V,2,98656,2,98656,0,98656
+rare,kplus,1,V,confident V,2,98656,2,98656,0,98656
+rare,kpool,1,U,unwrapped,1,49328,1,49328,0,49328
+rare,kcache,1,V,confident V,0,0,0,0,0,0
+rare,native,1,U,unwrapped,0,0,0,0,0,0
+middle,native,1,U,unwrapped,0,0,0,0,0,0
+middle,kpool,1,U,unwrapped,1,49328,1,49328,0,49328
+middle,kplus,1,V,confident V,2,98656,2,98656,0,98656
+middle,kcache,1,V,confident V,0,0,0,0,0,0
+moderate,kcache,1,V,confident V,0,0,0,0,0,0
+moderate,kpool,1,U,unwrapped,1,49328,1,49328,0,49328
+moderate,native,1,U,unwrapped,0,0,0,0,0,0
+moderate,kplus,1,V,confident V,2,98656,2,98656,0,98656
+sparse,kcache,1,U,recent negative evidence,0,0,0,0,0,0
+sparse,kplus,1,U,recent negative evidence,2,98656,2,98656,0,98656
+sparse,kpool,1,U,unwrapped,1,49328,1,49328,0,49328
+sparse,native,1,U,unwrapped,0,0,0,0,0,0
+rarelarge,kcache,1,V,confident V,0,0,0,0,0,0
+rarelarge,kplus,1,V,confident V,2,98656,2,98656,0,98656
+rarelarge,kpool,1,U,unwrapped,1,49328,1,49328,0,49328
+rarelarge,native,1,U,unwrapped,0,0,0,0,0,0
+small,kpool,1,U,unwrapped,1,49328,1,49328,0,49328
+small,native,1,U,unwrapped,0,0,0,0,0,0
+small,kplus,1,U,abstain before V,1,49328,1,49328,0,49328
+small,kcache,1,U,abstain before V,0,0,0,0,0,0
+known,kpool,1,U,unwrapped,1,49328,1,49328,0,49328
+known,kplus,1,U,abstain on frequent value,1,49328,1,49328,0,49328
+known,native,1,U,unwrapped,0,0,0,0,0,0
+known,kcache,1,U,abstain on frequent value,0,0,0,0,0,0
+deep,kcache,1,V,confident V,0,0,0,0,0,0
+deep,kpool,1,U,unwrapped,1,49328,1,49328,0,49328
+deep,kplus,1,V,confident V,2,98656,2,98656,0,98656
+deep,native,1,U,unwrapped,0,0,0,0,0,0
+broad,kplus,1,V,confident V,2,98656,2,98656,0,98656
+broad,native,1,U,unwrapped,0,0,0,0,0,0
+broad,kpool,1,U,unwrapped,1,49328,1,49328,0,49328
+broad,kcache,1,V,confident V,0,0,0,0,0,0
+stale,kplus,1,U,recent negative evidence,2,98656,2,98656,0,98656
+stale,native,1,U,unwrapped,0,0,0,0,0,0
+stale,kcache,1,U,recent negative evidence,0,0,0,0,0,0
+stale,kpool,1,U,unwrapped,1,49328,1,49328,0,49328
+many,native,1,U,unwrapped,0,0,0,0,0,0
+many,kcache,1,U,recent negative evidence,0,0,0,0,0,0
+many,kpool,1,U,unwrapped,1,49328,1,49328,0,49328
+many,kplus,1,U,recent negative evidence,2,98656,2,98656,0,98656
+neighbor,kcache,1,U,small or unavailable U,0,0,0,0,0,0
+neighbor,native,1,U,unwrapped,0,0,0,0,0,0
+neighbor,kplus,1,U,small or unavailable U,1,49328,1,49328,0,49328
+neighbor,kpool,1,U,unwrapped,1,49328,1,49328,0,49328
+neighbor,kpool,2,U,unwrapped,1,49328,1,49328,0,49328
+neighbor,kplus,2,U,small or unavailable U,1,49328,1,49328,0,49328
+neighbor,native,2,U,unwrapped,0,0,0,0,0,0
+neighbor,kcache,2,U,small or unavailable U,0,0,0,0,0,0
+many,kplus,2,U,recent negative evidence,2,98656,2,98656,0,98656
+many,kpool,2,U,unwrapped,1,49328,1,49328,0,49328
+many,kcache,2,U,recent negative evidence,0,0,0,0,0,0
+many,native,2,U,unwrapped,0,0,0,0,0,0
+stale,kpool,2,U,unwrapped,1,49328,1,49328,0,49328
+stale,kcache,2,U,recent negative evidence,0,0,0,0,0,0
+stale,native,2,U,unwrapped,0,0,0,0,0,0
+stale,kplus,2,U,recent negative evidence,2,98656,2,98656,0,98656
+broad,kcache,2,V,confident V,0,0,0,0,0,0
+broad,kpool,2,U,unwrapped,1,49328,1,49328,0,49328
+broad,native,2,U,unwrapped,0,0,0,0,0,0
+broad,kplus,2,V,confident V,2,98656,2,98656,0,98656
+deep,native,2,U,unwrapped,0,0,0,0,0,0
+deep,kplus,2,V,confident V,2,98656,2,98656,0,98656
+deep,kpool,2,U,unwrapped,1,49328,1,49328,0,49328
+deep,kcache,2,V,confident V,0,0,0,0,0,0
+known,kcache,2,U,abstain on frequent value,0,0,0,0,0,0
+known,native,2,U,unwrapped,0,0,0,0,0,0
+known,kplus,2,U,abstain on frequent value,1,49328,1,49328,0,49328
+known,kpool,2,U,unwrapped,1,49328,1,49328,0,49328
+small,kcache,2,U,abstain before V,0,0,0,0,0,0
+small,kplus,2,U,abstain before V,1,49328,1,49328,0,49328
+small,native,2,U,unwrapped,0,0,0,0,0,0
+small,kpool,2,U,unwrapped,1,49328,1,49328,0,49328
+rarelarge,native,2,U,unwrapped,0,0,0,0,0,0
+rarelarge,kpool,2,U,unwrapped,1,49328,1,49328,0,49328
+rarelarge,kplus,2,V,confident V,2,98656,2,98656,0,98656
+rarelarge,kcache,2,V,confident V,0,0,0,0,0,0
+sparse,native,2,U,unwrapped,0,0,0,0,0,0
+sparse,kpool,2,U,unwrapped,1,49328,1,49328,0,49328
+sparse,kplus,2,U,recent negative evidence,2,98656,2,98656,0,98656
+sparse,kcache,2,U,recent negative evidence,0,0,0,0,0,0
+moderate,kplus,2,V,confident V,2,98656,2,98656,0,98656
+moderate,native,2,U,unwrapped,0,0,0,0,0,0
+moderate,kpool,2,U,unwrapped,1,49328,1,49328,0,49328
+moderate,kcache,2,V,confident V,0,0,0,0,0,0
+middle,kcache,2,V,confident V,0,0,0,0,0,0
+middle,kplus,2,V,confident V,2,98656,2,98656,0,98656
+middle,kpool,2,U,unwrapped,1,49328,1,49328,0,49328
+middle,native,2,U,unwrapped,0,0,0,0,0,0
+rare,native,2,U,unwrapped,0,0,0,0,0,0
+rare,kcache,2,V,confident V,0,0,0,0,0,0
+rare,kpool,2,U,unwrapped,1,49328,1,49328,0,49328
+rare,kplus,2,V,confident V,2,98656,2,98656,0,98656
+rare,kplus,3,V,confident V,2,98656,2,98656,0,98656
+rare,kpool,3,U,unwrapped,1,49328,1,49328,0,49328
+rare,kcache,3,V,confident V,0,0,0,0,0,0
+rare,native,3,U,unwrapped,0,0,0,0,0,0
+middle,native,3,U,unwrapped,0,0,0,0,0,0
+middle,kpool,3,U,unwrapped,1,49328,1,49328,0,49328
+middle,kplus,3,V,confident V,2,98656,2,98656,0,98656
+middle,kcache,3,V,confident V,0,0,0,0,0,0
+moderate,kcache,3,V,confident V,0,0,0,0,0,0
+moderate,kpool,3,U,unwrapped,1,49328,1,49328,0,49328
+moderate,native,3,U,unwrapped,0,0,0,0,0,0
+moderate,kplus,3,V,confident V,2,98656,2,98656,0,98656
+sparse,kcache,3,U,recent negative evidence,0,0,0,0,0,0
+sparse,kplus,3,U,recent negative evidence,2,98656,2,98656,0,98656
+sparse,kpool,3,U,unwrapped,1,49328,1,49328,0,49328
+sparse,native,3,U,unwrapped,0,0,0,0,0,0
+rarelarge,kcache,3,V,confident V,0,0,0,0,0,0
+rarelarge,kplus,3,V,confident V,2,98656,2,98656,0,98656
+rarelarge,kpool,3,U,unwrapped,1,49328,1,49328,0,49328
+rarelarge,native,3,U,unwrapped,0,0,0,0,0,0
+small,kpool,3,U,unwrapped,1,49328,1,49328,0,49328
+small,native,3,U,unwrapped,0,0,0,0,0,0
+small,kplus,3,U,abstain before V,1,49328,1,49328,0,49328
+small,kcache,3,U,abstain before V,0,0,0,0,0,0
+known,kpool,3,U,unwrapped,1,49328,1,49328,0,49328
+known,kplus,3,U,abstain on frequent value,1,49328,1,49328,0,49328
+known,native,3,U,unwrapped,0,0,0,0,0,0
+known,kcache,3,U,abstain on frequent value,0,0,0,0,0,0
+deep,kcache,3,V,confident V,0,0,0,0,0,0
+deep,kpool,3,U,unwrapped,1,49328,1,49328,0,49328
+deep,kplus,3,V,confident V,2,98656,2,98656,0,98656
+deep,native,3,U,unwrapped,0,0,0,0,0,0
+broad,kplus,3,V,confident V,2,98656,2,98656,0,98656
+broad,native,3,U,unwrapped,0,0,0,0,0,0
+broad,kpool,3,U,unwrapped,1,49328,1,49328,0,49328
+broad,kcache,3,V,confident V,0,0,0,0,0,0
+stale,kplus,3,U,recent negative evidence,2,98656,2,98656,0,98656
+stale,native,3,U,unwrapped,0,0,0,0,0,0
+stale,kcache,3,U,recent negative evidence,0,0,0,0,0,0
+stale,kpool,3,U,unwrapped,1,49328,1,49328,0,49328
+many,native,3,U,unwrapped,0,0,0,0,0,0
+many,kcache,3,U,recent negative evidence,0,0,0,0,0,0
+many,kpool,3,U,unwrapped,1,49328,1,49328,0,49328
+many,kplus,3,U,recent negative evidence,2,98656,2,98656,0,98656
+neighbor,kcache,3,U,small or unavailable U,0,0,0,0,0,0
+neighbor,native,3,U,unwrapped,0,0,0,0,0,0
+neighbor,kplus,3,U,small or unavailable U,1,49328,1,49328,0,49328
+neighbor,kpool,3,U,unwrapped,1,49328,1,49328,0,49328

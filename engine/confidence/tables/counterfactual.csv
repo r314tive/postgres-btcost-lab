@@ -1,0 +1,17 @@
+case,u,v,decision,gate_score,candidate_eligible,accepted,selection_won,paid_v_gain,gate_gain
+both,1185,164,abstain after V,632,True,False,True,23.76988071570576,-21.845326492957096
+hidden,1080,83,confident V,7008,True,True,True,29.497670601298665,30.603069915304516
+long,1123,1,confident V,7008,True,True,True,50.86954450161998,52.02226896520188
+longfew,1020,10,confident V,7008,True,True,True,42.906503544828645,42.38276494034117
+medium,655,190,abstain after V,0,True,False,False,-40.998601097600314,-34.468426934898
+middle,492,1,abstain before V,-1,True,False,True,11.15863787375414,-2.3340173703956912
+near,599,7,abstain before V,-1,True,False,True,19.169860998180212,-3.8037862393012656
+neighbor,1,-1,small or unavailable U,-1,False,False,,,-19.622935224422754
+popular,1042,507,abstain after V,632,True,False,False,-67.98725302740603,-27.9642339903029
+rare,810,1,confident V,7008,True,True,True,35.03098556104314,33.047767002006
+refresh,1042,507,abstain after V,632,True,False,False,-54.898703102140026,-25.909417329074124
+short,353,3,abstain before V,-1,True,False,False,-1.4879628256463606,-3.375087892913875
+small,114,1,abstain before V,-1,True,False,False,-74.85787639831287,-3.4860965730669324
+stale,1042,507,abstain after V,632,True,False,False,-58.72185180525855,-22.640051360091263
+uptick,421,285,abstain before V,-1,True,False,False,-124.78533838057425,-0.8291152286937775
+warm,773,66,abstain after V,1887,True,False,True,5.822067160924527,-29.429694882189782

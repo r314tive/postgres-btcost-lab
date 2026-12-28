@@ -1,0 +1,100 @@
+{
+ "newshort": [
+  296,
+  1,
+  "fresh",
+  1,
+  7
+ ],
+ "newmid": [
+  743,
+  3,
+  "fresh",
+  1,
+  7
+ ],
+ "newrare": [
+  1007,
+  0,
+  "fresh",
+  1,
+  7
+ ],
+ "newfew": [
+  1149,
+  11,
+  "stale",
+  1,
+  7
+ ],
+ "newwarm": [
+  998,
+  76,
+  "fresh",
+  1,
+  7
+ ],
+ "newpopular": [
+  979,
+  431,
+  "fresh",
+  1,
+  7
+ ],
+ "newstale": [
+  979,
+  431,
+  "stale",
+  1,
+  7
+ ],
+ "newdense": [
+  1085,
+  311,
+  "stale",
+  1,
+  7
+ ],
+ "newover": [
+  1442,
+  0,
+  "fresh",
+  1,
+  7
+ ],
+ "other": [
+  1007,
+  0,
+  "fresh",
+  1,
+  6
+ ],
+ "multifresh": [
+  1085,
+  0,
+  "fresh",
+  32,
+  7
+ ],
+ "multistale": [
+  1085,
+  0,
+  "drift",
+  32,
+  7
+ ],
+ "manyhidden": [
+  1085,
+  0,
+  "drift",
+  96,
+  7
+ ],
+ "newunstable": [
+  1026,
+  170,
+  "drift",
+  32,
+  7
+ ]
+}

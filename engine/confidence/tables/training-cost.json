@@ -1,0 +1,12 @@
+{
+  "linear_seconds": 0.0457808,
+  "linear_min": 0.0445066,
+  "linear_max": 0.0473442,
+  "workbench_seconds": 357.0,
+  "fit_seconds": 0.1179787,
+  "fit_min": 0.0992182,
+  "fit_max": 0.1285819,
+  "total_s": 357.1179787,
+  "python": "3.10.11",
+  "platform": "win32"
+}

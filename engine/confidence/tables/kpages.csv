@@ -1,0 +1,5 @@
+case,arm,build,route,buffers7,buffers8,u,v,reason,score,visible_v7,prefixes,u_postings,u_dead_tids,v_postings,v_dead_tids
+single,pinned-live,kproof,V,18,3,1141,10,confident V,7008,10,1,987,1199,1108,0
+single,pinned-live,kgate,V,18,3,1141,10,confident V,7008,10,1,987,1199,1108,0
+multiple,pinned-live,kproof,U,26,3,1141,10,extra V batch,7008,510,64,987,1199,63,0
+multiple,pinned-live,kgate,V,510,3,1141,10,confident V,7008,510,64,987,1199,63,0

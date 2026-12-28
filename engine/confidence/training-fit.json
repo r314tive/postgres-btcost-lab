@@ -1,0 +1,23 @@
+{
+  "training": "33e8c81f143f302df9b61b9877d4087324292fe54eff6a0794cc36cb64b9ec50",
+  "source": {
+    "fit.py": "8469de826a84f4489fcc91c5a04afead6432c471072143a0c017ea6ab457db90",
+    "evidence.py": "efc8f00bc789e74e9db871bdbfee10430961e54a002cf32747c3a747b432c4df",
+    "measured.py": "28cd9ca2ddf565b5553fdf04f946216583977a8aea3c466ad560cb5f3ea764ee",
+    "model.h": "deca0893c9cbd95f295772b90ad589feb300c70588c90d1b73a98f03a955a2c6",
+    "model.json": "2dd7114b4f779743ea1e7a8ee35d8ee8f04c3363eff7249fb00158a165f35ec9"
+  },
+  "python": "3.10.11",
+  "platform": "win32",
+  "wall_ns": [
+    117978700,
+    127129800,
+    128024900,
+    127800900,
+    99218200,
+    102711100,
+    128581900,
+    114339000,
+    114374400
+  ]
+}

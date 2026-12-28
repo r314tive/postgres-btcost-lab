@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PostgreSQL · Цена выбора индекса</title>
+<style>
+:root{color-scheme:light dark;--paper:Canvas;--ink:CanvasText;--faint:color-mix(in srgb,var(--ink) 70%,var(--paper));--line:color-mix(in srgb,var(--ink) 18%,var(--paper));--soft:color-mix(in srgb,var(--ink) 5%,var(--paper));--blue:light-dark(#194fad,#8abaff);--pos:light-dark(#00674b,#7be1b3);--neg:light-dark(#a33123,#ff9f91)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1024px,100%);margin:auto;padding:36px 5vw 58px}header{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:var(--blue)}
+h1{font-size:clamp(28px,5vw,46px);margin:10px 0;letter-spacing:-.04em;line-height:1.13}
+h2{font-size:21px;letter-spacing:-.02em;margin:28px 0 8px}p{margin:8px 0;color:var(--faint)}.toolbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:16px 20px;margin:26px 0 22px}
+label{display:block;font-size:14px;font-weight:600}select,input{font:inherit;color:inherit;width:100%;margin-top:7px;min-height:38px;accent-color:var(--blue)}select{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px;max-width:100%}input{margin:4px 0 0}
+output{color:var(--blue);font-variant-numeric:tabular-nums}#top{border-left:4px solid var(--blue);padding:12px 16px;background:var(--soft);font-size:17px}
+.charthead,.bar{display:grid;grid-template-columns:minmax(140px,1.3fr) 2fr 72px 92px;align-items:center;gap:12px}
+.charthead{font-size:13px;color:var(--faint);padding:8px 0} .bar{border-top:1px solid var(--line);padding:11px 0}
+.bar i{display:block;height:13px;background:var(--blue);border-radius:2px}.bar .base{background:var(--faint)}
+.positive{color:var(--pos)}.negative{color:var(--neg)} .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap} .small{font-size:13px;color:var(--faint)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;padding:8px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{font-size:13px;font-weight:500;color:var(--faint)}td:first-child,th:first-child{text-align:left} details{border-top:1px solid var(--line);padding:14px 0;margin-top:22px}summary{cursor:pointer;font-weight:600}details p{font-size:14px}
+@media(max-width:570px){main{padding:20px 14px} .charthead,.bar{grid-template-columns:1fr 54px 72px;gap:6px;font-size:14px}.charthead>:nth-child(2){display:none}.bar>:nth-child(2){grid-column:1/4;grid-row:2}.bar i{height:6px}th,td{font-size:12px;padding:7px 2px}.extra{display:none}}
+#leafpane{margin:28px 0;border-top:1px solid var(--line);padding-top:2px}.path{margin:8px 0 16px}.strip{display:flex;gap:1px;height:24px;margin:6px 0}.strip i{flex:1;background:var(--line);min-width:0}.strip .used{background:var(--blue)}.strip .kept{background:var(--pos)}#leafinfo{font-size:14px;color:var(--faint)}.path strong{color:var(--ink)}.path small{font-size:13px;font-variant-numeric:tabular-nums}
+#choose{border-top:1px solid var(--line);margin-top:30px}
+#choose .toolbar,#lifepane .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+.toolbar label{min-width:0}input[type=number]{background:var(--paper);border:1px solid var(--line);padding:8px;border-radius:8px}
+.choicecard{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.choicecard>div{background:var(--soft);border-radius:8px;padding:12px 16px;font-variant-numeric:tabular-nums}
+.choicecard b{display:block;color:var(--blue);font-size:18px}.choicecard small{color:var(--faint)}
+#assign{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;margin:10px 0}
+#assign>div{display:grid;grid-template-columns:72px 1fr 44px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+#assign>div span:last-child{text-align:right}.track{background:var(--soft);border-radius:3px;overflow:hidden}.track i{display:block;background:var(--blue);height:9px}
+@media(max-width:570px){#choose .toolbar,#lifepane .toolbar,#assign,.choicecard{grid-template-columns:1fr}#choose th{line-height:1.2}.toolbar{gap:10px}details{overflow-x:auto}.choicecard>div{padding:9px 12px}.choicecard b{font-size:16px}}
+.mobileband{display:none}
+@media(max-width:570px){.mobileband{display:block;font-size:10px;line-height:1.55}.mobileband span{white-space:nowrap}table th{line-height:1.3}}
+</style>
+<main>
+<header>PostgreSQL · Experiment Workbench · 9a96fa1</header>
+<h1>Когда выгодно сменить индекс</h1>
+<p>Выбор индекса и работа с памятью B-tree на одной и той же нагрузке. Время в микросекундах за вызов, включая принятие решения.</p>
+<p class="small">Стенд PostgreSQL 20devel в виртуальной машине. Прогретые данные, локальный клиент и одна активная сессия чтения. Положительная экономия означает сокращение времени. В конвейере показано время блока на один запрос.</p>
+<h2>Время на клиенте и на сервере</h2>
+<div class="toolbar" style="grid-template-columns:repeat(auto-fit,minmax(min(315px,100%),1fr))">
+<label>Как измеряли<select id="measured"></select></label>
+<label>Что сравниваем<select id="tested"></select></label>
+</div>
+<p class="small" id="observednote"></p>
+<table><thead><tr><th>Доля горячих</th><th>База</th><th>Вариант</th><th>Экономия</th><th class="extra" id="boundtitle"></th></tr></thead><tbody id="observedtable"></tbody></table>
+<p class="small" id="distribution"></p>
+<details id="confpanel" style="margin-top:12px"><summary>Устойчивость результата и парное сравнение</summary>
+<p id="conftext"></p>
+<table><thead><tr><th>Доля горячих</th><th>Разные сборки</th><th>В сеансе</th><th>Интервал в сеансе</th></tr></thead><tbody id="confrows"></tbody></table>
+<p class="small">Диапазоны показывают центральные 95% результатов повторной выборки раундов внутри тех же сценариев. Если диапазон пересекает ноль, знак эффекта на этих данных неустойчив. Другая нагрузка может дать иной результат.</p>
+</details>
+<details id="bill" style="margin-top:12px"><summary>Окупится ли обучение</summary>
+<label style="max-width:330px">Количество миллионов вызовов<input id="millions" type="number" min="0" max="1000000" step="1" value="100"></label>
+<p id="billtext" class="small"></p>
+<table><thead><tr><th>Доля горячих</th><th>За вызов, мкс</th><th>До окупаемости, млн</th><th>Баланс, с</th></tr></thead><tbody id="balance"></tbody></table>
+<p class="small">Положительный баланс означает экономию. Время подготовки образцов оплачивается один раз. Результаты близко к нулю чувствительны к повторным замерам. Проверьте интервалы выше.</p>
+</details>
+<details style="margin-top:12px"><summary>По сценариям</summary>
+<label>Доля горячих ключей<select id="sample"></select></label>
+<table><thead><tr><th>Сценарий</th><th>База</th><th>Вариант</th><th>Экономия</th></tr></thead><tbody id="breakdown"></tbody></table>
+</details>
+<section id="lifepane" hidden>
+<h2>Срок жизни подготовленного запроса</h2>
+<p>Каждая точка измерена в новом сеансе с автоматическим выбором плана. В сравнении 8 сценариев. В каждом сеансе первые пять вызовов получают индивидуальный план, далее используется общий. Запрос заранее не выполняли.</p>
+<div class="toolbar">
+<label>Вызов<select id="lifemode"></select></label>
+<label>Ключ<select id="lifekey"></select></label>
+<label>Вариант<select id="lifebuild"></select></label>
+<label>Что оплачиваем<select id="lifecost"></select></label>
+</div>
+<table><thead><tr><th>Вызовов</th><th class="extra">С общим планом</th><th id="liferef">PG, мкс</th><th>Вариант, мкс</th><th>Экономия</th><th class="extra">Интервал</th></tr></thead><tbody id="lifetable"></tbody></table>
+<p class="small" id="lifenote"></p>
+</section>
+<section id="choose" hidden>
+<h2>Какую сборку выбрать для всего потока</h2>
+<p>Известна общая доля запросов к ключу 7. В каждом из 12 сценариев она может быть 0, 10, 50 или 100%. Сравните равномерный поток с тем, где одни сценарии получают больше запросов к ключу 7, а другие меньше.</p>
+<div class="toolbar">
+<label>Протокол<select id="protocol"></select></label>
+<label>Общая доля ключа 7<select id="demand"></select></label>
+<label>Миллионов вызовов<input type="number" step="any" min="0.001" max="1000000" id="volume" value="100"></label>
+<label>Обучение<select id="fee"></select></label>
+</div>
+<div class="choicecard" id="best" aria-live="polite"></div>
+<table><thead><tr><th>Сборка</th><th>При равных долях</th><th>Макс. переплата</th><th>Худшая разница к PG</th></tr></thead><tbody id="ranked"></tbody></table>
+<p class="small" id="penalty"></p>
+<details><summary>Когда выбранная сборка проиграет больше всего</summary>
+<p id="adverse"></p>
+<div id="assign"></div>
+<p class="small">Все сценарии получают одинаковое число вызовов. Столбики показывают долю ключа 7 в каждом из них. Размещение выбрано по максимальной переплате к лучшей единой сборке для этого потока. При одинаковом максимуме показан один пример.</p>
+</details>
+</section>
+<section id="leafpane" hidden>
+<h2>Какие листья второго индекса понадобились</h2>
+<p>Каждое деление — лист V в порядке связей между страницами. Цветом отмечены листья, которые PostgreSQL просмотрел при проверке пути.</p>
+<label>Состояние индекса<select id="leafcase"></select></label>
+<p id="leafsummary"></p>
+<div id="leafinfo"></div>
+<p class="small">Трассировка выполнена отдельно, до подсчёта видимых строк. Карту листьев собрали после запроса. Лимит разрешает суммарно четыре начала поиска или перехода на соседнюю страницу. При остановке V отбрасывается, запрос продолжается по U. Наведите указатель на деление для номера блока.</p>
+</section>
+<h2>Расчёт для своей смеси</h2>
+<p class="small">Ползунок интерполирует отдельные замеры для двух ключей. Строки таблицы выше взяты из прогонов с реальным чередованием параметров.</p>
+<div class="toolbar">
+<label>Серия<select id="stage"></select></label>
+<label>Режим<select id="mode"><option value="us">Готовый план</option><option value="once">Новая подготовка</option></select></label>
+<label>Доля запросов к ключу 7 · <output id="share"></output><input id="mix" type="range" min="0" max="100" step="1" value="100"></label>
+</div>
+<div id="top" aria-live="polite"></div>
+<p class="small" id="basis"></p>
+<div class="charthead"><span>Вариант</span><span></span><span class="num">мкс</span><span class="num">Экономия</span></div>
+<div id="bars"></div>
+<h2>Где меняется результат</h2>
+<label>Сравнить с PostgreSQL<select id="candidate"></select></label>
+<table><thead><tr><th>История</th><th class="extra">Путь 7</th><th>База</th><th>Вариант</th><th>Эффект</th></tr></thead><tbody id="cases"></tbody></table>
+<p class="small">Путь показан для первого чтения ключа 7. Последующие вызовы могут выбрать другой индекс. Положительные числа означают экономию времени.</p>
+<details><summary>Как устроено сравнение</summary>
+<p>U ищет уникальный code. V ищет ver в индексе по tenant и ver. Вариант «Уверенность» измеряет размеры первых пакетов кандидатов и выбирает V только при достаточной уверенности. «Ранний отказ» сначала отсекает дорогие переходы по статистике. Обёртка U показывает накладные расходы без смены пути.</p>
+<p>«Память отказа» временно пропускает повторную проверку. «Повтор до 7 раз» дополнительно сохраняет положительное решение внутри транзакции. «Проверка продолжения» ищет второй пакет V до перехода. «Лёгкая обёртка» сохраняет тот же выбор с меньшим объёмом подготовки. «Два ограничения» проверяет U ≥ 384, V ≤ 128 и наличие продолжения. «Лимит работы V» прекращает проверку перед пятым спуском или переходом между листьями. «Прогноз времени» использует линейную оценку экономии с поправкой на ошибки. Варианты с памятью могут переносить подсказку между подготовками в пределах транзакции. В опыте с двумя факторами повторно используется только свободная память под пакеты B-tree. Отдельно проверен этот же механизм с выбором индекса.</p>
+<p>Ползунок пересчитывает линейную смесь измерений для ключей 7 и 8. Сценарии внутри серии имеют одинаковый вес. Запросы к 8 служат контролем. Новая подготовка включает PREPARE, EXECUTE и DEALLOCATE на прогретом сервере. Подготовка данных, обучение и сеть не входят. Показаны медианы по отдельным кластерам, небольшие различия чувствительны к шуму измерения.</p>
+</details>
+</main>
+<script>
+const data=DATA_PLACEHOLDER, labels=LABEL_PLACEHOLDER, measured=OBSERVED_PLACEHOLDER, pages=PAGES_PLACEHOLDER, life=LIFE_PLACEHOLDER, budget=BUDGET_PLACEHOLDER, pairs=PAIR_PLACEHOLDER;
+const titles={kvalid:'Основная проверка',kstress:'Много префиксов',kfollow:'Повторы и память',kcounter:'Проверка упущенных переходов',kproofset:'Устаревшие частоты',kpair:'Два одинаковых первых пакета',ksweep:'Порог уверенности',kheld:'Новые данные, 2 и 20 тысяч строк',ksparse:'Разреженные префиксы',kcapreplay:'Лимит на прежних данных',klimit:'Лимит на новых данных',kfrontier:'Граница выбора, 24 истории'};
+const el=id=>document.getElementById(id);
+const fmt=(n,d=2)=>n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
+const effect=(x,y)=>100*(1-y/x);
+const signed=x=>'<span class="'+(x>0?'positive':'negative')+'">'+(x>0?'+':'')+fmt(x,1)+'%</span>';
+function options(id,values){el(id).replaceChildren(...values.map(([k,label])=>new Option(label,k)))}
+function calc(stage,metric,w){
+ const chosen=data.filter(r=>r.stage===stage);
+ const hot=chosen.filter(x=>x.key===7);
+ const values=hot.map(h=>{
+    const c=chosen.find(r=>r.case===h.case&&r.key===8);
+    const v=Object.fromEntries(Object.keys(h.variants).map(b=>[b,w*h.variants[b][metric]+(1-w)*c.variants[b][metric]]));
+    return {name:h.case,v,plans:h.variants};
+ });
+ const mean=Object.keys(values[0].v).map(b=>[b,values.reduce((s,x)=>s+x.v[b],0)/values.length]).sort((a,b)=>a[1]-b[1]);
+ return {mean,values,rounds:hot[0].rounds};
+}
+function refresh(newStage=false){
+ const w=Number(el('mix').value)/100;
+ const {mean,values,rounds}=calc(el('stage').value,el('mode').value,w);
+ const baseline=mean.find(x=>x[0]==='native')[1], max=mean.at(-1)[1];
+ if(newStage)options('candidate',mean.filter(([b])=>b!=='native').map(([b])=>[b,labels[b]]));
+ el('share').textContent=fmt(100*w,0)+'%';
+ el('basis').textContent=values.length+' историй × '+rounds+' раундов на вариант. Доля контрольного ключа 8 — '+fmt(100-100*w,0)+'%.';
+ const [first,t]=mean[0];
+ el('top').innerHTML='Наименьшее среднее время — <b>'+labels[first]+' · '+fmt(t)+' мкс</b>'+(first==='native'?'':' · '+signed(effect(baseline,t)));
+ el('bars').innerHTML=mean.map(([b,u])=>'<div class="bar"><span>'+labels[b]+'</span><span><i class="'+(b==='native'?'base':'')+'" style="width:'+100*u/max+'%"></i></span><span class="num">'+fmt(u)+'</span><span class="num">'+(b==='native'?'—':signed(effect(baseline,u)))+'</span></div>').join('');
+ const b=el('candidate').value;
+ const gain=x=>effect(x.v.native,x.v[b]);
+ el('cases').innerHTML=values.sort((a,b)=>gain(a)-gain(b)).map(x=>'<tr><td>'+x.name+'</td><td class="extra">'+x.plans[b].path+'</td><td>'+fmt(x.v.native)+'</td><td>'+fmt(x.v[b])+'</td><td>'+signed(gain(x))+'</td></tr>').join('');
+}
+function drawLife(){
+ const mode=el('lifemode').value, key=Number(el('lifekey').value), candidate=el('lifebuild').value, metric=el('lifecost').value;
+ const net=candidate==='net';
+ el('liferef').textContent=net?'Память, мкс':'PG, мкс';
+ const sample=life.filter(r=>r.mode===mode&&r.key===key&&r.build===(net?'kplus':candidate));
+ el('lifetable').innerHTML=sample.map(r=>{
+    const ref=r[(net?'pool_':'base_')+metric]/r.n, alt=r[metric]/r.n;
+    const band=(net?'pool_':'')+{total:'gain',execute:'execute_gain',with_connect:'connect_gain'}[metric];
+    const interval=signed(r[band+'_low'])+' … '+signed(r[band+'_high']);
+    return '<tr><td>'+r.n+'</td><td class="extra">'+fmt(r.generic,0)+'</td><td>'+fmt(ref)+'</td><td>'+fmt(alt)+'</td><td>'+signed(effect(ref,alt))+'<small class="mobileband">'+interval+'</small></td><td class="extra">'+interval+'</td></tr>';
+ }).join('');
+ const details={total:'Подготовка, вызовы и DEALLOCATE ALL.',execute:'Только вызовы, включая планирование при передаче параметров.',with_connect:'Установление соединения, подготовка, вызовы и DEALLOCATE ALL.'};
+ const snapshot=sample.find(r=>r.n===256);
+ const delta=(snapshot[(net?'pool_':'base_')+metric]-snapshot[metric])/snapshot.n;
+ const cash=budget&&candidate!=='kpool'?' При 256 вызовах на соединение с учётом '+fmt(budget,1)+' с обучения '+(delta>0?'оценка окупаемости — '+fmt(budget/delta,1)+' млн запросов.':'по точечной оценке окупаемости нет.'):'';
+ el('lifenote').textContent=(net?'База сохраняет блоки памяти и выполняет штатный план. Меняется только выбор индекса. ':'')+details[metric]+' Время поделено на число вызовов. '+(mode==='pipeline'?'Одна транзакция с общим Sync, включая BEGIN и COMMIT. ':'Синхронно, с отдельной транзакцией на каждый запрос. ')+'Интервал рассчитан по повторной выборке раундов на тех же восьми сценариях. Промежутки между точками не измерены.'+cash;
+}
+if(life.length){
+ el('lifepane').hidden=false;
+ options('lifemode',[['autocommit','По одному'],['pipeline','Конвейер']]);
+ options('lifekey',[['7','7 · основной'],['8','8 · контроль']]);
+ options('lifebuild',[['net','Выбор при той же памяти'],...['kplus','kpool','kcache'].map(b=>[b,labels[b]])]);
+ options('lifecost',[['total','Подготовка и вызовы'],['execute','Только вызовы'],['with_connect','Также подключение']]);
+ el('lifecost').value='with_connect';
+ for(const id of ['lifemode','lifekey','lifebuild','lifecost'])el(id).addEventListener('change',drawLife);
+ drawLife();
+}
+const namesOf={native:'PostgreSQL',kpool:'Только память',kcache:'Только выбор',kplus:'Выбор и память'};
+function scoreAt(mode,hot,penalty){
+ const rows=measured.find(z=>z.name==='kperf_'+mode).records, points=rows.find(z=>z.hot===hot).cases;
+ const sample=pairs.filter(r=>r[0]===mode&&r[1]===hot);
+ const scores=Object.keys(namesOf).map(b=>{
+  const charged=b==='kcache'||b==='kplus';
+  const mean=points.reduce((s,r)=>s+r[b],0)/points.length+(charged?penalty:0);
+  const options=sample.filter(r=>r[2]===b).map(r=>({name:r[3],delta:r[4]+r[5]*penalty,placement:r[6].split(' ').map(Number)}));
+  const pg=options.find(z=>z.name==='native').delta;
+  const worst=options.sort((a,b)=>b.delta-a.delta)[0];
+  return {b,mean,pg,worst,loss:worst.delta};
+ });
+ scores.sort((a,b)=>a.loss-b.loss||a.mean-b.mean);
+ return {scores,points};
+}
+function drawChoice(){
+ const mode=el('protocol').value, hot=Number(el('demand').value), count=Number(el('volume').value);
+ const ok=Number.isFinite(count)&&count>=.001&&count<=1000000;
+ if(!ok){
+  el('best').textContent='Укажите объём от 0,001 до 1 000 000 миллионов запросов.';
+  el('ranked').innerHTML=el('assign').innerHTML=el('adverse').textContent=el('penalty').textContent='';
+  return;
+ }
+ const penalty=el('fee').value==='charge'?budget/count:0;
+ const {scores,points}=scoreAt(mode,hot,penalty);
+ const chosen=scores[0], average=Math.min(...scores.map(z=>z.mean));
+ const ties=(key,value)=>scores.filter(z=>Math.abs(z[key]-value)<1e-8).map(z=>namesOf[z.b]).join(' или ');
+ el('best').innerHTML='<div><small>Минимум возможных потерь в худшем случае</small><b>'+ties('loss',chosen.loss)+'</b>'+fmt(chosen.loss,3)+' мкс за вызов</div><div><small>Лучшее время при равных долях</small><b>'+ties('mean',average)+'</b>'+fmt(average,3)+' мкс за вызов</div>';
+ el('ranked').innerHTML=scores.map(z=>'<tr><td>'+namesOf[z.b]+'</td><td>'+fmt(z.mean,3)+'</td><td>'+fmt(z.loss,3)+'</td><td class="'+(z.pg>0?'negative':z.pg<0?'positive':'')+'">'+(z.pg>0?'+':'')+fmt(z.pg,3)+'</td></tr>').join('');
+ el('penalty').textContent='Все значения в мкс на запрос. Цена обучения для двух сборок с выбором — '+fmt(penalty,3)+' мкс за вызов. Переплата сравнивается с лучшей сборкой для конкретного размещения. Плюс в последнем столбце означает, что возможен проигрыш PostgreSQL. Расчёт по прогретым планам не отражает шум замеров или поведение других нагрузок.';
+ const w=chosen.worst;
+ el('adverse').textContent=chosen.loss<1e-8?'На этой сетке у «'+namesOf[chosen.b]+'» нет переплаты.':'На таком потоке «'+namesOf[chosen.b]+'» проигрывает варианту «'+namesOf[w.name]+'» до '+fmt(chosen.loss,3)+' мкс за вызов.';
+ el('assign').innerHTML=points.map((c,i)=>'<div><span>'+c.case+'</span><span class="track"><i style="width:'+w.placement[i]+'%"></i></span><span>'+w.placement[i]+'%</span></div>').join('');
+}
+if(pairs.length&&budget){
+ el('choose').hidden=false;
+ options('protocol',[['autocommit','Автокоммит'],['sequential','120 синхронных'],['pipe8','Конвейер по 8'],['pipe120','Конвейер по 120']]);
+ options('demand',[50,10,100,0].map(x=>[String(x),x+'%']));
+ options('fee',[['charge','Оплатить '+fmt(budget,1)+' с'],['sunk','Уже оплачено']]);
+ for(const id of ['protocol','demand','fee'])el(id).addEventListener('change',drawChoice);
+ el('volume').addEventListener('input',drawChoice);
+ drawChoice();
+}
+function drawPath(){
+ const h=pages[el('leafcase').value],x=h.profiles.kmap;
+ el('leafsummary').textContent='Строк в таблице '+fmt(x.rows,0)+' · разных tenant '+fmt(x.prefixes,0)+' · видимых совпадений ver = 7 — '+fmt(x.matches,0)+' · листьев в V — '+fmt(x.leaves,0)+' · среднее заполнение '+fmt(x.density,2)+'%';
+ el('leafinfo').innerHTML=['kmap','kmapcap'].map((b,j)=>{
+    const y=h.profiles[b],counts={};
+    for(const n of y.sequence)counts[n]=(counts[n]||0)+1;
+    const bar=h.order.map((n,k)=>'<i class="'+(counts[n]?(j?'kept':'used'):'')+'" title="Лист '+(k+1)+', блок '+n+', посещений '+(counts[n]||0)+'"></i>').join('');
+    return '<div class="path"><strong>'+(j?'С лимитом':'Без лимита')+' · выбран '+y.path+'</strong><div class="strip">'+bar+'</div><small>Начал поиска '+y.starts+' · переходов по листьям '+y.hops+' · посещений листьев '+y.leaf_visits+' · проверок ключей '+fmt(y.tests,0)+' · обращений ко всем буферам '+fmt(y.root_b,0)+'</small></div>';
+ }).join('');
+}
+if(Object.keys(pages).length){
+ const names={late:'Только дальнее совпадение',decoy:'Нужная строка за ложным совпадением',single:'Контрольная пара · 10 совпадений',multiple:'Контрольная пара · 510 совпадений',i20kfresh:'4 096 префиксов после ANALYZE'};
+ options('leafcase',Object.entries(pages).map(([k,v])=>[k,names[k]||fmt(v.profiles.kmap.prefixes,0)+' префиксов · одно совпадение']));
+ el('leafcase').value='h20k4096';
+ el('leafpane').hidden=false;
+ el('leafcase').addEventListener('change',drawPath);
+ drawPath();
+}
+function observed(newTest=false){
+ const t=measured.find(v=>v.name===el('measured').value), records=t.records;
+ if(newTest){
+    const choices=Object.keys(records[0].cases[0]).filter(b=>b!=='case'&&b!=='native');
+    const picks=[t.default,...choices.filter(b=>b!==t.default)].map(b=>[b,labels[b]]);
+    if(t.name.startsWith('kperf_'))picks.splice(1,0,['net','Добавка выбора при той же памяти']);
+    options('tested',picks);
+    options('sample',records.map(r=>[String(r.hot),r.hot+'%']));
+    el('sample').value='50';
+ }
+ const test=el('tested').value, net=test==='net', b=net?'kplus':test, base=net?'kpool':'native';
+ const n=records[0].cases.length;
+ const varying=records[0].limits&&records[0].limits[test];
+ const has=!!records[0].uncertainty?.[test];
+ el('confpanel').hidden=!has;
+ const focus=t.name.startsWith('kperf_')?'За горячий ключ здесь принят ключ 7. ':' ';
+ const comparisons=net?'В обоих вариантах сохраняется свободная память B-tree. В первом столбце времени используется план PostgreSQL, во втором разрешена смена индекса. ':'Сравнение с чистой сборкой на отдельных кластерах. ';
+ if(has){
+   const paired=b==='kplus'?'Внутри одного сеанса меняется только разрешение выбрать индекс. Память в обоих случаях используется повторно.':b==='kpool'?'Внутри одного сеанса оба запроса используют одинаковое выделение памяти и один план. Это контроль A/A.':'Внутри одного сеанса попеременно включали и отключали выбор индекса.';
+   el('conftext').textContent='Первый интервал относится к экономии из таблицы выше. '+paired;
+   el('confrows').innerHTML=records.map(r=>{
+     const [lo,hi,z,p,q]=r.uncertainty[test];
+     return '<tr><td>'+r.hot+'%</td><td>'+signed(lo)+' … '+signed(hi)+'</td><td>'+signed(z)+'</td><td>'+signed(p)+' … '+signed(q)+'</td></tr>';
+   }).join('');
+ }else el('confrows').innerHTML='';
+ el('observednote').textContent=(t.note||(t.wire?'Синхронный клиент через Unix-сокет. Подготовленный запрос с передачей параметров и получением строки. ':'Подготовленный запрос внутри PostgreSQL. Время включает выбор команды и проверку результата. '))+comparisons+focus+'Сценариев с равным весом — '+n+'.';
+ el('boundtitle').textContent=varying?'При разной доле по сценариям':'';
+ el('distribution').textContent=varying?'Диапазон рядом с экономией показывает её разброс при той же общей доле горячих ключей. Доля по каждому сценарию может различаться. Всего на сетке '+fmt(t.space||46656,0)+' распределений. Границы вычислены по замерам, без интерполяции.':'Сравнивайте строки в пределах выбранной серии. Небольшие различия чувствительны к шуму измерения.';
+ function cells(base,test,info=''){return '<td>'+fmt(base)+'</td><td>'+fmt(test)+'</td><td>'+signed(effect(base,test))+(info?'<small class="mobileband">'+info+'</small>':'')+'</td>'}
+ el('observedtable').innerHTML=records.map(r=>{
+   const mean=k=>r.cases.reduce((v,row)=>v+row[k],0)/n;
+   const band=varying?r.limits[test].map(x=>signed(x)).join(' … '):'';
+   return '<tr><td>'+r.hot+'%</td>'+cells(mean(base),mean(b),band)+'<td class="extra">'+band+'</td></tr>';
+ }).join('');
+ const evaluate=budget!==null&&t.name.startsWith('kperf_')&&b!=='kpool';
+ el('bill').hidden=!evaluate;
+ if(evaluate){
+   const count=Number(el('millions').value);
+   const valid=Number.isFinite(count)&&count>=0&&count<=1000000;
+   el('billtext').textContent=(valid?'':'Введите значение от 0 до 1 000 000. ')+'Сбор обучающих примеров и расчёт правила — около '+fmt(budget,1)+' с. '+(net?'Выделение памяти одинаковое. Считаем только добавку выбора.':b==='kplus'?'Здесь учитывается также выигрыш от выделения памяти. Чтобы исключить его, выберите «Добавка выбора при той же памяти».':'Учитываем полную стоимость выбора на прогретом запросе без изменений памяти.');
+   el('balance').innerHTML=valid?records.map(r=>{
+     const delta=r.cases.reduce((v,row)=>v+row[base]-row[b],0)/n, amount=count*delta-budget;
+     return '<tr><td>'+r.hot+'%</td><td>'+fmt(delta,3)+'</td><td>'+(delta>0?fmt(budget/delta,1):'—')+'</td><td class="'+(amount>0?'positive':'negative')+'">'+fmt(amount,1)+'</td></tr>';
+   }).join(''):'';
+ }
+ const sample=records.find(r=>String(r.hot)===el('sample').value);
+ el('breakdown').innerHTML=sample.cases.map(v=>'<tr><td>'+v.case+'</td>'+cells(v[base],v[b])+'</tr>').join('');
+}
+options('measured',measured.map(v=>[v.name,v.label]));
+el('measured').addEventListener('change',()=>observed(true));
+el('millions').addEventListener('input',()=>observed());
+for(const id of ['tested','sample'])el(id).addEventListener('change',()=>observed());
+observed(true);
+options('stage',Object.entries(titles).filter(([k])=>data.some(r=>r.stage===k)));
+el('stage').addEventListener('change',()=>refresh(true));
+for(const id of ['mode','candidate','mix'])el(id).addEventListener('input',()=>refresh());
+refresh(true);
+</script></html>

@@ -1,0 +1,145 @@
+--- a/src/include/access/nbtree.h
++++ b/src/include/access/nbtree.h
+@@ -968,6 +968,8 @@
+ 	BTArrayKeyInfo *arrayKeys;	/* info about each equality-type array key */
+ 	FmgrInfo   *orderProcs;		/* ORDER procs for required equality keys */
+ 	MemoryContext arrayContext; /* scan-lifespan context for array data */
++	MemoryContext lab_slab;
++	Size		lab_item;
+ } BTScanOpaqueData;
+ 
+ typedef BTScanOpaqueData *BTScanOpaque;
+@@ -1048,6 +1050,7 @@
+ 					 IndexUniqueCheck checkUnique,
+ 					 bool indexUnchanged,
+ 					 struct IndexInfo *indexInfo);
++extern char *bt_lab_allocate(IndexScanDesc scan, Size bytes);
+ extern IndexScanDesc btbeginscan(Relation rel, int nkeys, int norderbys);
+ extern Size btestimateparallelscan(Relation rel, int nkeys, int norderbys);
+ extern void btinitparallelscan(void *target);
+--- a/src/backend/access/nbtree/nbtree.c
++++ b/src/backend/access/nbtree/nbtree.c
+@@ -322,6 +322,78 @@
+ 	return ntids;
+ }
+ 
++/* Disposable lab. Recycle space for physical batches, never scan positions.
++ * Each active slab belongs to the scan's memory context. A query error
++ * therefore discards it normally. Only a *completed* scan can return it. */
++#include "utils/guc.h"
++#define LAB_SLAB_BYTES (48 * 1024)
++static struct
++{
++	MemoryContext slab;
++	Size		size;
++} idle_slabs[2];
++
++char *
++bt_lab_allocate(IndexScanDesc scan, Size bytes)
++{
++	BTScanOpaque so = (BTScanOpaque) scan->opaque;
++
++	if (scan->parallel_scan || scan->xs_want_itup ||
++		!scan->usebatchring || scan->heapRelation == NULL ||
++		bytes > LAB_SLAB_BYTES / 2 - 512 ||
++		!application_name ||
++		(strcmp(application_name, "btprobe") != 0 &&
++		 strcmp(application_name, "btmemory") != 0) ||
++		(strcmp(RelationGetRelationName(scan->indexRelation), "acct_u") != 0 &&
++		 strcmp(RelationGetRelationName(scan->indexRelation), "acct_ver") != 0))
++		return palloc(bytes);
++
++	if (so->lab_slab == NULL)
++	{
++		MemoryContext parent = GetMemoryChunkContext(so);
++
++		for (int i = 0; i < lengthof(idle_slabs); ++i)
++		{
++			if (idle_slabs[i].slab != NULL && idle_slabs[i].size == bytes)
++			{
++				so->lab_slab = idle_slabs[i].slab;
++				idle_slabs[i].slab = NULL;
++				MemoryContextSetParent(so->lab_slab, parent);
++				break;
++			}
++		}
++		if (so->lab_slab == NULL)
++			so->lab_slab = SlabContextCreate(parent, "Lab Btree Batch",
++											 LAB_SLAB_BYTES, bytes);
++		so->lab_item = bytes;
++	}
++	if (so->lab_item != bytes)
++		return palloc(bytes);
++	return MemoryContextAlloc(so->lab_slab, bytes);
++}
++
++static void
++bt_lab_release(BTScanOpaque so)
++{
++	MemoryContext slab = so->lab_slab;
++
++	so->lab_slab = NULL;
++	if (MemoryContextMemAllocated(slab, false) <= LAB_SLAB_BYTES)
++	{
++		for (int i = 0; i < lengthof(idle_slabs); ++i)
++		{
++			if (!idle_slabs[i].slab)
++			{
++				MemoryContextSetParent(slab, TopMemoryContext);
++				idle_slabs[i].size = so->lab_item;
++				idle_slabs[i].slab = slab;
++				return;
++			}
++		}
++	}
++	MemoryContextDelete(slab);
++}
++
+ /*
+  *	btbeginscan() -- start a scan on a btree index
+  */
+@@ -351,6 +423,8 @@
+ 	so->arrayKeys = NULL;
+ 	so->orderProcs = NULL;
+ 	so->arrayContext = NULL;
++	so->lab_slab = NULL;
++	so->lab_item = 0;
+ 
+ 	scan->opaque = so;
+ 	scan->xs_recheck = false;
+@@ -552,6 +626,13 @@
+ 	/* Release storage */
+ 	if (so->keyData != NULL)
+ 		pfree(so->keyData);
++	/* index_endscan has already released ring and cache via the table AM. */
++	if (so->lab_slab != NULL)
++	{
++		Assert(scan->usebatchring);
++		Assert(scan->nbatches_outstanding == 0);
++		bt_lab_release(so);
++	}
+ 	/* so->arrayKeys and so->orderProcs are in arrayContext */
+ 	if (so->arrayContext != NULL)
+ 		MemoryContextDelete(so->arrayContext);
+--- a/src/backend/access/index/batchscan.c
++++ b/src/backend/access/index/batchscan.c
+@@ -23,6 +23,7 @@
+ 
+ #include "access/amapi.h"
+ #include "access/batchscan.h"
++#include "access/nbtree.h"
+ #include "access/tableam.h"
+ #include "storage/bufmgr.h"
+ #include "utils/memdebug.h"
+@@ -229,7 +230,10 @@
+ 		/* Total batch allocation size is the sum of our three subtotals */
+ 		allocsz = opaque_areas_prefix_sz + base_sz + batch_tuples_workspace;
+ 		Assert(allocsz == batch_alloc_size(scan));
+-		raw_batch_alloc = palloc(allocsz);
++		if (scan->indexRelation->rd_indam->ambeginscan == btbeginscan)
++			raw_batch_alloc = bt_lab_allocate(scan, allocsz);
++		else
++			raw_batch_alloc = palloc(allocsz);
+ 		batch = (IndexScanBatch) (raw_batch_alloc + opaque_areas_prefix_sz);
+ 		Assert(index_scan_batch_base(scan, batch) == raw_batch_alloc);
+ 

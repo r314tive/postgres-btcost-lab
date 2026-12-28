@@ -1,0 +1,19 @@
+{
+ "source": "0ca092e409134dea3be78c55b0dd1fca0d43135426c12af0b8bf77e76df47c5e",
+ "clean": {
+  "block": 8192,
+  "maxitems": 1358,
+  "base": 48,
+  "bt": 24,
+  "item": 10,
+  "plain_batch": 13656,
+  "single": 168,
+  "four": 608,
+  "entry": 144,
+  "negative": 12,
+  "wrapper": 376,
+  "custom": 264,
+  "ptr": 8,
+  "scan": 48
+ }
+}

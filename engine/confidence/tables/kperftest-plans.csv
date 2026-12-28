@@ -1,0 +1,5 @@
+case,build,round,path,choice,warm_contexts,warm_bytes,end_contexts,end_bytes,active_blocks,retained_bytes
+stale,kplusassert,0,U,recent negative evidence,2,98694,2,98694,0,98694
+sparse,kplusassert,0,U,recent negative evidence,2,98694,2,98694,0,98694
+neighbor,kplusassert,0,U,small or unavailable U,1,49347,1,49347,0,49347
+rare,kplusassert,0,V,confident V,2,98694,2,98694,0,98694

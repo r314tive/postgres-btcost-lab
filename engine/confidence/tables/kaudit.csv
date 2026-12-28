@@ -1,0 +1,11 @@
+case,arm,build,route,buffers7,buffers8,u,v,reason,score,visible_v7,prefixes,u_postings,u_dead_tids,v_postings,v_dead_tids
+skip16,pinned-inspect,kgate,V,20,3,1094,1,confident V,7008,1,16,12,1199,0,0
+t002844,pinned-after,kgate,V,10,3,1200,1,confident V,7008,0,1,6,0,0,0
+widepop,pinned-inspect,kgate,U,39,3,1247,638,abstain after V,632,638,1,588,1199,3,0
+stale,pinned-inspect,kgate,U,24,3,1042,507,abstain after V,632,507,1,390,1199,3,0
+long,pinned-inspect,kgate,V,10,3,1123,1,confident V,7008,1,1,12,1199,0,0
+t002844,pinned-before,kgate,U,3,3,1,-1,small or unavailable U,-1,0,1,6,1199,0,0
+neighbor,pinned-inspect,kgate,U,3,3,1,-1,small or unavailable U,-1,1,1,11,1199,0,0
+popular,pinned-inspect,kgate,U,23,3,1042,507,abstain after V,632,507,1,11,1199,4,0
+skew16,pinned-inspect,kgate,V,148,3,1094,33,confident V,7008,506,16,391,1199,12,0
+refresh,pinned-inspect,kgate,U,24,3,1042,507,abstain after V,632,507,1,390,1199,3,0

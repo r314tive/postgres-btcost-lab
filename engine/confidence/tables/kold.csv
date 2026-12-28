@@ -1,0 +1,49 @@
+case,arm,build,route,buffers7,buffers8,u,v,reason,score,visible_v7,prefixes,u_postings,u_dead_tids,v_postings,v_dead_tids
+committed,pinned-before,kgate,V,10,3,1200,1,confident V,7008
+committed,pinned-before,native,U,22,3,,,,
+t002844,pinned-after,native,U,22,3,,,,
+t002844,pinned-after,kgate,V,10,4,1200,1,confident V,7008
+committed,pinned-reuse,native,U,22,3,,,,
+committed,pinned-reuse,kgate,V,10,4,1200,1,confident V,7008
+repeat,pinned-reuse,kgate,V,10,3,1200,1,confident V,7008
+repeat,pinned-reuse,native,U,21,3,,,,
+repeat,pinned-discard,kgate,V,10,3,1200,1,confident V,7008
+repeat,pinned-discard,native,U,21,3,,,,
+fanout,pinned-key6,native,U,3,3,,,,
+fanout,pinned-key6,kgate,U,3,3,1,-1,small or unavailable U,-1
+refreshed,pinned-before,native,U,21,3,,,,
+refreshed,pinned-before,kgate,V,10,3,1200,1,confident V,7008
+silent,pinned-key6,native,U,3,3,,,,
+silent,pinned-key6,kgate,U,3,3,1,-1,small or unavailable U,-1
+matched,pinned-key6,native,U,3,3,,,,
+matched,pinned-key6,kgate,U,3,3,1,-1,small or unavailable U,-1
+short,pinned-key7,native,U,12,3,,,,
+short,pinned-key7,kgate,U,12,3,514,-1,abstain before V,-1
+unrelated,pinned-between,native,U,3,3,,,,
+unrelated,pinned-between,kgate,U,3,3,1,-1,small or unavailable U,-1
+quiet,pinned-noop,kgate,U,3,3,1,-1,small or unavailable U,-1
+quiet,pinned-noop,native,U,3,3,,,,
+committed,pinned-discard,kgate,V,10,4,1200,1,confident V,7008
+committed,pinned-discard,native,U,22,3,,,,
+live,pinned-between,kgate,V,10,3,1200,1,confident V,7008
+live,pinned-between,native,U,21,3,,,,
+live,pinned-reuse,kgate,V,10,3,1200,1,confident V,7008
+live,pinned-reuse,native,U,21,3,,,,
+live,pinned-discard,native,U,21,3,,,,
+live,pinned-discard,kgate,V,10,3,1200,1,confident V,7008
+short,pinned-key6,native,U,3,3,,,,
+short,pinned-key6,kgate,U,3,3,1,-1,small or unavailable U,-1
+matched,pinned-key7,kgate,V,11,3,968,2,confident V,7008
+matched,pinned-key7,native,U,18,3,,,,
+t002844,pinned-before,kgate,U,3,3,1,-1,small or unavailable U,-1
+t002844,pinned-before,native,U,3,3,,,,
+silent,pinned-key7,native,U,20,3,,,,
+silent,pinned-key7,kgate,V,11,3,1062,2,confident V,7008
+live,pinned-before,native,U,21,3,,,,
+live,pinned-before,kgate,V,10,3,1200,1,confident V,7008
+fanout,pinned-key7,kgate,U,23,3,968,500,abstain after V,632
+fanout,pinned-key7,native,U,18,3,,,,
+otherkey,pinned-reuse,native,U,3,3,,,,
+otherkey,pinned-reuse,kgate,U,3,3,1,-1,small or unavailable U,-1
+committed,pinned-between,native,U,22,3,,,,
+committed,pinned-between,kgate,V,10,4,1200,1,confident V,7008

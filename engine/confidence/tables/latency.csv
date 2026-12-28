@@ -1,0 +1,1281 @@
+stage,case,key,rounds,build,route,reason,first_u,first_v,confidence_bp,buffers,warm_us,new_plan_us,warm_gain_pct,new_plan_gain_pct
+kvalid,both,7,4,native,U,unwrapped,-1,-1,-1,20.0,29.628,45.1875,0.0,0.0
+kvalid,both,7,4,khint,U,MCV veto,1185,-1,-1,20.0,30.1993,48.2674,-1.93,-6.82
+kvalid,both,7,4,kstock,U,native,-1,-1,-1,20.0,30.3143,50.2535,-2.32,-11.21
+kvalid,both,7,4,kgate,U,abstain after V,1185,164,632,25.0,36.1003,69.2917,-21.85,-53.34
+kvalid,both,7,4,kguard,U,abstain on frequent value,1185,-1,-1,20.0,30.0993,48.9931,-1.59,-8.42
+kvalid,both,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.975,19.3889,0.0,0.0
+kvalid,both,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.2833,22.0382,-7.76,-13.66
+kvalid,both,8,4,kstock,U,native,-1,-1,-1,3.0,4.5,20.9097,-13.21,-7.84
+kvalid,both,8,4,kgate,U,small or unavailable U,1,-1,-1,3.0,4.476,25.3125,-12.6,-30.55
+kvalid,both,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.2733,20.9375,-7.51,-7.99
+kvalid,hidden,7,4,native,U,unwrapped,-1,-1,-1,20.0,28.1007,45.3125,0.0,0.0
+kvalid,hidden,7,4,khint,V,MCV permits V,1080,-1,-1,12.0,17.0017,36.1215,39.5,20.28
+kvalid,hidden,7,4,kstock,U,native,-1,-1,-1,20.0,30.6243,46.5347,-8.98,-2.7
+kvalid,hidden,7,4,kgate,V,confident V,1080,83,7008,12.0,19.501,41.3056,30.6,8.84
+kvalid,hidden,7,4,kguard,V,confident V,1080,83,7008,12.0,19.136,41.8125,31.9,7.72
+kvalid,hidden,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.0063,20.1875,0.0,0.0
+kvalid,hidden,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,5.0337,22.6319,-25.64,-12.11
+kvalid,hidden,8,4,kstock,U,native,-1,-1,-1,3.0,4.6177,22.2361,-15.26,-10.15
+kvalid,hidden,8,4,kgate,U,small or unavailable U,1,-1,-1,3.0,4.6187,25.566,-15.28,-26.64
+kvalid,hidden,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.3643,23.6111,-8.94,-16.96
+kvalid,long,7,4,native,U,unwrapped,-1,-1,-1,20.0,29.1587,49.4861,0.0,0.0
+kvalid,long,7,4,khint,V,MCV permits V,1123,-1,-1,10.0,11.342,31.1875,61.1,36.98
+kvalid,long,7,4,kstock,U,native,-1,-1,-1,20.0,28.4713,48.7396,2.36,1.51
+kvalid,long,7,4,kgate,V,confident V,1123,1,7008,10.0,13.9897,35.0139,52.02,29.25
+kvalid,long,7,4,kguard,V,confident V,1123,1,7008,10.0,13.8003,33.7917,52.67,31.71
+kvalid,long,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.994,20.4514,0.0,0.0
+kvalid,long,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.2987,27.4097,-7.63,-34.02
+kvalid,long,8,4,kstock,U,native,-1,-1,-1,3.0,4.1597,22.3472,-4.15,-9.27
+kvalid,long,8,4,kgate,U,small or unavailable U,1,-1,-1,3.0,4.194,25.7222,-5.01,-25.77
+kvalid,long,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.3547,23.2917,-9.03,-13.89
+kvalid,longfew,7,4,native,U,unwrapped,-1,-1,-1,18.0,26.009,43.5903,0.0,0.0
+kvalid,longfew,7,4,khint,V,MCV permits V,1020,-1,-1,11.0,12.0903,32.2778,53.51,25.95
+kvalid,longfew,7,4,kstock,U,native,-1,-1,-1,18.0,26.8047,48.1042,-3.06,-10.36
+kvalid,longfew,7,4,kgate,V,confident V,1020,10,7008,11.0,14.9857,34.7743,42.38,20.22
+kvalid,longfew,7,4,kguard,V,confident V,1020,10,7008,11.0,16.516,34.934,36.5,19.86
+kvalid,longfew,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.9473,20.309,0.0,0.0
+kvalid,longfew,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.253,23.4167,-7.74,-15.3
+kvalid,longfew,8,4,kstock,U,native,-1,-1,-1,3.0,4.178,22.4097,-5.84,-10.34
+kvalid,longfew,8,4,kgate,U,small or unavailable U,1,-1,-1,3.0,4.331,25.0938,-9.72,-23.56
+kvalid,longfew,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.62,23.5833,-17.04,-16.12
+kvalid,medium,7,4,native,U,unwrapped,-1,-1,-1,13.0,19.088,35.1111,0.0,0.0
+kvalid,medium,7,4,khint,U,MCV veto,655,-1,-1,13.0,19.77,37.1875,-3.57,-5.91
+kvalid,medium,7,4,kstock,U,native,-1,-1,-1,13.0,18.9673,39.5104,0.63,-12.53
+kvalid,medium,7,4,kgate,U,abstain after V,655,190,0,18.0,25.6673,46.066,-34.47,-31.2
+kvalid,medium,7,4,kguard,U,abstain on frequent value,655,-1,-1,13.0,20.0593,36.1285,-5.09,-2.9
+kvalid,medium,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.0057,20.8507,0.0,0.0
+kvalid,medium,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.2593,22.3715,-6.33,-7.29
+kvalid,medium,8,4,kstock,U,native,-1,-1,-1,3.0,4.2687,21.5347,-6.57,-3.28
+kvalid,medium,8,4,kgate,U,small or unavailable U,1,-1,-1,3.0,4.28,24.1389,-6.85,-15.77
+kvalid,medium,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.2937,21.3194,-7.19,-2.25
+kvalid,middle,7,4,native,U,unwrapped,-1,-1,-1,11.0,16.081,32.8299,0.0,0.0
+kvalid,middle,7,4,khint,V,MCV permits V,492,-1,-1,10.0,11.9067,32.3611,25.96,1.43
+kvalid,middle,7,4,kstock,U,native,-1,-1,-1,11.0,16.4397,38.2847,-2.23,-16.62
+kvalid,middle,7,4,kgate,U,abstain before V,492,-1,-1,11.0,16.4563,36.3611,-2.33,-10.76
+kvalid,middle,7,4,kguard,U,abstain before V,492,-1,-1,11.0,16.3553,33.7847,-1.71,-2.91
+kvalid,middle,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.1187,19.9583,0.0,0.0
+kvalid,middle,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.1987,23.4931,-1.94,-17.71
+kvalid,middle,8,4,kstock,U,native,-1,-1,-1,3.0,4.25,23.7882,-3.19,-19.19
+kvalid,middle,8,4,kgate,U,small or unavailable U,1,-1,-1,3.0,4.3187,21.8785,-4.86,-9.62
+kvalid,middle,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.3643,21.4167,-5.96,-7.31
+kvalid,near,7,4,native,U,unwrapped,-1,-1,-1,12.0,17.097,32.4583,0.0,0.0
+kvalid,near,7,4,khint,V,MCV permits V,599,-1,-1,21.0,11.2193,30.5833,34.38,5.78
+kvalid,near,7,4,kstock,U,native,-1,-1,-1,12.0,17.3263,34.8056,-1.34,-7.23
+kvalid,near,7,4,kgate,U,abstain before V,599,-1,-1,12.0,17.7473,40.2674,-3.8,-24.06
+kvalid,near,7,4,kguard,U,abstain before V,599,-1,-1,12.0,17.399,35.2361,-1.77,-8.56
+kvalid,near,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.9743,18.9375,0.0,0.0
+kvalid,near,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.2503,24.2951,-6.94,-28.29
+kvalid,near,8,4,kstock,U,native,-1,-1,-1,3.0,4.244,20.9792,-6.79,-10.78
+kvalid,near,8,4,kgate,U,small or unavailable U,1,-1,-1,3.0,4.3677,26.1181,-9.9,-37.92
+kvalid,near,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.2193,21.6771,-6.16,-14.47
+kvalid,neighbor,7,4,native,U,unwrapped,-1,-1,-1,3.0,3.8543,20.3958,0.0,0.0
+kvalid,neighbor,7,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.2163,21.8438,-9.39,-7.1
+kvalid,neighbor,7,4,kstock,U,native,-1,-1,-1,3.0,5.0537,22.1701,-31.12,-8.7
+kvalid,neighbor,7,4,kgate,U,small or unavailable U,1,-1,-1,3.0,4.6107,20.9722,-19.62,-2.83
+kvalid,neighbor,7,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.2067,23.8264,-9.14,-16.82
+kvalid,neighbor,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.869,19.0451,0.0,0.0
+kvalid,neighbor,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.1213,21.3264,-6.52,-11.98
+kvalid,neighbor,8,4,kstock,U,native,-1,-1,-1,3.0,5.2147,22.8438,-34.78,-19.95
+kvalid,neighbor,8,4,kgate,U,small or unavailable U,1,-1,-1,3.0,4.5447,21.5729,-17.46,-13.27
+kvalid,neighbor,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.1803,25.9618,-8.05,-36.32
+kvalid,popular,7,4,native,U,unwrapped,-1,-1,-1,18.0,26.4683,44.5035,0.0,0.0
+kvalid,popular,7,4,khint,U,MCV veto,1042,-1,-1,18.0,27.2403,50.2604,-2.92,-12.94
+kvalid,popular,7,4,kstock,U,native,-1,-1,-1,18.0,27.0627,45.7847,-2.25,-2.88
+kvalid,popular,7,4,kgate,U,abstain after V,1042,507,632,23.0,33.87,56.3993,-27.96,-26.73
+kvalid,popular,7,4,kguard,U,abstain on frequent value,1042,-1,-1,18.0,26.9967,45.9271,-2.0,-3.2
+kvalid,popular,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.9363,19.2396,0.0,0.0
+kvalid,popular,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.179,22.6562,-6.16,-17.76
+kvalid,popular,8,4,kstock,U,native,-1,-1,-1,3.0,4.2207,21.1528,-7.22,-9.94
+kvalid,popular,8,4,kgate,U,small or unavailable U,1,-1,-1,3.0,4.2257,25.316,-7.35,-31.58
+kvalid,popular,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.347,21.2812,-10.43,-10.61
+kvalid,rare,7,4,native,U,unwrapped,-1,-1,-1,15.0,22.1003,41.5486,0.0,0.0
+kvalid,rare,7,4,khint,V,MCV permits V,810,-1,-1,10.0,11.659,32.1632,47.25,22.59
+kvalid,rare,7,4,kstock,U,native,-1,-1,-1,15.0,21.9943,41.1944,0.48,0.85
+kvalid,rare,7,4,kgate,V,confident V,810,1,7008,10.0,14.7967,34.7361,33.05,16.4
+kvalid,rare,7,4,kguard,V,confident V,810,1,7008,10.0,15.202,36.8125,31.21,11.4
+kvalid,rare,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.0893,21.0208,0.0,0.0
+kvalid,rare,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.2673,24.9965,-4.35,-18.91
+kvalid,rare,8,4,kstock,U,native,-1,-1,-1,3.0,4.26,21.3681,-4.17,-1.65
+kvalid,rare,8,4,kgate,U,small or unavailable U,1,-1,-1,3.0,4.242,24.5104,-3.73,-16.6
+kvalid,rare,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.4977,24.3681,-9.99,-15.92
+kvalid,refresh,7,4,native,U,unwrapped,-1,-1,-1,19.0,26.922,43.3715,0.0,0.0
+kvalid,refresh,7,4,khint,U,MCV veto,1042,-1,-1,19.0,26.845,45.184,0.29,-4.18
+kvalid,refresh,7,4,kstock,U,native,-1,-1,-1,19.0,27.0477,46.3993,-0.47,-6.98
+kvalid,refresh,7,4,kgate,U,abstain after V,1042,507,632,24.0,33.8973,56.7674,-25.91,-30.89
+kvalid,refresh,7,4,kguard,U,abstain on frequent value,1042,-1,-1,19.0,27.042,44.2986,-0.45,-2.14
+kvalid,refresh,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.9567,20.809,0.0,0.0
+kvalid,refresh,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.293,21.6389,-8.5,-3.99
+kvalid,refresh,8,4,kstock,U,native,-1,-1,-1,3.0,4.2833,21.2569,-8.26,-2.15
+kvalid,refresh,8,4,kgate,U,small or unavailable U,1,-1,-1,3.0,4.1647,23.7465,-5.26,-14.12
+kvalid,refresh,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.2253,20.934,-6.79,-0.6
+kvalid,short,7,4,native,U,unwrapped,-1,-1,-1,9.0,12.7997,29.125,0.0,0.0
+kvalid,short,7,4,khint,V,MCV permits V,353,-1,-1,13.0,11.8023,31.9306,7.79,-9.63
+kvalid,short,7,4,kstock,U,native,-1,-1,-1,9.0,14.0593,30.7604,-9.84,-5.62
+kvalid,short,7,4,kgate,U,abstain before V,353,-1,-1,9.0,13.2317,30.9896,-3.38,-6.4
+kvalid,short,7,4,kguard,U,abstain before V,353,-1,-1,9.0,14.3887,30.5764,-12.41,-4.98
+kvalid,short,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.9673,18.559,0.0,0.0
+kvalid,short,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.4153,24.6528,-11.29,-32.83
+kvalid,short,8,4,kstock,U,native,-1,-1,-1,3.0,4.9947,21.9549,-25.89,-18.3
+kvalid,short,8,4,kgate,U,small or unavailable U,1,-1,-1,3.0,4.5703,21.8819,-15.2,-17.9
+kvalid,short,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.7297,22.0347,-19.22,-18.73
+kvalid,small,7,4,native,U,unwrapped,-1,-1,-1,5.0,7.3243,22.75,0.0,0.0
+kvalid,small,7,4,khint,V,MCV permits V,114,-1,-1,10.0,9.844,29.1285,-34.4,-28.04
+kvalid,small,7,4,kstock,U,native,-1,-1,-1,5.0,7.473,24.3056,-2.03,-6.84
+kvalid,small,7,4,kgate,U,abstain before V,114,-1,-1,5.0,7.5797,25.6389,-3.49,-12.7
+kvalid,small,7,4,kguard,U,abstain before V,114,-1,-1,5.0,7.458,23.8403,-1.82,-4.79
+kvalid,small,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.9187,19.7222,0.0,0.0
+kvalid,small,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.2227,22.7431,-7.76,-15.32
+kvalid,small,8,4,kstock,U,native,-1,-1,-1,3.0,4.2113,23.1562,-7.47,-17.41
+kvalid,small,8,4,kgate,U,small or unavailable U,1,-1,-1,3.0,4.352,23.8993,-11.06,-21.18
+kvalid,small,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.3113,21.5972,-10.02,-9.51
+kvalid,stale,7,4,native,U,unwrapped,-1,-1,-1,19.0,28.0373,44.0139,0.0,0.0
+kvalid,stale,7,4,khint,V,MCV permits V,1042,-1,-1,25.0,40.465,60.5694,-44.33,-37.61
+kvalid,stale,7,4,kstock,U,native,-1,-1,-1,19.0,27.8397,47.7465,0.71,-8.48
+kvalid,stale,7,4,kgate,U,abstain after V,1042,507,632,24.0,34.385,56.2743,-22.64,-27.86
+kvalid,stale,7,4,kguard,U,abstain after V,1042,507,632,24.0,34.693,57.0799,-23.74,-29.69
+kvalid,stale,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.0323,22.5451,0.0,0.0
+kvalid,stale,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.3323,25.4757,-7.44,-13.0
+kvalid,stale,8,4,kstock,U,native,-1,-1,-1,3.0,4.2773,22.6181,-6.08,-0.32
+kvalid,stale,8,4,kgate,U,small or unavailable U,1,-1,-1,3.0,4.336,25.0174,-7.53,-10.97
+kvalid,stale,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.3127,25.8889,-6.95,-14.83
+kvalid,uptick,7,4,native,U,unwrapped,-1,-1,-1,10.0,14.5537,32.2639,0.0,0.0
+kvalid,uptick,7,4,khint,V,MCV permits V,421,-1,-1,19.0,28.465,51.8299,-95.59,-60.64
+kvalid,uptick,7,4,kstock,U,native,-1,-1,-1,10.0,14.8173,33.4549,-1.81,-3.69
+kvalid,uptick,7,4,kgate,U,abstain before V,421,-1,-1,10.0,14.6743,32.5486,-0.83,-0.88
+kvalid,uptick,7,4,kguard,U,abstain before V,421,-1,-1,10.0,14.782,34.4861,-1.57,-6.89
+kvalid,uptick,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.1117,20.4861,0.0,0.0
+kvalid,uptick,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.5103,25.3542,-9.7,-23.76
+kvalid,uptick,8,4,kstock,U,native,-1,-1,-1,3.0,4.3253,22.5069,-5.2,-9.86
+kvalid,uptick,8,4,kgate,U,small or unavailable U,1,-1,-1,3.0,4.6937,21.9826,-14.15,-7.31
+kvalid,uptick,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.301,26.5,-4.6,-29.36
+kvalid,warm,7,4,native,U,unwrapped,-1,-1,-1,15.0,21.8713,38.7882,0.0,0.0
+kvalid,warm,7,4,khint,U,MCV veto,773,-1,-1,15.0,21.9167,40.9514,-0.21,-5.58
+kvalid,warm,7,4,kstock,U,native,-1,-1,-1,15.0,21.8547,39.6771,0.08,-2.29
+kvalid,warm,7,4,kgate,U,abstain after V,773,66,1887,20.0,28.308,50.1771,-29.43,-29.36
+kvalid,warm,7,4,kguard,U,abstain after V,773,66,1887,20.0,27.777,48.8854,-27.0,-26.03
+kvalid,warm,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.9973,20.5174,0.0,0.0
+kvalid,warm,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.2607,21.6875,-6.59,-5.7
+kvalid,warm,8,4,kstock,U,native,-1,-1,-1,3.0,4.2507,22.0868,-6.34,-7.65
+kvalid,warm,8,4,kgate,U,small or unavailable U,1,-1,-1,3.0,4.3043,23.6424,-7.68,-15.23
+kvalid,warm,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.2323,24.9826,-5.88,-21.76
+kstress,skew16,7,3,native,U,unwrapped,-1,-1,-1,20,28.1673,43.2917,0.0,0.0
+kstress,skew16,7,3,khint,V,MCV permits V,1094,-1,-1,155,55.1947,78.3819,-95.95,-81.06
+kstress,skew16,7,3,kgate,V,confident V,1094,33,7008,155,59.43,81.1597,-110.99,-87.47
+kstress,skew16,7,3,kguard,U,unwrapped,-1,-1,-1,20,27.7353,44.3542,1.53,-2.45
+kstress,skew16,8,3,native,U,unwrapped,-1,-1,-1,3,4.0233,20.4028,0.0,0.0
+kstress,skew16,8,3,khint,U,small or unavailable U,1,-1,-1,3,4.402,23.8125,-9.41,-16.71
+kstress,skew16,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.296,25.2986,-6.78,-24.0
+kstress,skew16,8,3,kguard,U,unwrapped,-1,-1,-1,3,3.9453,20.4931,1.94,-0.44
+kstress,skew4,7,3,native,U,unwrapped,-1,-1,-1,20,29.34,46.5903,0.0,0.0
+kstress,skew4,7,3,khint,V,MCV permits V,1094,-1,-1,55,42.6207,62.7083,-45.26,-34.6
+kstress,skew4,7,3,kgate,V,confident V,1094,128,7008,55,45.3753,65.8194,-54.65,-41.27
+kstress,skew4,7,3,kguard,U,unwrapped,-1,-1,-1,20,27.4787,46.0556,6.34,1.15
+kstress,skew4,8,3,native,U,unwrapped,-1,-1,-1,3,3.9247,20.0,0.0,0.0
+kstress,skew4,8,3,khint,U,small or unavailable U,1,-1,-1,3,4.1553,27.5069,-5.88,-37.53
+kstress,skew4,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.272,23.3958,-8.85,-16.98
+kstress,skew4,8,3,kguard,U,unwrapped,-1,-1,-1,3,3.8527,20.3056,1.83,-1.53
+kstress,skew64,7,3,native,U,unwrapped,-1,-1,-1,20,27.672,45.8958,0.0,0.0
+kstress,skew64,7,3,khint,V,MCV permits V,1094,-1,-1,372,79.8253,102.1806,-188.47,-122.64
+kstress,skew64,7,3,kgate,V,confident V,1094,10,7008,372,83.6933,111.0208,-202.45,-141.9
+kstress,skew64,7,3,kguard,U,unwrapped,-1,-1,-1,20,27.7433,44.0764,-0.26,3.96
+kstress,skew64,8,3,native,U,unwrapped,-1,-1,-1,3,3.9607,19.5764,0.0,0.0
+kstress,skew64,8,3,khint,U,small or unavailable U,1,-1,-1,3,4.2933,23.4514,-8.4,-19.79
+kstress,skew64,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.2407,23.4583,-7.07,-19.83
+kstress,skew64,8,3,kguard,U,unwrapped,-1,-1,-1,3,3.926,20.0,0.88,-2.16
+kstress,skip16,7,3,native,U,unwrapped,-1,-1,-1,19,28.098,43.4514,0.0,0.0
+kstress,skip16,7,3,khint,V,MCV permits V,1094,-1,-1,20,16.23,36.5764,42.24,15.82
+kstress,skip16,7,3,kgate,V,confident V,1094,1,7008,20,19.8653,41.9028,29.3,3.56
+kstress,skip16,7,3,kguard,U,unwrapped,-1,-1,-1,19,28.092,43.6389,0.02,-0.43
+kstress,skip16,8,3,native,U,unwrapped,-1,-1,-1,3,4.0273,19.5764,0.0,0.0
+kstress,skip16,8,3,khint,U,small or unavailable U,1,-1,-1,3,4.1913,23.0278,-4.07,-17.63
+kstress,skip16,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.2093,23.9028,-4.52,-22.1
+kstress,skip16,8,3,kguard,U,unwrapped,-1,-1,-1,3,3.9467,19.3056,2.0,1.38
+kstress,skip4,7,3,native,U,unwrapped,-1,-1,-1,19,30.0827,61.4097,0.0,0.0
+kstress,skip4,7,3,khint,V,MCV permits V,1094,-1,-1,16,12.0413,29.7639,59.97,51.53
+kstress,skip4,7,3,kgate,V,confident V,1094,1,7008,16,15.3133,34.5139,49.1,43.8
+kstress,skip4,7,3,kguard,U,unwrapped,-1,-1,-1,19,27.7387,44.4653,7.79,27.59
+kstress,skip4,8,3,native,U,unwrapped,-1,-1,-1,3,4.3213,19.8125,0.0,0.0
+kstress,skip4,8,3,khint,U,small or unavailable U,1,-1,-1,3,4.174,22.7083,3.41,-14.62
+kstress,skip4,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.288,22.9375,0.77,-15.77
+kstress,skip4,8,3,kguard,U,unwrapped,-1,-1,-1,3,3.916,20.0139,9.38,-1.02
+kstress,skip64,7,3,native,U,unwrapped,-1,-1,-1,19,28.1613,43.875,0.0,0.0
+kstress,skip64,7,3,khint,V,MCV permits V,1094,-1,-1,15,26.0207,47.5625,7.6,-8.4
+kstress,skip64,7,3,kgate,V,confident V,1094,1,7008,15,28.4533,49.9097,-1.04,-13.75
+kstress,skip64,7,3,kguard,U,unwrapped,-1,-1,-1,19,27.8487,43.7778,1.11,0.22
+kstress,skip64,8,3,native,U,unwrapped,-1,-1,-1,3,4.0587,19.3194,0.0,0.0
+kstress,skip64,8,3,khint,U,small or unavailable U,1,-1,-1,3,4.296,22.75,-5.85,-17.76
+kstress,skip64,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.24,24.5972,-4.47,-27.32
+kstress,skip64,8,3,kguard,U,unwrapped,-1,-1,-1,3,3.9487,19.4653,2.71,-0.75
+kstress,wide,7,3,native,U,unwrapped,-1,-1,-1,33,53.812,76.0556,0.0,0.0
+kstress,wide,7,3,khint,V,MCV permits V,1247,-1,-1,10,11.1367,31.0486,79.3,59.18
+kstress,wide,7,3,kgate,V,confident V,1247,1,7008,10,14.0887,33.0833,73.82,56.5
+kstress,wide,7,3,kguard,V,confident V,1247,1,7008,10,13.4113,34.25,75.08,54.97
+kstress,wide,8,3,native,U,unwrapped,-1,-1,-1,3,3.918,19.375,0.0,0.0
+kstress,wide,8,3,khint,U,small or unavailable U,1,-1,-1,3,4.1027,23.0833,-4.71,-19.14
+kstress,wide,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.3113,24.0069,-10.04,-23.91
+kstress,wide,8,3,kguard,U,small or unavailable U,1,-1,-1,3,4.1407,22.7153,-5.68,-17.24
+kstress,widepop,7,3,native,U,unwrapped,-1,-1,-1,34,53.1973,73.1042,0.0,0.0
+kstress,widepop,7,3,khint,V,MCV permits V,1247,-1,-1,29,46.0113,67.6319,13.51,7.49
+kstress,widepop,7,3,kgate,U,abstain after V,1247,638,632,39,56.2007,81.2569,-5.65,-11.15
+kstress,widepop,7,3,kguard,U,abstain after V,1247,638,632,39,56.5153,79.8125,-6.24,-9.18
+kstress,widepop,8,3,native,U,unwrapped,-1,-1,-1,3,3.9707,20.3403,0.0,0.0
+kstress,widepop,8,3,khint,U,small or unavailable U,1,-1,-1,3,4.348,24.2708,-9.5,-19.32
+kstress,widepop,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.242,24.2292,-6.83,-19.12
+kstress,widepop,8,3,kguard,U,small or unavailable U,1,-1,-1,3,4.2507,23.8333,-7.05,-17.17
+kfollow,manyhidden,7,4,native,U,unwrapped,-1,-1,-1,18.0,27.509,44.0139,0.0,0.0
+kfollow,manyhidden,7,4,khint,V,MCV permits V,1086,-1,-1,17.0,25.8127,46.4132,6.17,-5.45
+kfollow,manyhidden,7,4,kguard,V,confident V,1086,1,7008,17.0,28.912,52.0938,-5.1,-18.36
+kfollow,manyhidden,7,4,kmemory,V,confident V,1086,1,7008,17.0,28.9073,51.8576,-5.08,-17.82
+kfollow,manyhidden,7,4,klease,V,confident V,1086,1,7008,17.0,23.4243,44.2812,14.85,-0.61
+kfollow,manyhidden,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.978,19.6979,0.0,0.0
+kfollow,manyhidden,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.2487,23.5035,-6.8,-19.32
+kfollow,manyhidden,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.3033,23.6597,-8.18,-20.11
+kfollow,manyhidden,8,4,kmemory,U,small or unavailable U,1,-1,-1,3.0,4.3377,24.4931,-9.04,-24.34
+kfollow,manyhidden,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.2753,24.5938,-7.47,-24.85
+kfollow,multifresh,7,4,native,U,unwrapped,-1,-1,-1,19.0,27.539,43.3576,0.0,0.0
+kfollow,multifresh,7,4,khint,V,MCV permits V,1086,-1,-1,15.0,24.1467,44.3681,12.32,-2.33
+kfollow,multifresh,7,4,kguard,U,unwrapped,-1,-1,-1,19.0,27.453,43.5451,0.31,-0.43
+kfollow,multifresh,7,4,kmemory,U,unwrapped,-1,-1,-1,19.0,27.566,43.6181,-0.1,-0.6
+kfollow,multifresh,7,4,klease,U,unwrapped,-1,-1,-1,19.0,27.4323,45.2951,0.39,-4.47
+kfollow,multifresh,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.8727,19.6944,0.0,0.0
+kfollow,multifresh,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.2107,23.4062,-8.73,-18.85
+kfollow,multifresh,8,4,kguard,U,unwrapped,-1,-1,-1,3.0,3.9007,19.6111,-0.72,0.42
+kfollow,multifresh,8,4,kmemory,U,unwrapped,-1,-1,-1,3.0,3.936,19.8785,-1.64,-0.93
+kfollow,multifresh,8,4,klease,U,unwrapped,-1,-1,-1,3.0,3.8513,21.4514,0.55,-8.92
+kfollow,multistale,7,4,native,U,unwrapped,-1,-1,-1,18.0,27.376,45.0451,0.0,0.0
+kfollow,multistale,7,4,khint,V,MCV permits V,1086,-1,-1,19.0,25.6187,45.8507,6.42,-1.79
+kfollow,multistale,7,4,kguard,V,confident V,1086,1,7008,19.0,29.937,52.4583,-9.35,-16.46
+kfollow,multistale,7,4,kmemory,V,confident V,1086,1,7008,19.0,28.6877,52.5972,-4.79,-16.77
+kfollow,multistale,7,4,klease,V,confident V,1086,1,7008,19.0,24.74,45.2083,9.63,-0.36
+kfollow,multistale,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.0253,20.2847,0.0,0.0
+kfollow,multistale,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.352,24.4167,-8.12,-20.37
+kfollow,multistale,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.49,24.6319,-11.54,-21.43
+kfollow,multistale,8,4,kmemory,U,small or unavailable U,1,-1,-1,3.0,4.325,23.4306,-7.44,-15.51
+kfollow,multistale,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.6923,25.4549,-16.57,-25.49
+kfollow,newdense,7,4,native,U,unwrapped,-1,-1,-1,19.0,27.4297,44.8785,0.0,0.0
+kfollow,newdense,7,4,khint,V,MCV permits V,1086,-1,-1,21.0,29.9413,53.5451,-9.16,-19.31
+kfollow,newdense,7,4,kguard,U,abstain after V,1086,312,632,24.0,36.425,60.2361,-32.79,-34.22
+kfollow,newdense,7,4,kmemory,U,abstain after V,1086,312,632,24.0,28.1943,46.7882,-2.79,-4.26
+kfollow,newdense,7,4,klease,U,abstain after V,1086,312,632,24.0,27.978,45.9896,-2.0,-2.48
+kfollow,newdense,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.0737,20.7951,0.0,0.0
+kfollow,newdense,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.2823,23.6875,-5.12,-13.91
+kfollow,newdense,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.1767,24.0868,-2.53,-15.83
+kfollow,newdense,8,4,kmemory,U,small or unavailable U,1,-1,-1,3.0,4.27,22.3194,-4.82,-7.33
+kfollow,newdense,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.169,21.4861,-2.34,-3.32
+kfollow,newfew,7,4,native,U,unwrapped,-1,-1,-1,20.0,29.0703,47.0972,0.0,0.0
+kfollow,newfew,7,4,khint,V,MCV permits V,1150,-1,-1,11.0,12.1477,30.4688,58.21,35.31
+kfollow,newfew,7,4,kguard,V,confident V,1150,12,7008,11.0,15.3,36.8819,47.37,21.69
+kfollow,newfew,7,4,kmemory,V,confident V,1150,12,7008,11.0,15.3257,34.2778,47.28,27.22
+kfollow,newfew,7,4,klease,V,confident V,1150,12,7008,11.0,9.9137,28.1181,65.9,40.3
+kfollow,newfew,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.955,21.2153,0.0,0.0
+kfollow,newfew,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.16,22.8194,-5.18,-7.56
+kfollow,newfew,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.3663,25.1042,-10.4,-18.33
+kfollow,newfew,8,4,kmemory,U,small or unavailable U,1,-1,-1,3.0,4.375,22.4757,-10.62,-5.94
+kfollow,newfew,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.1887,23.941,-5.91,-12.85
+kfollow,newmid,7,4,native,U,unwrapped,-1,-1,-1,14.0,19.852,36.0278,0.0,0.0
+kfollow,newmid,7,4,khint,V,MCV permits V,744,-1,-1,15.0,10.653,31.2778,46.34,13.18
+kfollow,newmid,7,4,kguard,V,confident V,744,4,7008,15.0,13.5983,34.5868,31.5,4.0
+kfollow,newmid,7,4,kmemory,V,confident V,744,4,7008,15.0,13.4763,35.4236,32.12,1.68
+kfollow,newmid,7,4,klease,V,confident V,744,4,7008,15.0,13.3653,33.3611,32.68,7.4
+kfollow,newmid,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.9287,20.7083,0.0,0.0
+kfollow,newmid,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.167,23.0556,-6.07,-11.33
+kfollow,newmid,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.198,22.5556,-6.86,-8.92
+kfollow,newmid,8,4,kmemory,U,small or unavailable U,1,-1,-1,3.0,4.2273,23.2292,-7.6,-12.17
+kfollow,newmid,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.1663,23.8507,-6.05,-15.17
+kfollow,newover,7,4,native,U,unwrapped,-1,-1,-1,25.0,40.299,59.6736,0.0,0.0
+kfollow,newover,7,4,khint,V,MCV permits V,1247,-1,-1,10.0,11.0683,30.8125,72.53,48.36
+kfollow,newover,7,4,kguard,V,confident V,1247,1,7008,10.0,13.7257,36.6042,65.94,38.66
+kfollow,newover,7,4,kmemory,V,confident V,1247,1,7008,10.0,14.0133,34.2292,65.23,42.64
+kfollow,newover,7,4,klease,V,confident V,1247,1,7008,10.0,8.9023,28.5347,77.91,52.18
+kfollow,newover,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.8847,20.5035,0.0,0.0
+kfollow,newover,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.0917,22.2847,-5.33,-8.69
+kfollow,newover,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.0973,25.0903,-5.47,-22.37
+kfollow,newover,8,4,kmemory,U,small or unavailable U,1,-1,-1,3.0,4.2237,22.6632,-8.73,-10.53
+kfollow,newover,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.0573,22.4132,-4.44,-9.31
+kfollow,newpopular,7,4,native,U,unwrapped,-1,-1,-1,18.0,25.4483,42.0521,0.0,0.0
+kfollow,newpopular,7,4,khint,U,MCV veto,980,-1,-1,18.0,25.5833,42.5694,-0.53,-1.23
+kfollow,newpopular,7,4,kguard,U,abstain on frequent value,980,-1,-1,18.0,25.8277,44.8472,-1.49,-6.65
+kfollow,newpopular,7,4,kmemory,U,abstain on frequent value,980,-1,-1,18.0,25.998,44.8507,-2.16,-6.66
+kfollow,newpopular,7,4,klease,U,abstain on frequent value,980,-1,-1,18.0,25.6727,43.6285,-0.88,-3.75
+kfollow,newpopular,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.9847,19.309,0.0,0.0
+kfollow,newpopular,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.2737,21.875,-7.25,-13.29
+kfollow,newpopular,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.171,22.0035,-4.68,-13.95
+kfollow,newpopular,8,4,kmemory,U,small or unavailable U,1,-1,-1,3.0,4.2773,22.7743,-7.34,-17.95
+kfollow,newpopular,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.2033,21.2812,-5.49,-10.21
+kfollow,newrare,7,4,native,U,unwrapped,-1,-1,-1,18.0,25.5827,42.5417,0.0,0.0
+kfollow,newrare,7,4,khint,V,MCV permits V,1008,-1,-1,10.0,10.96,33.3542,57.16,21.6
+kfollow,newrare,7,4,kguard,V,confident V,1008,1,7008,10.0,13.5503,33.316,47.03,21.69
+kfollow,newrare,7,4,kmemory,V,confident V,1008,1,7008,10.0,13.6143,33.5764,46.78,21.07
+kfollow,newrare,7,4,klease,V,confident V,1008,1,7008,10.0,8.8367,26.4375,65.46,37.86
+kfollow,newrare,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.9693,21.1007,0.0,0.0
+kfollow,newrare,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.1653,25.6806,-4.94,-21.7
+kfollow,newrare,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.1587,23.7014,-4.77,-12.33
+kfollow,newrare,8,4,kmemory,U,small or unavailable U,1,-1,-1,3.0,4.2107,23.0799,-6.08,-9.38
+kfollow,newrare,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.1323,22.9931,-4.11,-8.97
+kfollow,newshort,7,4,native,U,unwrapped,-1,-1,-1,8.0,11.963,27.2639,0.0,0.0
+kfollow,newshort,7,4,khint,V,MCV permits V,297,-1,-1,10.0,11.253,30.3299,5.93,-11.25
+kfollow,newshort,7,4,kguard,U,abstain before V,297,-1,-1,8.0,12.0517,28.8403,-0.74,-5.78
+kfollow,newshort,7,4,kmemory,U,abstain before V,297,-1,-1,8.0,12.249,29.9028,-2.39,-9.68
+kfollow,newshort,7,4,klease,U,abstain before V,297,-1,-1,8.0,12.084,30.2465,-1.01,-10.94
+kfollow,newshort,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.0007,19.441,0.0,0.0
+kfollow,newshort,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.199,23.1285,-4.96,-18.97
+kfollow,newshort,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.2453,20.9965,-6.12,-8.0
+kfollow,newshort,8,4,kmemory,U,small or unavailable U,1,-1,-1,3.0,4.317,21.1215,-7.91,-8.64
+kfollow,newshort,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.245,21.4792,-6.11,-10.48
+kfollow,newstale,7,4,native,U,unwrapped,-1,-1,-1,18.0,25.465,42.7569,0.0,0.0
+kfollow,newstale,7,4,khint,V,MCV permits V,980,-1,-1,23.0,35.1573,56.691,-38.06,-32.59
+kfollow,newstale,7,4,kguard,U,abstain after V,980,432,632,23.0,33.8653,56.5451,-32.99,-32.25
+kfollow,newstale,7,4,kmemory,U,abstain after V,980,432,632,23.0,25.8377,45.4688,-1.46,-6.34
+kfollow,newstale,7,4,klease,U,abstain after V,980,432,632,23.0,26.6393,44.7569,-4.61,-4.68
+kfollow,newstale,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.9633,19.9375,0.0,0.0
+kfollow,newstale,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.269,24.1458,-7.71,-21.11
+kfollow,newstale,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.3123,24.6493,-8.81,-23.63
+kfollow,newstale,8,4,kmemory,U,small or unavailable U,1,-1,-1,3.0,4.2553,22.3333,-7.37,-12.02
+kfollow,newstale,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.249,21.9236,-7.21,-9.96
+kfollow,newunstable,7,4,native,U,unwrapped,-1,-1,-1,18.0,26.5227,43.3368,0.0,0.0
+kfollow,newunstable,7,4,khint,U,MCV veto,1027,-1,-1,18.0,27.03,46.7951,-1.91,-7.98
+kfollow,newunstable,7,4,kguard,U,abstain on frequent value,1027,-1,-1,18.0,26.3813,45.4167,0.53,-4.8
+kfollow,newunstable,7,4,kmemory,U,abstain on frequent value,1027,-1,-1,18.0,26.7453,46.191,-0.84,-6.59
+kfollow,newunstable,7,4,klease,U,abstain on frequent value,1027,-1,-1,18.0,26.716,46.4375,-0.73,-7.15
+kfollow,newunstable,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.0717,20.6493,0.0,0.0
+kfollow,newunstable,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.2387,21.2743,-4.1,-3.03
+kfollow,newunstable,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.2557,21.9653,-4.52,-6.37
+kfollow,newunstable,8,4,kmemory,U,small or unavailable U,1,-1,-1,3.0,4.3137,22.3854,-5.94,-8.41
+kfollow,newunstable,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.2487,21.4062,-4.35,-3.67
+kfollow,newwarm,7,4,native,U,unwrapped,-1,-1,-1,18.0,25.4507,42.1007,0.0,0.0
+kfollow,newwarm,7,4,khint,U,MCV veto,999,-1,-1,18.0,26.084,44.5729,-2.49,-5.87
+kfollow,newwarm,7,4,kguard,V,confident V,999,77,7008,66.0,19.9383,40.2083,21.66,4.49
+kfollow,newwarm,7,4,kmemory,V,confident V,999,77,7008,66.0,20.3293,41.8715,20.12,0.54
+kfollow,newwarm,7,4,klease,V,confident V,999,77,7008,66.0,19.6417,39.9896,22.82,5.01
+kfollow,newwarm,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.9397,19.0833,0.0,0.0
+kfollow,newwarm,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.3877,21.4653,-11.37,-12.48
+kfollow,newwarm,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.31,22.7674,-9.4,-19.3
+kfollow,newwarm,8,4,kmemory,U,small or unavailable U,1,-1,-1,3.0,4.2103,23.6701,-6.87,-24.04
+kfollow,newwarm,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.1407,22.6806,-5.1,-18.85
+kfollow,other,7,4,native,U,unwrapped,-1,-1,-1,3.0,3.8923,18.7153,0.0,0.0
+kfollow,other,7,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.0973,20.2604,-5.27,-8.26
+kfollow,other,7,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.1387,21.559,-6.33,-15.19
+kfollow,other,7,4,kmemory,U,small or unavailable U,1,-1,-1,3.0,4.1387,20.875,-6.33,-11.54
+kfollow,other,7,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.0933,21.2812,-5.16,-13.71
+kfollow,other,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.8073,18.7951,0.0,0.0
+kfollow,other,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.1037,20.6771,-7.78,-10.01
+kfollow,other,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.151,20.8576,-9.03,-10.97
+kfollow,other,8,4,kmemory,U,small or unavailable U,1,-1,-1,3.0,4.145,21.2257,-8.87,-12.93
+kfollow,other,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.1623,19.8785,-9.32,-5.76
+kcounter,both,7,3,native,U,unwrapped,-1,-1,-1,20,32.192,45.5,0.0,0.0
+kcounter,both,7,3,kpilot,V,training V,1185,164,-1,66,24.54,47.2083,23.77,-3.75
+kcounter,both,7,3,klease,U,abstain on frequent value,1185,-1,-1,20,29.8467,48.0208,7.29,-5.54
+kcounter,both,8,3,native,U,unwrapped,-1,-1,-1,3,4.2387,19.0486,0.0,0.0
+kcounter,both,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.2567,23.1389,-0.42,-21.47
+kcounter,both,8,3,klease,U,small or unavailable U,1,-1,-1,3,4.3267,24.1597,-2.08,-26.83
+kcounter,hidden,7,3,native,U,unwrapped,-1,-1,-1,20,27.618,44.6042,0.0,0.0
+kcounter,hidden,7,3,kpilot,V,training V,1080,83,-1,12,19.4713,43.3056,29.5,2.91
+kcounter,hidden,7,3,klease,V,confident V,1080,83,7008,12,19.1693,39.5486,30.59,11.33
+kcounter,hidden,8,3,native,U,unwrapped,-1,-1,-1,3,3.9453,19.0486,0.0,0.0
+kcounter,hidden,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.29,23.1667,-8.74,-21.62
+kcounter,hidden,8,3,klease,U,small or unavailable U,1,-1,-1,3,4.28,24.0278,-8.48,-26.14
+kcounter,long,7,3,native,U,unwrapped,-1,-1,-1,20,27.984,44.0486,0.0,0.0
+kcounter,long,7,3,kpilot,V,training V,1123,1,-1,10,13.7487,33.8194,50.87,23.22
+kcounter,long,7,3,klease,V,confident V,1123,1,7008,10,8.7767,31.0069,68.64,29.61
+kcounter,long,8,3,native,U,unwrapped,-1,-1,-1,3,3.894,19.25,0.0,0.0
+kcounter,long,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.2087,22.25,-8.08,-15.58
+kcounter,long,8,3,klease,U,small or unavailable U,1,-1,-1,3,4.0973,25.7431,-5.22,-33.73
+kcounter,longfew,7,3,native,U,unwrapped,-1,-1,-1,18,26.0473,41.9792,0.0,0.0
+kcounter,longfew,7,3,kpilot,V,training V,1020,10,-1,11,14.8713,35.4722,42.91,15.5
+kcounter,longfew,7,3,klease,V,confident V,1020,10,7008,11,9.978,32.3125,61.69,23.03
+kcounter,longfew,8,3,native,U,unwrapped,-1,-1,-1,3,3.916,19.5139,0.0,0.0
+kcounter,longfew,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.4127,23.6528,-12.68,-21.21
+kcounter,longfew,8,3,klease,U,small or unavailable U,1,-1,-1,3,4.22,28.5347,-7.76,-46.23
+kcounter,medium,7,3,native,U,unwrapped,-1,-1,-1,13,18.586,35.0833,0.0,0.0
+kcounter,medium,7,3,kpilot,V,training V,655,190,-1,66,26.206,50.3958,-41.0,-43.65
+kcounter,medium,7,3,klease,U,abstain on frequent value,655,-1,-1,13,18.8653,37.3403,-1.5,-6.43
+kcounter,medium,8,3,native,U,unwrapped,-1,-1,-1,3,3.8947,19.5347,0.0,0.0
+kcounter,medium,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.2493,23.5139,-9.11,-20.37
+kcounter,medium,8,3,klease,U,small or unavailable U,1,-1,-1,3,4.1973,22.3472,-7.77,-14.4
+kcounter,middle,7,3,native,U,unwrapped,-1,-1,-1,11,16.0533,31.3958,0.0,0.0
+kcounter,middle,7,3,kpilot,V,training V,492,1,-1,10,14.262,37.7431,11.16,-20.22
+kcounter,middle,7,3,klease,U,abstain before V,492,-1,-1,11,16.2047,34.0417,-0.94,-8.43
+kcounter,middle,8,3,native,U,unwrapped,-1,-1,-1,3,3.992,20.2708,0.0,0.0
+kcounter,middle,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.258,24.9444,-6.66,-23.06
+kcounter,middle,8,3,klease,U,small or unavailable U,1,-1,-1,3,4.2907,21.5903,-7.48,-6.51
+kcounter,near,7,3,native,U,unwrapped,-1,-1,-1,12,17.218,32.7639,0.0,0.0
+kcounter,near,7,3,kpilot,V,training V,599,7,-1,21,13.9173,32.5139,19.17,0.76
+kcounter,near,7,3,klease,U,abstain before V,599,-1,-1,12,17.336,36.5347,-0.69,-11.51
+kcounter,near,8,3,native,U,unwrapped,-1,-1,-1,3,3.9433,19.0069,0.0,0.0
+kcounter,near,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.1433,22.9653,-5.07,-20.83
+kcounter,near,8,3,klease,U,small or unavailable U,1,-1,-1,3,4.2033,22.0625,-6.59,-16.08
+kcounter,neighbor,7,3,native,U,unwrapped,-1,-1,-1,3,3.796,20.0556,0.0,0.0
+kcounter,neighbor,7,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.1907,20.1667,-10.4,-0.55
+kcounter,neighbor,7,3,klease,U,small or unavailable U,1,-1,-1,3,4.2087,19.9167,-10.87,0.69
+kcounter,neighbor,8,3,native,U,unwrapped,-1,-1,-1,3,3.8767,20.125,0.0,0.0
+kcounter,neighbor,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.2387,21.7222,-9.34,-7.94
+kcounter,neighbor,8,3,klease,U,small or unavailable U,1,-1,-1,3,4.1413,20.3125,-6.83,-0.93
+kcounter,popular,7,3,native,U,unwrapped,-1,-1,-1,18,26.15,42.8472,0.0,0.0
+kcounter,popular,7,3,kpilot,V,training V,1042,507,-1,66,43.9287,67.8333,-67.99,-58.31
+kcounter,popular,7,3,klease,U,abstain on frequent value,1042,-1,-1,18,26.622,43.9028,-1.8,-2.46
+kcounter,popular,8,3,native,U,unwrapped,-1,-1,-1,3,3.8767,19.0,0.0,0.0
+kcounter,popular,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.3053,24.4097,-11.06,-28.47
+kcounter,popular,8,3,klease,U,small or unavailable U,1,-1,-1,3,4.17,21.0694,-7.57,-10.89
+kcounter,rare,7,3,native,U,unwrapped,-1,-1,-1,15,21.1927,38.2986,0.0,0.0
+kcounter,rare,7,3,kpilot,V,training V,810,1,-1,10,13.7687,34.0903,35.03,10.99
+kcounter,rare,7,3,klease,V,confident V,810,1,7008,10,13.7133,34.8125,35.29,9.1
+kcounter,rare,8,3,native,U,unwrapped,-1,-1,-1,3,3.934,18.5833,0.0,0.0
+kcounter,rare,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.1847,22.8889,-6.37,-23.17
+kcounter,rare,8,3,klease,U,small or unavailable U,1,-1,-1,3,4.0813,23.5417,-3.75,-26.68
+kcounter,refresh,7,3,native,U,unwrapped,-1,-1,-1,19,26.8847,42.3056,0.0,0.0
+kcounter,refresh,7,3,kpilot,V,training V,1042,507,-1,25,41.644,63.3819,-54.9,-49.82
+kcounter,refresh,7,3,klease,U,abstain on frequent value,1042,-1,-1,19,26.5913,43.7778,1.09,-3.48
+kcounter,refresh,8,3,native,U,unwrapped,-1,-1,-1,3,4.1187,19.5903,0.0,0.0
+kcounter,refresh,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.2947,24.6944,-4.27,-26.05
+kcounter,refresh,8,3,klease,U,small or unavailable U,1,-1,-1,3,4.08,21.5417,0.94,-9.96
+kcounter,short,7,3,native,U,unwrapped,-1,-1,-1,9,13.486,28.4861,0.0,0.0
+kcounter,short,7,3,kpilot,V,training V,353,3,-1,13,13.6867,34.9653,-1.49,-22.75
+kcounter,short,7,3,klease,U,abstain before V,353,-1,-1,9,12.9833,30.875,3.73,-8.39
+kcounter,short,8,3,native,U,unwrapped,-1,-1,-1,3,4.018,19.9722,0.0,0.0
+kcounter,short,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.3987,23.3125,-9.47,-16.72
+kcounter,short,8,3,klease,U,small or unavailable U,1,-1,-1,3,4.222,21.7153,-5.08,-8.73
+kcounter,small,7,3,native,U,unwrapped,-1,-1,-1,5,7.2707,22.2708,0.0,0.0
+kcounter,small,7,3,kpilot,V,training V,114,1,-1,10,12.7133,35.2708,-74.86,-58.37
+kcounter,small,7,3,klease,U,abstain before V,114,-1,-1,5,7.2873,25.4444,-0.23,-14.25
+kcounter,small,8,3,native,U,unwrapped,-1,-1,-1,3,3.958,18.8264,0.0,0.0
+kcounter,small,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.2533,28.1806,-7.46,-49.69
+kcounter,small,8,3,klease,U,small or unavailable U,1,-1,-1,3,4.1493,21.6736,-4.83,-15.12
+kcounter,stale,7,3,native,U,unwrapped,-1,-1,-1,19,26.4967,42.8333,0.0,0.0
+kcounter,stale,7,3,kpilot,V,training V,1042,507,-1,25,42.056,64.4792,-58.72,-50.54
+kcounter,stale,7,3,klease,U,abstain after V,1042,507,632,24,26.8993,45.2778,-1.52,-5.71
+kcounter,stale,8,3,native,U,unwrapped,-1,-1,-1,3,4.0053,20.0625,0.0,0.0
+kcounter,stale,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.2287,24.7014,-5.58,-23.12
+kcounter,stale,8,3,klease,U,small or unavailable U,1,-1,-1,3,4.166,22.1389,-4.01,-10.35
+kcounter,uptick,7,3,native,U,unwrapped,-1,-1,-1,10,14.4413,31.4375,0.0,0.0
+kcounter,uptick,7,3,kpilot,V,training V,421,285,-1,19,32.462,54.3194,-124.79,-72.79
+kcounter,uptick,7,3,klease,U,abstain before V,421,-1,-1,10,14.538,31.9167,-0.67,-1.52
+kcounter,uptick,8,3,native,U,unwrapped,-1,-1,-1,3,4.0133,20.4653,0.0,0.0
+kcounter,uptick,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.2487,24.7361,-5.86,-20.87
+kcounter,uptick,8,3,klease,U,small or unavailable U,1,-1,-1,3,4.198,21.4375,-4.6,-4.75
+kcounter,warm,7,3,native,U,unwrapped,-1,-1,-1,15,21.4013,36.5556,0.0,0.0
+kcounter,warm,7,3,kpilot,V,training V,773,66,-1,66,20.1553,40.6319,5.82,-11.15
+kcounter,warm,7,3,klease,U,abstain after V,773,66,1887,20,27.0073,47.0972,-26.19,-28.84
+kcounter,warm,8,3,native,U,unwrapped,-1,-1,-1,3,3.9467,18.9375,0.0,0.0
+kcounter,warm,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.2693,22.2153,-8.18,-17.31
+kcounter,warm,8,3,klease,U,small or unavailable U,1,-1,-1,3,4.1573,24.1528,-5.34,-27.54
+kproofset,few,7,4,native,U,unwrapped,-1,-1,-1,19.0,28.5817,45.1875,0.0,0.0
+kproofset,few,7,4,kguard,V,confident V,1141,7,7008,20.0,15.551,34.5382,45.59,23.57
+kproofset,few,7,4,klease,V,confident V,1141,7,7008,20.0,10.321,31.0729,63.89,31.24
+kproofset,few,7,4,kproof,V,confident V,1141,7,7008,20.0,9.926,28.5903,65.27,36.73
+kproofset,few,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.025,20.1215,0.0,0.0
+kproofset,few,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.4287,23.0556,-10.03,-14.58
+kproofset,few,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.3997,23.9688,-9.31,-19.12
+kproofset,few,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.283,23.1667,-6.41,-15.13
+kproofset,match,7,4,native,U,unwrapped,-1,-1,-1,19.0,28.7283,45.3194,0.0,0.0
+kproofset,match,7,4,kguard,V,confident V,1141,1,7008,10.0,14.311,35.1806,50.19,22.37
+kproofset,match,7,4,klease,V,confident V,1141,1,7008,10.0,9.339,28.1389,67.49,37.91
+kproofset,match,7,4,kproof,V,confident V,1141,1,7008,10.0,9.197,27.5347,67.99,39.24
+kproofset,match,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.0123,20.1181,0.0,0.0
+kproofset,match,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.2887,24.684,-6.89,-22.7
+kproofset,match,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.2147,24.8056,-5.04,-23.3
+kproofset,match,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.3,22.2743,-7.17,-10.72
+kproofset,p04,7,4,native,U,unwrapped,-1,-1,-1,19.0,29.0487,47.6736,0.0,0.0
+kproofset,p04,7,4,kguard,U,abstain after V,1141,129,632,24.0,36.824,58.5556,-26.77,-22.83
+kproofset,p04,7,4,klease,U,abstain after V,1141,129,632,24.0,29.0833,46.5243,-0.12,2.41
+kproofset,p04,7,4,kproof,U,abstain after V,1141,129,632,24.0,30.1647,48.2396,-3.84,-1.19
+kproofset,p04,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.9717,20.4514,0.0,0.0
+kproofset,p04,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.2957,25.691,-8.16,-25.62
+kproofset,p04,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.207,22.7222,-5.93,-11.1
+kproofset,p04,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.4553,21.8299,-12.18,-6.74
+kproofset,p16,7,4,native,U,unwrapped,-1,-1,-1,19.0,28.5177,45.0729,0.0,0.0
+kproofset,p16,7,4,kguard,V,confident V,1141,34,7008,475.0,78.7183,101.1771,-176.03,-124.47
+kproofset,p16,7,4,klease,V,confident V,1141,34,7008,475.0,79.1513,102.9201,-177.55,-128.34
+kproofset,p16,7,4,kproof,U,extra V batch,1141,34,7008,26.0,29.1803,47.7014,-2.32,-5.83
+kproofset,p16,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.946,21.7083,0.0,0.0
+kproofset,p16,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.3567,24.9757,-10.41,-15.05
+kproofset,p16,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.2543,24.5625,-7.81,-13.15
+kproofset,p16,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.2353,21.7257,-7.33,-0.08
+kproofset,p64,7,4,native,U,unwrapped,-1,-1,-1,19.0,28.6297,45.6597,0.0,0.0
+kproofset,p64,7,4,kguard,V,confident V,1141,10,7008,539.0,82.9317,114.316,-189.67,-150.37
+kproofset,p64,7,4,klease,V,confident V,1141,10,7008,539.0,78.2613,102.0174,-173.36,-123.43
+kproofset,p64,7,4,kproof,U,extra V batch,1141,10,7008,26.0,29.2557,47.9653,-2.19,-5.05
+kproofset,p64,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.99,19.7812,0.0,0.0
+kproofset,p64,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.3323,26.7014,-8.58,-34.98
+kproofset,p64,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.2953,24.4132,-7.65,-23.42
+kproofset,p64,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.2123,22.2847,-5.57,-12.66
+kproofset,p96,7,4,native,U,unwrapped,-1,-1,-1,19.0,28.5467,46.059,0.0,0.0
+kproofset,p96,7,4,kguard,V,confident V,1141,7,7008,554.0,83.6157,107.4722,-192.91,-133.34
+kproofset,p96,7,4,klease,V,confident V,1141,7,7008,554.0,79.2633,101.6042,-177.66,-120.6
+kproofset,p96,7,4,kproof,U,extra V batch,1141,7,7008,26.0,29.282,48.9375,-2.58,-6.25
+kproofset,p96,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.0007,19.3819,0.0,0.0
+kproofset,p96,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.276,26.4444,-6.88,-36.44
+kproofset,p96,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.727,24.9444,-18.16,-28.7
+kproofset,p96,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.283,21.5243,-7.06,-11.05
+kproofset,partial,7,4,native,U,unwrapped,-1,-1,-1,19.0,28.429,44.9167,0.0,0.0
+kproofset,partial,7,4,kguard,V,confident V,1141,4,7008,123.0,37.8043,61.0556,-32.98,-35.93
+kproofset,partial,7,4,klease,V,confident V,1141,4,7008,123.0,32.4033,52.6319,-13.98,-17.18
+kproofset,partial,7,4,kproof,U,extra V batch,1141,4,7008,26.0,29.3933,47.4688,-3.39,-5.68
+kproofset,partial,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.9477,19.816,0.0,0.0
+kproofset,partial,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.2403,24.5382,-7.41,-23.83
+kproofset,partial,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.318,24.6701,-9.38,-24.5
+kproofset,partial,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.4687,22.1111,-13.2,-11.58
+kproofset,short,7,4,native,U,unwrapped,-1,-1,-1,13.0,19.393,36.7882,0.0,0.0
+kproofset,short,7,4,kguard,V,confident V,691,1,7008,10.0,14.337,34.3438,26.07,6.64
+kproofset,short,7,4,klease,V,confident V,691,1,7008,10.0,14.2397,35.8715,26.57,2.49
+kproofset,short,7,4,kproof,V,confident V,691,1,7008,10.0,14.2583,34.3958,26.48,6.5
+kproofset,short,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.017,20.3472,0.0,0.0
+kproofset,short,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.4443,24.0208,-10.64,-18.05
+kproofset,short,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.3563,24.8368,-8.45,-22.06
+kproofset,short,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.356,22.8681,-8.44,-12.39
+kproofset,sibling,7,4,native,U,unwrapped,-1,-1,-1,19.0,28.8053,45.4618,0.0,0.0
+kproofset,sibling,7,4,kguard,V,confident V,1141,2,7008,25.0,28.3693,53.191,1.51,-17.0
+kproofset,sibling,7,4,klease,V,confident V,1141,2,7008,25.0,22.7607,46.3681,20.98,-1.99
+kproofset,sibling,7,4,kproof,U,extra V batch,1141,2,7008,30.0,29.2877,47.691,-1.67,-4.9
+kproofset,sibling,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.9187,19.7292,0.0,0.0
+kproofset,sibling,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.2083,24.816,-7.39,-25.78
+kproofset,sibling,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.2777,23.941,-9.16,-21.35
+kproofset,sibling,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.269,22.0382,-8.94,-11.7
+kproofset,sparse,7,4,native,U,unwrapped,-1,-1,-1,19.0,28.8347,46.2222,0.0,0.0
+kproofset,sparse,7,4,kguard,V,confident V,1141,1,7008,16.0,28.882,50.5938,-0.16,-9.46
+kproofset,sparse,7,4,klease,V,confident V,1141,1,7008,16.0,23.504,43.9201,18.49,4.98
+kproofset,sparse,7,4,kproof,V,confident V,1141,1,7008,16.0,23.896,45.3229,17.13,1.95
+kproofset,sparse,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.998,19.7014,0.0,0.0
+kproofset,sparse,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.3247,24.1285,-8.17,-22.47
+kproofset,sparse,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.2617,24.9549,-6.59,-26.67
+kproofset,sparse,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.2983,24.5833,-7.51,-24.78
+kproofset,stale,7,4,native,U,unwrapped,-1,-1,-1,19.0,29.1913,45.9514,0.0,0.0
+kproofset,stale,7,4,kguard,U,abstain after V,1141,510,632,24.0,35.711,58.8194,-22.33,-28.0
+kproofset,stale,7,4,klease,U,abstain after V,1141,510,632,24.0,28.891,47.3681,1.03,-3.08
+kproofset,stale,7,4,kproof,U,abstain after V,1141,510,632,24.0,29.394,48.5417,-0.69,-5.64
+kproofset,stale,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.958,20.6146,0.0,0.0
+kproofset,stale,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.2923,25.2153,-8.45,-22.32
+kproofset,stale,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.2637,22.7431,-7.72,-10.33
+kproofset,stale,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.3027,24.1493,-8.71,-17.15
+kproofset,tail,7,4,native,U,unwrapped,-1,-1,-1,15.0,22.5837,40.809,0.0,0.0
+kproofset,tail,7,4,kguard,U,abstain after V,825,83,1887,20.0,30.1417,53.2812,-33.47,-30.56
+kproofset,tail,7,4,klease,U,abstain after V,825,83,1887,20.0,30.208,54.1701,-33.76,-32.74
+kproofset,tail,7,4,kproof,U,abstain after V,825,83,1887,20.0,23.239,39.8576,-2.9,2.33
+kproofset,tail,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.1863,19.9722,0.0,0.0
+kproofset,tail,8,4,kguard,U,small or unavailable U,1,-1,-1,3.0,4.2977,24.9097,-2.66,-24.72
+kproofset,tail,8,4,klease,U,small or unavailable U,1,-1,-1,3.0,4.284,25.1319,-2.33,-25.83
+kproofset,tail,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.31,21.8854,-2.95,-9.58
+kpair,multiple,7,6,native,U,unwrapped,-1,-1,-1,19.0,28.7237,45.9306,0.0,0.0
+kpair,multiple,7,6,kgate,V,confident V,1141,10,7008,539.0,85.1503,106.4479,-196.45,-131.76
+kpair,multiple,7,6,kguard,V,confident V,1141,10,7008,539.0,81.488,109.3681,-183.7,-138.12
+kpair,multiple,7,6,klease,V,confident V,1141,10,7008,539.0,77.808,101.7396,-170.88,-121.51
+kpair,multiple,7,6,kproof,U,extra V batch,1141,10,7008,26.0,29.1177,47.4375,-1.37,-3.28
+kpair,multiple,8,6,native,U,unwrapped,-1,-1,-1,3.0,3.9333,20.8542,0.0,0.0
+kpair,multiple,8,6,kgate,U,small or unavailable U,1,-1,-1,3.0,4.4037,25.0868,-11.96,-20.3
+kpair,multiple,8,6,kguard,U,small or unavailable U,1,-1,-1,3.0,4.2453,26.1215,-7.93,-25.26
+kpair,multiple,8,6,klease,U,small or unavailable U,1,-1,-1,3.0,4.2783,25.9757,-8.77,-24.56
+kpair,multiple,8,6,kproof,U,small or unavailable U,1,-1,-1,3.0,4.3123,21.8299,-9.64,-4.68
+kpair,single,7,6,native,U,unwrapped,-1,-1,-1,19.0,28.8093,46.0972,0.0,0.0
+kpair,single,7,6,kgate,V,confident V,1141,10,7008,26.0,15.9503,34.9861,44.63,24.1
+kpair,single,7,6,kguard,V,confident V,1141,10,7008,26.0,15.4967,35.0972,46.21,23.86
+kpair,single,7,6,klease,V,confident V,1141,10,7008,26.0,10.1857,29.3924,64.64,36.24
+kpair,single,7,6,kproof,V,confident V,1141,10,7008,26.0,10.317,29.5972,64.19,35.79
+kpair,single,8,6,native,U,unwrapped,-1,-1,-1,3.0,4.0493,20.4479,0.0,0.0
+kpair,single,8,6,kgate,U,small or unavailable U,1,-1,-1,3.0,4.4407,23.6285,-9.66,-15.55
+kpair,single,8,6,kguard,U,small or unavailable U,1,-1,-1,3.0,4.3497,23.8646,-7.42,-16.71
+kpair,single,8,6,klease,U,small or unavailable U,1,-1,-1,3.0,4.2957,23.1771,-6.08,-13.35
+kpair,single,8,6,kproof,U,small or unavailable U,1,-1,-1,3.0,4.3123,23.434,-6.49,-14.6
+ksweep,both,7,3,native,U,unwrapped,-1,-1,-1,20,29.7773,47.0208,0.0,0.0
+ksweep,both,7,3,kpilot,V,training V,1185,164,-1,66,25.1653,47.0625,15.49,-0.09
+ksweep,both,7,3,kloose,U,abstain after V,1185,164,632,25,36.2207,56.9583,-21.64,-21.13
+ksweep,both,7,3,kgate,U,abstain after V,1185,164,632,25,35.8887,57.2639,-20.52,-21.78
+ksweep,both,8,3,native,U,unwrapped,-1,-1,-1,3,4.0493,20.0,0.0,0.0
+ksweep,both,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.2807,22.8472,-5.71,-14.24
+ksweep,both,8,3,kloose,U,small or unavailable U,1,-1,-1,3,4.1973,23.5903,-3.65,-17.95
+ksweep,both,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.3047,24.2153,-6.31,-21.08
+ksweep,hidden,7,3,native,U,unwrapped,-1,-1,-1,20,27.4507,43.1458,0.0,0.0
+ksweep,hidden,7,3,kpilot,V,training V,1080,83,-1,12,18.9553,38.0,30.95,11.93
+ksweep,hidden,7,3,kloose,V,confident V,1080,83,7008,12,19.166,41.0208,30.18,4.93
+ksweep,hidden,7,3,kgate,V,confident V,1080,83,7008,12,18.9813,40.25,30.85,6.71
+ksweep,hidden,8,3,native,U,unwrapped,-1,-1,-1,3,3.9947,20.6319,0.0,0.0
+ksweep,hidden,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.3547,23.375,-9.01,-13.3
+ksweep,hidden,8,3,kloose,U,small or unavailable U,1,-1,-1,3,4.308,23.25,-7.84,-12.69
+ksweep,hidden,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.3113,23.7569,-7.93,-15.15
+ksweep,long,7,3,native,U,unwrapped,-1,-1,-1,20,28.5873,44.9861,0.0,0.0
+ksweep,long,7,3,kpilot,V,training V,1123,1,-1,10,13.5767,34.1944,52.51,23.99
+ksweep,long,7,3,kloose,V,confident V,1123,1,7008,10,13.638,31.7292,52.29,29.47
+ksweep,long,7,3,kgate,V,confident V,1123,1,7008,10,13.942,33.9375,51.23,24.56
+ksweep,long,8,3,native,U,unwrapped,-1,-1,-1,3,3.964,20.9931,0.0,0.0
+ksweep,long,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.32,23.5,-8.98,-11.94
+ksweep,long,8,3,kloose,U,small or unavailable U,1,-1,-1,3,4.2167,23.8958,-6.37,-13.83
+ksweep,long,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.404,23.5694,-11.1,-12.27
+ksweep,longfew,7,3,native,U,unwrapped,-1,-1,-1,18,26.0887,42.8056,0.0,0.0
+ksweep,longfew,7,3,kpilot,V,training V,1020,10,-1,11,14.886,35.4167,42.94,17.26
+ksweep,longfew,7,3,kloose,V,confident V,1020,10,7008,11,14.7213,36.8958,43.57,13.81
+ksweep,longfew,7,3,kgate,V,confident V,1020,10,7008,11,15.0673,36.8125,42.25,14.0
+ksweep,longfew,8,3,native,U,unwrapped,-1,-1,-1,3,3.892,20.0278,0.0,0.0
+ksweep,longfew,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.4447,24.25,-14.2,-21.08
+ksweep,longfew,8,3,kloose,U,small or unavailable U,1,-1,-1,3,4.2447,23.2014,-9.06,-15.85
+ksweep,longfew,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.254,23.5347,-9.3,-17.51
+ksweep,medium,7,3,native,U,unwrapped,-1,-1,-1,13,18.8267,35.0417,0.0,0.0
+ksweep,medium,7,3,kpilot,V,training V,655,190,-1,66,26.1067,48.375,-38.67,-38.05
+ksweep,medium,7,3,kloose,U,abstain after V,655,190,0,18,25.0173,49.4931,-32.88,-41.24
+ksweep,medium,7,3,kgate,U,abstain after V,655,190,0,18,24.5527,48.5139,-30.41,-38.45
+ksweep,medium,8,3,native,U,unwrapped,-1,-1,-1,3,3.9327,19.2917,0.0,0.0
+ksweep,medium,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.2707,23.2222,-8.59,-20.37
+ksweep,medium,8,3,kloose,U,small or unavailable U,1,-1,-1,3,4.178,23.875,-6.24,-23.76
+ksweep,medium,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.2873,25.7986,-9.02,-33.73
+ksweep,middle,7,3,native,U,unwrapped,-1,-1,-1,11,16.2707,32.2569,0.0,0.0
+ksweep,middle,7,3,kpilot,V,training V,492,1,-1,10,14.512,35.75,10.81,-10.83
+ksweep,middle,7,3,kloose,V,confident V,492,1,1887,10,14.098,34.4931,13.35,-6.93
+ksweep,middle,7,3,kgate,U,abstain before V,492,-1,-1,11,16.3307,35.0417,-0.37,-8.63
+ksweep,middle,8,3,native,U,unwrapped,-1,-1,-1,3,4.0407,21.6458,0.0,0.0
+ksweep,middle,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.2947,23.5694,-6.29,-8.89
+ksweep,middle,8,3,kloose,U,small or unavailable U,1,-1,-1,3,4.2413,22.9653,-4.97,-6.1
+ksweep,middle,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.2553,20.9167,-5.31,3.37
+ksweep,near,7,3,native,U,unwrapped,-1,-1,-1,12,16.8993,33.5069,0.0,0.0
+ksweep,near,7,3,kpilot,V,training V,599,7,-1,21,13.7607,33.5278,18.57,-0.06
+ksweep,near,7,3,kloose,V,confident V,599,7,1887,21,13.6067,33.4097,19.48,0.29
+ksweep,near,7,3,kgate,U,abstain before V,599,-1,-1,12,17.268,35.0972,-2.18,-4.75
+ksweep,near,8,3,native,U,unwrapped,-1,-1,-1,3,3.9187,19.8889,0.0,0.0
+ksweep,near,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.19,23.1319,-6.92,-16.31
+ksweep,near,8,3,kloose,U,small or unavailable U,1,-1,-1,3,4.2053,21.9444,-7.32,-10.34
+ksweep,near,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.174,20.5556,-6.52,-3.35
+ksweep,neighbor,7,3,native,U,unwrapped,-1,-1,-1,3,3.894,22.0625,0.0,0.0
+ksweep,neighbor,7,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.1793,21.3125,-7.33,3.4
+ksweep,neighbor,7,3,kloose,U,small or unavailable U,1,-1,-1,3,4.168,20.7639,-7.04,5.89
+ksweep,neighbor,7,3,kgate,U,small or unavailable U,1,-1,-1,3,4.27,20.8958,-9.66,5.29
+ksweep,neighbor,8,3,native,U,unwrapped,-1,-1,-1,3,3.9113,22.0069,0.0,0.0
+ksweep,neighbor,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.056,21.2986,-3.7,3.22
+ksweep,neighbor,8,3,kloose,U,small or unavailable U,1,-1,-1,3,4.2,21.9375,-7.38,0.32
+ksweep,neighbor,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.1133,20.6667,-5.16,6.09
+ksweep,popular,7,3,native,U,unwrapped,-1,-1,-1,18,26.122,42.2431,0.0,0.0
+ksweep,popular,7,3,kpilot,V,training V,1042,507,-1,66,43.3847,67.8681,-66.08,-60.66
+ksweep,popular,7,3,kloose,U,abstain after V,1042,507,632,23,32.844,54.8542,-25.73,-29.85
+ksweep,popular,7,3,kgate,U,abstain after V,1042,507,632,23,33.166,53.5556,-26.97,-26.78
+ksweep,popular,8,3,native,U,unwrapped,-1,-1,-1,3,3.904,19.1458,0.0,0.0
+ksweep,popular,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.1687,25.2917,-6.78,-32.1
+ksweep,popular,8,3,kloose,U,small or unavailable U,1,-1,-1,3,4.1893,24.3194,-7.31,-27.02
+ksweep,popular,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.1887,23.4097,-7.29,-22.27
+ksweep,rare,7,3,native,U,unwrapped,-1,-1,-1,15,21.6607,37.3125,0.0,0.0
+ksweep,rare,7,3,kpilot,V,training V,810,1,-1,10,13.6907,34.1042,36.79,8.6
+ksweep,rare,7,3,kloose,V,confident V,810,1,7008,10,13.8327,32.7847,36.14,12.13
+ksweep,rare,7,3,kgate,V,confident V,810,1,7008,10,13.3507,33.7014,38.36,9.68
+ksweep,rare,8,3,native,U,unwrapped,-1,-1,-1,3,4.0087,20.1806,0.0,0.0
+ksweep,rare,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.2227,22.7153,-5.34,-12.56
+ksweep,rare,8,3,kloose,U,small or unavailable U,1,-1,-1,3,4.228,22.5,-5.47,-11.49
+ksweep,rare,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.2173,22.7222,-5.21,-12.59
+ksweep,refresh,7,3,native,U,unwrapped,-1,-1,-1,19,26.7827,43.4097,0.0,0.0
+ksweep,refresh,7,3,kpilot,V,training V,1042,507,-1,25,42.076,65.0069,-57.1,-49.75
+ksweep,refresh,7,3,kloose,U,abstain after V,1042,507,632,24,33.886,56.7153,-26.52,-30.65
+ksweep,refresh,7,3,kgate,U,abstain after V,1042,507,632,24,33.5333,56.7569,-25.21,-30.75
+ksweep,refresh,8,3,native,U,unwrapped,-1,-1,-1,3,3.912,19.9167,0.0,0.0
+ksweep,refresh,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.2427,24.75,-8.45,-24.27
+ksweep,refresh,8,3,kloose,U,small or unavailable U,1,-1,-1,3,4.268,24.125,-9.1,-21.13
+ksweep,refresh,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.1767,24.5625,-6.77,-23.33
+ksweep,short,7,3,native,U,unwrapped,-1,-1,-1,9,12.5713,27.5486,0.0,0.0
+ksweep,short,7,3,kpilot,V,training V,353,3,-1,13,13.75,35.7153,-9.38,-29.64
+ksweep,short,7,3,kloose,U,abstain before V,353,-1,-1,9,12.8413,28.8958,-2.15,-4.89
+ksweep,short,7,3,kgate,U,abstain before V,353,-1,-1,9,12.8513,29.5139,-2.23,-7.13
+ksweep,short,8,3,native,U,unwrapped,-1,-1,-1,3,3.996,19.8542,0.0,0.0
+ksweep,short,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.6573,23.4236,-16.55,-17.98
+ksweep,short,8,3,kloose,U,small or unavailable U,1,-1,-1,3,4.2047,20.3819,-5.22,-2.66
+ksweep,short,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.1887,20.6458,-4.82,-3.99
+ksweep,small,7,3,native,U,unwrapped,-1,-1,-1,5,7.1233,21.8958,0.0,0.0
+ksweep,small,7,3,kpilot,V,training V,114,1,-1,10,12.5967,32.3889,-76.84,-47.92
+ksweep,small,7,3,kloose,U,abstain before V,114,-1,-1,5,7.3627,25.0556,-3.36,-14.43
+ksweep,small,7,3,kgate,U,abstain before V,114,-1,-1,5,7.56,24.4097,-6.13,-11.48
+ksweep,small,8,3,native,U,unwrapped,-1,-1,-1,3,3.9653,19.6389,0.0,0.0
+ksweep,small,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.1927,22.5347,-5.73,-14.75
+ksweep,small,8,3,kloose,U,small or unavailable U,1,-1,-1,3,4.296,20.4375,-8.34,-4.07
+ksweep,small,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.2307,20.9167,-6.69,-6.51
+ksweep,stale,7,3,native,U,unwrapped,-1,-1,-1,19,26.2013,42.2014,0.0,0.0
+ksweep,stale,7,3,kpilot,V,training V,1042,507,-1,25,42.5093,65.7847,-62.24,-55.88
+ksweep,stale,7,3,kloose,U,abstain after V,1042,507,632,24,34.204,56.8264,-30.54,-34.66
+ksweep,stale,7,3,kgate,U,abstain after V,1042,507,632,24,33.8093,55.8889,-29.04,-32.43
+ksweep,stale,8,3,native,U,unwrapped,-1,-1,-1,3,3.964,19.7778,0.0,0.0
+ksweep,stale,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.2753,24.9514,-7.85,-26.16
+ksweep,stale,8,3,kloose,U,small or unavailable U,1,-1,-1,3,4.3293,25.2153,-9.22,-27.49
+ksweep,stale,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.3693,25.5556,-10.23,-29.21
+ksweep,uptick,7,3,native,U,unwrapped,-1,-1,-1,10,14.2553,30.2639,0.0,0.0
+ksweep,uptick,7,3,kpilot,V,training V,421,285,-1,19,32.0027,52.3056,-124.5,-72.83
+ksweep,uptick,7,3,kloose,U,abstain after V,421,285,0,15,22.014,43.3611,-54.43,-43.28
+ksweep,uptick,7,3,kgate,U,abstain before V,421,-1,-1,10,14.552,32.4792,-2.08,-7.32
+ksweep,uptick,8,3,native,U,unwrapped,-1,-1,-1,3,4.0007,19.9236,0.0,0.0
+ksweep,uptick,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.4113,23.0486,-10.26,-15.68
+ksweep,uptick,8,3,kloose,U,small or unavailable U,1,-1,-1,3,4.2807,25.0417,-7.0,-25.69
+ksweep,uptick,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.2867,21.9375,-7.15,-10.11
+ksweep,warm,7,3,native,U,unwrapped,-1,-1,-1,15,23.2693,38.3264,0.0,0.0
+ksweep,warm,7,3,kpilot,V,training V,773,66,-1,66,19.8913,38.0208,14.52,0.8
+ksweep,warm,7,3,kloose,V,confident V,773,66,1887,66,19.982,42.3611,14.13,-10.53
+ksweep,warm,7,3,kgate,U,abstain after V,773,66,1887,20,27.7053,50.4444,-19.06,-31.62
+ksweep,warm,8,3,native,U,unwrapped,-1,-1,-1,3,4.442,19.375,0.0,0.0
+ksweep,warm,8,3,kpilot,U,small or unavailable U,1,-1,-1,3,4.5813,23.3403,-3.14,-20.47
+ksweep,warm,8,3,kloose,U,small or unavailable U,1,-1,-1,3,4.364,22.6944,1.76,-17.13
+ksweep,warm,8,3,kgate,U,small or unavailable U,1,-1,-1,3,4.1967,23.7847,5.52,-22.76
+kheld,hidden2,7,4,native,U,unwrapped,-1,-1,-1,20.0,29.2867,45.2917,0.0,0.0
+kheld,hidden2,7,4,khint,V,MCV permits V,1181,-1,-1,31.0,49.0993,71.2222,-67.65,-57.25
+kheld,hidden2,7,4,kproof,U,abstain after V,1181,679,632,25.0,30.183,48.2083,-3.06,-6.44
+kheld,hidden2,7,4,kfast,U,abstain after V,1181,679,632,25.0,30.8843,48.0417,-5.46,-6.07
+kheld,hidden2,7,4,ksimple,U,abstain after V,1181,679,0,25.0,30.8557,49.1458,-5.36,-8.51
+kheld,hidden2,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.0017,20.184,0.0,0.0
+kheld,hidden2,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.3277,24.1285,-8.15,-19.54
+kheld,hidden2,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.2603,22.0486,-6.46,-9.24
+kheld,hidden2,8,4,kfast,U,small or unavailable U,1,-1,-1,3.0,4.246,22.0521,-6.11,-9.26
+kheld,hidden2,8,4,ksimple,U,small or unavailable U,1,-1,-1,3.0,4.4523,22.3194,-11.26,-10.58
+kheld,hidden20,7,4,native,U,unwrapped,-1,-1,-1,22.0,29.383,45.625,0.0,0.0
+kheld,hidden20,7,4,khint,V,MCV permits V,1165,-1,-1,19.0,31.307,52.9444,-6.55,-16.04
+kheld,hidden20,7,4,kproof,U,abstain after V,1165,330,632,24.0,29.97,47.7708,-2.0,-4.7
+kheld,hidden20,7,4,kfast,U,abstain after V,1165,330,632,24.0,29.723,47.4444,-1.16,-3.99
+kheld,hidden20,7,4,ksimple,U,abstain after V,1165,330,0,24.0,29.6143,48.5694,-0.79,-6.45
+kheld,hidden20,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.1853,20.2569,0.0,0.0
+kheld,hidden20,8,4,khint,U,small or unavailable U,1,-1,-1,4.0,4.3817,24.191,-4.69,-19.42
+kheld,hidden20,8,4,kproof,U,small or unavailable U,1,-1,-1,4.0,4.45,21.7014,-6.32,-7.13
+kheld,hidden20,8,4,kfast,U,small or unavailable U,1,-1,-1,4.0,4.3257,21.6076,-3.35,-6.67
+kheld,hidden20,8,4,ksimple,U,small or unavailable U,1,-1,-1,4.0,4.2407,21.9931,-1.32,-8.57
+kheld,known20,7,4,native,U,unwrapped,-1,-1,-1,21.0,31.1277,45.6528,0.0,0.0
+kheld,known20,7,4,khint,V,MCV permits V,1143,-1,-1,61.0,19.092,40.0521,38.67,12.27
+kheld,known20,7,4,kproof,U,unwrapped,-1,-1,-1,21.0,28.7283,46.566,7.71,-2.0
+kheld,known20,7,4,kfast,U,unwrapped,-1,-1,-1,21.0,28.7487,46.7014,7.64,-2.3
+kheld,known20,7,4,ksimple,U,unwrapped,-1,-1,-1,21.0,28.8313,45.4826,7.38,0.37
+kheld,known20,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.4547,20.0799,0.0,0.0
+kheld,known20,8,4,khint,U,small or unavailable U,1,-1,-1,4.0,4.41,24.0799,1.0,-19.92
+kheld,known20,8,4,kproof,U,unwrapped,-1,-1,-1,4.0,4.0777,19.2049,8.46,4.36
+kheld,known20,8,4,kfast,U,unwrapped,-1,-1,-1,4.0,4.112,19.9062,7.69,0.86
+kheld,known20,8,4,ksimple,U,unwrapped,-1,-1,-1,4.0,4.0897,19.6771,8.19,2.01
+kheld,long20,7,4,native,U,unwrapped,-1,-1,-1,30.0,47.2417,69.8785,0.0,0.0
+kheld,long20,7,4,khint,V,MCV permits V,1247,-1,-1,9.0,12.1417,30.7049,74.3,56.06
+kheld,long20,7,4,kproof,V,confident V,1247,10,7008,9.0,10.0133,28.3472,78.8,59.43
+kheld,long20,7,4,kfast,V,confident V,1247,10,7008,9.0,9.853,29.2292,79.14,58.17
+kheld,long20,7,4,ksimple,V,confident V,1247,10,10000,9.0,10.1023,29.2118,78.62,58.2
+kheld,long20,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.0663,21.3056,0.0,0.0
+kheld,long20,8,4,khint,U,small or unavailable U,1,-1,-1,4.0,4.3147,22.941,-6.11,-7.68
+kheld,long20,8,4,kproof,U,small or unavailable U,1,-1,-1,4.0,4.3193,22.2396,-6.22,-4.38
+kheld,long20,8,4,kfast,U,small or unavailable U,1,-1,-1,4.0,4.1957,23.6389,-3.18,-10.95
+kheld,long20,8,4,ksimple,U,small or unavailable U,1,-1,-1,4.0,4.2337,23.9931,-4.12,-12.61
+kheld,low2,7,4,native,U,unwrapped,-1,-1,-1,10.0,14.5187,31.2674,0.0,0.0
+kheld,low2,7,4,khint,V,MCV permits V,461,-1,-1,11.0,11.249,30.8125,22.52,1.45
+kheld,low2,7,4,kproof,U,abstain before V,461,-1,-1,10.0,14.8243,33.7188,-2.11,-7.84
+kheld,low2,7,4,kfast,U,abstain before V,461,-1,-1,10.0,14.6157,32.9549,-0.67,-5.4
+kheld,low2,7,4,ksimple,V,confident V,461,5,10000,11.0,13.9143,38.1562,4.16,-22.03
+kheld,low2,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.9467,20.9444,0.0,0.0
+kheld,low2,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.2843,24.1528,-8.56,-15.32
+kheld,low2,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.305,21.4931,-9.08,-2.62
+kheld,low2,8,4,kfast,U,small or unavailable U,1,-1,-1,3.0,4.0393,21.4097,-2.35,-2.22
+kheld,low2,8,4,ksimple,U,small or unavailable U,1,-1,-1,3.0,4.391,26.8854,-11.26,-28.37
+kheld,low20,7,4,native,U,unwrapped,-1,-1,-1,12.0,16.433,32.5938,0.0,0.0
+kheld,low20,7,4,khint,V,MCV permits V,524,-1,-1,11.0,11.327,29.191,31.07,10.44
+kheld,low20,7,4,kproof,U,abstain before V,524,-1,-1,12.0,18.2037,34.184,-10.78,-4.88
+kheld,low20,7,4,kfast,U,abstain before V,524,-1,-1,12.0,16.4623,36.0,-0.18,-10.45
+kheld,low20,7,4,ksimple,V,confident V,524,1,10000,11.0,14.1827,36.1528,13.69,-10.92
+kheld,low20,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.2753,19.3889,0.0,0.0
+kheld,low20,8,4,khint,U,small or unavailable U,1,-1,-1,4.0,4.4647,23.5035,-4.43,-21.22
+kheld,low20,8,4,kproof,U,small or unavailable U,1,-1,-1,4.0,4.6597,21.4028,-8.99,-10.39
+kheld,low20,8,4,kfast,U,small or unavailable U,1,-1,-1,4.0,4.3047,22.5243,-0.69,-16.17
+kheld,low20,8,4,ksimple,U,small or unavailable U,1,-1,-1,4.0,4.295,24.5486,-0.46,-26.61
+kheld,medium2,7,4,native,U,unwrapped,-1,-1,-1,14.0,19.9903,35.9236,0.0,0.0
+kheld,medium2,7,4,khint,V,MCV permits V,727,-1,-1,29.0,12.198,31.7222,38.98,11.7
+kheld,medium2,7,4,kproof,V,confident V,727,14,7008,29.0,15.4957,34.625,22.48,3.61
+kheld,medium2,7,4,kfast,V,confident V,727,14,7008,29.0,15.4297,35.8472,22.81,0.21
+kheld,medium2,7,4,ksimple,V,confident V,727,14,10000,29.0,15.2533,37.5972,23.7,-4.66
+kheld,medium2,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.993,19.5035,0.0,0.0
+kheld,medium2,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.193,24.1736,-5.01,-23.95
+kheld,medium2,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.39,23.6944,-9.94,-21.49
+kheld,medium2,8,4,kfast,U,small or unavailable U,1,-1,-1,3.0,4.239,23.7222,-6.16,-21.63
+kheld,medium2,8,4,ksimple,U,small or unavailable U,1,-1,-1,3.0,4.173,24.1285,-4.51,-23.71
+kheld,medium20,7,4,native,U,unwrapped,-1,-1,-1,15.0,20.577,38.0139,0.0,0.0
+kheld,medium20,7,4,khint,V,MCV permits V,734,-1,-1,9.0,12.3307,32.8021,40.08,13.71
+kheld,medium20,7,4,kproof,V,confident V,734,12,7008,9.0,15.8663,38.4688,22.89,-1.2
+kheld,medium20,7,4,kfast,V,confident V,734,12,7008,9.0,15.2843,35.434,25.72,6.79
+kheld,medium20,7,4,ksimple,V,confident V,734,12,10000,9.0,15.378,34.7743,25.27,8.52
+kheld,medium20,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.2067,20.75,0.0,0.0
+kheld,medium20,8,4,khint,U,small or unavailable U,1,-1,-1,4.0,4.417,24.8854,-5.0,-19.93
+kheld,medium20,8,4,kproof,U,small or unavailable U,1,-1,-1,4.0,4.4863,25.8299,-6.65,-24.48
+kheld,medium20,8,4,kfast,U,small or unavailable U,1,-1,-1,4.0,4.3683,23.1632,-3.84,-11.63
+kheld,medium20,8,4,ksimple,U,small or unavailable U,1,-1,-1,4.0,4.4867,23.4549,-6.66,-13.04
+kheld,moderate2,7,4,native,U,unwrapped,-1,-1,-1,19.0,27.6233,44.191,0.0,0.0
+kheld,moderate2,7,4,khint,U,MCV veto,1090,-1,-1,19.0,28.048,45.4271,-1.54,-2.8
+kheld,moderate2,7,4,kproof,V,confident V,1090,94,7008,66.0,21.162,47.375,23.39,-7.21
+kheld,moderate2,7,4,kfast,V,confident V,1090,94,7008,66.0,21.4903,41.0382,22.2,7.13
+kheld,moderate2,7,4,ksimple,V,confident V,1090,94,10000,66.0,20.6967,43.0069,25.08,2.68
+kheld,moderate2,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.9553,19.1806,0.0,0.0
+kheld,moderate2,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.1717,21.9167,-5.47,-14.27
+kheld,moderate2,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.3347,25.3681,-9.59,-32.26
+kheld,moderate2,8,4,kfast,U,small or unavailable U,1,-1,-1,3.0,4.1183,23.7153,-4.12,-23.64
+kheld,moderate2,8,4,ksimple,U,small or unavailable U,1,-1,-1,3.0,4.1337,24.4722,-4.51,-27.59
+kheld,moderate20,7,4,native,U,unwrapped,-1,-1,-1,21.0,28.3387,44.809,0.0,0.0
+kheld,moderate20,7,4,khint,V,MCV permits V,1130,-1,-1,68.0,17.9163,40.0139,36.78,10.7
+kheld,moderate20,7,4,kproof,V,confident V,1130,88,7008,68.0,21.123,42.5521,25.46,5.04
+kheld,moderate20,7,4,kfast,V,confident V,1130,88,7008,68.0,21.8187,48.441,23.01,-8.11
+kheld,moderate20,7,4,ksimple,V,confident V,1130,88,10000,68.0,22.161,42.2604,21.8,5.69
+kheld,moderate20,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.141,19.1007,0.0,0.0
+kheld,moderate20,8,4,khint,U,small or unavailable U,1,-1,-1,4.0,4.4577,23.7951,-7.65,-24.58
+kheld,moderate20,8,4,kproof,U,small or unavailable U,1,-1,-1,4.0,4.486,23.0764,-8.33,-20.81
+kheld,moderate20,8,4,kfast,U,small or unavailable U,1,-1,-1,4.0,4.251,24.5174,-2.66,-28.36
+kheld,moderate20,8,4,ksimple,U,small or unavailable U,1,-1,-1,4.0,4.5127,23.9132,-8.98,-25.2
+kheld,narrow2,7,4,native,U,unwrapped,-1,-1,-1,12.0,17.6637,36.0764,0.0,0.0
+kheld,narrow2,7,4,khint,V,MCV permits V,584,-1,-1,10.0,11.9343,34.5868,32.44,4.13
+kheld,narrow2,7,4,kproof,U,abstain before V,584,-1,-1,12.0,17.9687,35.5174,-1.73,1.55
+kheld,narrow2,7,4,kfast,U,abstain before V,584,-1,-1,12.0,17.8737,35.5382,-1.19,1.49
+kheld,narrow2,7,4,ksimple,V,confident V,584,1,10000,10.0,14.2817,38.3715,19.15,-6.36
+kheld,narrow2,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.0493,21.0451,0.0,0.0
+kheld,narrow2,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.3263,27.3993,-6.84,-30.19
+kheld,narrow2,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.2443,22.0799,-4.82,-4.92
+kheld,narrow2,8,4,kfast,U,small or unavailable U,1,-1,-1,3.0,4.094,21.4236,-1.1,-1.8
+kheld,narrow2,8,4,ksimple,U,small or unavailable U,1,-1,-1,3.0,4.217,25.3438,-4.14,-20.43
+kheld,other2,7,4,native,U,unwrapped,-1,-1,-1,3.0,3.933,19.1979,0.0,0.0
+kheld,other2,7,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.3227,21.059,-9.91,-9.69
+kheld,other2,7,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.125,20.0764,-4.88,-4.58
+kheld,other2,7,4,kfast,U,small or unavailable U,1,-1,-1,3.0,4.0917,20.8681,-4.03,-8.7
+kheld,other2,7,4,ksimple,U,small or unavailable U,1,-1,-1,3.0,4.03,20.7604,-2.47,-8.14
+kheld,other2,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.8213,18.4618,0.0,0.0
+kheld,other2,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.302,19.7049,-12.58,-6.73
+kheld,other2,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.185,21.4896,-9.52,-16.4
+kheld,other2,8,4,kfast,U,small or unavailable U,1,-1,-1,3.0,4.025,21.2431,-5.33,-15.06
+kheld,other2,8,4,ksimple,U,small or unavailable U,1,-1,-1,3.0,4.0753,21.1076,-6.65,-14.33
+kheld,other20,7,4,native,U,unwrapped,-1,-1,-1,4.0,4.2263,21.9549,0.0,0.0
+kheld,other20,7,4,khint,U,small or unavailable U,1,-1,-1,4.0,4.313,21.2847,-2.05,3.05
+kheld,other20,7,4,kproof,U,small or unavailable U,1,-1,-1,4.0,4.2943,20.6215,-1.61,6.07
+kheld,other20,7,4,kfast,U,small or unavailable U,1,-1,-1,4.0,4.1443,22.5451,1.94,-2.69
+kheld,other20,7,4,ksimple,U,small or unavailable U,1,-1,-1,4.0,4.197,20.25,0.69,7.77
+kheld,other20,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.1507,21.4201,0.0,0.0
+kheld,other20,8,4,khint,U,small or unavailable U,1,-1,-1,4.0,4.2533,22.6597,-2.47,-5.79
+kheld,other20,8,4,kproof,U,small or unavailable U,1,-1,-1,4.0,4.256,21.2778,-2.54,0.66
+kheld,other20,8,4,kfast,U,small or unavailable U,1,-1,-1,4.0,4.2367,23.0625,-2.07,-7.67
+kheld,other20,8,4,ksimple,U,small or unavailable U,1,-1,-1,4.0,4.1683,20.6042,-0.43,3.81
+kheld,popular2,7,4,native,U,unwrapped,-1,-1,-1,20.0,29.8243,45.9688,0.0,0.0
+kheld,popular2,7,4,khint,U,MCV veto,1179,-1,-1,20.0,29.8813,53.6875,-0.19,-16.79
+kheld,popular2,7,4,kproof,U,abstain on frequent value,1179,-1,-1,20.0,30.0937,47.0729,-0.9,-2.4
+kheld,popular2,7,4,kfast,U,abstain on frequent value,1179,-1,-1,20.0,29.469,48.6042,1.19,-5.73
+kheld,popular2,7,4,ksimple,U,abstain on frequent value,1179,-1,-1,20.0,29.763,48.0938,0.21,-4.62
+kheld,popular2,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.898,19.2014,0.0,0.0
+kheld,popular2,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.254,24.1597,-9.13,-25.82
+kheld,popular2,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.2693,20.941,-9.53,-9.06
+kheld,popular2,8,4,kfast,U,small or unavailable U,1,-1,-1,3.0,4.0907,21.4167,-4.94,-11.54
+kheld,popular2,8,4,ksimple,U,small or unavailable U,1,-1,-1,3.0,4.115,21.1285,-5.57,-10.04
+kheld,popular20,7,4,native,U,unwrapped,-1,-1,-1,21.0,29.654,45.8056,0.0,0.0
+kheld,popular20,7,4,khint,U,MCV veto,1158,-1,-1,21.0,29.141,48.184,1.73,-5.19
+kheld,popular20,7,4,kproof,U,abstain on frequent value,1158,-1,-1,21.0,29.59,47.1042,0.22,-2.84
+kheld,popular20,7,4,kfast,U,abstain on frequent value,1158,-1,-1,21.0,29.669,48.4132,-0.05,-5.69
+kheld,popular20,7,4,ksimple,U,abstain on frequent value,1158,-1,-1,21.0,29.8637,49.4167,-0.71,-7.88
+kheld,popular20,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.1333,19.5347,0.0,0.0
+kheld,popular20,8,4,khint,U,small or unavailable U,1,-1,-1,4.0,4.4203,21.2812,-6.94,-8.94
+kheld,popular20,8,4,kproof,U,small or unavailable U,1,-1,-1,4.0,4.3817,21.5243,-6.01,-10.18
+kheld,popular20,8,4,kfast,U,small or unavailable U,1,-1,-1,4.0,4.3697,22.4201,-5.72,-14.77
+kheld,popular20,8,4,ksimple,U,small or unavailable U,1,-1,-1,4.0,4.303,23.2882,-4.1,-19.21
+kheld,rare2,7,4,native,U,unwrapped,-1,-1,-1,18.0,26.485,41.9965,0.0,0.0
+kheld,rare2,7,4,khint,V,MCV permits V,1036,-1,-1,15.0,11.4373,31.3785,56.82,25.28
+kheld,rare2,7,4,kproof,V,confident V,1036,4,7008,15.0,9.4723,30.2431,64.24,27.99
+kheld,rare2,7,4,kfast,V,confident V,1036,4,7008,15.0,9.5273,29.2083,64.03,30.45
+kheld,rare2,7,4,ksimple,V,confident V,1036,4,10000,15.0,9.4213,29.4549,64.43,29.86
+kheld,rare2,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.8973,19.7569,0.0,0.0
+kheld,rare2,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.2427,23.9826,-8.86,-21.39
+kheld,rare2,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.3503,22.8646,-11.62,-15.73
+kheld,rare2,8,4,kfast,U,small or unavailable U,1,-1,-1,3.0,4.1243,23.9132,-5.82,-21.04
+kheld,rare2,8,4,ksimple,U,small or unavailable U,1,-1,-1,3.0,4.144,23.1042,-6.33,-16.94
+kheld,rare20,7,4,native,U,unwrapped,-1,-1,-1,18.0,25.084,43.5521,0.0,0.0
+kheld,rare20,7,4,khint,V,MCV permits V,969,-1,-1,11.0,11.0257,32.1215,56.05,26.25
+kheld,rare20,7,4,kproof,V,confident V,969,1,7008,11.0,9.2813,29.5694,63.0,32.11
+kheld,rare20,7,4,kfast,V,confident V,969,1,7008,11.0,9.0817,26.5938,63.79,38.94
+kheld,rare20,7,4,ksimple,V,confident V,969,1,10000,11.0,9.1523,26.4306,63.51,39.31
+kheld,rare20,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.089,20.0035,0.0,0.0
+kheld,rare20,8,4,khint,U,small or unavailable U,1,-1,-1,4.0,4.34,23.3542,-6.14,-16.75
+kheld,rare20,8,4,kproof,U,small or unavailable U,1,-1,-1,4.0,4.449,24.6076,-8.8,-23.02
+kheld,rare20,8,4,kfast,U,small or unavailable U,1,-1,-1,4.0,4.269,23.1042,-4.4,-15.5
+kheld,rare20,8,4,ksimple,U,small or unavailable U,1,-1,-1,4.0,4.2817,23.2049,-4.71,-16.0
+kheld,short2,7,4,native,U,unwrapped,-1,-1,-1,9.0,12.1777,27.3854,0.0,0.0
+kheld,short2,7,4,khint,V,MCV permits V,381,-1,-1,10.0,9.758,29.1215,19.87,-6.34
+kheld,short2,7,4,kproof,U,abstain before V,381,-1,-1,9.0,12.5823,29.3646,-3.32,-7.23
+kheld,short2,7,4,kfast,U,abstain before V,381,-1,-1,9.0,12.3367,29.7361,-1.31,-8.58
+kheld,short2,7,4,ksimple,U,abstain before V,381,-1,-1,9.0,12.2693,29.3819,-0.75,-7.29
+kheld,short2,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.9203,19.2951,0.0,0.0
+kheld,short2,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.1833,22.9097,-6.71,-18.73
+kheld,short2,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.176,20.8854,-6.52,-8.24
+kheld,short2,8,4,kfast,U,small or unavailable U,1,-1,-1,3.0,4.06,20.6771,-3.56,-7.16
+kheld,short2,8,4,ksimple,U,small or unavailable U,1,-1,-1,3.0,4.0977,22.0972,-4.52,-14.52
+kheld,split2,7,4,native,U,unwrapped,-1,-1,-1,20.0,29.7787,46.2083,0.0,0.0
+kheld,split2,7,4,khint,V,MCV permits V,1189,-1,-1,625.0,87.7033,111.3264,-194.52,-140.92
+kheld,split2,7,4,kproof,U,extra V batch,1189,12,7008,27.0,30.2253,48.4722,-1.5,-4.9
+kheld,split2,7,4,kfast,U,extra V batch,1189,12,7008,27.0,31.6093,55.1076,-6.15,-19.26
+kheld,split2,7,4,ksimple,U,extra V batch,1189,12,10000,27.0,30.399,48.1389,-2.08,-4.18
+kheld,split2,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.0243,20.4688,0.0,0.0
+kheld,split2,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.3187,25.2951,-7.31,-23.58
+kheld,split2,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.23,21.9549,-5.11,-7.26
+kheld,split2,8,4,kfast,U,small or unavailable U,1,-1,-1,3.0,4.294,23.316,-6.7,-13.91
+kheld,split2,8,4,ksimple,U,small or unavailable U,1,-1,-1,3.0,4.1783,22.0312,-3.83,-7.63
+kheld,split20,7,4,native,U,unwrapped,-1,-1,-1,21.0,29.8513,47.1771,0.0,0.0
+kheld,split20,7,4,khint,V,MCV permits V,1177,-1,-1,556.0,79.949,124.691,-167.82,-164.3
+kheld,split20,7,4,kproof,U,extra V batch,1177,13,7008,25.0,30.4157,48.6528,-1.89,-3.13
+kheld,split20,7,4,kfast,U,extra V batch,1177,13,7008,25.0,30.0237,47.8472,-0.58,-1.42
+kheld,split20,7,4,ksimple,U,extra V batch,1177,13,10000,25.0,30.6043,48.8403,-2.52,-3.53
+kheld,split20,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.133,20.3056,0.0,0.0
+kheld,split20,8,4,khint,U,small or unavailable U,1,-1,-1,4.0,4.4643,32.1354,-8.02,-58.26
+kheld,split20,8,4,kproof,U,small or unavailable U,1,-1,-1,4.0,4.4357,21.9479,-7.32,-8.09
+kheld,split20,8,4,kfast,U,small or unavailable U,1,-1,-1,4.0,4.2647,21.4306,-3.19,-5.54
+kheld,split20,8,4,ksimple,U,small or unavailable U,1,-1,-1,4.0,4.321,23.4444,-4.55,-15.46
+kheld,tiny2,7,4,native,U,unwrapped,-1,-1,-1,4.0,7.204,21.9931,0.0,0.0
+kheld,tiny2,7,4,khint,V,MCV permits V,66,-1,-1,10.0,10.981,30.5938,-52.43,-39.11
+kheld,tiny2,7,4,kproof,U,abstain before V,66,-1,-1,4.0,7.516,23.5104,-4.33,-6.9
+kheld,tiny2,7,4,kfast,U,abstain before V,66,-1,-1,4.0,7.4077,23.8021,-2.83,-8.23
+kheld,tiny2,7,4,ksimple,U,abstain before V,66,-1,-1,4.0,7.3277,23.1111,-1.72,-5.08
+kheld,tiny2,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.9507,18.4375,0.0,0.0
+kheld,tiny2,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.2203,24.0833,-6.83,-30.62
+kheld,tiny2,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.2167,20.8542,-6.73,-13.11
+kheld,tiny2,8,4,kfast,U,small or unavailable U,1,-1,-1,3.0,4.0623,21.1562,-2.83,-14.75
+kheld,tiny2,8,4,ksimple,U,small or unavailable U,1,-1,-1,3.0,4.1187,20.434,-4.25,-10.83
+kheld,tricky20,7,4,native,U,unwrapped,-1,-1,-1,13.0,18.415,34.8125,0.0,0.0
+kheld,tricky20,7,4,khint,V,MCV permits V,622,-1,-1,13.0,16.5343,38.5451,10.21,-10.72
+kheld,tricky20,7,4,kproof,U,abstain before V,622,-1,-1,13.0,19.089,37.1319,-3.66,-6.66
+kheld,tricky20,7,4,kfast,U,abstain before V,622,-1,-1,13.0,18.3547,36.2396,0.33,-4.1
+kheld,tricky20,7,4,ksimple,V,confident V,622,89,10000,13.0,19.619,42.3681,-6.54,-21.7
+kheld,tricky20,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.1847,20.1146,0.0,0.0
+kheld,tricky20,8,4,khint,U,small or unavailable U,1,-1,-1,4.0,4.391,24.4965,-4.93,-21.78
+kheld,tricky20,8,4,kproof,U,small or unavailable U,1,-1,-1,4.0,4.4173,20.5938,-5.56,-2.38
+kheld,tricky20,8,4,kfast,U,small or unavailable U,1,-1,-1,4.0,4.259,21.8368,-1.78,-8.56
+kheld,tricky20,8,4,ksimple,U,small or unavailable U,1,-1,-1,4.0,4.359,24.6528,-4.17,-22.56
+kheld,wide2,7,4,native,U,unwrapped,-1,-1,-1,15.0,21.6543,38.3854,0.0,0.0
+kheld,wide2,7,4,khint,V,MCV permits V,811,-1,-1,15.0,17.5153,38.9965,19.11,-1.59
+kheld,wide2,7,4,kproof,U,abstain after V,811,113,1887,20.0,22.3907,41.5174,-3.4,-8.16
+kheld,wide2,7,4,kfast,U,abstain after V,811,113,1887,20.0,23.384,40.1111,-7.99,-4.5
+kheld,wide2,7,4,ksimple,V,confident V,811,113,10000,15.0,21.5823,42.0868,0.33,-9.64
+kheld,wide2,8,4,native,U,unwrapped,-1,-1,-1,3.0,3.992,20.3438,0.0,0.0
+kheld,wide2,8,4,khint,U,small or unavailable U,1,-1,-1,3.0,4.3133,24.875,-8.05,-22.27
+kheld,wide2,8,4,kproof,U,small or unavailable U,1,-1,-1,3.0,4.308,21.5312,-7.92,-5.84
+kheld,wide2,8,4,kfast,U,small or unavailable U,1,-1,-1,3.0,4.3387,21.5243,-8.68,-5.8
+kheld,wide2,8,4,ksimple,U,small or unavailable U,1,-1,-1,3.0,4.3803,23.1528,-9.73,-13.81
+kheld,wide20,7,4,native,U,unwrapped,-1,-1,-1,17.0,23.011,38.9896,0.0,0.0
+kheld,wide20,7,4,khint,V,MCV permits V,850,-1,-1,68.0,17.6117,37.8056,23.46,3.04
+kheld,wide20,7,4,kproof,U,abstain after V,850,80,1887,22.0,23.5533,41.7569,-2.36,-7.1
+kheld,wide20,7,4,kfast,U,abstain after V,850,80,1887,22.0,23.61,42.3993,-2.6,-8.75
+kheld,wide20,7,4,ksimple,V,confident V,850,80,10000,68.0,20.819,43.3194,9.53,-11.11
+kheld,wide20,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.198,20.0972,0.0,0.0
+kheld,wide20,8,4,khint,U,small or unavailable U,1,-1,-1,4.0,4.4257,23.5694,-5.42,-17.28
+kheld,wide20,8,4,kproof,U,small or unavailable U,1,-1,-1,4.0,4.4887,22.1111,-6.92,-10.02
+kheld,wide20,8,4,kfast,U,small or unavailable U,1,-1,-1,4.0,4.3383,21.8681,-3.34,-8.81
+kheld,wide20,8,4,ksimple,U,small or unavailable U,1,-1,-1,4.0,4.3673,24.4792,-4.03,-21.8
+ksparse,a2k1,7,3,native,U,unwrapped,-1,-1,-1,19,28.7173,44.5625,0.0,0.0
+ksparse,a2k1,7,3,kfast,V,confident V,1126,1,7008,10,9.094,28.5972,68.33,35.83
+ksparse,a2k1,8,3,native,U,unwrapped,-1,-1,-1,3,4.0793,19.6458,0.0,0.0
+ksparse,a2k1,8,3,kfast,U,small or unavailable U,1,-1,-1,3,4.0773,23.7361,0.05,-20.82
+ksparse,b2k32,7,3,native,U,unwrapped,-1,-1,-1,19,28.4967,47.0625,0.0,0.0
+ksparse,b2k32,7,3,kfast,V,confident V,1126,1,7008,18,22.7633,42.7778,20.12,9.1
+ksparse,b2k32,8,3,native,U,unwrapped,-1,-1,-1,3,4.0213,21.1736,0.0,0.0
+ksparse,b2k32,8,3,kfast,U,small or unavailable U,1,-1,-1,3,4.2907,23.0208,-6.7,-8.72
+ksparse,c2k512,7,3,native,U,unwrapped,-1,-1,-1,19,28.3313,45.3194,0.0,0.0
+ksparse,c2k512,7,3,kfast,V,confident V,1126,1,7008,17,27.5767,48.8472,2.66,-7.78
+ksparse,c2k512,8,3,native,U,unwrapped,-1,-1,-1,3,3.95,19.7847,0.0,0.0
+ksparse,c2k512,8,3,kfast,U,small or unavailable U,1,-1,-1,3,4.1373,23.8125,-4.74,-20.36
+ksparse,d20k1,7,3,native,U,unwrapped,-1,-1,-1,20,28.2147,45.8194,0.0,0.0
+ksparse,d20k1,7,3,kfast,V,confident V,1126,1,7008,11,9.0893,27.9167,67.79,39.07
+ksparse,d20k1,8,3,native,U,unwrapped,-1,-1,-1,4,4.222,19.7431,0.0,0.0
+ksparse,d20k1,8,3,kfast,U,small or unavailable U,1,-1,-1,4,4.1413,24.875,1.91,-25.99
+ksparse,e20k16,7,3,native,U,unwrapped,-1,-1,-1,20,28.4367,43.3472,0.0,0.0
+ksparse,e20k16,7,3,kfast,V,confident V,1126,1,7008,41,28.4,47.7917,0.13,-10.25
+ksparse,e20k16,8,3,native,U,unwrapped,-1,-1,-1,4,4.1353,19.2569,0.0,0.0
+ksparse,e20k16,8,3,kfast,U,small or unavailable U,1,-1,-1,4,4.3427,22.9375,-5.01,-19.11
+ksparse,f20k128,7,3,native,U,unwrapped,-1,-1,-1,20,28.252,44.8542,0.0,0.0
+ksparse,f20k128,7,3,kfast,V,confident V,1126,1,7008,86,32.9247,51.2153,-16.54,-14.18
+ksparse,f20k128,8,3,native,U,unwrapped,-1,-1,-1,4,4.146,20.3194,0.0,0.0
+ksparse,f20k128,8,3,kfast,U,small or unavailable U,1,-1,-1,4,4.3033,21.6389,-3.79,-6.49
+ksparse,g20k1024,7,3,native,U,unwrapped,-1,-1,-1,20,28.2873,45.1458,0.0,0.0
+ksparse,g20k1024,7,3,kfast,V,confident V,1126,1,7008,83,160.6867,180.3194,-468.05,-299.42
+ksparse,g20k1024,8,3,native,U,unwrapped,-1,-1,-1,4,4.066,20.375,0.0,0.0
+ksparse,g20k1024,8,3,kfast,U,small or unavailable U,1,-1,-1,4,4.316,25.6111,-6.15,-25.7
+ksparse,h20k4096,7,3,native,U,unwrapped,-1,-1,-1,20,28.1307,45.5556,0.0,0.0
+ksparse,h20k4096,7,3,kfast,V,confident V,1126,1,7008,84,169.7987,191.6528,-503.61,-320.7
+ksparse,h20k4096,8,3,native,U,unwrapped,-1,-1,-1,4,4.1253,19.0208,0.0,0.0
+ksparse,h20k4096,8,3,kfast,U,small or unavailable U,1,-1,-1,4,4.3147,24.1736,-4.59,-27.09
+ksparse,i20kfresh,7,3,native,U,unwrapped,-1,-1,-1,20,28.7727,44.0347,0.0,0.0
+ksparse,i20kfresh,7,3,kfast,U,unwrapped,-1,-1,-1,20,28.7227,46.5764,0.17,-5.77
+ksparse,i20kfresh,8,3,native,U,unwrapped,-1,-1,-1,4,4.2027,19.7847,0.0,0.0
+ksparse,i20kfresh,8,3,kfast,U,unwrapped,-1,-1,-1,4,3.99,19.4375,5.06,1.76
+klimit,current28,7,4,native,U,unwrapped,-1,-1,-1,21.0,31.44,49.6111,0.0,0.0
+klimit,current28,7,4,kauto,U,unwrapped,-1,-1,-1,21.0,30.5377,47.4653,2.87,4.33
+klimit,current28,7,4,kbound,U,unwrapped,-1,-1,-1,21.0,30.5643,51.1562,2.79,-3.11
+klimit,current28,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.5297,20.1944,0.0,0.0
+klimit,current28,8,4,kauto,U,unwrapped,-1,-1,-1,4.0,4.408,20.559,2.69,-1.81
+klimit,current28,8,4,kbound,U,unwrapped,-1,-1,-1,4.0,4.2663,20.7917,5.81,-2.96
+klimit,high28,7,4,native,U,unwrapped,-1,-1,-1,21.0,31.132,53.3785,0.0,0.0
+klimit,high28,7,4,kauto,V,confident V,1177,1,7008,110.0,248.086,260.559,-696.88,-388.14
+klimit,high28,7,4,kbound,U,V work limit,1177,1,7008,30.0,34.107,53.6285,-9.56,-0.47
+klimit,high28,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.311,23.2778,0.0,0.0
+klimit,high28,8,4,kauto,U,small or unavailable U,1,-1,-1,4.0,4.7613,24.6667,-10.45,-5.97
+klimit,high28,8,4,kbound,U,small or unavailable U,1,-1,-1,4.0,4.729,25.059,-9.7,-7.65
+klimit,high4,7,4,native,U,unwrapped,-1,-1,-1,19.0,31.4357,49.9444,0.0,0.0
+klimit,high4,7,4,kauto,V,confident V,1147,1,7008,23.0,47.5423,70.6458,-51.24,-41.45
+klimit,high4,7,4,kbound,U,V work limit,1147,1,7008,28.0,32.2987,51.5139,-2.75,-3.14
+klimit,high4,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.1573,20.8299,0.0,0.0
+klimit,high4,8,4,kauto,U,small or unavailable U,1,-1,-1,3.0,4.5187,26.3472,-8.69,-26.49
+klimit,high4,8,4,kbound,U,small or unavailable U,1,-1,-1,3.0,4.2557,23.1771,-2.37,-11.27
+klimit,narrow4,7,4,native,U,unwrapped,-1,-1,-1,19.0,29.266,47.9375,0.0,0.0
+klimit,narrow4,7,4,kauto,V,confident V,1117,1,7008,14.0,15.5027,38.1181,47.03,20.48
+klimit,narrow4,7,4,kbound,V,confident V,1117,1,7008,14.0,15.4437,35.6042,47.23,25.73
+klimit,narrow4,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.1673,21.4062,0.0,0.0
+klimit,narrow4,8,4,kauto,U,small or unavailable U,1,-1,-1,3.0,4.5047,25.8542,-8.09,-20.78
+klimit,narrow4,8,4,kbound,U,small or unavailable U,1,-1,-1,3.0,4.3923,25.6875,-5.4,-20.0
+klimit,other28,7,4,native,U,unwrapped,-1,-1,-1,4.0,4.3393,21.0486,0.0,0.0
+klimit,other28,7,4,kauto,U,small or unavailable U,1,-1,-1,4.0,4.5877,22.4757,-5.72,-6.78
+klimit,other28,7,4,kbound,U,small or unavailable U,1,-1,-1,4.0,4.4233,24.2361,-1.94,-15.14
+klimit,other28,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.3987,21.0208,0.0,0.0
+klimit,other28,8,4,kauto,U,small or unavailable U,1,-1,-1,4.0,4.4423,23.0799,-0.99,-9.8
+klimit,other28,8,4,kbound,U,small or unavailable U,1,-1,-1,4.0,4.4827,25.6215,-1.91,-21.89
+klimit,several28,7,4,native,U,unwrapped,-1,-1,-1,22.0,31.0883,51.8958,0.0,0.0
+klimit,several28,7,4,kauto,V,confident V,1182,1,7008,51.0,30.7303,59.3333,1.15,-14.33
+klimit,several28,7,4,kbound,U,V work limit,1182,1,7008,33.0,33.1533,53.5139,-6.64,-3.12
+klimit,several28,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.2713,21.1458,0.0,0.0
+klimit,several28,8,4,kauto,U,small or unavailable U,1,-1,-1,4.0,4.4653,24.4271,-4.54,-15.52
+klimit,several28,8,4,kbound,U,small or unavailable U,1,-1,-1,4.0,4.461,24.3021,-4.44,-14.93
+klimit,several4,7,4,native,U,unwrapped,-1,-1,-1,19.0,32.1473,52.5729,0.0,0.0
+klimit,several4,7,4,kauto,V,confident V,1153,1,7008,28.0,44.5133,83.375,-38.47,-58.59
+klimit,several4,7,4,kbound,U,V work limit,1153,1,7008,29.0,31.5447,50.9444,1.87,3.1
+klimit,several4,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.6083,22.9653,0.0,0.0
+klimit,several4,8,4,kauto,U,small or unavailable U,1,-1,-1,3.0,4.5897,33.9306,0.41,-47.75
+klimit,several4,8,4,kbound,U,small or unavailable U,1,-1,-1,3.0,4.3097,22.625,6.48,1.48
+klimit,short28,7,4,native,U,unwrapped,-1,-1,-1,12.0,19.0117,34.9931,0.0,0.0
+klimit,short28,7,4,kauto,U,abstain before V,525,-1,-1,12.0,17.373,37.7604,8.62,-7.91
+klimit,short28,7,4,kbound,U,abstain before V,525,-1,-1,12.0,19.3747,37.5729,-1.91,-7.37
+klimit,short28,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.735,22.6389,0.0,0.0
+klimit,short28,8,4,kauto,U,small or unavailable U,1,-1,-1,4.0,4.5933,23.4167,2.99,-3.44
+klimit,short28,8,4,kbound,U,small or unavailable U,1,-1,-1,4.0,4.8547,24.3056,-2.53,-7.36
+klimit,single28,7,4,native,U,unwrapped,-1,-1,-1,21.0,30.949,50.6007,0.0,0.0
+klimit,single28,7,4,kauto,V,confident V,1180,1,7008,11.0,9.7333,30.3403,68.55,40.04
+klimit,single28,7,4,kbound,V,confident V,1180,1,7008,11.0,9.6467,30.9236,68.83,38.89
+klimit,single28,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.3963,20.7118,0.0,0.0
+klimit,single28,8,4,kauto,U,small or unavailable U,1,-1,-1,4.0,4.5593,22.7639,-3.71,-9.91
+klimit,single28,8,4,kbound,U,small or unavailable U,1,-1,-1,4.0,4.5203,24.9479,-2.82,-20.45
+klimit,single4,7,4,native,U,unwrapped,-1,-1,-1,19.0,28.8287,46.75,0.0,0.0
+klimit,single4,7,4,kauto,V,confident V,1106,1,7008,10.0,9.6797,30.9444,66.42,33.81
+klimit,single4,7,4,kbound,V,confident V,1106,1,7008,10.0,9.956,32.7639,65.46,29.92
+klimit,single4,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.0407,22.2326,0.0,0.0
+klimit,single4,8,4,kauto,U,small or unavailable U,1,-1,-1,3.0,4.3813,25.7396,-8.43,-15.77
+klimit,single4,8,4,kbound,U,small or unavailable U,1,-1,-1,3.0,4.5223,27.7847,-11.92,-24.97
+klimit,small28,7,4,native,U,unwrapped,-1,-1,-1,21.0,32.961,59.8785,0.0,0.0
+klimit,small28,7,4,kauto,V,confident V,1114,1,7008,17.0,30.762,50.5521,6.67,15.58
+klimit,small28,7,4,kbound,U,V work limit,1114,1,7008,32.0,31.4147,52.434,4.69,12.43
+klimit,small28,8,4,native,U,unwrapped,-1,-1,-1,4.0,5.124,27.1632,0.0,0.0
+klimit,small28,8,4,kauto,U,small or unavailable U,1,-1,-1,4.0,4.463,23.8056,12.9,12.36
+klimit,small28,8,4,kbound,U,small or unavailable U,1,-1,-1,4.0,4.6783,22.5417,8.7,17.01
+klimit,top28,7,4,native,U,unwrapped,-1,-1,-1,21.0,31.8157,51.7083,0.0,0.0
+klimit,top28,7,4,kauto,V,confident V,1164,1,7008,119.0,243.2587,265.7639,-664.59,-413.97
+klimit,top28,7,4,kbound,U,V work limit,1164,1,7008,30.0,31.6403,52.1389,0.55,-0.83
+klimit,top28,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.2953,20.7014,0.0,0.0
+klimit,top28,8,4,kauto,U,small or unavailable U,1,-1,-1,4.0,4.5347,25.5694,-5.57,-23.52
+klimit,top28,8,4,kbound,U,small or unavailable U,1,-1,-1,4.0,4.6137,22.9861,-7.41,-11.04
+kcapreplay,a2k1,7,4,native,U,unwrapped,-1,-1,-1,19.0,31.1347,59.3438,0.0,0.0
+kcapreplay,a2k1,7,4,kbound,V,confident V,1126,1,7008,10.0,9.5873,30.5243,69.21,48.56
+kcapreplay,a2k1,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.8353,24.0208,0.0,0.0
+kcapreplay,a2k1,8,4,kbound,U,small or unavailable U,1,-1,-1,3.0,4.2387,26.5104,12.34,-10.36
+kcapreplay,b2k32,7,4,native,U,unwrapped,-1,-1,-1,19.0,30.1477,47.7951,0.0,0.0
+kcapreplay,b2k32,7,4,kbound,U,V work limit,1126,1,7008,28.0,33.7457,55.1354,-11.93,-15.36
+kcapreplay,b2k32,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.1073,22.184,0.0,0.0
+kcapreplay,b2k32,8,4,kbound,U,small or unavailable U,1,-1,-1,3.0,4.2087,27.3785,-2.47,-23.42
+kcapreplay,c2k512,7,4,native,U,unwrapped,-1,-1,-1,19.0,30.7693,48.8403,0.0,0.0
+kcapreplay,c2k512,7,4,kbound,U,V work limit,1126,1,7008,28.0,30.1983,49.3368,1.86,-1.02
+kcapreplay,c2k512,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.139,20.8958,0.0,0.0
+kcapreplay,c2k512,8,4,kbound,U,small or unavailable U,1,-1,-1,3.0,4.2693,23.2188,-3.15,-11.12
+kcapreplay,d20k1,7,4,native,U,unwrapped,-1,-1,-1,20.0,29.714,48.7743,0.0,0.0
+kcapreplay,d20k1,7,4,kbound,V,confident V,1126,1,7008,11.0,10.1927,30.7882,65.7,36.88
+kcapreplay,d20k1,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.296,21.7847,0.0,0.0
+kcapreplay,d20k1,8,4,kbound,U,small or unavailable U,1,-1,-1,4.0,5.0103,24.7812,-16.63,-13.76
+kcapreplay,e20k16,7,4,native,U,unwrapped,-1,-1,-1,20.0,31.4213,48.0799,0.0,0.0
+kcapreplay,e20k16,7,4,kbound,U,V work limit,1126,1,7008,31.0,34.3453,52.0069,-9.31,-8.17
+kcapreplay,e20k16,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.3163,21.3194,0.0,0.0
+kcapreplay,e20k16,8,4,kbound,U,small or unavailable U,1,-1,-1,4.0,4.5227,25.7778,-4.78,-20.91
+kcapreplay,f20k128,7,4,native,U,unwrapped,-1,-1,-1,20.0,29.619,47.9549,0.0,0.0
+kcapreplay,f20k128,7,4,kbound,U,V work limit,1126,1,7008,30.0,30.989,50.8333,-4.63,-6.0
+kcapreplay,f20k128,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.213,21.25,0.0,0.0
+kcapreplay,f20k128,8,4,kbound,U,small or unavailable U,1,-1,-1,4.0,4.4107,22.5208,-4.69,-5.98
+kcapreplay,g20k1024,7,4,native,U,unwrapped,-1,-1,-1,20.0,30.0787,48.1389,0.0,0.0
+kcapreplay,g20k1024,7,4,kbound,U,V work limit,1126,1,7008,29.0,31.3683,50.5451,-4.29,-5.0
+kcapreplay,g20k1024,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.271,21.8021,0.0,0.0
+kcapreplay,g20k1024,8,4,kbound,U,small or unavailable U,1,-1,-1,4.0,4.372,23.0556,-2.36,-5.75
+kcapreplay,h20k4096,7,4,native,U,unwrapped,-1,-1,-1,20.0,30.8357,47.941,0.0,0.0
+kcapreplay,h20k4096,7,4,kbound,U,V work limit,1126,1,7008,29.0,30.8607,51.5069,-0.08,-7.44
+kcapreplay,h20k4096,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.548,21.5243,0.0,0.0
+kcapreplay,h20k4096,8,4,kbound,U,small or unavailable U,1,-1,-1,4.0,4.6223,23.4514,-1.63,-8.95
+kcapreplay,i20kfresh,7,4,native,U,unwrapped,-1,-1,-1,20.0,29.7843,48.6771,0.0,0.0
+kcapreplay,i20kfresh,7,4,kbound,U,unwrapped,-1,-1,-1,20.0,32.293,47.0174,-8.42,3.41
+kcapreplay,i20kfresh,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.2203,21.3438,0.0,0.0
+kcapreplay,i20kfresh,8,4,kbound,U,unwrapped,-1,-1,-1,4.0,4.646,21.375,-10.09,-0.15
+kfrontier,u1v1,7,4,native,U,unwrapped,-1,-1,-1,9.0,15.7567,31.6042,0.0,0.0
+kfrontier,u1v1,7,4,kcache,U,abstain before V,417,-1,-1,9.0,14.5327,33.6493,7.77,-6.47
+kfrontier,u1v1,7,4,ksmall,V,confident V,417,1,10000,10.0,16.474,39.2604,-4.55,-24.23
+kfrontier,u1v1,7,4,kline,U,abstain before V,417,-1,-1,9.0,15.313,34.941,2.82,-10.56
+kfrontier,u1v1,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.4453,21.375,0.0,0.0
+kfrontier,u1v1,8,4,kcache,U,small or unavailable U,1,-1,-1,3.0,4.2863,22.25,3.58,-4.09
+kfrontier,u1v1,8,4,ksmall,U,small or unavailable U,1,-1,-1,3.0,4.827,27.6632,-8.59,-29.42
+kfrontier,u1v1,8,4,kline,U,small or unavailable U,1,-1,-1,3.0,4.476,21.9549,-0.69,-2.71
+kfrontier,u1v2,7,4,native,U,unwrapped,-1,-1,-1,10.0,15.0317,31.4375,0.0,0.0
+kfrontier,u1v2,7,4,kcache,U,abstain before V,414,-1,-1,10.0,15.061,34.7118,-0.2,-10.42
+kfrontier,u1v2,7,4,ksmall,V,confident V,414,14,10000,30.0,17.0553,37.0764,-13.46,-17.94
+kfrontier,u1v2,7,4,kline,U,abstain before V,414,-1,-1,10.0,14.905,35.3194,0.84,-12.35
+kfrontier,u1v2,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.347,21.8715,0.0,0.0
+kfrontier,u1v2,8,4,kcache,U,small or unavailable U,1,-1,-1,4.0,4.6043,23.4375,-5.92,-7.16
+kfrontier,u1v2,8,4,ksmall,U,small or unavailable U,1,-1,-1,4.0,4.8663,25.8507,-11.95,-18.19
+kfrontier,u1v2,8,4,kline,U,small or unavailable U,1,-1,-1,4.0,4.4617,23.0903,-2.64,-5.57
+kfrontier,u1v3,7,4,native,U,unwrapped,-1,-1,-1,9.0,14.8803,30.9097,0.0,0.0
+kfrontier,u1v3,7,4,kcache,U,abstain before V,414,-1,-1,9.0,14.8603,35.125,0.13,-13.64
+kfrontier,u1v3,7,4,ksmall,V,confident V,414,58,10000,9.0,18.2083,39.1597,-22.37,-26.69
+kfrontier,u1v3,7,4,kline,U,abstain before V,414,-1,-1,9.0,14.7943,48.7049,0.58,-57.57
+kfrontier,u1v3,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.2573,23.0764,0.0,0.0
+kfrontier,u1v3,8,4,kcache,U,small or unavailable U,1,-1,-1,3.0,4.3997,23.0208,-3.34,0.24
+kfrontier,u1v3,8,4,ksmall,U,small or unavailable U,1,-1,-1,3.0,4.486,23.9861,-5.37,-3.94
+kfrontier,u1v3,8,4,kline,U,small or unavailable U,1,-1,-1,3.0,4.3587,24.25,-2.38,-5.09
+kfrontier,u1v4,7,4,native,U,unwrapped,-1,-1,-1,11.0,16.9197,39.6562,0.0,0.0
+kfrontier,u1v4,7,4,kcache,U,abstain before V,421,-1,-1,11.0,15.3543,36.2257,9.25,8.65
+kfrontier,u1v4,7,4,ksmall,V,confident V,421,117,10000,10.0,21.8477,43.6424,-29.13,-10.05
+kfrontier,u1v4,7,4,kline,U,abstain before V,421,-1,-1,11.0,14.999,34.3125,11.35,13.48
+kfrontier,u1v4,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.798,24.8403,0.0,0.0
+kfrontier,u1v4,8,4,kcache,U,small or unavailable U,1,-1,-1,4.0,4.5307,24.1979,5.57,2.59
+kfrontier,u1v4,8,4,ksmall,U,small or unavailable U,1,-1,-1,4.0,4.742,24.8819,1.17,-0.17
+kfrontier,u1v4,8,4,kline,U,small or unavailable U,1,-1,-1,4.0,4.6323,23.3125,3.45,6.15
+kfrontier,u2v1,7,4,native,U,unwrapped,-1,-1,-1,12.0,17.0483,35.9028,0.0,0.0
+kfrontier,u2v1,7,4,kcache,U,abstain before V,529,-1,-1,12.0,17.818,38.0868,-4.51,-6.08
+kfrontier,u2v1,7,4,ksmall,V,confident V,529,1,10000,8.0,15.1673,36.3056,11.03,-1.12
+kfrontier,u2v1,7,4,kline,V,confident V,529,1,10000,8.0,15.2797,36.6979,10.37,-2.21
+kfrontier,u2v1,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.373,22.2326,0.0,0.0
+kfrontier,u2v1,8,4,kcache,U,small or unavailable U,1,-1,-1,4.0,4.576,24.125,-4.64,-8.51
+kfrontier,u2v1,8,4,ksmall,U,small or unavailable U,1,-1,-1,4.0,4.5287,26.3785,-3.56,-18.65
+kfrontier,u2v1,8,4,kline,U,small or unavailable U,1,-1,-1,4.0,4.9047,25.4236,-12.16,-14.35
+kfrontier,u2v2,7,4,native,U,unwrapped,-1,-1,-1,11.0,18.554,36.4444,0.0,0.0
+kfrontier,u2v2,7,4,kcache,U,abstain before V,540,-1,-1,11.0,17.9287,37.4444,3.37,-2.74
+kfrontier,u2v2,7,4,ksmall,V,confident V,540,15,10000,8.0,16.5097,39.3299,11.02,-7.92
+kfrontier,u2v2,7,4,kline,U,abstain after V,540,15,0,13.0,18.2363,38.3681,1.71,-5.28
+kfrontier,u2v2,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.569,23.2674,0.0,0.0
+kfrontier,u2v2,8,4,kcache,U,small or unavailable U,1,-1,-1,3.0,4.4633,23.6215,2.31,-1.52
+kfrontier,u2v2,8,4,ksmall,U,small or unavailable U,1,-1,-1,3.0,4.5687,26.6007,0.01,-14.33
+kfrontier,u2v2,8,4,kline,U,small or unavailable U,1,-1,-1,3.0,4.276,23.1076,6.41,0.69
+kfrontier,u2v3,7,4,native,U,unwrapped,-1,-1,-1,12.0,18.7953,35.9583,0.0,0.0
+kfrontier,u2v3,7,4,kcache,U,abstain before V,547,-1,-1,12.0,16.8413,36.4028,10.4,-1.24
+kfrontier,u2v3,7,4,ksmall,V,confident V,547,58,10000,68.0,19.8957,42.2222,-5.85,-17.42
+kfrontier,u2v3,7,4,kline,U,abstain after V,547,58,0,17.0,17.304,37.4792,7.93,-4.23
+kfrontier,u2v3,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.3333,21.2778,0.0,0.0
+kfrontier,u2v3,8,4,kcache,U,small or unavailable U,1,-1,-1,4.0,4.549,22.4722,-4.98,-5.61
+kfrontier,u2v3,8,4,ksmall,U,small or unavailable U,1,-1,-1,4.0,4.5537,26.309,-5.08,-23.65
+kfrontier,u2v3,8,4,kline,U,small or unavailable U,1,-1,-1,4.0,4.5813,24.5486,-5.72,-15.37
+kfrontier,u2v4,7,4,native,U,unwrapped,-1,-1,-1,11.0,17.4513,34.0486,0.0,0.0
+kfrontier,u2v4,7,4,kcache,U,abstain before V,529,-1,-1,11.0,17.5223,40.5243,-0.41,-19.02
+kfrontier,u2v4,7,4,ksmall,V,confident V,529,117,10000,67.0,25.2293,48.6354,-44.57,-42.84
+kfrontier,u2v4,7,4,kline,U,abstain after V,529,117,0,16.0,17.3883,38.0556,0.36,-11.77
+kfrontier,u2v4,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.218,20.809,0.0,0.0
+kfrontier,u2v4,8,4,kcache,U,small or unavailable U,1,-1,-1,3.0,4.473,23.2882,-6.05,-11.91
+kfrontier,u2v4,8,4,ksmall,U,small or unavailable U,1,-1,-1,3.0,4.4057,26.6389,-4.45,-28.02
+kfrontier,u2v4,8,4,kline,U,small or unavailable U,1,-1,-1,3.0,4.411,22.6285,-4.58,-8.74
+kfrontier,u3v1,7,4,native,U,unwrapped,-1,-1,-1,12.0,20.33,41.1389,0.0,0.0
+kfrontier,u3v1,7,4,kcache,U,abstain before V,615,-1,-1,12.0,18.841,37.8056,7.32,8.1
+kfrontier,u3v1,7,4,ksmall,V,confident V,615,1,10000,10.0,14.525,35.9097,28.55,12.71
+kfrontier,u3v1,7,4,kline,V,confident V,615,1,10000,10.0,15.321,39.5417,24.64,3.88
+kfrontier,u3v1,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.5133,21.0174,0.0,0.0
+kfrontier,u3v1,8,4,kcache,U,small or unavailable U,1,-1,-1,3.0,4.6653,22.2743,-3.37,-5.98
+kfrontier,u3v1,8,4,ksmall,U,small or unavailable U,1,-1,-1,3.0,4.4537,26.0243,1.32,-23.82
+kfrontier,u3v1,8,4,kline,U,small or unavailable U,1,-1,-1,3.0,4.8273,26.5278,-6.96,-26.22
+kfrontier,u3v2,7,4,native,U,unwrapped,-1,-1,-1,13.0,19.4763,39.7361,0.0,0.0
+kfrontier,u3v2,7,4,kcache,U,abstain before V,624,-1,-1,13.0,20.7503,40.0278,-6.54,-0.73
+kfrontier,u3v2,7,4,ksmall,V,confident V,624,14,10000,30.0,16.505,38.7396,15.26,2.51
+kfrontier,u3v2,7,4,kline,V,confident V,624,14,10000,30.0,18.5937,48.625,4.53,-22.37
+kfrontier,u3v2,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.4453,21.2153,0.0,0.0
+kfrontier,u3v2,8,4,kcache,U,small or unavailable U,1,-1,-1,4.0,4.6187,23.7708,-3.9,-12.05
+kfrontier,u3v2,8,4,ksmall,U,small or unavailable U,1,-1,-1,4.0,4.4937,25.3403,-1.09,-19.44
+kfrontier,u3v2,8,4,kline,U,small or unavailable U,1,-1,-1,4.0,5.3503,29.3542,-20.36,-38.36
+kfrontier,u3v3,7,4,native,U,unwrapped,-1,-1,-1,12.0,19.1757,36.75,0.0,0.0
+kfrontier,u3v3,7,4,kcache,U,abstain before V,613,-1,-1,12.0,18.8667,40.0625,1.61,-9.01
+kfrontier,u3v3,7,4,ksmall,V,confident V,613,56,10000,9.0,18.2893,38.0799,4.62,-3.62
+kfrontier,u3v3,7,4,kline,U,abstain after V,613,56,0,14.0,20.2113,43.6042,-5.4,-18.65
+kfrontier,u3v3,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.212,20.6007,0.0,0.0
+kfrontier,u3v3,8,4,kcache,U,small or unavailable U,1,-1,-1,3.0,4.3157,22.2812,-2.46,-8.16
+kfrontier,u3v3,8,4,ksmall,U,small or unavailable U,1,-1,-1,3.0,4.438,25.3333,-5.37,-22.97
+kfrontier,u3v3,8,4,kline,U,small or unavailable U,1,-1,-1,3.0,4.8223,26.5312,-14.49,-28.79
+kfrontier,u3v4,7,4,native,U,unwrapped,-1,-1,-1,14.0,20.6073,38.6493,0.0,0.0
+kfrontier,u3v4,7,4,kcache,U,abstain before V,619,-1,-1,14.0,19.8263,39.2778,3.79,-1.63
+kfrontier,u3v4,7,4,ksmall,V,confident V,619,115,10000,10.0,22.965,45.3438,-11.44,-17.32
+kfrontier,u3v4,7,4,kline,U,abstain after V,619,115,0,16.0,19.4413,38.8229,5.66,-0.45
+kfrontier,u3v4,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.4103,21.4167,0.0,0.0
+kfrontier,u3v4,8,4,kcache,U,small or unavailable U,1,-1,-1,4.0,4.4727,23.1736,-1.41,-8.2
+kfrontier,u3v4,8,4,ksmall,U,small or unavailable U,1,-1,-1,4.0,4.9827,25.2118,-12.98,-17.72
+kfrontier,u3v4,8,4,kline,U,small or unavailable U,1,-1,-1,4.0,4.6423,22.6562,-5.26,-5.79
+kfrontier,u4v1,7,4,native,U,unwrapped,-1,-1,-1,14.0,20.303,42.1389,0.0,0.0
+kfrontier,u4v1,7,4,kcache,V,confident V,688,1,7008,8.0,14.985,36.4306,26.19,13.55
+kfrontier,u4v1,7,4,ksmall,V,confident V,688,1,10000,8.0,15.2733,40.7396,24.77,3.32
+kfrontier,u4v1,7,4,kline,V,confident V,688,1,10000,8.0,17.2113,47.0174,15.23,-11.58
+kfrontier,u4v1,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.3093,21.4444,0.0,0.0
+kfrontier,u4v1,8,4,kcache,U,small or unavailable U,1,-1,-1,4.0,4.6143,25.3819,-7.08,-18.36
+kfrontier,u4v1,8,4,ksmall,U,small or unavailable U,1,-1,-1,4.0,4.583,33.5833,-6.35,-56.61
+kfrontier,u4v1,8,4,kline,U,small or unavailable U,1,-1,-1,4.0,6.3513,35.2465,-47.39,-64.36
+kfrontier,u4v2,7,4,native,U,unwrapped,-1,-1,-1,14.0,21.4283,39.7222,0.0,0.0
+kfrontier,u4v2,7,4,kcache,V,confident V,713,13,7008,8.0,15.3857,35.4514,28.2,10.75
+kfrontier,u4v2,7,4,ksmall,V,confident V,713,13,10000,8.0,15.3093,35.6111,28.56,10.35
+kfrontier,u4v2,7,4,kline,V,confident V,713,13,10000,8.0,15.2687,37.9965,28.75,4.34
+kfrontier,u4v2,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.19,23.0174,0.0,0.0
+kfrontier,u4v2,8,4,kcache,U,small or unavailable U,1,-1,-1,3.0,4.3587,24.6042,-4.03,-6.89
+kfrontier,u4v2,8,4,ksmall,U,small or unavailable U,1,-1,-1,3.0,4.4033,25.6944,-5.09,-11.63
+kfrontier,u4v2,8,4,kline,U,small or unavailable U,1,-1,-1,3.0,4.3763,22.6736,-4.45,1.49
+kfrontier,u4v3,7,4,native,U,unwrapped,-1,-1,-1,14.0,20.959,37.9722,0.0,0.0
+kfrontier,u4v3,7,4,kcache,U,abstain after V,699,58,1887,19.0,22.1237,41.3368,-5.56,-8.86
+kfrontier,u4v3,7,4,ksmall,V,confident V,699,58,10000,68.0,21.4243,44.1007,-2.22,-16.14
+kfrontier,u4v3,7,4,kline,V,confident V,699,58,10000,68.0,21.4067,41.9722,-2.14,-10.53
+kfrontier,u4v3,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.275,21.0833,0.0,0.0
+kfrontier,u4v3,8,4,kcache,U,small or unavailable U,1,-1,-1,4.0,4.4593,23.3681,-4.31,-10.84
+kfrontier,u4v3,8,4,ksmall,U,small or unavailable U,1,-1,-1,4.0,4.521,25.6389,-5.75,-21.61
+kfrontier,u4v3,8,4,kline,U,small or unavailable U,1,-1,-1,4.0,4.5677,24.7847,-6.85,-17.56
+kfrontier,u4v4,7,4,native,U,unwrapped,-1,-1,-1,14.0,23.0787,39.8993,0.0,0.0
+kfrontier,u4v4,7,4,kcache,U,abstain on frequent value,708,-1,-1,14.0,21.586,43.8646,6.47,-9.94
+kfrontier,u4v4,7,4,ksmall,U,abstain on frequent value,708,-1,-1,14.0,21.469,40.8819,6.97,-2.46
+kfrontier,u4v4,7,4,kline,U,abstain on frequent value,708,-1,-1,14.0,22.8043,42.8056,1.19,-7.28
+kfrontier,u4v4,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.187,20.7118,0.0,0.0
+kfrontier,u4v4,8,4,kcache,U,small or unavailable U,1,-1,-1,3.0,4.258,23.9306,-1.7,-15.54
+kfrontier,u4v4,8,4,ksmall,U,small or unavailable U,1,-1,-1,3.0,4.328,22.1771,-3.37,-7.07
+kfrontier,u4v4,8,4,kline,U,small or unavailable U,1,-1,-1,3.0,4.542,22.809,-8.48,-10.13
+kfrontier,u5v1,7,4,native,U,unwrapped,-1,-1,-1,15.0,25.462,43.8819,0.0,0.0
+kfrontier,u5v1,7,4,kcache,V,confident V,827,1,7008,10.0,15.408,36.8264,39.49,16.08
+kfrontier,u5v1,7,4,ksmall,V,confident V,827,1,10000,10.0,15.0647,37.2535,40.83,15.11
+kfrontier,u5v1,7,4,kline,V,confident V,827,1,10000,10.0,15.1883,38.1319,40.35,13.1
+kfrontier,u5v1,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.128,22.3299,0.0,0.0
+kfrontier,u5v1,8,4,kcache,U,small or unavailable U,1,-1,-1,3.0,4.3203,26.691,-4.66,-19.53
+kfrontier,u5v1,8,4,ksmall,U,small or unavailable U,1,-1,-1,3.0,4.3797,25.0243,-6.1,-12.07
+kfrontier,u5v1,8,4,kline,U,small or unavailable U,1,-1,-1,3.0,4.521,24.3194,-9.52,-8.91
+kfrontier,u5v2,7,4,native,U,unwrapped,-1,-1,-1,16.0,22.8857,41.7812,0.0,0.0
+kfrontier,u5v2,7,4,kcache,V,confident V,811,14,7008,30.0,17.2663,42.5903,24.55,-1.94
+kfrontier,u5v2,7,4,ksmall,V,confident V,811,14,10000,30.0,16.2437,38.0938,29.02,8.83
+kfrontier,u5v2,7,4,kline,V,confident V,811,14,10000,30.0,16.6343,40.559,27.32,2.93
+kfrontier,u5v2,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.3023,21.3438,0.0,0.0
+kfrontier,u5v2,8,4,kcache,U,small or unavailable U,1,-1,-1,4.0,4.645,26.3403,-7.96,-23.41
+kfrontier,u5v2,8,4,ksmall,U,small or unavailable U,1,-1,-1,4.0,4.5073,25.5243,-4.76,-19.59
+kfrontier,u5v2,8,4,kline,U,small or unavailable U,1,-1,-1,4.0,4.632,25.0417,-7.66,-17.33
+kfrontier,u5v3,7,4,native,U,unwrapped,-1,-1,-1,15.0,24.1847,43.9028,0.0,0.0
+kfrontier,u5v3,7,4,kcache,U,abstain after V,829,59,1887,17.0,24.765,51.6285,-2.4,-17.6
+kfrontier,u5v3,7,4,ksmall,V,confident V,829,59,10000,9.0,19.6607,46.8507,18.71,-6.71
+kfrontier,u5v3,7,4,kline,V,confident V,829,59,10000,9.0,19.3367,40.934,20.05,6.76
+kfrontier,u5v3,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.049,21.625,0.0,0.0
+kfrontier,u5v3,8,4,kcache,U,small or unavailable U,1,-1,-1,3.0,4.264,23.7917,-5.31,-10.02
+kfrontier,u5v3,8,4,ksmall,U,small or unavailable U,1,-1,-1,3.0,4.5243,27.559,-11.74,-27.44
+kfrontier,u5v3,8,4,kline,U,small or unavailable U,1,-1,-1,3.0,4.3933,24.4653,-8.5,-13.13
+kfrontier,u5v4,7,4,native,U,unwrapped,-1,-1,-1,17.0,23.5243,42.4653,0.0,0.0
+kfrontier,u5v4,7,4,kcache,U,abstain after V,836,118,1887,19.0,23.995,43.8715,-2.0,-3.31
+kfrontier,u5v4,7,4,ksmall,V,confident V,836,118,10000,10.0,22.5363,47.7986,4.2,-12.56
+kfrontier,u5v4,7,4,kline,U,abstain after V,836,118,0,19.0,28.2923,53.9375,-20.27,-27.02
+kfrontier,u5v4,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.4913,22.8194,0.0,0.0
+kfrontier,u5v4,8,4,kcache,U,small or unavailable U,1,-1,-1,4.0,4.5783,23.2396,-1.94,-1.84
+kfrontier,u5v4,8,4,ksmall,U,small or unavailable U,1,-1,-1,4.0,4.6003,26.1528,-2.43,-14.61
+kfrontier,u5v4,8,4,kline,U,small or unavailable U,1,-1,-1,4.0,4.4517,27.9097,0.88,-22.31
+kfrontier,u6v1,7,4,native,U,unwrapped,-1,-1,-1,18.0,26.9613,46.125,0.0,0.0
+kfrontier,u6v1,7,4,kcache,V,confident V,966,1,7008,8.0,9.7677,31.191,63.77,32.38
+kfrontier,u6v1,7,4,ksmall,V,confident V,966,1,10000,8.0,9.8233,31.0347,63.57,32.72
+kfrontier,u6v1,7,4,kline,V,confident V,966,1,10000,8.0,9.821,29.9965,63.57,34.97
+kfrontier,u6v1,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.322,22.3438,0.0,0.0
+kfrontier,u6v1,8,4,kcache,U,small or unavailable U,1,-1,-1,4.0,4.5073,25.25,-4.29,-13.01
+kfrontier,u6v1,8,4,ksmall,U,small or unavailable U,1,-1,-1,4.0,4.54,25.7361,-5.04,-15.18
+kfrontier,u6v1,8,4,kline,U,small or unavailable U,1,-1,-1,4.0,4.531,25.6771,-4.84,-14.92
+kfrontier,u6v2,7,4,native,U,unwrapped,-1,-1,-1,17.0,26.0943,46.1319,0.0,0.0
+kfrontier,u6v2,7,4,kcache,V,confident V,963,13,7008,8.0,10.4833,31.3785,59.83,31.98
+kfrontier,u6v2,7,4,ksmall,V,confident V,963,13,10000,8.0,10.5213,31.6493,59.68,31.39
+kfrontier,u6v2,7,4,kline,V,confident V,963,13,10000,8.0,10.5837,32.4688,59.44,29.62
+kfrontier,u6v2,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.289,21.1042,0.0,0.0
+kfrontier,u6v2,8,4,kcache,U,small or unavailable U,1,-1,-1,3.0,4.323,25.434,-0.79,-20.52
+kfrontier,u6v2,8,4,ksmall,U,small or unavailable U,1,-1,-1,3.0,4.592,24.4653,-7.06,-15.93
+kfrontier,u6v2,8,4,kline,U,small or unavailable U,1,-1,-1,3.0,4.4137,27.4271,-2.91,-29.96
+kfrontier,u6v3,7,4,native,U,unwrapped,-1,-1,-1,18.0,26.8543,46.6771,0.0,0.0
+kfrontier,u6v3,7,4,kcache,V,confident V,966,56,7008,68.0,21.039,48.3646,21.66,-3.62
+kfrontier,u6v3,7,4,ksmall,V,confident V,966,56,10000,68.0,20.8983,48.0104,22.18,-2.86
+kfrontier,u6v3,7,4,kline,V,confident V,966,56,10000,68.0,25.0877,61.3438,6.58,-31.42
+kfrontier,u6v3,8,4,native,U,unwrapped,-1,-1,-1,4.0,4.2773,22.4688,0.0,0.0
+kfrontier,u6v3,8,4,kcache,U,small or unavailable U,1,-1,-1,4.0,4.4817,25.6667,-4.78,-14.23
+kfrontier,u6v3,8,4,ksmall,U,small or unavailable U,1,-1,-1,4.0,4.549,29.0868,-6.35,-29.45
+kfrontier,u6v3,8,4,kline,U,small or unavailable U,1,-1,-1,4.0,5.555,34.2569,-29.87,-52.46
+kfrontier,u6v4,7,4,native,U,unwrapped,-1,-1,-1,17.0,25.616,47.4444,0.0,0.0
+kfrontier,u6v4,7,4,kcache,U,abstain on frequent value,946,-1,-1,17.0,26.0457,47.4792,-1.68,-0.07
+kfrontier,u6v4,7,4,ksmall,U,abstain on frequent value,946,-1,-1,17.0,25.9713,46.4306,-1.39,2.14
+kfrontier,u6v4,7,4,kline,U,abstain on frequent value,946,-1,-1,17.0,25.801,50.6181,-0.72,-6.69
+kfrontier,u6v4,8,4,native,U,unwrapped,-1,-1,-1,3.0,4.0933,20.7014,0.0,0.0
+kfrontier,u6v4,8,4,kcache,U,small or unavailable U,1,-1,-1,3.0,4.3387,24.7535,-5.99,-19.57
+kfrontier,u6v4,8,4,ksmall,U,small or unavailable U,1,-1,-1,3.0,4.1847,22.2153,-2.23,-7.31
+kfrontier,u6v4,8,4,kline,U,small or unavailable U,1,-1,-1,3.0,4.358,23.5625,-6.47,-13.82

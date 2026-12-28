@@ -1,0 +1,53 @@
+{
+ "n": 48,
+ "features": {
+  "First TIDs": 1141,
+  "V TIDs": 10,
+  "Endpoint distance": 89,
+  "Probe B": 2,
+  "Confidence bp": 7008,
+  "u Index Cond": "(code = $1)",
+  "u Filter": "(ver = $2)",
+  "u Index Name": "acct_u",
+  "u Total Cost": 8.3,
+  "u Plan Rows": 1,
+  "v Index Cond": "(ver = $2)",
+  "v Filter": "(code = $1)",
+  "v Index Name": "acct_ver",
+  "v Total Cost": 12.59,
+  "v Plan Rows": 1
+ },
+ "readstate": {
+  "dead": [
+   3187
+  ],
+  "oid": [
+   "16436"
+  ],
+  "pages": [
+   90
+  ],
+  "prior_pages": [
+   46
+  ],
+  "updates": [
+   3187
+  ],
+  "writer": [
+   true
+  ],
+  "xmax": [
+   "1896"
+  ],
+  "xmin": [
+   "1896"
+  ]
+ },
+ "distinct_states": 1,
+ "index_searches": [
+  2
+ ],
+ "extra_probe_buffers": [
+  7
+ ]
+}

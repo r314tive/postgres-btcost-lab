@@ -1,0 +1,1650 @@
+[
+ {
+  "case": "committed",
+  "arm": "pinned-before",
+  "build": "kgate",
+  "rep": 0,
+  "path": "V",
+  "b": 10,
+  "cold": 3,
+  "u": 1200,
+  "v": 1,
+  "decision": "confident V",
+  "score": 7008,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     6199,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "committed",
+  "arm": "pinned-before",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 22,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     6199,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "t002844",
+  "arm": "pinned-after",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 22,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     3199,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "t002844",
+  "arm": "pinned-after",
+  "build": "kgate",
+  "rep": 0,
+  "path": "V",
+  "b": 10,
+  "cold": 4,
+  "u": 1200,
+  "v": 1,
+  "decision": "confident V",
+  "score": 7008,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     3199,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "committed",
+  "arm": "pinned-reuse",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 22,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     6199,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "committed",
+  "arm": "pinned-reuse",
+  "build": "kgate",
+  "rep": 0,
+  "path": "V",
+  "b": 10,
+  "cold": 4,
+  "u": 1200,
+  "v": 1,
+  "decision": "confident V",
+  "score": 7008,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     6199,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "repeat",
+  "arm": "pinned-reuse",
+  "build": "kgate",
+  "rep": 0,
+  "path": "V",
+  "b": 10,
+  "cold": 3,
+  "u": 1200,
+  "v": 1,
+  "decision": "confident V",
+  "score": 7008,
+  "subsequent": [
+   [
+    "again0",
+    "V",
+    7
+   ],
+   [
+    "again1",
+    "V",
+    7
+   ],
+   [
+    "again2",
+    "V",
+    7
+   ]
+  ],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "repeat",
+  "arm": "pinned-reuse",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 21,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [
+   [
+    "again0",
+    "U",
+    21
+   ],
+   [
+    "again1",
+    "U",
+    21
+   ],
+   [
+    "again2",
+    "U",
+    21
+   ]
+  ],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "repeat",
+  "arm": "pinned-discard",
+  "build": "kgate",
+  "rep": 0,
+  "path": "V",
+  "b": 10,
+  "cold": 3,
+  "u": 1200,
+  "v": 1,
+  "decision": "confident V",
+  "score": 7008,
+  "subsequent": [
+   [
+    "again0",
+    "V",
+    7
+   ],
+   [
+    "again1",
+    "V",
+    7
+   ],
+   [
+    "again2",
+    "V",
+    7
+   ]
+  ],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "repeat",
+  "arm": "pinned-discard",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 21,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [
+   [
+    "again0",
+    "U",
+    21
+   ],
+   [
+    "again1",
+    "U",
+    21
+   ],
+   [
+    "again2",
+    "U",
+    21
+   ]
+  ],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "fanout",
+  "arm": "pinned-key6",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 3,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "fanout",
+  "arm": "pinned-key6",
+  "build": "kgate",
+  "rep": 0,
+  "path": "U",
+  "b": 3,
+  "cold": 3,
+  "u": 1,
+  "v": -1,
+  "decision": "small or unavailable U",
+  "score": -1,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "refreshed",
+  "arm": "pinned-before",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 21,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "refreshed",
+  "arm": "pinned-before",
+  "build": "kgate",
+  "rep": 0,
+  "path": "V",
+  "b": 10,
+  "cold": 3,
+  "u": 1200,
+  "v": 1,
+  "decision": "confident V",
+  "score": 7008,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "silent",
+  "arm": "pinned-key6",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 3,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "silent",
+  "arm": "pinned-key6",
+  "build": "kgate",
+  "rep": 0,
+  "path": "U",
+  "b": 3,
+  "cold": 3,
+  "u": 1,
+  "v": -1,
+  "decision": "small or unavailable U",
+  "score": -1,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "matched",
+  "arm": "pinned-key6",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 3,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "matched",
+  "arm": "pinned-key6",
+  "build": "kgate",
+  "rep": 0,
+  "path": "U",
+  "b": 3,
+  "cold": 3,
+  "u": 1,
+  "v": -1,
+  "decision": "small or unavailable U",
+  "score": -1,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "short",
+  "arm": "pinned-key7",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 12,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "short",
+  "arm": "pinned-key7",
+  "build": "kgate",
+  "rep": 0,
+  "path": "U",
+  "b": 12,
+  "cold": 3,
+  "u": 514,
+  "v": -1,
+  "decision": "abstain before V",
+  "score": -1,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "unrelated",
+  "arm": "pinned-between",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 3,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "unrelated",
+  "arm": "pinned-between",
+  "build": "kgate",
+  "rep": 0,
+  "path": "U",
+  "b": 3,
+  "cold": 3,
+  "u": 1,
+  "v": -1,
+  "decision": "small or unavailable U",
+  "score": -1,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "quiet",
+  "arm": "pinned-noop",
+  "build": "kgate",
+  "rep": 0,
+  "path": "U",
+  "b": 3,
+  "cold": 3,
+  "u": 1,
+  "v": -1,
+  "decision": "small or unavailable U",
+  "score": -1,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "quiet",
+  "arm": "pinned-noop",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 3,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "committed",
+  "arm": "pinned-discard",
+  "build": "kgate",
+  "rep": 0,
+  "path": "V",
+  "b": 10,
+  "cold": 4,
+  "u": 1200,
+  "v": 1,
+  "decision": "confident V",
+  "score": 7008,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     6199,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "committed",
+  "arm": "pinned-discard",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 22,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     6199,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "live",
+  "arm": "pinned-between",
+  "build": "kgate",
+  "rep": 0,
+  "path": "V",
+  "b": 10,
+  "cold": 3,
+  "u": 1200,
+  "v": 1,
+  "decision": "confident V",
+  "score": 7008,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "live",
+  "arm": "pinned-between",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 21,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "live",
+  "arm": "pinned-reuse",
+  "build": "kgate",
+  "rep": 0,
+  "path": "V",
+  "b": 10,
+  "cold": 3,
+  "u": 1200,
+  "v": 1,
+  "decision": "confident V",
+  "score": 7008,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "live",
+  "arm": "pinned-reuse",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 21,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "live",
+  "arm": "pinned-discard",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 21,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "live",
+  "arm": "pinned-discard",
+  "build": "kgate",
+  "rep": 0,
+  "path": "V",
+  "b": 10,
+  "cold": 3,
+  "u": 1200,
+  "v": 1,
+  "decision": "confident V",
+  "score": 7008,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "short",
+  "arm": "pinned-key6",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 3,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "short",
+  "arm": "pinned-key6",
+  "build": "kgate",
+  "rep": 0,
+  "path": "U",
+  "b": 3,
+  "cold": 3,
+  "u": 1,
+  "v": -1,
+  "decision": "small or unavailable U",
+  "score": -1,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "matched",
+  "arm": "pinned-key7",
+  "build": "kgate",
+  "rep": 0,
+  "path": "V",
+  "b": 11,
+  "cold": 3,
+  "u": 968,
+  "v": 2,
+  "decision": "confident V",
+  "score": 7008,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "matched",
+  "arm": "pinned-key7",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 18,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "t002844",
+  "arm": "pinned-before",
+  "build": "kgate",
+  "rep": 0,
+  "path": "U",
+  "b": 3,
+  "cold": 3,
+  "u": 1,
+  "v": -1,
+  "decision": "small or unavailable U",
+  "score": -1,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     3199,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "t002844",
+  "arm": "pinned-before",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 3,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     3199,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "silent",
+  "arm": "pinned-key7",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 20,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "silent",
+  "arm": "pinned-key7",
+  "build": "kgate",
+  "rep": 0,
+  "path": "V",
+  "b": 11,
+  "cold": 3,
+  "u": 1062,
+  "v": 2,
+  "decision": "confident V",
+  "score": 7008,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "live",
+  "arm": "pinned-before",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 21,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "live",
+  "arm": "pinned-before",
+  "build": "kgate",
+  "rep": 0,
+  "path": "V",
+  "b": 10,
+  "cold": 3,
+  "u": 1200,
+  "v": 1,
+  "decision": "confident V",
+  "score": 7008,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "fanout",
+  "arm": "pinned-key7",
+  "build": "kgate",
+  "rep": 0,
+  "path": "U",
+  "b": 23,
+  "cold": 3,
+  "u": 968,
+  "v": 500,
+  "decision": "abstain after V",
+  "score": 632,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "fanout",
+  "arm": "pinned-key7",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 18,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "otherkey",
+  "arm": "pinned-reuse",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 3,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "otherkey",
+  "arm": "pinned-reuse",
+  "build": "kgate",
+  "rep": 0,
+  "path": "U",
+  "b": 3,
+  "cold": 3,
+  "u": 1,
+  "v": -1,
+  "decision": "small or unavailable U",
+  "score": -1,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     7,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "committed",
+  "arm": "pinned-between",
+  "build": "native",
+  "rep": 0,
+  "path": "U",
+  "b": 22,
+  "cold": 3,
+  "u": null,
+  "v": null,
+  "decision": null,
+  "score": null,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     6199,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ },
+ {
+  "case": "committed",
+  "arm": "pinned-between",
+  "build": "kgate",
+  "rep": 0,
+  "path": "V",
+  "b": 10,
+  "cold": 4,
+  "u": 1200,
+  "v": 1,
+  "decision": "confident V",
+  "score": 7008,
+  "subsequent": [],
+  "pages": null,
+  "truth": null,
+  "result": {
+   "keys": [
+    [
+     1,
+     "7",
+     6199,
+     "x"
+    ],
+    [
+     1,
+     "8",
+     8,
+     "x"
+    ]
+   ],
+   "pins": 0
+  }
+ }
+]
