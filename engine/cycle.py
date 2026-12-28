@@ -1,5 +1,4 @@
 """Advance a finite research plan. A stage is never allowed to overwrite an earlier observation."""
-import fcntl
 import json
 from pathlib import Path
 import sys
@@ -7,7 +6,7 @@ import os
 import time
 
 from trial import LAB, require, sha
-from batch import execute, jobs, CASES, ARMS, BUILDS, b, aa_gate
+from paired import CASES, ARMS, measure
 
 
 def completed(stage):
@@ -25,6 +24,8 @@ def completed(stage):
 
 
 def compare(rows, refs, candidate, base):
+    def b(row, label):
+        return measure(row["plans"][label]).b
     lookup = {(r["case"],r["arm"],r["rep"]): r for r in refs if r["build"] == base}
     pairs = []
     for r in rows:
@@ -50,14 +51,16 @@ def decide(warm, initial):
             and e["delta"] < 0 for e in warm) for rep in reps)]
     tests = dict(improved=improvements, warm_losses=sum(e["delta"] > 0 for e in warm),
                  first_losses=sum(e["delta"] > 0 for e in initial),
-                 protected=all(any(guard(e) for e in xs) and
-                               all(e["after"] <= 5 for e in xs if guard(e)) for xs in (warm, initial)))
+                 protected=(any(map(guard, warm)) and any(map(guard, initial)) and
+                            all(e["after"] <= 5 for e in warm if guard(e)) and
+                            all(e["delta"] <= 0 for e in initial if guard(e))))
     tests["eligible"] = bool(improvements and not tests["warm_losses"] and
                              not tests["first_losses"] and tests["protected"])
     return tests
 
 
 def run_cycle():
+    from batch import execute, jobs, aa_gate
     aa_gate(completed("aa"))
     ref = completed("matrix")
     require(len(ref) == 160, "need two complete rounds")
@@ -72,6 +75,7 @@ def run_cycle():
 
 
 if __name__ == "__main__":
+    import fcntl
     lock = (LAB / "batch.lock").open("a")
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     run_cycle()

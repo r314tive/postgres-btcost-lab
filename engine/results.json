@@ -1,0 +1,12478 @@
+{
+ "comparisons": {
+  "bridge/bridge": {
+   "pairs": [
+    {
+     "arm": "pinned-analyze",
+     "case": "t002643",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "S",
+        "S"
+       ]
+      },
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "S",
+        "S"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "t002643",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "S",
+        "S"
+       ]
+      },
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "S",
+        "S"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002643",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "S",
+        "S"
+       ]
+      },
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "S",
+        "S"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002643",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "S",
+        "S"
+       ]
+      },
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "S",
+        "S"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002643",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "S",
+        "S"
+       ]
+      },
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "S",
+        "S"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002643",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "S",
+        "S"
+       ]
+      },
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "S",
+        "S"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002643",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002643",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "t002827",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "t002827",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002827",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002827",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002827",
+     "items": [
+      {
+       "after": 4,
+       "before": 5,
+       "delta": -1,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 5,
+       "delta": -1,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002827",
+     "items": [
+      {
+       "after": 4,
+       "before": 5,
+       "delta": -1,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 5,
+       "delta": -1,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002827",
+     "items": [
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002827",
+     "items": [
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BU",
+        "BU"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BU",
+        "BU"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BU",
+        "BU"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BU",
+        "BU"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 1
+    }
+   ],
+   "score": {
+    "including_prior": [
+     418,
+     398
+    ],
+    "loss": 0,
+    "max_delta": 0,
+    "min_delta": -2,
+    "path_changes": 12,
+    "prior": [
+     0,
+     0
+    ],
+    "probes": [
+     418,
+     398
+    ],
+    "tie": 68,
+    "win": 12
+   }
+  },
+  "cross/seen": {
+   "pairs": [
+    {
+     "arm": "released-include-custom",
+     "case": "h04",
+     "items": [
+      {
+       "after": 7,
+       "before": 8,
+       "delta": -1,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 8,
+       "before": 5,
+       "delta": 3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      19,
+      19
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-include-custom",
+     "case": "h04",
+     "items": [
+      {
+       "after": 7,
+       "before": 8,
+       "delta": -1,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 8,
+       "before": 5,
+       "delta": 3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      19,
+      19
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-include-generic",
+     "case": "h04",
+     "items": [
+      {
+       "after": 7,
+       "before": 8,
+       "delta": -1,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      19,
+      19
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-include-generic",
+     "case": "h04",
+     "items": [
+      {
+       "after": 7,
+       "before": 8,
+       "delta": -1,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      19,
+      19
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-plain-custom",
+     "case": "h04",
+     "items": [
+      {
+       "after": 3,
+       "before": 8,
+       "delta": -5,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 8,
+       "before": 5,
+       "delta": 3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      11,
+      11
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-plain-custom",
+     "case": "h04",
+     "items": [
+      {
+       "after": 3,
+       "before": 8,
+       "delta": -5,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 8,
+       "before": 5,
+       "delta": 3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      11,
+      11
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-plain-generic",
+     "case": "h04",
+     "items": [
+      {
+       "after": 3,
+       "before": 8,
+       "delta": -5,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      11,
+      11
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-plain-generic",
+     "case": "h04",
+     "items": [
+      {
+       "after": 3,
+       "before": 8,
+       "delta": -5,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      11,
+      11
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-include-custom",
+     "case": "h06",
+     "items": [
+      {
+       "after": 16,
+       "before": 8,
+       "delta": 8,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 8,
+       "before": 5,
+       "delta": 3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      48,
+      48
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-include-custom",
+     "case": "h06",
+     "items": [
+      {
+       "after": 16,
+       "before": 8,
+       "delta": 8,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 8,
+       "before": 5,
+       "delta": 3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      48,
+      48
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-include-generic",
+     "case": "h06",
+     "items": [
+      {
+       "after": 16,
+       "before": 8,
+       "delta": 8,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      48,
+      48
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-include-generic",
+     "case": "h06",
+     "items": [
+      {
+       "after": 16,
+       "before": 8,
+       "delta": 8,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      48,
+      48
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-plain-custom",
+     "case": "h06",
+     "items": [
+      {
+       "after": 3,
+       "before": 8,
+       "delta": -5,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 8,
+       "before": 5,
+       "delta": 3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-plain-custom",
+     "case": "h06",
+     "items": [
+      {
+       "after": 3,
+       "before": 8,
+       "delta": -5,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 8,
+       "before": 5,
+       "delta": 3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-plain-generic",
+     "case": "h06",
+     "items": [
+      {
+       "after": 3,
+       "before": 8,
+       "delta": -5,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-plain-generic",
+     "case": "h06",
+     "items": [
+      {
+       "after": 3,
+       "before": 8,
+       "delta": -5,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-include-custom",
+     "case": "h11",
+     "items": [
+      {
+       "after": 31,
+       "before": 8,
+       "delta": 23,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 8,
+       "before": 5,
+       "delta": 3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      99,
+      99
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-include-custom",
+     "case": "h11",
+     "items": [
+      {
+       "after": 31,
+       "before": 8,
+       "delta": 23,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 8,
+       "before": 5,
+       "delta": 3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      99,
+      99
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-include-generic",
+     "case": "h11",
+     "items": [
+      {
+       "after": 31,
+       "before": 8,
+       "delta": 23,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      99,
+      99
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-include-generic",
+     "case": "h11",
+     "items": [
+      {
+       "after": 31,
+       "before": 8,
+       "delta": 23,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      99,
+      99
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-plain-custom",
+     "case": "h11",
+     "items": [
+      {
+       "after": 5,
+       "before": 8,
+       "delta": -3,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 8,
+       "before": 5,
+       "delta": 3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      47,
+      47
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-plain-custom",
+     "case": "h11",
+     "items": [
+      {
+       "after": 5,
+       "before": 8,
+       "delta": -3,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 8,
+       "before": 5,
+       "delta": 3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      47,
+      47
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-plain-generic",
+     "case": "h11",
+     "items": [
+      {
+       "after": 5,
+       "before": 8,
+       "delta": -3,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      47,
+      47
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-plain-generic",
+     "case": "h11",
+     "items": [
+      {
+       "after": 5,
+       "before": 8,
+       "delta": -3,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      47,
+      47
+     ],
+     "rep": 1
+    }
+   ],
+   "score": {
+    "including_prior": [
+     1296,
+     1376
+    ],
+    "loss": 20,
+    "max_delta": 23,
+    "min_delta": -5,
+    "path_changes": 36,
+    "prior": [
+     984,
+     984
+    ],
+    "probes": [
+     312,
+     392
+    ],
+    "tie": 0,
+    "win": 28
+   }
+  },
+  "horizon/seen": {
+   "pairs": [
+    {
+     "arm": "pinned-after",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 6,
+       "before": 6,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 6,
+       "before": 6,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "pinned-before",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "pinned-after",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 22,
+       "before": 8,
+       "delta": 14,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 6,
+       "delta": -3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 22,
+       "before": 8,
+       "delta": 14,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 6,
+       "delta": -3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "pinned-before",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 3,
+       "before": 8,
+       "delta": -5,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 3,
+       "before": 8,
+       "delta": -5,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "pinned-after",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      },
+      {
+       "after": 6,
+       "before": 6,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      }
+     ],
+     "prior": [
+      304,
+      304
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      },
+      {
+       "after": 6,
+       "before": 6,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      }
+     ],
+     "prior": [
+      304,
+      304
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "pinned-before",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      }
+     ],
+     "prior": [
+      434,
+      434
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      }
+     ],
+     "prior": [
+      434,
+      434
+     ],
+     "rep": 1
+    }
+   ],
+   "score": {
+    "including_prior": [
+     1810,
+     1818
+    ],
+    "loss": 2,
+    "max_delta": 14,
+    "min_delta": -5,
+    "path_changes": 8,
+    "prior": [
+     1648,
+     1648
+    ],
+    "probes": [
+     162,
+     170
+    ],
+    "tie": 16,
+    "win": 6
+   }
+  },
+  "initial/bridge": {
+   "pairs": [
+    {
+     "arm": "pinned-analyze",
+     "case": "t002643",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "S",
+        "S"
+       ]
+      },
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "S",
+        "S"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002643",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "S",
+        "S"
+       ]
+      },
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "S",
+        "S"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002643",
+     "items": [
+      {
+       "after": 10,
+       "before": 10,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "S",
+        "S"
+       ]
+      },
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "S",
+        "S"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002643",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 22,
+       "before": 8,
+       "delta": 14,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 6,
+       "delta": -3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "t002827",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002827",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002827",
+     "items": [
+      {
+       "after": 9,
+       "before": 8,
+       "delta": 1,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 6,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002827",
+     "items": [
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 22,
+       "before": 8,
+       "delta": 14,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 6,
+       "delta": -3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      },
+      {
+       "after": 6,
+       "before": 6,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BU",
+        "BU"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BU",
+        "BU"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    }
+   ],
+   "score": {
+    "including_prior": [
+     250,
+     271
+    ],
+    "loss": 3,
+    "max_delta": 14,
+    "min_delta": -3,
+    "path_changes": 6,
+    "prior": [
+     0,
+     0
+    ],
+    "probes": [
+     250,
+     271
+    ],
+    "tie": 34,
+    "win": 3
+   }
+  },
+  "newfirst/bridge": {
+   "pairs": [
+    {
+     "arm": "pinned-analyze",
+     "case": "h00",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 2,
+       "before": 2,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h00",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 2,
+       "before": 2,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h00",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h00",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 2,
+       "before": 2,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h01",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h01",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h01",
+     "items": [
+      {
+       "after": 18,
+       "before": 8,
+       "delta": 10,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 6,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h01",
+     "items": [
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h02",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h02",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h02",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 6,
+       "before": 6,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h02",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h03",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h03",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h03",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 6,
+       "before": 6,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h03",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h04",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h04",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h04",
+     "items": [
+      {
+       "after": 11,
+       "before": 8,
+       "delta": 3,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 6,
+       "delta": -3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h04",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h05",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h05",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h05",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 6,
+       "before": 6,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h05",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h06",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h06",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h06",
+     "items": [
+      {
+       "after": 22,
+       "before": 8,
+       "delta": 14,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 6,
+       "delta": -3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h06",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h07",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h07",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h07",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 6,
+       "before": 6,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h07",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h08",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h08",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h08",
+     "items": [
+      {
+       "after": 12,
+       "before": 12,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h08",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h09",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h09",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h09",
+     "items": [
+      {
+       "after": 17,
+       "before": 8,
+       "delta": 9,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 6,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h09",
+     "items": [
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h10",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h10",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h10",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 6,
+       "before": 6,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h10",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h11",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h11",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h11",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 6,
+       "before": 6,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h11",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    }
+   ],
+   "score": {
+    "including_prior": [
+     539,
+     565
+    ],
+    "loss": 4,
+    "max_delta": 14,
+    "min_delta": -3,
+    "path_changes": 8,
+    "prior": [
+     0,
+     0
+    ],
+    "probes": [
+     539,
+     565
+    ],
+    "tie": 88,
+    "win": 4
+   }
+  },
+  "newfirst/seen": {
+   "pairs": [
+    {
+     "arm": "pinned-analyze",
+     "case": "h00",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 2,
+       "before": 2,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h00",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 2,
+       "before": 2,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h00",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h00",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 2,
+       "before": 2,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h01",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h01",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h01",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 6,
+       "before": 6,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h01",
+     "items": [
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h02",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h02",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h02",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 6,
+       "before": 6,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h02",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h03",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h03",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h03",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 6,
+       "before": 6,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h03",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h04",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h04",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h04",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 6,
+       "before": 6,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h04",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h05",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h05",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h05",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 6,
+       "before": 6,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h05",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h06",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h06",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h06",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 6,
+       "before": 6,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h06",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h07",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h07",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h07",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 6,
+       "before": 6,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h07",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h08",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h08",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h08",
+     "items": [
+      {
+       "after": 12,
+       "before": 12,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h08",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h09",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h09",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h09",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 6,
+       "before": 6,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h09",
+     "items": [
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h10",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h10",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h10",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 6,
+       "before": 6,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h10",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h11",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h11",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h11",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 6,
+       "before": 6,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h11",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    }
+   ],
+   "score": {
+    "including_prior": [
+     539,
+     539
+    ],
+    "loss": 0,
+    "max_delta": 0,
+    "min_delta": 0,
+    "path_changes": 0,
+    "prior": [
+     0,
+     0
+    ],
+    "probes": [
+     539,
+     539
+    ],
+    "tie": 96,
+    "win": 0
+   }
+  },
+  "newprior7/seen": {
+   "pairs": [
+    {
+     "arm": "pinned-analyze",
+     "case": "h00",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 2,
+       "before": 2,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      8,
+      8
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h00",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 2,
+       "before": 2,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      8,
+      8
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h00",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 2,
+       "before": 2,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      9,
+      9
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h00",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 2,
+       "before": 2,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h01",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      17,
+      17
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h01",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      17,
+      17
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h01",
+     "items": [
+      {
+       "after": 4,
+       "before": 8,
+       "delta": -4,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 8,
+       "before": 5,
+       "delta": 3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      18,
+      18
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h01",
+     "items": [
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h02",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      39,
+      39
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h02",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      39,
+      39
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h02",
+     "items": [
+      {
+       "after": 18,
+       "before": 8,
+       "delta": 10,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 8,
+       "before": 5,
+       "delta": 3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      55,
+      55
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h02",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h03",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      52,
+      52
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h03",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      52,
+      52
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h03",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      55,
+      55
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h03",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h04",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      10,
+      10
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h04",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      10,
+      10
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h04",
+     "items": [
+      {
+       "after": 3,
+       "before": 8,
+       "delta": -5,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      11,
+      11
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h04",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h05",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      27,
+      27
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h05",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      27,
+      27
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h05",
+     "items": [
+      {
+       "after": 13,
+       "before": 8,
+       "delta": 5,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 8,
+       "before": 5,
+       "delta": 3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      38,
+      38
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h05",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h06",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h06",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h06",
+     "items": [
+      {
+       "after": 3,
+       "before": 8,
+       "delta": -5,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 8,
+       "before": 5,
+       "delta": 3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h06",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h07",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      31,
+      31
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h07",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      31,
+      31
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h07",
+     "items": [
+      {
+       "after": 4,
+       "before": 8,
+       "delta": -4,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      33,
+      33
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h07",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h08",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      9,
+      9
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h08",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      9,
+      9
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h08",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      12,
+      12
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h08",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h09",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      16,
+      16
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h09",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      16,
+      16
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h09",
+     "items": [
+      {
+       "after": 4,
+       "before": 8,
+       "delta": -4,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 8,
+       "before": 5,
+       "delta": 3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      17,
+      17
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h09",
+     "items": [
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h10",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      25,
+      25
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h10",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      25,
+      25
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h10",
+     "items": [
+      {
+       "after": 4,
+       "before": 8,
+       "delta": -4,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 8,
+       "before": 5,
+       "delta": 3,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      27,
+      27
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h10",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h11",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      70,
+      70
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h11",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      70,
+      70
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h11",
+     "items": [
+      {
+       "after": 31,
+       "before": 8,
+       "delta": 23,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      99,
+      99
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h11",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    }
+   ],
+   "score": {
+    "including_prior": [
+     1605,
+     1629
+    ],
+    "loss": 9,
+    "max_delta": 23,
+    "min_delta": -5,
+    "path_changes": 12,
+    "prior": [
+     1085,
+     1085
+    ],
+    "probes": [
+     520,
+     544
+    ],
+    "tie": 78,
+    "win": 9
+   }
+  },
+  "newprior8/seen": {
+   "pairs": [
+    {
+     "arm": "pinned-analyze",
+     "case": "h00",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 2,
+       "before": 2,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h00",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 2,
+       "before": 2,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h00",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 2,
+       "before": 2,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      5,
+      5
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h00",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 2,
+       "before": 2,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h01",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h01",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h01",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      5,
+      5
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h01",
+     "items": [
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h02",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h02",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h02",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h02",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h03",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h03",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h03",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h03",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h04",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h04",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h04",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h04",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h05",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h05",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h05",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h05",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h06",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h06",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h06",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h06",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h07",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h07",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h07",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h07",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h08",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h08",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h08",
+     "items": [
+      {
+       "after": 12,
+       "before": 12,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h08",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h09",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h09",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h09",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      5,
+      5
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h09",
+     "items": [
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h10",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h10",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h10",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h10",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h11",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h11",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h11",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h11",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    }
+   ],
+   "score": {
+    "including_prior": [
+     696,
+     696
+    ],
+    "loss": 0,
+    "max_delta": 0,
+    "min_delta": 0,
+    "path_changes": 0,
+    "prior": [
+     168,
+     168
+    ],
+    "probes": [
+     528,
+     528
+    ],
+    "tie": 96,
+    "win": 0
+   }
+  },
+  "newsteady/bridge": {
+   "pairs": [
+    {
+     "arm": "pinned-analyze",
+     "case": "h00",
+     "items": [
+      {
+       "after": 2,
+       "before": 2,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 2,
+       "before": 2,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h00",
+     "items": [
+      {
+       "after": 2,
+       "before": 2,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 2,
+       "before": 2,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h00",
+     "items": [
+      {
+       "after": 2,
+       "before": 2,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 2,
+       "before": 2,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h00",
+     "items": [
+      {
+       "after": 2,
+       "before": 2,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 2,
+       "before": 2,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h01",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h01",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h01",
+     "items": [
+      {
+       "after": 4,
+       "before": 5,
+       "delta": -1,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 5,
+       "delta": -1,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h01",
+     "items": [
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h02",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h02",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h02",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h02",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h03",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h03",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h03",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h03",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h04",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h04",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h04",
+     "items": [
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h04",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h05",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h05",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h05",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h05",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h06",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h06",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h06",
+     "items": [
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h06",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h07",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h07",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h07",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h07",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h08",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h08",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h08",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h08",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h09",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h09",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h09",
+     "items": [
+      {
+       "after": 4,
+       "before": 5,
+       "delta": -1,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 5,
+       "delta": -1,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h09",
+     "items": [
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h10",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h10",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h10",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h10",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "h11",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "h11",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "h11",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "h11",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    }
+   ],
+   "score": {
+    "including_prior": [
+     418,
+     406
+    ],
+    "loss": 0,
+    "max_delta": 0,
+    "min_delta": -2,
+    "path_changes": 8,
+    "prior": [
+     0,
+     0
+    ],
+    "probes": [
+     418,
+     406
+    ],
+    "tie": 88,
+    "win": 8
+   }
+  },
+  "prior7/seen": {
+   "pairs": [
+    {
+     "arm": "pinned-analyze",
+     "case": "t002643",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "S",
+        "S"
+       ]
+      },
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "S",
+        "S"
+       ]
+      }
+     ],
+     "prior": [
+      16,
+      16
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002643",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "S",
+        "S"
+       ]
+      },
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "S",
+        "S"
+       ]
+      }
+     ],
+     "prior": [
+      16,
+      16
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002643",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "S",
+        "S"
+       ]
+      },
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "S",
+        "S"
+       ]
+      }
+     ],
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002643",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "t002827",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      8,
+      8
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002827",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      8,
+      8
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002827",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      9,
+      9
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002827",
+     "items": [
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 3,
+       "before": 8,
+       "delta": -5,
+       "key": "hot",
+       "paths": [
+        "V",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 5,
+       "delta": -2,
+       "key": "cold",
+       "paths": [
+        "V",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      }
+     ],
+     "prior": [
+      304,
+      304
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      }
+     ],
+     "prior": [
+      304,
+      304
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      }
+     ],
+     "prior": [
+      434,
+      434
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BU",
+        "BU"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BU",
+        "BU"
+       ]
+      }
+     ],
+     "prior": [
+      5,
+      5
+     ],
+     "rep": 0
+    }
+   ],
+   "score": {
+    "including_prior": [
+     1512,
+     1505
+    ],
+    "loss": 0,
+    "max_delta": 0,
+    "min_delta": -5,
+    "path_changes": 2,
+    "prior": [
+     1267,
+     1267
+    ],
+    "probes": [
+     245,
+     238
+    ],
+    "tie": 38,
+    "win": 2
+   }
+  },
+  "prior8/seen": {
+   "pairs": [
+    {
+     "arm": "pinned-analyze",
+     "case": "t002643",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "S",
+        "S"
+       ]
+      },
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "S",
+        "S"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002643",
+     "items": [
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "S",
+        "S"
+       ]
+      },
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "S",
+        "S"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002643",
+     "items": [
+      {
+       "after": 10,
+       "before": 10,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "S",
+        "S"
+       ]
+      },
+      {
+       "after": 9,
+       "before": 9,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "S",
+        "S"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002643",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002808",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "t002827",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002827",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002827",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      5,
+      5
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002827",
+     "items": [
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "V",
+        "V"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "V",
+        "V"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002844",
+     "items": [
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "U",
+        "U"
+       ]
+      },
+      {
+       "after": 3,
+       "before": 3,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "U",
+        "U"
+       ]
+      }
+     ],
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 8,
+       "before": 8,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      },
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BV",
+        "BV"
+       ]
+      }
+     ],
+     "prior": [
+      5,
+      5
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum",
+     "case": "t002854",
+     "items": [
+      {
+       "after": 5,
+       "before": 5,
+       "delta": 0,
+       "key": "hot",
+       "paths": [
+        "BU",
+        "BU"
+       ]
+      },
+      {
+       "after": 4,
+       "before": 4,
+       "delta": 0,
+       "key": "cold",
+       "paths": [
+        "BU",
+        "BU"
+       ]
+      }
+     ],
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    }
+   ],
+   "score": {
+    "including_prior": [
+     319,
+     319
+    ],
+    "loss": 0,
+    "max_delta": 0,
+    "min_delta": 0,
+    "path_changes": 0,
+    "prior": [
+     73,
+     73
+    ],
+    "probes": [
+     246,
+     246
+    ],
+    "tie": 40,
+    "win": 0
+   }
+  }
+ },
+ "decisions": {
+  "bridge": {
+   "decision": "reject",
+   "failing_comparisons": [
+    "initial/bridge",
+    "newfirst/bridge"
+   ]
+  },
+  "seen": {
+   "decision": "reject",
+   "failing_comparisons": [
+    "newprior7/seen",
+    "horizon/seen",
+    "cross/seen"
+   ]
+  }
+ },
+ "original_bridge_gate": {
+  "eligible": false,
+  "first_losses": 3,
+  "improved": [
+   "t002808",
+   "t002827",
+   "t002844"
+  ],
+  "protected": true,
+  "warm_losses": 0
+ },
+ "plans": 5600,
+ "series": [
+  {
+   "bridge": [
+    22,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "case": "t002808",
+   "delta": [
+    14,
+    12,
+    10,
+    8,
+    6,
+    4,
+    2,
+    0,
+    -2,
+    -4,
+    -6,
+    -8,
+    -10,
+    -12,
+    -14,
+    -16
+   ],
+   "first_tie": 8,
+   "first_win": 9,
+   "matches": true,
+   "predicted": [
+    14,
+    12,
+    10,
+    8,
+    6,
+    4,
+    2,
+    0,
+    -2,
+    -4,
+    -6,
+    -8,
+    -10,
+    -12,
+    -14,
+    -16
+   ],
+   "project": [
+    8,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "rep": 0
+  },
+  {
+   "bridge": [
+    22,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "case": "t002808",
+   "delta": [
+    14,
+    12,
+    10,
+    8,
+    6,
+    4,
+    2,
+    0,
+    -2,
+    -4,
+    -6,
+    -8,
+    -10,
+    -12,
+    -14,
+    -16
+   ],
+   "first_tie": 8,
+   "first_win": 9,
+   "matches": true,
+   "predicted": [
+    14,
+    12,
+    10,
+    8,
+    6,
+    4,
+    2,
+    0,
+    -2,
+    -4,
+    -6,
+    -8,
+    -10,
+    -12,
+    -14,
+    -16
+   ],
+   "project": [
+    8,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "rep": 1
+  },
+  {
+   "bridge": [
+    9,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "case": "t002827",
+   "delta": [
+    1,
+    0,
+    -1,
+    -2,
+    -3,
+    -4,
+    -5,
+    -6,
+    -7,
+    -8,
+    -9,
+    -10,
+    -11,
+    -12,
+    -13,
+    -14
+   ],
+   "first_tie": 2,
+   "first_win": 3,
+   "matches": true,
+   "predicted": [
+    1,
+    0,
+    -1,
+    -2,
+    -3,
+    -4,
+    -5,
+    -6,
+    -7,
+    -8,
+    -9,
+    -10,
+    -11,
+    -12,
+    -13,
+    -14
+   ],
+   "project": [
+    8,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "rep": 0
+  },
+  {
+   "bridge": [
+    9,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "case": "t002827",
+   "delta": [
+    1,
+    0,
+    -1,
+    -2,
+    -3,
+    -4,
+    -5,
+    -6,
+    -7,
+    -8,
+    -9,
+    -10,
+    -11,
+    -12,
+    -13,
+    -14
+   ],
+   "first_tie": 2,
+   "first_win": 3,
+   "matches": true,
+   "predicted": [
+    1,
+    0,
+    -1,
+    -2,
+    -3,
+    -4,
+    -5,
+    -6,
+    -7,
+    -8,
+    -9,
+    -10,
+    -11,
+    -12,
+    -13,
+    -14
+   ],
+   "project": [
+    8,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "rep": 1
+  },
+  {
+   "bridge": [
+    22,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "case": "t002844",
+   "delta": [
+    14,
+    12,
+    10,
+    8,
+    6,
+    4,
+    2,
+    0,
+    -2,
+    -4,
+    -6,
+    -8,
+    -10,
+    -12,
+    -14,
+    -16
+   ],
+   "first_tie": 8,
+   "first_win": 9,
+   "matches": true,
+   "predicted": [
+    14,
+    12,
+    10,
+    8,
+    6,
+    4,
+    2,
+    0,
+    -2,
+    -4,
+    -6,
+    -8,
+    -10,
+    -12,
+    -14,
+    -16
+   ],
+   "project": [
+    8,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "rep": 0
+  },
+  {
+   "bridge": [
+    22,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "case": "t002844",
+   "delta": [
+    14,
+    12,
+    10,
+    8,
+    6,
+    4,
+    2,
+    0,
+    -2,
+    -4,
+    -6,
+    -8,
+    -10,
+    -12,
+    -14,
+    -16
+   ],
+   "first_tie": 8,
+   "first_win": 9,
+   "matches": true,
+   "predicted": [
+    14,
+    12,
+    10,
+    8,
+    6,
+    4,
+    2,
+    0,
+    -2,
+    -4,
+    -6,
+    -8,
+    -10,
+    -12,
+    -14,
+    -16
+   ],
+   "project": [
+    8,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "rep": 1
+  }
+ ],
+ "shared_reads": 0,
+ "witnesses": {
+  "cross/seen": {
+   "after": 31,
+   "arm": "released-include-custom",
+   "before": 8,
+   "case": "h11",
+   "file": "witnesses/cross-seen-h11-hot.sql",
+   "key": "hot",
+   "sha256": "d284b38b0471fb9afe5625f4efc5d931597f017ba81fa2733a4296c58a222e10"
+  },
+  "horizon/seen": {
+   "after": 22,
+   "arm": "pinned-after",
+   "before": 8,
+   "case": "t002844",
+   "file": "witnesses/horizon-seen-t002844-hot.sql",
+   "key": "hot",
+   "sha256": "830e4bd22f444ce0662e875b918c3e4397bd894bf5f3f2e1b98c7c3a0285d958"
+  },
+  "initial/bridge": {
+   "after": 22,
+   "arm": "released-analyze",
+   "before": 8,
+   "case": "t002808",
+   "file": "witnesses/initial-bridge-t002808-hot.sql",
+   "key": "hot",
+   "sha256": "fb61870adf84ad5b3cf8fdb9d7121f323e5af941afb7e75ef8465cca40849b48"
+  },
+  "newfirst/bridge": {
+   "after": 22,
+   "arm": "released-analyze",
+   "before": 8,
+   "case": "h06",
+   "file": "witnesses/newfirst-bridge-h06-hot.sql",
+   "key": "hot",
+   "sha256": "793faa9e367e53aac45ca771914529b4b99a2ba30d4585a147eae10682355ace"
+  },
+  "newprior7/seen": {
+   "after": 31,
+   "arm": "released-analyze",
+   "before": 8,
+   "case": "h11",
+   "file": "witnesses/newprior7-seen-h11-hot.sql",
+   "key": "hot",
+   "sha256": "ab7926425abef8e9ce918735b037c787e3e4ede30450558bbd351141ce33a6e8"
+  }
+ },
+ "workloads": 846
+}

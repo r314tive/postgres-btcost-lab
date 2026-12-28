@@ -1,0 +1,171 @@
+{
+  "binaries": {
+    "bridge": "cd5d5842cc41b271352e5fe3d97ea3eb37eb7b949a4abd66a17517fd1329088d",
+    "project": "d72a433e1a0d32e5108cee9d0acbe80ce3a8668e0a1ca20590199f07db52147c",
+    "seen": "17fc219c3cdc1748a397b908e5f895ecfccf15d92f8547c0e7756bb4916a8dca"
+  },
+  "fixtures": {
+    "h00": {
+      "bloat": 17000,
+      "family": "versions",
+      "include": false,
+      "mode": "generic",
+      "n": 112,
+      "padding": 12000,
+      "rpc": 4,
+      "updates": 181
+    },
+    "h01": {
+      "bloat": 17000,
+      "family": "versions",
+      "include": false,
+      "mode": "custom",
+      "n": 2000,
+      "padding": 0,
+      "rpc": 1.1,
+      "updates": 832
+    },
+    "h02": {
+      "bloat": 0,
+      "family": "versions",
+      "include": true,
+      "mode": "custom",
+      "n": 599,
+      "padding": 2400,
+      "rpc": 4,
+      "updates": 1418
+    },
+    "h03": {
+      "bloat": 3000,
+      "family": "versions",
+      "include": false,
+      "mode": "generic",
+      "n": 581,
+      "padding": 2400,
+      "rpc": 4,
+      "updates": 3225
+    },
+    "h04": {
+      "bloat": 3000,
+      "family": "versions",
+      "include": false,
+      "mode": "generic",
+      "n": 2000,
+      "padding": 0,
+      "rpc": 1.1,
+      "updates": 434
+    },
+    "h05": {
+      "bloat": 3000,
+      "family": "versions",
+      "include": true,
+      "mode": "custom",
+      "n": 1829,
+      "padding": 0,
+      "rpc": 4,
+      "updates": 958
+    },
+    "h06": {
+      "bloat": 0,
+      "family": "versions",
+      "include": false,
+      "mode": "custom",
+      "n": 1490,
+      "padding": 2400,
+      "rpc": 1.1,
+      "updates": 1231
+    },
+    "h07": {
+      "bloat": 0,
+      "family": "versions",
+      "include": false,
+      "mode": "generic",
+      "n": 2000,
+      "padding": 2400,
+      "rpc": 1.1,
+      "updates": 1846
+    },
+    "h08": {
+      "bloat": 0,
+      "family": "versions",
+      "include": true,
+      "mode": "generic",
+      "n": 1475,
+      "padding": 0,
+      "rpc": 4,
+      "updates": 221
+    },
+    "h09": {
+      "bloat": 17000,
+      "family": "versions",
+      "include": false,
+      "mode": "custom",
+      "n": 1173,
+      "padding": 2400,
+      "rpc": 4,
+      "updates": 766
+    },
+    "h10": {
+      "bloat": 3000,
+      "family": "versions",
+      "include": false,
+      "mode": "custom",
+      "n": 1382,
+      "padding": 0,
+      "rpc": 4,
+      "updates": 1365
+    },
+    "h11": {
+      "bloat": 3000,
+      "family": "versions",
+      "include": true,
+      "mode": "generic",
+      "n": 2000,
+      "padding": 0,
+      "rpc": 4,
+      "updates": 2636
+    }
+  },
+  "hashes": {
+    "../snapshot/project.patch": "56c70ba0f8e24743a189c47f7f9ab36afda309994cdc2744466624788b190e5a",
+    "../snapshot/versions_sweep.py": "3ee3adb7754b3e75bdb159b7d32f89563a4d098e9857137a9b1e1de12869226d",
+    "batch.py": "13e3986bc2048cd1ec0f3d3615ebc2f95ffbba51d899bd93dabb5ebe98020573",
+    "design.py": "dc9852013d922e3ec9781c1d26d908942da2ed71694b88bee6d32b99898fe359",
+    "patches/bridge.patch": "22bcaea86d009fc698511a406bd8ec959f0e9a2052269f0daebc009a26918e5e",
+    "patches/seen.patch": "c4b4be1d26ccc2bf33da18849e0b5c67ce063efe6f0922f0a646eb11f3e27d2e",
+    "seen_design.py": "49123fcbd8cc1791d489ba25581a97ab4379963ed41e136ce89f8c6fd4e8913d",
+    "trial.py": "32bcda29ba586e475cd52b7feb52afc2fb475ae851bbf440a4becf88fc356ab4"
+  },
+  "seed": 7609042451250,
+  "stages": {
+    "newfirst": {
+      "builds": [
+        "project",
+        "bridge",
+        "seen"
+      ],
+      "mode": "first"
+    },
+    "newprior7": {
+      "builds": [
+        "project",
+        "seen"
+      ],
+      "mode": "prior7"
+    },
+    "newprior8": {
+      "builds": [
+        "project",
+        "seen"
+      ],
+      "mode": "prior8"
+    },
+    "newsteady": {
+      "builds": [
+        "project",
+        "bridge"
+      ],
+      "mode": "steady"
+    }
+  }
+}

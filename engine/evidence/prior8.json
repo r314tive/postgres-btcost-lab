@@ -1,0 +1,275 @@
+{
+ "binaries": {
+  "project": "d72a433e1a0d32e5108cee9d0acbe80ce3a8668e0a1ca20590199f07db52147c",
+  "seen": "17fc219c3cdc1748a397b908e5f895ecfccf15d92f8547c0e7756bb4916a8dca"
+ },
+ "code": {
+  "batch.py": "13e3986bc2048cd1ec0f3d3615ebc2f95ffbba51d899bd93dabb5ebe98020573",
+  "trial.py": "32bcda29ba586e475cd52b7feb52afc2fb475ae851bbf440a4becf88fc356ab4"
+ },
+ "queue": [
+  [
+   "t002827",
+   "released-analyze",
+   "seen",
+   0
+  ],
+  [
+   "t002827",
+   "released-analyze",
+   "project",
+   0
+  ],
+  [
+   "t002854",
+   "released-vacuum",
+   "seen",
+   0
+  ],
+  [
+   "t002854",
+   "released-vacuum",
+   "project",
+   0
+  ],
+  [
+   "t002844",
+   "pinned-analyze",
+   "seen",
+   0
+  ],
+  [
+   "t002844",
+   "pinned-analyze",
+   "project",
+   0
+  ],
+  [
+   "t002854",
+   "pinned-analyze",
+   "seen",
+   0
+  ],
+  [
+   "t002854",
+   "pinned-analyze",
+   "project",
+   0
+  ],
+  [
+   "t002808",
+   "pinned-vacuum",
+   "seen",
+   0
+  ],
+  [
+   "t002808",
+   "pinned-vacuum",
+   "project",
+   0
+  ],
+  [
+   "t002827",
+   "pinned-vacuum",
+   "project",
+   0
+  ],
+  [
+   "t002827",
+   "pinned-vacuum",
+   "seen",
+   0
+  ],
+  [
+   "t002643",
+   "pinned-analyze",
+   "seen",
+   0
+  ],
+  [
+   "t002643",
+   "pinned-analyze",
+   "project",
+   0
+  ],
+  [
+   "t002854",
+   "released-analyze",
+   "project",
+   0
+  ],
+  [
+   "t002854",
+   "released-analyze",
+   "seen",
+   0
+  ],
+  [
+   "t002827",
+   "released-vacuum",
+   "seen",
+   0
+  ],
+  [
+   "t002827",
+   "released-vacuum",
+   "project",
+   0
+  ],
+  [
+   "t002643",
+   "pinned-vacuum",
+   "project",
+   0
+  ],
+  [
+   "t002643",
+   "pinned-vacuum",
+   "seen",
+   0
+  ],
+  [
+   "t002808",
+   "released-analyze",
+   "project",
+   0
+  ],
+  [
+   "t002808",
+   "released-analyze",
+   "seen",
+   0
+  ],
+  [
+   "t002827",
+   "pinned-analyze",
+   "project",
+   0
+  ],
+  [
+   "t002827",
+   "pinned-analyze",
+   "seen",
+   0
+  ],
+  [
+   "t002854",
+   "pinned-vacuum",
+   "seen",
+   0
+  ],
+  [
+   "t002854",
+   "pinned-vacuum",
+   "project",
+   0
+  ],
+  [
+   "t002808",
+   "released-vacuum",
+   "project",
+   0
+  ],
+  [
+   "t002808",
+   "released-vacuum",
+   "seen",
+   0
+  ],
+  [
+   "t002643",
+   "released-vacuum",
+   "seen",
+   0
+  ],
+  [
+   "t002643",
+   "released-vacuum",
+   "project",
+   0
+  ],
+  [
+   "t002643",
+   "released-analyze",
+   "project",
+   0
+  ],
+  [
+   "t002643",
+   "released-analyze",
+   "seen",
+   0
+  ],
+  [
+   "t002844",
+   "released-analyze",
+   "project",
+   0
+  ],
+  [
+   "t002844",
+   "released-analyze",
+   "seen",
+   0
+  ],
+  [
+   "t002844",
+   "released-vacuum",
+   "seen",
+   0
+  ],
+  [
+   "t002844",
+   "released-vacuum",
+   "project",
+   0
+  ],
+  [
+   "t002808",
+   "pinned-analyze",
+   "project",
+   0
+  ],
+  [
+   "t002808",
+   "pinned-analyze",
+   "seen",
+   0
+  ],
+  [
+   "t002844",
+   "pinned-vacuum",
+   "project",
+   0
+  ],
+  [
+   "t002844",
+   "pinned-vacuum",
+   "seen",
+   0
+  ]
+ ],
+ "sql": {
+  "t002643-pinned-analyze.sql": "d94804e710fdfc706f56a93f0e9909219c0900ca90ac1daf466ef043703a7a54",
+  "t002643-pinned-vacuum.sql": "6d0df5ed8943a32383ff15478c697aa0e424271986a06364dc34510768e787c8",
+  "t002643-released-analyze.sql": "19df53140ac4da60c5acf7c1dd17575a58de435a4801a6975633480c8b6cc889",
+  "t002643-released-vacuum.sql": "c3febc59957049d9c66f7206154878e035ebb91b0c4551b8d3bc534a7912fc8a",
+  "t002808-pinned-analyze.sql": "884446fd3cdf9607fc6ec77a22887b61a3e9d3e7c5e3c2f85752d09a5e28f30b",
+  "t002808-pinned-vacuum.sql": "c9b09e000bf8d08f184bedb51bd413386626f30c512f99e3629f2b93376eff0d",
+  "t002808-released-analyze.sql": "83cb47909d7e77264323b3d7226d58eeaf21af66e866a526e84c79ccf6209c09",
+  "t002808-released-vacuum.sql": "59737d9f55971fcd55e76a9e524bcec133b197facd2e555a1f56fa67c5b662e2",
+  "t002827-pinned-analyze.sql": "57b55d7e5c8da5ffdbdd1df7c9d4ac892405f2ad5c338c125fa7ed2fa75661d9",
+  "t002827-pinned-vacuum.sql": "5665df8300baaee621305eedf9e6d2e54d8fb42b4c8a98b64f462e1f116cbf93",
+  "t002827-released-analyze.sql": "60c7810a54f9edf2c245be0e5cc1f0c38cea015839589f01e780f02a8b58f672",
+  "t002827-released-vacuum.sql": "79580495049391117af0cae776d1e9f725442f9a1e58c3f4552483ef4fddd132",
+  "t002844-pinned-analyze.sql": "c49cf30f1cefada4e784f842bf412cdaf68268d6c93cff4b72d8530866b3385b",
+  "t002844-pinned-vacuum.sql": "eda3d96b600d51961f5dcf68acf1be0935591c3fe6a9af0418fe80cecfbac625",
+  "t002844-released-analyze.sql": "87cef8c75e940da83b0aedc85fe7e5ae2155128642a2dea5127b15bff99876aa",
+  "t002844-released-vacuum.sql": "d5bafe73c86785fa8b9e310855f6024f2421d9e33434f459c5d795d268f47f1d",
+  "t002854-pinned-analyze.sql": "559976eb712e02e9a9cd842cce659da4fbbc291f217c7a907c4d14d9f47c8ad1",
+  "t002854-pinned-vacuum.sql": "5a59127dccfbf55704626c7ad55df3a18bb1d5730be61ce16533b17af8f59525",
+  "t002854-released-analyze.sql": "5cd4fea3bfe7a7df83bc5bb8e1d554c58a640f6d95390abf74b8f2aa550d6b15",
+  "t002854-released-vacuum.sql": "15f62a1f9302c84ef4681167953cac783bd5df14e20d2f1e9d8317a6b8def53c"
+ },
+ "stage": "prior8"
+}

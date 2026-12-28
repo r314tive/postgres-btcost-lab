@@ -1,0 +1,91 @@
+{
+ "binaries": {
+  "bridge": "cd5d5842cc41b271352e5fe3d97ea3eb37eb7b949a4abd66a17517fd1329088d",
+  "project": "d72a433e1a0d32e5108cee9d0acbe80ce3a8668e0a1ca20590199f07db52147c"
+ },
+ "code": {
+  "batch.py": "13e3986bc2048cd1ec0f3d3615ebc2f95ffbba51d899bd93dabb5ebe98020573",
+  "series.py": "5bd5cd5cfe2ca7fb98a2b0a07da74a459836a37b8167947e98e7241d99845c4e",
+  "trial.py": "32bcda29ba586e475cd52b7feb52afc2fb475ae851bbf440a4becf88fc356ab4"
+ },
+ "queue": [
+  [
+   "t002844",
+   "released-analyze",
+   "project",
+   0
+  ],
+  [
+   "t002844",
+   "released-analyze",
+   "bridge",
+   0
+  ],
+  [
+   "t002827",
+   "released-analyze",
+   "project",
+   0
+  ],
+  [
+   "t002827",
+   "released-analyze",
+   "bridge",
+   0
+  ],
+  [
+   "t002808",
+   "released-analyze",
+   "project",
+   0
+  ],
+  [
+   "t002808",
+   "released-analyze",
+   "bridge",
+   0
+  ],
+  [
+   "t002808",
+   "released-analyze",
+   "bridge",
+   1
+  ],
+  [
+   "t002808",
+   "released-analyze",
+   "project",
+   1
+  ],
+  [
+   "t002827",
+   "released-analyze",
+   "bridge",
+   1
+  ],
+  [
+   "t002827",
+   "released-analyze",
+   "project",
+   1
+  ],
+  [
+   "t002844",
+   "released-analyze",
+   "bridge",
+   1
+  ],
+  [
+   "t002844",
+   "released-analyze",
+   "project",
+   1
+  ]
+ ],
+ "sql": {
+  "t002808-released-analyze.sql": "db23268c3923d21243ba9e08f0727f83c2d2e6f774a0381d94a6c4516fffc24c",
+  "t002827-released-analyze.sql": "58307e99dfff0a5dce01394321c662d4a590ecc72f90854a75c40facc58fc4c0",
+  "t002844-released-analyze.sql": "6e1bdcfa0a83388faf32373433ef56c26c5b7ecf3ca43b61a2ca30e8bd97ebeb"
+ },
+ "stage": "series"
+}

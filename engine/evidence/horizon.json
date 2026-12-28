@@ -1,0 +1,165 @@
+{
+ "binaries": {
+  "project": "d72a433e1a0d32e5108cee9d0acbe80ce3a8668e0a1ca20590199f07db52147c",
+  "seen": "17fc219c3cdc1748a397b908e5f895ecfccf15d92f8547c0e7756bb4916a8dca"
+ },
+ "code": {
+  "batch.py": "13e3986bc2048cd1ec0f3d3615ebc2f95ffbba51d899bd93dabb5ebe98020573",
+  "trial.py": "32bcda29ba586e475cd52b7feb52afc2fb475ae851bbf440a4becf88fc356ab4"
+ },
+ "queue": [
+  [
+   "t002844",
+   "pinned-before",
+   "seen",
+   0
+  ],
+  [
+   "t002844",
+   "pinned-before",
+   "project",
+   0
+  ],
+  [
+   "t002808",
+   "pinned-before",
+   "project",
+   0
+  ],
+  [
+   "t002808",
+   "pinned-before",
+   "seen",
+   0
+  ],
+  [
+   "t002854",
+   "pinned-before",
+   "seen",
+   0
+  ],
+  [
+   "t002854",
+   "pinned-before",
+   "project",
+   0
+  ],
+  [
+   "t002854",
+   "pinned-after",
+   "project",
+   0
+  ],
+  [
+   "t002854",
+   "pinned-after",
+   "seen",
+   0
+  ],
+  [
+   "t002808",
+   "pinned-after",
+   "seen",
+   0
+  ],
+  [
+   "t002808",
+   "pinned-after",
+   "project",
+   0
+  ],
+  [
+   "t002844",
+   "pinned-after",
+   "project",
+   0
+  ],
+  [
+   "t002844",
+   "pinned-after",
+   "seen",
+   0
+  ],
+  [
+   "t002844",
+   "pinned-after",
+   "seen",
+   1
+  ],
+  [
+   "t002844",
+   "pinned-after",
+   "project",
+   1
+  ],
+  [
+   "t002808",
+   "pinned-after",
+   "project",
+   1
+  ],
+  [
+   "t002808",
+   "pinned-after",
+   "seen",
+   1
+  ],
+  [
+   "t002854",
+   "pinned-after",
+   "seen",
+   1
+  ],
+  [
+   "t002854",
+   "pinned-after",
+   "project",
+   1
+  ],
+  [
+   "t002854",
+   "pinned-before",
+   "project",
+   1
+  ],
+  [
+   "t002854",
+   "pinned-before",
+   "seen",
+   1
+  ],
+  [
+   "t002808",
+   "pinned-before",
+   "seen",
+   1
+  ],
+  [
+   "t002808",
+   "pinned-before",
+   "project",
+   1
+  ],
+  [
+   "t002844",
+   "pinned-before",
+   "project",
+   1
+  ],
+  [
+   "t002844",
+   "pinned-before",
+   "seen",
+   1
+  ]
+ ],
+ "sql": {
+  "t002808-pinned-after.sql": "6711ef218ef2f97f7785c409199ea9c1dc6bf7d81dbc9c79f5104b935a14cf3c",
+  "t002808-pinned-before.sql": "515353a58d14afe7deb6a9b0551591abf8b1afaaace227a3d9800930fa781743",
+  "t002844-pinned-after.sql": "9d0f50a8ac19d6012a15c6f0567fc439c244f4d277c51794f8541bb8fef950b4",
+  "t002844-pinned-before.sql": "3b8202e183834e581ff204cce80a195d0451040923e52f785a368371dedd9b40",
+  "t002854-pinned-after.sql": "afd35a5ac58c852d29be1485483d169d356c0bae3d3d03bf2c4163d84b770ae3",
+  "t002854-pinned-before.sql": "56921d9e39a2007ee87ac39323a0fb2a38ecb4cb1fa768514c1a868da2fbe613"
+ },
+ "stage": "horizon"
+}

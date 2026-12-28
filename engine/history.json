@@ -1,0 +1,54 @@
+{
+  "hot": {
+    "early_share_tie": "14/19",
+    "equal_mix_value_of_perfect_signal": "5/2",
+    "gain": 5,
+    "loss": 14,
+    "minimax_random_seen_share": "5/19",
+    "optimal_worst_case_fixed": "project",
+    "worst_expected_regret": "70/19"
+  },
+  "observed": {
+    "pinned-after": {
+      "project": {
+        "cold": 6,
+        "cost": 12.58,
+        "hot": 8,
+        "path": "V",
+        "prior": 21
+      },
+      "seen": {
+        "cold": 3,
+        "cost": 8.37,
+        "hot": 22,
+        "path": "U",
+        "prior": 21
+      }
+    },
+    "pinned-before": {
+      "project": {
+        "cold": 5,
+        "cost": 12.58,
+        "hot": 8,
+        "path": "V",
+        "prior": 22
+      },
+      "seen": {
+        "cold": 3,
+        "cost": 8.37,
+        "hot": 3,
+        "path": "U",
+        "prior": 22
+      }
+    }
+  },
+  "sequence": {
+    "early_share_tie": "11/18",
+    "equal_mix_value_of_perfect_signal": "7/2",
+    "gain": 7,
+    "loss": 11,
+    "minimax_random_seen_share": "7/18",
+    "optimal_worst_case_fixed": "project",
+    "worst_expected_regret": "77/18"
+  }
+}

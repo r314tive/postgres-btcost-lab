@@ -1,16 +1,18 @@
 """Pack or verify the actual workload receipts. Offline checks use only the standard library."""
 import argparse
-from collections import Counter
 import gzip
 from itertools import product
 import json
 from pathlib import Path
+import random
 import re
-import sys
-import hashlib
 
 import design
 import paired
+import series
+import horizon
+import freeze
+import cross
 from trial import sha, CONF, PG_REV, WB_REV, wrap, require
 from seen_design import transform
 
@@ -26,7 +28,34 @@ def load(blob):
     return json.loads(blob, object_pairs_hook=paired._decode)
 
 
+def expected_order(stage, cases, arms, builds, reps, directory):
+    # Independent replay of batch.jobs, without importing Linux fcntl.
+    seeds = dict(aa=2820,matrix=2821,bridge=2822,initial=2823,
+                 prior7=2821,prior8=2821,horizon=2821,series=2826,cross=2821)
+    if stage in seeds:
+        seed = seeds[stage]
+    else:
+        seed = load((directory/"holdout.json").read_bytes())["seed"] + list(freeze.STAGES).index(stage)
+    rng = random.Random(seed)
+    groups = list(product(cases,arms))
+    rng.shuffle(groups)
+    first = []
+    for pair in groups:
+        order = list(("bridge","project") if stage=="initial" else builds)
+        rng.shuffle(order)
+        first.extend((*pair,v) for v in order)
+    return [(*t,j) for j in range(reps) for t in (first if j==0 else reversed(first))]
+
+
 def check_source(stage, directory):
+    if stage == "cross":
+        return cross.CASES, cross.BUILDS, cross.cells()
+    if stage == "horizon":
+        return horizon.CASES, horizon.BUILDS, horizon.cells()
+    if stage == "series":
+        files = design.matrix.build()
+        names = [c + "-" + series.ARM + ".sql" for c in series.CASES]
+        return series.CASES, series.BUILDS, {k: series.program(files[k]) for k in names}
     if stage in BASE:
         cells = design.matrix.build()
         if stage == "initial":
@@ -51,16 +80,26 @@ def check_source(stage, directory):
 
 def validate(stage, meta, rows, directory, binaries, cli):
     cases, builds, files = check_source(stage, directory)
-    arms = [paired.RA] if stage == "aa" else paired.ARMS
-    reps = 2 if stage in ("aa", "matrix", "bridge") else 1
+    arms = [paired.RA] if stage in ("aa", "series") else paired.ARMS
+    if stage == "horizon":
+        arms = horizon.ARMS
+    if stage == "cross":
+        arms = cross.ARMS
+    reps = 2 if stage in ("aa", "matrix", "bridge", "series", "horizon", "cross") else 1
     want = set(product(cases, arms, builds, range(reps)))
     queue = list(map(tuple, meta["queue"]))
     require(meta["stage"] == stage and len(queue) == len(want) == len(rows) and set(queue) == want, stage)
+    require(queue==expected_order(stage,cases,arms,builds,reps,directory), "queue seed "+stage)
     if reps == 2:
         n = len(rows)//2
         require([r[:3] for r in queue[:n]] == [r[:3] for r in reversed(queue[n:])], "mirror")
     require(meta["sql"] == {k: sha(b) for k, b in files.items()}, "SQL manifest")
-    require(meta["code"]["trial.py"] in {PRE_OBS, sha((HERE / "trial.py").read_bytes())}, "trial revision")
+    trials = {sha((HERE / "trial.py").read_bytes())}
+    if stage in ("aa","matrix","bridge","initial"):
+        trials.add(PRE_OBS)
+    if stage == "series":
+        require(meta["code"]["series.py"] == sha((HERE / "series.py").read_bytes()), "series revision")
+    require(meta["code"]["trial.py"] in trials, "trial revision")
     require(meta["code"]["batch.py"] == sha((HERE / "batch.py").read_bytes()), "queue revision")
     require(set(meta["binaries"]) == set(builds), "binary inventory")
     for v, digest in meta["binaries"].items():
@@ -90,6 +129,11 @@ def validate(stage, meta, rows, directory, binaries, cli):
         require(("prior" in cat) == (b"\\echo OBS prior" in sql), job)
         if "prior" in cat:
             require(paired.measure(cat["prior"]).shape == "U", job)
+        require(("visits" in r) == (stage == "series"), job)
+        if stage == "series":
+            require(len(r["visits"]) == series.N - 1, job)
+            for visit in r["visits"]:
+                paired.measure(visit)
     if stage == "aa":
         for case in cases:
             a, b = [r for r in rows if r["case"] == case]
@@ -114,7 +158,11 @@ def export(source, stage, target):
         if not dest.exists():
             dest.write_bytes(blob)
         else:
-            require(dest.read_bytes() == blob, "changed archived file "+name)
+            # gzip metadata and deflate encoding may vary across Python/zlib versions.
+            if name.endswith(".gz"):
+                require(gzip.decompress(dest.read_bytes())==body, "changed archived content "+name)
+            else:
+                require(dest.read_bytes() == blob, "changed archived file "+name)
 
 
 def verify(directory=SAVED):
@@ -131,6 +179,8 @@ def verify(directory=SAVED):
     require({"aa","matrix"} <= packed.keys(), "missing baseline")
     if (directory / "holdout.json").exists():
         spec = load((directory / "holdout.json").read_bytes())
+        require(spec["hashes"] == freeze.recipe() and spec["stages"] == freeze.STAGES, "frozen inputs")
+        require(set(spec["binaries"]) == {"project","bridge","seen"}, "freeze inventory")
         require(set(spec["stages"]) <= set(packed), "missing validation stage")
         require(all(seen[v] == h for v,h in spec["binaries"].items()), "binary differs from freeze")
     return packed
@@ -162,4 +212,5 @@ if __name__ == "__main__":
         file.write_bytes(report)
     require(file.read_bytes() == report, "matrix report differs")
     for name, records in rows.items():
-        print(name, len(records), "workloads", sum(6+int("prior" in r["catalog"]) for r in records), "plans")
+        print(name, len(records), "workloads",
+              sum(6+int("prior" in r["catalog"])+len(r.get("visits", [])) for r in records), "plans")
