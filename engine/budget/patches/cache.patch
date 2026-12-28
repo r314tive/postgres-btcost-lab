@@ -1,0 +1,14 @@
+--- a/src/backend/utils/cache/plancache.c
++++ b/src/backend/utils/cache/plancache.c
+@@ -1389,6 +1389,11 @@
+ 	else
+ 	{
+ 		plansource->num_generic_plans++;
++		/* Diagnostic only. Avoid reading plan internals through estimated costs. */
++		if (plansource->query_string &&
++			strstr(plansource->query_string, "PREPARE bt_probe("))
++			elog(NOTICE, "LABGEN %d %d", plan->generation,
++				 (int) plansource->num_generic_plans);
+ 	}
+ 
+ 	Assert(plan != NULL);

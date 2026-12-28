@@ -1,0 +1,175 @@
+--- a/src/backend/access/nbtree/nbtree.c
++++ b/src/backend/access/nbtree/nbtree.c
+@@ -37,6 +37,31 @@
+ #include "utils/index_selfuncs.h"
+ #include "utils/memutils.h"
+ #include "utils/wait_event.h"
++
++#include "access/transam.h"
++
++/* Experimental feedback. One backend only. No relation or tuple pointers. */
++extern bool lab_recent_mark(Oid indexid, double updates);
++#include "utils/snapmgr.h"
++#include "utils/snapshot.h"
++
++static uint16 lab_slot[3];
++StaticAssertDecl(sizeof(lab_slot) == 6, "feedback payload size");
++
++bool
++lab_recent_mark(Oid indexid, double updates)
++{
++	Snapshot snap;
++
++	if (!lab_slot[0] || !ActiveSnapshotSet())
++		return false;
++	snap = GetActiveSnapshot();
++	return snap->snapshot_type == SNAPSHOT_MVCC && !snap->takenDuringRecovery &&
++		updates > 0 && updates <= PG_UINT16_MAX &&
++		lab_slot[0] == updates &&
++		(((uint32) lab_slot[2] << 16) | lab_slot[1]) == indexid;
++}
++
+ 
+ 
+ /*
+@@ -334,6 +359,8 @@
+ 	/* no order by operators allowed */
+ 	Assert(norderbys == 0);
+ 
++	if (lab_slot[0] && RelationGetRelid(rel) >= FirstNormalObjectId)
++		lab_slot[0] = 0;
+ 	/* get the scan */
+ 	scan = RelationGetIndexScan(rel, nkeys, norderbys);
+ 
+@@ -536,6 +563,28 @@
+ 	{
+ 		opaque->btpo_flags |= BTP_HAS_GARBAGE;
+ 		BufferFinishSetHintBits(buf, true, true);
++		/* Observed only in the cold branch after finishing the hint update.
++		 * numDead counts submitted TIDs. One successful hint is not a
++		 * certificate that all candidates fit complete posting lists.
++		 */
++		if (RelationGetRelid(rel) >= FirstNormalObjectId &&
++			rel->rd_index->indisunique && rel->rd_index->indnatts == 1 &&
++			scan->heapRelation != NULL && !scan->xs_want_itup &&
++			scan->parallel_scan == NULL && scan->numberOfKeys == 1 &&
++			scan->keyData[0].sk_strategy == BTEqualStrategyNumber &&
++			!(scan->keyData[0].sk_flags & (SK_SEARCHARRAY | SK_ISNULL | SK_ROW_HEADER)) &&
++			scan->xs_snapshot->snapshot_type == SNAPSHOT_MVCC &&
++			batch->lastItem - batch->firstItem == batch->numDead)
++		{
++			if (batch->numDead <= 0 || batch->numDead > PG_UINT16_MAX)
++				lab_slot[0] = 0;
++			else
++			{
++				lab_slot[0] = (uint16) batch->numDead;
++				lab_slot[1] = (uint16) RelationGetRelid(rel);
++				lab_slot[2] = (uint16) (RelationGetRelid(rel) >> 16);
++			}
++		}
+ 	}
+ 
+ 	_bt_relbuf(rel, buf);
+--- a/src/backend/utils/adt/selfuncs.c
++++ b/src/backend/utils/adt/selfuncs.c
+@@ -136,8 +136,11 @@
+ #include "utils/memutils.h"
+ #include "utils/pg_locale.h"
+ #include "utils/pgstat_internal.h"
++
++extern bool lab_recent_mark(Oid indexid, double updates);
+ #include "utils/rel.h"
+ #include "utils/selfuncs.h"
++#include "access/transam.h"
+ #include "utils/snapmgr.h"
+ #include "utils/spccache.h"
+ #include "utils/syscache.h"
+@@ -7779,6 +7782,38 @@
+ 	return true;
+ }
+ 
++
++/* The discovery workload showed a second-key penalty after replanning.
++ * Accept only a simple ordinary point path with one external parameter.
++ * No comparison of key data, relation opening or extra stats lookup.
++ */
++static bool
++lab_parameter_point(IndexPath *path)
++{
++	IndexOptInfo *ix = path->indexinfo;
++	IndexClause *ic;
++	RestrictInfo *ri;
++	OpExpr *op;
++	Node *rhs;
++
++	if (ix->ncolumns != 1 || ix->nkeycolumns != 1 || ix->indexkeys[0] <= 0 ||
++		ix->indexprs != NIL || path->path.pathtype != T_IndexScan ||
++		path->path.param_info != NULL || list_length(path->indexclauses) != 1)
++		return false;
++	ic = linitial_node(IndexClause, path->indexclauses);
++	if (ic->lossy || ic->indexcol != 0 || list_length(ic->indexquals) != 1)
++		return false;
++	ri = linitial_node(RestrictInfo, ic->indexquals);
++	if (!IsA(ri->clause, OpExpr))
++		return false;
++	op = (OpExpr *) ri->clause;
++	if (list_length(op->args) != 2 || !IsA(linitial(op->args), Var))
++		return false;
++	rhs = lsecond(op->args);
++	return IsA(rhs, Param) && ((Param *) rhs)->paramkind == PARAM_EXTERN &&
++		op_strict(op->opno);
++}
++
+ /*
+  * Stress candidate: consider one additional TID per unmarked heap page
+  * in excess of one packed live copy, concentrated on a single key.
+@@ -7786,9 +7821,10 @@
+  * restricts it to point probes on non-partial, unique indexes.
+  */
+ static double
+-btcost_version_pressure(PlannerInfo *root, IndexOptInfo *index,
++btcost_version_pressure(PlannerInfo *root, IndexPath *path,
+ 						Cost *heap_work)
+ {
++	IndexOptInfo *index = path->indexinfo;
+ 	RelOptInfo *rel = index->rel;
+ 	RangeTblEntry *rte = planner_rt_fetch(rel->relid, root);
+ 	Relation	heap;
+@@ -7858,6 +7894,16 @@
+ 
+ 					dead = Min(local.dead_tuples,
+ 							   local.tuples_updated - local.tuples_hot_updated);
++					/* An indexed update does not account for a delete/reinsert chain. */
++					if (local.tuples_deleted == 0 &&
++						local.dead_tuples == local.tuples_updated - local.tuples_hot_updated &&
++						lab_recent_mark(index->indexoid, local.dead_tuples) &&
++						lab_parameter_point(path) &&
++						TransactionIdEquals(TransactionXmin, ReadNextTransactionId()))
++					{
++						root->glob->transientPlan = true;
++						dead = 0;
++					}
+ 					pages = ceil(dead / Max(1.0, density));
+ 					get_tablespace_page_costs(rel->reltablespace, NULL, &pagecost);
+ 					*heap_work = Min(unmarked, pages) * pagecost;
+@@ -8594,7 +8640,7 @@
+ 	{
+ 		double		pressure;
+ 
+-		pressure = btcost_version_pressure(root, index,
++		pressure = btcost_version_pressure(root, path,
+ 										   loop_count == 1.0 ? &heap_work : NULL);
+ 
+ 		interval = loop_count == 1.0 && num_sa_scans == 1.0 &&
+--- a/src/backend/utils/cache/plancache.c
++++ b/src/backend/utils/cache/plancache.c
+@@ -1000,7 +1000,8 @@
+ 		 */
+ 		if (plan->is_valid &&
+ 			TransactionIdIsValid(plan->saved_xmin) &&
+-			!TransactionIdEquals(plan->saved_xmin, TransactionXmin))
++			(!TransactionIdEquals(plan->saved_xmin, TransactionXmin) ||
++			 !TransactionIdEquals(TransactionXmin, ReadNextTransactionId())))
+ 			plan->is_valid = false;
+ 
+ 		/*
