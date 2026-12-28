@@ -3,6 +3,7 @@ import re
 import unittest
 from unittest.mock import patch
 
+import fixtures  # adds the parent engine directory for the original generators
 import aliasing
 import design
 import seen_design

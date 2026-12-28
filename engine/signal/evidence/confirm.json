@@ -1,0 +1,303 @@
+{
+ "binaries": {
+  "compact": "dea142a8ff63d968a7aa9de68ff3904e5b0eacf365f6ba603d59c63470f64dab"
+ },
+ "builds": [
+  "compact"
+ ],
+ "code": {
+  "run_signal.py": "5921a9cbefc6a12258f295465dc0461a03ac91bd0b76a47f7ec3627ce168739f",
+  "trial.py": "32bcda29ba586e475cd52b7feb52afc2fb475ae851bbf440a4becf88fc356ab4"
+ },
+ "patches": {
+  "compact": "bc0ecba18e33f1e6e945ef822e51b6732742a75996bcfbeb37d41c8b7a622ac8",
+  "project": "56c70ba0f8e24743a189c47f7f9ab36afda309994cdc2744466624788b190e5a"
+ },
+ "queue": [
+  [
+   "t002643",
+   "pinned-vacuum-first",
+   "compact",
+   0
+  ],
+  [
+   "t002643",
+   "pinned-analyze-first",
+   "compact",
+   0
+  ],
+  [
+   "t002854",
+   "pinned-vacuum-prior",
+   "compact",
+   0
+  ],
+  [
+   "t002844",
+   "pinned-analyze-prior",
+   "compact",
+   0
+  ],
+  [
+   "t002808",
+   "released-analyze-first",
+   "compact",
+   0
+  ],
+  [
+   "t002808",
+   "released-vacuum-prior",
+   "compact",
+   0
+  ],
+  [
+   "t002844",
+   "pinned-analyze-first",
+   "compact",
+   0
+  ],
+  [
+   "t002827",
+   "pinned-vacuum-prior",
+   "compact",
+   0
+  ],
+  [
+   "t002808",
+   "pinned-vacuum-prior",
+   "compact",
+   0
+  ],
+  [
+   "t002827",
+   "pinned-analyze-prior",
+   "compact",
+   0
+  ],
+  [
+   "t002844",
+   "released-analyze-prior",
+   "compact",
+   0
+  ],
+  [
+   "t002827",
+   "released-analyze-prior",
+   "compact",
+   0
+  ],
+  [
+   "t002643",
+   "released-vacuum-prior",
+   "compact",
+   0
+  ],
+  [
+   "t002854",
+   "released-analyze-prior",
+   "compact",
+   0
+  ],
+  [
+   "t002827",
+   "pinned-vacuum-first",
+   "compact",
+   0
+  ],
+  [
+   "t002643",
+   "released-vacuum-first",
+   "compact",
+   0
+  ],
+  [
+   "t002643",
+   "released-analyze-prior",
+   "compact",
+   0
+  ],
+  [
+   "t002827",
+   "released-analyze-first",
+   "compact",
+   0
+  ],
+  [
+   "t002827",
+   "released-vacuum-first",
+   "compact",
+   0
+  ],
+  [
+   "t002844",
+   "pinned-vacuum-first",
+   "compact",
+   0
+  ],
+  [
+   "t002854",
+   "pinned-analyze-prior",
+   "compact",
+   0
+  ],
+  [
+   "t002808",
+   "pinned-analyze-prior",
+   "compact",
+   0
+  ],
+  [
+   "t002854",
+   "released-vacuum-prior",
+   "compact",
+   0
+  ],
+  [
+   "t002808",
+   "released-analyze-prior",
+   "compact",
+   0
+  ],
+  [
+   "t002808",
+   "pinned-vacuum-first",
+   "compact",
+   0
+  ],
+  [
+   "t002854",
+   "released-vacuum-first",
+   "compact",
+   0
+  ],
+  [
+   "t002808",
+   "pinned-analyze-first",
+   "compact",
+   0
+  ],
+  [
+   "t002827",
+   "pinned-analyze-first",
+   "compact",
+   0
+  ],
+  [
+   "t002827",
+   "released-vacuum-prior",
+   "compact",
+   0
+  ],
+  [
+   "t002854",
+   "pinned-vacuum-first",
+   "compact",
+   0
+  ],
+  [
+   "t002844",
+   "released-analyze-first",
+   "compact",
+   0
+  ],
+  [
+   "t002643",
+   "pinned-analyze-prior",
+   "compact",
+   0
+  ],
+  [
+   "t002844",
+   "pinned-vacuum-prior",
+   "compact",
+   0
+  ],
+  [
+   "t002854",
+   "pinned-analyze-first",
+   "compact",
+   0
+  ],
+  [
+   "t002643",
+   "pinned-vacuum-prior",
+   "compact",
+   0
+  ],
+  [
+   "t002844",
+   "released-vacuum-first",
+   "compact",
+   0
+  ],
+  [
+   "t002808",
+   "released-vacuum-first",
+   "compact",
+   0
+  ],
+  [
+   "t002854",
+   "released-analyze-first",
+   "compact",
+   0
+  ],
+  [
+   "t002844",
+   "released-vacuum-prior",
+   "compact",
+   0
+  ],
+  [
+   "t002643",
+   "released-analyze-first",
+   "compact",
+   0
+  ]
+ ],
+ "reps": 1,
+ "seed": 2921,
+ "sql": {
+  "t002643-pinned-analyze-first.sql": "bd7a58111ff61446f03df5822ce77fe04dd1368b672c109df8835dac44083a2d",
+  "t002643-pinned-analyze-prior.sql": "0d7b3281105b7b762b39fd46b9f07d2dc0dd38301623a8a573a12ef544479125",
+  "t002643-pinned-vacuum-first.sql": "5115881f047832338e4f1396e410bb722aee9e9204b1886a06a34667f752a7b7",
+  "t002643-pinned-vacuum-prior.sql": "ffee0977e5b4aaaf6a477683d73e33e16d4c436e031ffa7b6d720a3b8bc1fcbc",
+  "t002643-released-analyze-first.sql": "11d7f48ac747a70e7f619a003bd169e2ea701ae04c4c43145486bb97949986d0",
+  "t002643-released-analyze-prior.sql": "683d4634a18589af3724b4ec7124ee480e98f7d19a43722103fa5f986bf9039c",
+  "t002643-released-vacuum-first.sql": "774b68d6e906896dfeb4803a7ec17f25d488dc7b700a2d814b4f37221b5c25fd",
+  "t002643-released-vacuum-prior.sql": "31d49098b9f04cd7eaf900d222d20b2e905bd309a7e425e49ee435a40f514bdd",
+  "t002808-pinned-analyze-first.sql": "fe6436f4a42e695272acb8abe483e771df6b7dcddfe2c70cc2cc47cea84f63a9",
+  "t002808-pinned-analyze-prior.sql": "0738868b17eb1c60532d99b518c3ee168dcef4b39ab0183b9eed4be2f899d03d",
+  "t002808-pinned-vacuum-first.sql": "af53a4023390be9b0de7babb5ee0240f0f6f0ca1e905e8339b64d0639e3ac3c0",
+  "t002808-pinned-vacuum-prior.sql": "e50216b43fe8e72be7cf72bbe8af342d0c3e8e74bfe17fbb72867d1576d064a0",
+  "t002808-released-analyze-first.sql": "0a67b2d22d180f157ce9604c2cfd759923481489c20dd457c9a3fb42271c1e6e",
+  "t002808-released-analyze-prior.sql": "49db3ebf7561d6b6a285330c4a233244cc7b118010f58a95f8a494e9523def9d",
+  "t002808-released-vacuum-first.sql": "a30c77fb7d047cd49cacdc9d8ceda3cb03156cb9cea461c3105741c822c3e78e",
+  "t002808-released-vacuum-prior.sql": "a621feafe0a45b528e20fbb0755c0a6cbe3e0d305f0b83a6a5bca702606877f2",
+  "t002827-pinned-analyze-first.sql": "b474138d960eca651ab0c59b706798de77460670e1a2813350dca3ce6f8188cd",
+  "t002827-pinned-analyze-prior.sql": "f5fb7290ba970fd01001a78a025749b92e21f877e9ff4fbda45e8d58a479fd00",
+  "t002827-pinned-vacuum-first.sql": "c6fc1ba7ba302e7bd11b3e40b7ad1cbbc01c9c2ae96b7625b6afcef95ac61312",
+  "t002827-pinned-vacuum-prior.sql": "1b26518b4130cdca2a0ea18aa70ed166dad73e85f98b9382cda160dd2175625c",
+  "t002827-released-analyze-first.sql": "c2beaa52510d2bfd909a94ebd4c88b77e3b0e68a4aa2ef6636ceb376a805a4a0",
+  "t002827-released-analyze-prior.sql": "ce31601aeae2c0a5049539f429ebe46877f727436c72f6e454e6c5552f7fe5af",
+  "t002827-released-vacuum-first.sql": "a2b369051761df1a143b1ef6e961005c4be113afd5d186ab8eafb5f70764288d",
+  "t002827-released-vacuum-prior.sql": "f49e3974ad24ac9e25bbfa96280559987a2453a63cbeadfc0ee957451ca4c9dd",
+  "t002844-pinned-analyze-first.sql": "b618e334479c78debba6e9e5b73b5695c32193e5b36c95ee088ce9fa426b4843",
+  "t002844-pinned-analyze-prior.sql": "08a24445ebd54ccb0d91eee0e59550477af64fbf8b1a58aebe8fbeaf1c0c028c",
+  "t002844-pinned-vacuum-first.sql": "4dafd185dc022fe8d222d6207435b89ee7c4338a2597f267cc4bde6cfb5e95e8",
+  "t002844-pinned-vacuum-prior.sql": "6d39acb932fb391ff72777482fffced2319aaa53d86213931e60233aba451e01",
+  "t002844-released-analyze-first.sql": "d70a3ac885b452b373a5dd8b485fa717e5bcd72b6f9348da4c48b4d603318358",
+  "t002844-released-analyze-prior.sql": "6715b6065b036d31bc8e75bc01abc89d97f734f4b48458988bec4bdae9915afd",
+  "t002844-released-vacuum-first.sql": "097620c25d0c2f368c2f04c3c60189c3ebb3d6015c01f7042f1918526b85ca9c",
+  "t002844-released-vacuum-prior.sql": "477c9c619d4768b3e6b036bde99efd6fedbebc131fb7974ecc330cda95ffdfd3",
+  "t002854-pinned-analyze-first.sql": "1a90445d637b9606b010685f2f87e3bcb6653989c22af28b1ae6f9d12d0ebe61",
+  "t002854-pinned-analyze-prior.sql": "a342cedd98956e8ab02ce2453ec34e864bf8af750d15190ad8a905c9fcdec2f1",
+  "t002854-pinned-vacuum-first.sql": "970a50faf3ac36533904e6e43a6276bf8ba7a494e0dfc0c190570f6d73f13bd5",
+  "t002854-pinned-vacuum-prior.sql": "886763bf913973bef3c11f00543dc397361103f5fd9f165841363eab2231fa38",
+  "t002854-released-analyze-first.sql": "0a1047fb82a4f5ed732daec0a089efd5a94d94701e20850421db7132f7c86966",
+  "t002854-released-analyze-prior.sql": "efb4e5cb445d84a694003c0af931c7b9677b0972a32804826f8107ee52671e3f",
+  "t002854-released-vacuum-first.sql": "cc432ab5226e2e89ce8ae30a926a5f2dee1229f0b7a2aaeb4abbb203dbcae244",
+  "t002854-released-vacuum-prior.sql": "e26905cad3bf3a60feadd0d8422edd0c3962d1a9ec9343f793001112f67f5300"
+ },
+ "stage": "confirm"
+}

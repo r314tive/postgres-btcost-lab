@@ -1,0 +1,12330 @@
+{
+ "compact_pass": true,
+ "comparisons": {
+  "collision/guard": {
+   "pairs": [
+    {
+     "arm": "released-include-generic",
+     "case": "h11",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      99,
+      99
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-plain-generic",
+     "case": "h11",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      47,
+      47
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "t002844",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-alias",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-same",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "u1349",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      24,
+      24
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "u1349",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      26,
+      26
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "u1537",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      27,
+      27
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "u1537",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      29,
+      29
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "u1823",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      31,
+      31
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "u1823",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      33,
+      33
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "u2027",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      34,
+      34
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "u2027",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      36,
+      36
+     ],
+     "rep": 0
+    }
+   ],
+   "summary": {
+    "charged": [
+     664,
+     657
+    ],
+    "hot_wins": 1,
+    "losses": 0,
+    "max_delta": 0,
+    "sequence_losses": 0,
+    "ties": 26,
+    "wins": 2
+   }
+  },
+  "collision/proxy": {
+   "pairs": [
+    {
+     "arm": "released-include-generic",
+     "case": "h11",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      99,
+      99
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-plain-generic",
+     "case": "h11",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      47,
+      47
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "t002844",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-alias",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-same",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "u1349",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.38
+      ],
+      "delta": -3,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 26,
+      "costs": [
+       12.58,
+       8.38
+      ],
+      "delta": 18,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      24,
+      24
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "u1349",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      26,
+      26
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "u1537",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.39
+      ],
+      "delta": -3,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 29,
+      "costs": [
+       12.58,
+       8.39
+      ],
+      "delta": 21,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      27,
+      27
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "u1537",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      29,
+      29
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "u1823",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.4
+      ],
+      "delta": -3,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 33,
+      "costs": [
+       12.58,
+       8.4
+      ],
+      "delta": 25,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      31,
+      31
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "u1823",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      33,
+      33
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "u2027",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.41
+      ],
+      "delta": -3,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 36,
+      "costs": [
+       12.58,
+       8.41
+      ],
+      "delta": 28,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      34,
+      34
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "u2027",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      36,
+      36
+     ],
+     "rep": 0
+    }
+   ],
+   "summary": {
+    "charged": [
+     664,
+     737
+    ],
+    "hot_wins": 1,
+    "losses": 4,
+    "max_delta": 28,
+    "sequence_losses": 4,
+    "ties": 18,
+    "wins": 6
+   }
+  },
+  "confirm/compact": {
+   "pairs": [
+    {
+     "arm": "pinned-analyze-first",
+     "case": "t002643",
+     "cold": {
+      "candidate": 9,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 9
+     },
+     "hot": {
+      "candidate": 9,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 9
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze-prior",
+     "case": "t002643",
+     "cold": {
+      "candidate": 9,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 9
+     },
+     "hot": {
+      "candidate": 9,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 9
+     },
+     "prior": [
+      16,
+      16
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum-first",
+     "case": "t002643",
+     "cold": {
+      "candidate": 9,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 9
+     },
+     "hot": {
+      "candidate": 9,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 9
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum-prior",
+     "case": "t002643",
+     "cold": {
+      "candidate": 9,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 9
+     },
+     "hot": {
+      "candidate": 9,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 9
+     },
+     "prior": [
+      16,
+      16
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze-first",
+     "case": "t002643",
+     "cold": {
+      "candidate": 9,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 9
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 10
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze-prior",
+     "case": "t002643",
+     "cold": {
+      "candidate": 9,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 9
+     },
+     "hot": {
+      "candidate": 9,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 9
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum-first",
+     "case": "t002643",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       8.29,
+       8.29
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       8.29,
+       8.29
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum-prior",
+     "case": "t002643",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       8.29,
+       8.29
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       8.29,
+       8.29
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze-first",
+     "case": "t002808",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze-prior",
+     "case": "t002808",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum-first",
+     "case": "t002808",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum-prior",
+     "case": "t002808",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze-first",
+     "case": "t002808",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze-prior",
+     "case": "t002808",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum-first",
+     "case": "t002808",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       8.29,
+       8.29
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       8.29,
+       8.29
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum-prior",
+     "case": "t002808",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       8.29,
+       8.29
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       8.29,
+       8.29
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze-first",
+     "case": "t002827",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze-prior",
+     "case": "t002827",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      8,
+      8
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum-first",
+     "case": "t002827",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum-prior",
+     "case": "t002827",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      8,
+      8
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze-first",
+     "case": "t002827",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze-prior",
+     "case": "t002827",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      9,
+      9
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum-first",
+     "case": "t002827",
+     "cold": {
+      "candidate": 4,
+      "costs": [
+       2.62,
+       2.62
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 4
+     },
+     "hot": {
+      "candidate": 4,
+      "costs": [
+       2.62,
+       2.62
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 4
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum-prior",
+     "case": "t002827",
+     "cold": {
+      "candidate": 4,
+      "costs": [
+       2.62,
+       2.62
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 4
+     },
+     "hot": {
+      "candidate": 4,
+      "costs": [
+       2.62,
+       2.62
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 4
+     },
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze-first",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze-prior",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum-first",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum-prior",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze-first",
+     "case": "t002844",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze-prior",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum-first",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       8.3,
+       8.3
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       8.3,
+       8.3
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum-prior",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       8.3,
+       8.3
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       8.3,
+       8.3
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze-first",
+     "case": "t002854",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze-prior",
+     "case": "t002854",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 8
+     },
+     "prior": [
+      304,
+      304
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum-first",
+     "case": "t002854",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum-prior",
+     "case": "t002854",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 8
+     },
+     "prior": [
+      304,
+      304
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze-first",
+     "case": "t002854",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze-prior",
+     "case": "t002854",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 8
+     },
+     "prior": [
+      434,
+      434
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum-first",
+     "case": "t002854",
+     "cold": {
+      "candidate": 4,
+      "costs": [
+       8.41,
+       8.41
+      ],
+      "delta": 0,
+      "paths": [
+       "BU",
+       "BU"
+      ],
+      "project": 4
+     },
+     "hot": {
+      "candidate": 5,
+      "costs": [
+       8.41,
+       8.41
+      ],
+      "delta": 0,
+      "paths": [
+       "BU",
+       "BU"
+      ],
+      "project": 5
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum-prior",
+     "case": "t002854",
+     "cold": {
+      "candidate": 4,
+      "costs": [
+       8.41,
+       8.41
+      ],
+      "delta": 0,
+      "paths": [
+       "BU",
+       "BU"
+      ],
+      "project": 4
+     },
+     "hot": {
+      "candidate": 5,
+      "costs": [
+       8.41,
+       8.41
+      ],
+      "delta": 0,
+      "paths": [
+       "BU",
+       "BU"
+      ],
+      "project": 5
+     },
+     "prior": [
+      5,
+      5
+     ],
+     "rep": 0
+    }
+   ],
+   "summary": {
+    "charged": [
+     1762,
+     1755
+    ],
+    "hot_wins": 1,
+    "losses": 0,
+    "max_delta": 0,
+    "sequence_losses": 0,
+    "ties": 78,
+    "wins": 2
+   }
+  },
+  "controls/guard": {
+   "pairs": [
+    {
+     "arm": "pinned-analyze-first",
+     "case": "t002643",
+     "cold": {
+      "candidate": 9,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 9
+     },
+     "hot": {
+      "candidate": 9,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 9
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze-prior",
+     "case": "t002643",
+     "cold": {
+      "candidate": 9,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 9
+     },
+     "hot": {
+      "candidate": 9,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 9
+     },
+     "prior": [
+      16,
+      16
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum-first",
+     "case": "t002643",
+     "cold": {
+      "candidate": 9,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 9
+     },
+     "hot": {
+      "candidate": 9,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 9
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum-prior",
+     "case": "t002643",
+     "cold": {
+      "candidate": 9,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 9
+     },
+     "hot": {
+      "candidate": 9,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 9
+     },
+     "prior": [
+      16,
+      16
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze-first",
+     "case": "t002643",
+     "cold": {
+      "candidate": 9,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 9
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 10
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze-prior",
+     "case": "t002643",
+     "cold": {
+      "candidate": 9,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 9
+     },
+     "hot": {
+      "candidate": 9,
+      "costs": [
+       10.17,
+       10.17
+      ],
+      "delta": 0,
+      "paths": [
+       "S",
+       "S"
+      ],
+      "project": 9
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum-first",
+     "case": "t002643",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       8.29,
+       8.29
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       8.29,
+       8.29
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum-prior",
+     "case": "t002643",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       8.29,
+       8.29
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       8.29,
+       8.29
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze-first",
+     "case": "t002808",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze-prior",
+     "case": "t002808",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum-first",
+     "case": "t002808",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum-prior",
+     "case": "t002808",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze-first",
+     "case": "t002808",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze-prior",
+     "case": "t002808",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.57,
+       12.57
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum-first",
+     "case": "t002808",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       8.29,
+       8.29
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       8.29,
+       8.29
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum-prior",
+     "case": "t002808",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       8.29,
+       8.29
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       8.29,
+       8.29
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze-first",
+     "case": "t002827",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze-prior",
+     "case": "t002827",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      8,
+      8
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum-first",
+     "case": "t002827",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum-prior",
+     "case": "t002827",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      8,
+      8
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze-first",
+     "case": "t002827",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze-prior",
+     "case": "t002827",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      9,
+      9
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum-first",
+     "case": "t002827",
+     "cold": {
+      "candidate": 4,
+      "costs": [
+       2.62,
+       2.62
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 4
+     },
+     "hot": {
+      "candidate": 4,
+      "costs": [
+       2.62,
+       2.62
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 4
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum-prior",
+     "case": "t002827",
+     "cold": {
+      "candidate": 4,
+      "costs": [
+       2.62,
+       2.62
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 4
+     },
+     "hot": {
+      "candidate": 4,
+      "costs": [
+       2.62,
+       2.62
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 4
+     },
+     "prior": [
+      4,
+      4
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze-first",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze-prior",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum-first",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum-prior",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze-first",
+     "case": "t002844",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze-prior",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum-first",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       8.3,
+       8.3
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       8.3,
+       8.3
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum-prior",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       8.3,
+       8.3
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       8.3,
+       8.3
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "prior": [
+      3,
+      3
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze-first",
+     "case": "t002854",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-analyze-prior",
+     "case": "t002854",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 8
+     },
+     "prior": [
+      304,
+      304
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum-first",
+     "case": "t002854",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-vacuum-prior",
+     "case": "t002854",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 8
+     },
+     "prior": [
+      304,
+      304
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze-first",
+     "case": "t002854",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 8
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-analyze-prior",
+     "case": "t002854",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.56,
+       12.56
+      ],
+      "delta": 0,
+      "paths": [
+       "BV",
+       "BV"
+      ],
+      "project": 8
+     },
+     "prior": [
+      434,
+      434
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum-first",
+     "case": "t002854",
+     "cold": {
+      "candidate": 4,
+      "costs": [
+       8.41,
+       8.41
+      ],
+      "delta": 0,
+      "paths": [
+       "BU",
+       "BU"
+      ],
+      "project": 4
+     },
+     "hot": {
+      "candidate": 5,
+      "costs": [
+       8.41,
+       8.41
+      ],
+      "delta": 0,
+      "paths": [
+       "BU",
+       "BU"
+      ],
+      "project": 5
+     },
+     "prior": [
+      0,
+      0
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-vacuum-prior",
+     "case": "t002854",
+     "cold": {
+      "candidate": 4,
+      "costs": [
+       8.41,
+       8.41
+      ],
+      "delta": 0,
+      "paths": [
+       "BU",
+       "BU"
+      ],
+      "project": 4
+     },
+     "hot": {
+      "candidate": 5,
+      "costs": [
+       8.41,
+       8.41
+      ],
+      "delta": 0,
+      "paths": [
+       "BU",
+       "BU"
+      ],
+      "project": 5
+     },
+     "prior": [
+      5,
+      5
+     ],
+     "rep": 0
+    }
+   ],
+   "summary": {
+    "charged": [
+     1762,
+     1755
+    ],
+    "hot_wins": 1,
+    "losses": 0,
+    "max_delta": 0,
+    "sequence_losses": 0,
+    "ties": 78,
+    "wins": 2
+   }
+  },
+  "dev/pulse": {
+   "pairs": [
+    {
+     "arm": "released-include-generic",
+     "case": "h11",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       10.22
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 31,
+      "costs": [
+       12.58,
+       10.22
+      ],
+      "delta": 23,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      99,
+      99
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-include-generic",
+     "case": "h11",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       10.22
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 31,
+      "costs": [
+       12.58,
+       10.22
+      ],
+      "delta": 23,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      99,
+      99
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-plain-generic",
+     "case": "h11",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       10.22
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       10.22
+      ],
+      "delta": -3,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      47,
+      47
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-plain-generic",
+     "case": "h11",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       10.22
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       10.22
+      ],
+      "delta": -3,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      47,
+      47
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "pinned-after",
+     "case": "t002844",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "t002844",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "pinned-before",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-alias",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 22,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": 12,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-alias",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 22,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": 12,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-same",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": -7,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-same",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": -7,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 1
+    }
+   ],
+   "summary": {
+    "charged": [
+     632,
+     652
+    ],
+    "hot_wins": 6,
+    "losses": 4,
+    "max_delta": 23,
+    "sequence_losses": 4,
+    "ties": 4,
+    "wins": 16
+   }
+  },
+  "dev/seen": {
+   "pairs": [
+    {
+     "arm": "released-include-generic",
+     "case": "h11",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       10.22
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 31,
+      "costs": [
+       12.58,
+       10.22
+      ],
+      "delta": 23,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      99,
+      99
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-include-generic",
+     "case": "h11",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       10.22
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 31,
+      "costs": [
+       12.58,
+       10.22
+      ],
+      "delta": 23,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      99,
+      99
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-plain-generic",
+     "case": "h11",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       10.22
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       10.22
+      ],
+      "delta": -3,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      47,
+      47
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-plain-generic",
+     "case": "h11",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       10.22
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       10.22
+      ],
+      "delta": -3,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      47,
+      47
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "pinned-after",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -3,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 22,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": 14,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -3,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 22,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": 14,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "pinned-before",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-alias",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-alias",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-same",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-same",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 1
+    }
+   ],
+   "summary": {
+    "charged": [
+     632,
+     672
+    ],
+    "hot_wins": 4,
+    "losses": 4,
+    "max_delta": 23,
+    "sequence_losses": 4,
+    "ties": 8,
+    "wins": 12
+   }
+  },
+  "fresh/compact": {
+   "pairs": [
+    {
+     "arm": "pinned-after",
+     "case": "z00",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      20,
+      20
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "z00",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.36
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.36
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "z01",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      12,
+      12
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "z01",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       3.88,
+       2.54
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       3.88,
+       2.54
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      13,
+      13
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "z02",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      16,
+      16
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "z02",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       3.88,
+       2.55
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       3.88,
+       2.55
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      17,
+      17
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "z03",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      12,
+      12
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "z03",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      13,
+      13
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "z04",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      16,
+      16
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "z04",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      17,
+      17
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "z05",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      27,
+      27
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "z05",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      38,
+      38
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "z06",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "z06",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       3.88,
+       2.57
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       3.88,
+       2.57
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "z07",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "z07",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       3.88,
+       2.57
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       3.88,
+       2.57
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "z08",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      25,
+      25
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "z08",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      27,
+      27
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "z09",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      19,
+      19
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "z09",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      20,
+      20
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "z10",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      26,
+      26
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "z10",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      28,
+      28
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "z11",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      41,
+      41
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "z11",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      58,
+      58
+     ],
+     "rep": 0
+    }
+   ],
+   "summary": {
+    "charged": [
+     876,
+     841
+    ],
+    "hot_wins": 5,
+    "losses": 0,
+    "max_delta": 0,
+    "sequence_losses": 0,
+    "ties": 38,
+    "wins": 10
+   }
+  },
+  "hold/guard": {
+   "pairs": [
+    {
+     "arm": "pinned-after",
+     "case": "s00",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      9,
+      9
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s00",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       3.88,
+       2.52
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       3.88,
+       2.52
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      10,
+      10
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s01",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       10.5,
+       10.5
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       10.5,
+       10.5
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 10
+     },
+     "prior": [
+      9,
+      9
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s01",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       10.5,
+       8.32
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       10.5,
+       8.32
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "prior": [
+      10,
+      10
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s02",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       10.89,
+       10.89
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 11,
+      "costs": [
+       10.89,
+       10.89
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 11
+     },
+     "prior": [
+      10,
+      10
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s02",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       10.89,
+       10.89
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       10.89,
+       10.89
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "prior": [
+      11,
+      11
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s03",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       11.27,
+       11.27
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 21,
+      "costs": [
+       11.27,
+       11.27
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 21
+     },
+     "prior": [
+      15,
+      15
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s03",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       11.27,
+       11.27
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       11.27,
+       11.27
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s04",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 9,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 9
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s04",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.36
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.36
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s05",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      20,
+      20
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s05",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       3.88,
+       2.5
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       3.88,
+       2.5
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s06",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      17,
+      17
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s06",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      18,
+      18
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s07",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      28,
+      28
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s07",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      39,
+      39
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s08",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      26,
+      26
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s08",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      28,
+      28
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s09",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      28,
+      28
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s09",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      30,
+      30
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s10",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      32,
+      32
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s10",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      34,
+      34
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s11",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 9,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 9
+     },
+     "prior": [
+      39,
+      39
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s11",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      55,
+      55
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s12",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      39,
+      39
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s12",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      41,
+      41
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s13",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      42,
+      42
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s13",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      45,
+      45
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s14",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      40,
+      40
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s14",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      42,
+      42
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s15",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      72,
+      72
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s15",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      102,
+      102
+     ],
+     "rep": 0
+    }
+   ],
+   "summary": {
+    "charged": [
+     1403,
+     1382
+    ],
+    "hot_wins": 3,
+    "losses": 0,
+    "max_delta": 0,
+    "sequence_losses": 0,
+    "ties": 58,
+    "wins": 6
+   }
+  },
+  "hold/pulse": {
+   "pairs": [
+    {
+     "arm": "pinned-after",
+     "case": "s00",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      9,
+      9
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s00",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       3.88,
+       2.52
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       3.88,
+       2.52
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      10,
+      10
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s01",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       10.5,
+       10.5
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       10.5,
+       10.5
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 10
+     },
+     "prior": [
+      9,
+      9
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s01",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       10.5,
+       8.32
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       10.5,
+       8.32
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "prior": [
+      10,
+      10
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s02",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       10.89,
+       8.33
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 11,
+      "costs": [
+       10.89,
+       10.89
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 11
+     },
+     "prior": [
+      10,
+      10
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s02",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       10.89,
+       10.89
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       10.89,
+       8.33
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "prior": [
+      11,
+      11
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s03",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       11.27,
+       11.27
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 21,
+      "costs": [
+       11.27,
+       11.27
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 21
+     },
+     "prior": [
+      15,
+      15
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s03",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       11.27,
+       8.33
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       11.27,
+       8.33
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s04",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 9,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 9
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s04",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.36
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.36
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s05",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      20,
+      20
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s05",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       3.88,
+       2.5
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       3.88,
+       2.5
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s06",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      17,
+      17
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s06",
+     "cold": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 3,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.3
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      18,
+      18
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s07",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      28,
+      28
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s07",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       3.88,
+       2.55
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 13,
+      "costs": [
+       3.88,
+       2.55
+      ],
+      "delta": 5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      39,
+      39
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s08",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      26,
+      26
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s08",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       3.88,
+       2.58
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 4,
+      "costs": [
+       3.88,
+       2.58
+      ],
+      "delta": -4,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      28,
+      28
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s09",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      28,
+      28
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s09",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.39
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 4,
+      "costs": [
+       12.58,
+       8.39
+      ],
+      "delta": -4,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      30,
+      30
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s10",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      32,
+      32
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s10",
+     "cold": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 3,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 4,
+      "costs": [
+       3.88,
+       2.6
+      ],
+      "delta": -4,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      34,
+      34
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s11",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 9,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 9
+     },
+     "prior": [
+      39,
+      39
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s11",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.38
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 18,
+      "costs": [
+       12.58,
+       8.38
+      ],
+      "delta": 10,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      55,
+      55
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s12",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      39,
+      39
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s12",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 4,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -4,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      41,
+      41
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s13",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      42,
+      42
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s13",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       10.18
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       10.18
+      ],
+      "delta": -3,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      45,
+      45
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s14",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      40,
+      40
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s14",
+     "cold": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 3,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 4,
+      "costs": [
+       12.58,
+       11.72
+      ],
+      "delta": -4,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      42,
+      42
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s15",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      72,
+      72
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s15",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       11.73
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 32,
+      "costs": [
+       12.58,
+       11.73
+      ],
+      "delta": 24,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      102,
+      102
+     ],
+     "rep": 0
+    }
+   ],
+   "summary": {
+    "charged": [
+     1403,
+     1388
+    ],
+    "hot_wins": 10,
+    "losses": 6,
+    "max_delta": 24,
+    "sequence_losses": 3,
+    "ties": 38,
+    "wins": 20
+   }
+  },
+  "refine/guard": {
+   "pairs": [
+    {
+     "arm": "released-include-generic",
+     "case": "h11",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      99,
+      99
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-include-generic",
+     "case": "h11",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      99,
+      99
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-plain-generic",
+     "case": "h11",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      47,
+      47
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-plain-generic",
+     "case": "h11",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      47,
+      47
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "pinned-after",
+     "case": "t002844",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "t002844",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "pinned-before",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-alias",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-alias",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-same",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-same",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 1
+    }
+   ],
+   "summary": {
+    "charged": [
+     632,
+     618
+    ],
+    "hot_wins": 2,
+    "losses": 0,
+    "max_delta": 0,
+    "sequence_losses": 0,
+    "ties": 20,
+    "wins": 4
+   }
+  },
+  "reinsert/guard": {
+   "pairs": [
+    {
+     "arm": "released-alias",
+     "case": "replace7",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 22,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": 12,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-alias",
+     "case": "replace7",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 22,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": 12,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-same",
+     "case": "replace7",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": -7,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-same",
+     "case": "replace7",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": -7,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 1
+    }
+   ],
+   "summary": {
+    "charged": [
+     148,
+     150
+    ],
+    "hot_wins": 2,
+    "losses": 2,
+    "max_delta": 12,
+    "sequence_losses": 2,
+    "ties": 0,
+    "wins": 6
+   }
+  },
+  "reinsert/proxy": {
+   "pairs": [
+    {
+     "arm": "released-alias",
+     "case": "replace7",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 22,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": 12,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-alias",
+     "case": "replace7",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 22,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": 12,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-same",
+     "case": "replace7",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": -7,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-same",
+     "case": "replace7",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.43
+      ],
+      "delta": -7,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 1
+    }
+   ],
+   "summary": {
+    "charged": [
+     148,
+     150
+    ],
+    "hot_wins": 2,
+    "losses": 2,
+    "max_delta": 12,
+    "sequence_losses": 2,
+    "ties": 0,
+    "wins": 6
+   }
+  },
+  "repair/compact": {
+   "pairs": [
+    {
+     "arm": "released-include-generic",
+     "case": "h11",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      99,
+      99
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-include-generic",
+     "case": "h11",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      99,
+      99
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-plain-generic",
+     "case": "h11",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      47,
+      47
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-plain-generic",
+     "case": "h11",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      47,
+      47
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-alias",
+     "case": "replace7",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-alias",
+     "case": "replace7",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-same",
+     "case": "replace7",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-same",
+     "case": "replace7",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "pinned-after",
+     "case": "t002844",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "t002844",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "pinned-before",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-alias",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-alias",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 1
+    },
+    {
+     "arm": "released-same",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-same",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 1
+    }
+   ],
+   "summary": {
+    "charged": [
+     780,
+     766
+    ],
+    "hot_wins": 2,
+    "losses": 0,
+    "max_delta": 0,
+    "sequence_losses": 0,
+    "ties": 28,
+    "wins": 4
+   }
+  },
+  "stretch/compact": {
+   "pairs": [
+    {
+     "arm": "released-include-generic",
+     "case": "h11",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      99,
+      99
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-plain-generic",
+     "case": "h11",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      47,
+      47
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s00",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      9,
+      9
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s00",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      10,
+      10
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s01",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       10.5,
+       10.5
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       10.5,
+       10.5
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 10
+     },
+     "prior": [
+      9,
+      9
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s01",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       10.5,
+       10.5
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       10.5,
+       10.5
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "prior": [
+      10,
+      10
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s02",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       10.89,
+       10.89
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 11,
+      "costs": [
+       10.89,
+       10.89
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 11
+     },
+     "prior": [
+      10,
+      10
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s02",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       10.89,
+       10.89
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       10.89,
+       10.89
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "prior": [
+      11,
+      11
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s03",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       11.27,
+       11.27
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 21,
+      "costs": [
+       11.27,
+       11.27
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 21
+     },
+     "prior": [
+      15,
+      15
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s03",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       11.27,
+       11.27
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 3
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       11.27,
+       11.27
+      ],
+      "delta": 0,
+      "paths": [
+       "U",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s04",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 9,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 9
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s04",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s05",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      20,
+      20
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s05",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s06",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      17,
+      17
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s06",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      18,
+      18
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s07",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      28,
+      28
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s07",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      39,
+      39
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s08",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      26,
+      26
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s08",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      28,
+      28
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s09",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      28,
+      28
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s09",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      30,
+      30
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s10",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      32,
+      32
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s10",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       3.88,
+       3.88
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      34,
+      34
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s11",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 9,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 9
+     },
+     "prior": [
+      39,
+      39
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s11",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      55,
+      55
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s12",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      39,
+      39
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s12",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      41,
+      41
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s13",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      42,
+      42
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s13",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      45,
+      45
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s14",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      40,
+      40
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s14",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      42,
+      42
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "s15",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      72,
+      72
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "s15",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      102,
+      102
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "t002844",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      21,
+      21
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "t002844",
+     "cold": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -2,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 3,
+      "costs": [
+       12.58,
+       8.37
+      ],
+      "delta": -5,
+      "paths": [
+       "V",
+       "U"
+      ],
+      "project": 8
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-alias",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "released-same",
+     "case": "t002844",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 10,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 10
+     },
+     "prior": [
+      22,
+      22
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "u1349",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      24,
+      24
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "u1349",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      26,
+      26
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "u1537",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      27,
+      27
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "u1537",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      29,
+      29
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "u1823",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      31,
+      31
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "u1823",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      33,
+      33
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-after",
+     "case": "u2027",
+     "cold": {
+      "candidate": 6,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 6
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      34,
+      34
+     ],
+     "rep": 0
+    },
+    {
+     "arm": "pinned-before",
+     "case": "u2027",
+     "cold": {
+      "candidate": 5,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 5
+     },
+     "hot": {
+      "candidate": 8,
+      "costs": [
+       12.58,
+       12.58
+      ],
+      "delta": 0,
+      "paths": [
+       "V",
+       "V"
+      ],
+      "project": 8
+     },
+     "prior": [
+      36,
+      36
+     ],
+     "rep": 0
+    }
+   ],
+   "summary": {
+    "charged": [
+     2067,
+     2060
+    ],
+    "hot_wins": 1,
+    "losses": 0,
+    "max_delta": 0,
+    "sequence_losses": 0,
+    "ties": 90,
+    "wins": 2
+   }
+  }
+ },
+ "failures": {
+  "compact": [],
+  "guard": [
+   "reinsert/guard"
+  ],
+  "proxy": [
+   "collision/proxy",
+   "reinsert/proxy"
+  ],
+  "pulse": [
+   "dev/pulse",
+   "hold/pulse"
+  ],
+  "seen": [
+   "dev/seen"
+  ]
+ },
+ "guard_pass": false,
+ "recorded_plans": 4238,
+ "root_shared_reads": 0,
+ "timing": {
+  "compact": {
+   "clean": {
+    "after_us": 1.7441864013671875,
+    "before_us": 1.7744598388671875,
+    "change_pct": -1.714939901915018,
+    "ci95_coverage": 0.978729248046875,
+    "delta_ci95_us": [
+     -0.05609130859375,
+     -0.003570556640625
+    ],
+    "delta_us": -0.030731201171875,
+    "equal": 0,
+    "faster": 14,
+    "pairs": 16,
+    "slower": 2
+   },
+   "plan": {
+    "after_us": 16.5885,
+    "before_us": 16.495624999999997,
+    "change_pct": 0.7585137884379092,
+    "ci95_coverage": 0.978729248046875,
+    "delta_ci95_us": [
+     -0.5187500000000007,
+     1.1102500000000024
+    ],
+    "delta_us": 0.1252500000000003,
+    "equal": 0,
+    "faster": 6,
+    "pairs": 16,
+    "slower": 10
+   },
+   "publish": {
+    "after_us": 2.0091552734375,
+    "before_us": 2.057403564453125,
+    "change_pct": -2.306062435426392,
+    "ci95_coverage": 0.978729248046875,
+    "delta_ci95_us": [
+     -0.18377685546875,
+     -0.01031494140625
+    ],
+    "delta_us": -0.04779052734375,
+    "equal": 0,
+    "faster": 13,
+    "pairs": 16,
+    "slower": 3
+   }
+  },
+  "guard": {
+   "clean": {
+    "after_us": 1.7346649169921875,
+    "before_us": 1.7744598388671875,
+    "change_pct": -1.861012112240625,
+    "ci95_coverage": 0.978729248046875,
+    "delta_ci95_us": [
+     -0.07928466796875,
+     -0.0172119140625
+    ],
+    "delta_us": -0.0322418212890625,
+    "equal": 0,
+    "faster": 14,
+    "pairs": 16,
+    "slower": 2
+   },
+   "plan": {
+    "after_us": 16.5255,
+    "before_us": 16.495624999999997,
+    "change_pct": 1.2599201359719265,
+    "ci95_coverage": 0.978729248046875,
+    "delta_ci95_us": [
+     -0.16774999999999807,
+     0.8222499999999986
+    ],
+    "delta_us": 0.20762500000000017,
+    "equal": 0,
+    "faster": 5,
+    "pairs": 16,
+    "slower": 11
+   },
+   "publish": {
+    "after_us": 1.995086669921875,
+    "before_us": 2.057403564453125,
+    "change_pct": -2.9068751883802078,
+    "ci95_coverage": 0.978729248046875,
+    "delta_ci95_us": [
+     -0.1595458984375,
+     -0.00140380859375
+    ],
+    "delta_us": -0.060089111328125,
+    "equal": 0,
+    "faster": 13,
+    "pairs": 16,
+    "slower": 3
+   }
+  },
+  "proxy": {
+   "clean": {
+    "after_us": 1.769317626953125,
+    "before_us": 1.7744598388671875,
+    "change_pct": 0.7510798559610927,
+    "ci95_coverage": 0.978729248046875,
+    "delta_ci95_us": [
+     -0.01080322265625,
+     0.05572509765625
+    ],
+    "delta_us": 0.0131072998046875,
+    "equal": 0,
+    "faster": 6,
+    "pairs": 16,
+    "slower": 10
+   },
+   "plan": {
+    "after_us": 16.621000000000002,
+    "before_us": 16.495624999999997,
+    "change_pct": 1.8826604700642724,
+    "ci95_coverage": 0.978729248046875,
+    "delta_ci95_us": [
+     -0.1267499999999977,
+     0.5974999999999984
+    ],
+    "delta_us": 0.3069999999999986,
+    "equal": 0,
+    "faster": 5,
+    "pairs": 16,
+    "slower": 11
+   },
+   "publish": {
+    "after_us": 2.087554931640625,
+    "before_us": 2.057403564453125,
+    "change_pct": 1.4814822976800524,
+    "ci95_coverage": 0.978729248046875,
+    "delta_ci95_us": [
+     -0.0911865234375,
+     0.05908203125
+    ],
+    "delta_us": 0.03009033203125,
+    "equal": 0,
+    "faster": 7,
+    "pairs": 16,
+    "slower": 9
+   }
+  },
+  "pulse": {
+   "clean": {
+    "after_us": 1.740203857421875,
+    "before_us": 1.7744598388671875,
+    "change_pct": -1.6787893360720396,
+    "ci95_coverage": 0.978729248046875,
+    "delta_ci95_us": [
+     -0.060546875,
+     -0.00347900390625
+    ],
+    "delta_us": -0.02947998046875,
+    "equal": 0,
+    "faster": 13,
+    "pairs": 16,
+    "slower": 3
+   },
+   "plan": {
+    "after_us": 16.675375000000003,
+    "before_us": 16.495624999999997,
+    "change_pct": 0.23297216757531358,
+    "ci95_coverage": 0.978729248046875,
+    "delta_ci95_us": [
+     -0.16325000000000145,
+     1.416999999999998
+    ],
+    "delta_us": 0.03837500000000027,
+    "equal": 0,
+    "faster": 8,
+    "pairs": 16,
+    "slower": 8
+   },
+   "publish": {
+    "after_us": 2.03704833984375,
+    "before_us": 2.057403564453125,
+    "change_pct": -0.11966276725452307,
+    "ci95_coverage": 0.978729248046875,
+    "delta_ci95_us": [
+     -0.05767822265625,
+     0.0743408203125
+    ],
+    "delta_us": -0.002471923828125,
+    "equal": 0,
+    "faster": 8,
+    "pairs": 16,
+    "slower": 8
+   }
+  },
+  "seen": {
+   "clean": {
+    "after_us": 1.751129150390625,
+    "before_us": 1.7744598388671875,
+    "change_pct": -0.3489166626859627,
+    "ci95_coverage": 0.978729248046875,
+    "delta_ci95_us": [
+     -0.03997802734375,
+     0.016357421875
+    ],
+    "delta_us": -0.0061492919921875,
+    "equal": 0,
+    "faster": 9,
+    "pairs": 16,
+    "slower": 7
+   },
+   "plan": {
+    "after_us": 16.913874999999997,
+    "before_us": 16.495624999999997,
+    "change_pct": 2.696160025731635,
+    "ci95_coverage": 0.978729248046875,
+    "delta_ci95_us": [
+     -0.057500000000000995,
+     1.971
+    ],
+    "delta_us": 0.43387499999999957,
+    "equal": 0,
+    "faster": 4,
+    "pairs": 16,
+    "slower": 12
+   },
+   "publish": {
+    "after_us": 2.026092529296875,
+    "before_us": 2.057403564453125,
+    "change_pct": -0.8333241382089771,
+    "ci95_coverage": 0.978729248046875,
+    "delta_ci95_us": [
+     -0.19140625,
+     -0.003173828125
+    ],
+    "delta_us": -0.017242431640625,
+    "equal": 0,
+    "faster": 13,
+    "pairs": 16,
+    "slower": 3
+   }
+  }
+ },
+ "trace_plans": 434,
+ "traces": {
+  "collision": [
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 1538,
+    "case": "u1537",
+    "covered": 0,
+    "dead": 0,
+    "heap": 24,
+    "later_heap": 24,
+    "later_skipped": 0,
+    "leaves": 2,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 27,
+    "rep": 0,
+    "skipped": 0,
+    "stats": {
+     "blocks": 4,
+     "fetched": 1,
+     "hits": 4,
+     "returned": 1538,
+     "scans": 1
+    },
+    "writes": 0
+   },
+   {
+    "arm": "released-same",
+    "attempts": 1,
+    "candidates": 1200,
+    "case": "t002844",
+    "covered": 1199,
+    "dead": 1199,
+    "heap": 19,
+    "later_heap": 1,
+    "later_skipped": 6,
+    "leaves": 1,
+    "marked": 6,
+    "maxdead": 1199,
+    "price": 22,
+    "rep": 0,
+    "skipped": 0,
+    "stats": {
+     "blocks": 4,
+     "fetched": 1,
+     "hits": 4,
+     "returned": 1200,
+     "scans": 1
+    },
+    "writes": 1
+   },
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 1824,
+    "case": "u1823",
+    "covered": 0,
+    "dead": 0,
+    "heap": 28,
+    "later_heap": 28,
+    "later_skipped": 0,
+    "leaves": 2,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 31,
+    "rep": 0,
+    "skipped": 0,
+    "stats": {
+     "blocks": 4,
+     "fetched": 1,
+     "hits": 4,
+     "returned": 1824,
+     "scans": 1
+    },
+    "writes": 0
+   },
+   {
+    "arm": "released-alias",
+    "attempts": 1,
+    "candidates": 1200,
+    "case": "t002844",
+    "covered": 1199,
+    "dead": 1199,
+    "heap": 19,
+    "later_heap": 19,
+    "later_skipped": 0,
+    "leaves": 1,
+    "marked": 7,
+    "maxdead": 1199,
+    "price": 22,
+    "rep": 0,
+    "skipped": 0,
+    "stats": {
+     "blocks": 4,
+     "fetched": 1,
+     "hits": 4,
+     "returned": 1200,
+     "scans": 1
+    },
+    "writes": 1
+   },
+   {
+    "arm": "pinned-before",
+    "attempts": 2,
+    "candidates": 2028,
+    "case": "u2027",
+    "covered": 2027,
+    "dead": 2027,
+    "heap": 31,
+    "later_heap": 1,
+    "later_skipped": 23,
+    "leaves": 2,
+    "marked": 23,
+    "maxdead": 1247,
+    "price": 36,
+    "rep": 0,
+    "skipped": 0,
+    "stats": {
+     "blocks": 6,
+     "fetched": 1,
+     "hits": 6,
+     "returned": 2028,
+     "scans": 1
+    },
+    "writes": 2
+   },
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 1200,
+    "case": "t002844",
+    "covered": 0,
+    "dead": 0,
+    "heap": 19,
+    "later_heap": 19,
+    "later_skipped": 0,
+    "leaves": 1,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 21,
+    "rep": 0,
+    "skipped": 0,
+    "stats": {
+     "blocks": 3,
+     "fetched": 1,
+     "hits": 3,
+     "returned": 1200,
+     "scans": 1
+    },
+    "writes": 0
+   },
+   {
+    "arm": "pinned-before",
+    "attempts": 2,
+    "candidates": 1824,
+    "case": "u1823",
+    "covered": 1823,
+    "dead": 1823,
+    "heap": 28,
+    "later_heap": 1,
+    "later_skipped": 53,
+    "leaves": 2,
+    "marked": 53,
+    "maxdead": 1247,
+    "price": 33,
+    "rep": 0,
+    "skipped": 0,
+    "stats": {
+     "blocks": 6,
+     "fetched": 1,
+     "hits": 6,
+     "returned": 1824,
+     "scans": 1
+    },
+    "writes": 2
+   },
+   {
+    "arm": "released-include-generic",
+    "attempts": 29,
+    "candidates": 2637,
+    "case": "h11",
+    "covered": 2636,
+    "dead": 2636,
+    "heap": 40,
+    "later_heap": 1,
+    "later_skipped": 2636,
+    "leaves": 29,
+    "marked": 2636,
+    "maxdead": 92,
+    "price": 99,
+    "rep": 0,
+    "skipped": 0,
+    "stats": {
+     "blocks": 60,
+     "fetched": 1,
+     "hits": 60,
+     "returned": 2637,
+     "scans": 1
+    },
+    "writes": 29
+   },
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 1350,
+    "case": "u1349",
+    "covered": 0,
+    "dead": 0,
+    "heap": 21,
+    "later_heap": 21,
+    "later_skipped": 0,
+    "leaves": 2,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 24,
+    "rep": 0,
+    "skipped": 0,
+    "stats": {
+     "blocks": 4,
+     "fetched": 1,
+     "hits": 4,
+     "returned": 1350,
+     "scans": 1
+    },
+    "writes": 0
+   },
+   {
+    "arm": "pinned-before",
+    "attempts": 2,
+    "candidates": 1538,
+    "case": "u1537",
+    "covered": 1537,
+    "dead": 1537,
+    "heap": 24,
+    "later_heap": 1,
+    "later_skipped": 33,
+    "leaves": 2,
+    "marked": 33,
+    "maxdead": 1247,
+    "price": 29,
+    "rep": 0,
+    "skipped": 0,
+    "stats": {
+     "blocks": 6,
+     "fetched": 1,
+     "hits": 6,
+     "returned": 1538,
+     "scans": 1
+    },
+    "writes": 2
+   },
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 2028,
+    "case": "u2027",
+    "covered": 0,
+    "dead": 0,
+    "heap": 31,
+    "later_heap": 31,
+    "later_skipped": 0,
+    "leaves": 2,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 34,
+    "rep": 0,
+    "skipped": 0,
+    "stats": {
+     "blocks": 4,
+     "fetched": 1,
+     "hits": 4,
+     "returned": 2028,
+     "scans": 1
+    },
+    "writes": 0
+   },
+   {
+    "arm": "released-plain-generic",
+    "attempts": 3,
+    "candidates": 2637,
+    "case": "h11",
+    "covered": 2636,
+    "dead": 2636,
+    "heap": 40,
+    "later_heap": 1,
+    "later_skipped": 59,
+    "leaves": 3,
+    "marked": 59,
+    "maxdead": 1247,
+    "price": 47,
+    "rep": 0,
+    "skipped": 0,
+    "stats": {
+     "blocks": 8,
+     "fetched": 1,
+     "hits": 8,
+     "returned": 2637,
+     "scans": 1
+    },
+    "writes": 3
+   },
+   {
+    "arm": "pinned-before",
+    "attempts": 1,
+    "candidates": 1200,
+    "case": "t002844",
+    "covered": 1199,
+    "dead": 1199,
+    "heap": 19,
+    "later_heap": 1,
+    "later_skipped": 6,
+    "leaves": 1,
+    "marked": 6,
+    "maxdead": 1199,
+    "price": 22,
+    "rep": 0,
+    "skipped": 0,
+    "stats": {
+     "blocks": 4,
+     "fetched": 1,
+     "hits": 4,
+     "returned": 1200,
+     "scans": 1
+    },
+    "writes": 1
+   },
+   {
+    "arm": "pinned-before",
+    "attempts": 2,
+    "candidates": 1350,
+    "case": "u1349",
+    "covered": 1349,
+    "dead": 1349,
+    "heap": 21,
+    "later_heap": 1,
+    "later_skipped": 13,
+    "leaves": 2,
+    "marked": 13,
+    "maxdead": 1247,
+    "price": 26,
+    "rep": 0,
+    "skipped": 0,
+    "stats": {
+     "blocks": 6,
+     "fetched": 1,
+     "hits": 6,
+     "returned": 1350,
+     "scans": 1
+    },
+    "writes": 2
+   }
+  ],
+  "dev": [
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 1200,
+    "case": "t002844",
+    "covered": 0,
+    "dead": 0,
+    "heap": 19,
+    "later_heap": 19,
+    "later_skipped": 0,
+    "leaves": 1,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 21,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 0
+   },
+   {
+    "arm": "released-same",
+    "attempts": 1,
+    "candidates": 1200,
+    "case": "t002844",
+    "covered": 1199,
+    "dead": 1199,
+    "heap": 19,
+    "later_heap": 1,
+    "later_skipped": 6,
+    "leaves": 1,
+    "marked": 6,
+    "maxdead": 1199,
+    "price": 22,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 1
+   },
+   {
+    "arm": "released-alias",
+    "attempts": 1,
+    "candidates": 1200,
+    "case": "t002844",
+    "covered": 1199,
+    "dead": 1199,
+    "heap": 19,
+    "later_heap": 19,
+    "later_skipped": 0,
+    "leaves": 1,
+    "marked": 7,
+    "maxdead": 1199,
+    "price": 22,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 1
+   },
+   {
+    "arm": "pinned-before",
+    "attempts": 1,
+    "candidates": 1200,
+    "case": "t002844",
+    "covered": 1199,
+    "dead": 1199,
+    "heap": 19,
+    "later_heap": 1,
+    "later_skipped": 6,
+    "leaves": 1,
+    "marked": 6,
+    "maxdead": 1199,
+    "price": 22,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 1
+   },
+   {
+    "arm": "released-plain-generic",
+    "attempts": 3,
+    "candidates": 2637,
+    "case": "h11",
+    "covered": 2636,
+    "dead": 2636,
+    "heap": 40,
+    "later_heap": 1,
+    "later_skipped": 59,
+    "leaves": 3,
+    "marked": 59,
+    "maxdead": 1247,
+    "price": 47,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 3
+   },
+   {
+    "arm": "released-include-generic",
+    "attempts": 29,
+    "candidates": 2637,
+    "case": "h11",
+    "covered": 2636,
+    "dead": 2636,
+    "heap": 40,
+    "later_heap": 1,
+    "later_skipped": 2636,
+    "leaves": 29,
+    "marked": 2636,
+    "maxdead": 92,
+    "price": 99,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 29
+   },
+   {
+    "arm": "released-include-generic",
+    "attempts": 29,
+    "candidates": 2637,
+    "case": "h11",
+    "covered": 2636,
+    "dead": 2636,
+    "heap": 40,
+    "later_heap": 1,
+    "later_skipped": 2636,
+    "leaves": 29,
+    "marked": 2636,
+    "maxdead": 92,
+    "price": 99,
+    "rep": 1,
+    "skipped": 0,
+    "stats": null,
+    "writes": 29
+   },
+   {
+    "arm": "released-plain-generic",
+    "attempts": 3,
+    "candidates": 2637,
+    "case": "h11",
+    "covered": 2636,
+    "dead": 2636,
+    "heap": 40,
+    "later_heap": 1,
+    "later_skipped": 59,
+    "leaves": 3,
+    "marked": 59,
+    "maxdead": 1247,
+    "price": 47,
+    "rep": 1,
+    "skipped": 0,
+    "stats": null,
+    "writes": 3
+   },
+   {
+    "arm": "pinned-before",
+    "attempts": 1,
+    "candidates": 1200,
+    "case": "t002844",
+    "covered": 1199,
+    "dead": 1199,
+    "heap": 19,
+    "later_heap": 1,
+    "later_skipped": 6,
+    "leaves": 1,
+    "marked": 6,
+    "maxdead": 1199,
+    "price": 22,
+    "rep": 1,
+    "skipped": 0,
+    "stats": null,
+    "writes": 1
+   },
+   {
+    "arm": "released-alias",
+    "attempts": 1,
+    "candidates": 1200,
+    "case": "t002844",
+    "covered": 1199,
+    "dead": 1199,
+    "heap": 19,
+    "later_heap": 19,
+    "later_skipped": 0,
+    "leaves": 1,
+    "marked": 7,
+    "maxdead": 1199,
+    "price": 22,
+    "rep": 1,
+    "skipped": 0,
+    "stats": null,
+    "writes": 1
+   },
+   {
+    "arm": "released-same",
+    "attempts": 1,
+    "candidates": 1200,
+    "case": "t002844",
+    "covered": 1199,
+    "dead": 1199,
+    "heap": 19,
+    "later_heap": 1,
+    "later_skipped": 6,
+    "leaves": 1,
+    "marked": 6,
+    "maxdead": 1199,
+    "price": 22,
+    "rep": 1,
+    "skipped": 0,
+    "stats": null,
+    "writes": 1
+   },
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 1200,
+    "case": "t002844",
+    "covered": 0,
+    "dead": 0,
+    "heap": 19,
+    "later_heap": 19,
+    "later_skipped": 0,
+    "leaves": 1,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 21,
+    "rep": 1,
+    "skipped": 0,
+    "stats": null,
+    "writes": 0
+   }
+  ],
+  "hold": [
+   {
+    "arm": "pinned-before",
+    "attempts": 2,
+    "candidates": 2468,
+    "case": "s14",
+    "covered": 2467,
+    "dead": 2467,
+    "heap": 37,
+    "later_heap": 1,
+    "later_skipped": 12,
+    "leaves": 2,
+    "marked": 12,
+    "maxdead": 1247,
+    "price": 42,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 2
+   },
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 1647,
+    "case": "s09",
+    "covered": 0,
+    "dead": 0,
+    "heap": 25,
+    "later_heap": 25,
+    "later_skipped": 0,
+    "leaves": 2,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 28,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 0
+   },
+   {
+    "arm": "pinned-before",
+    "attempts": 3,
+    "candidates": 2550,
+    "case": "s13",
+    "covered": 2549,
+    "dead": 2549,
+    "heap": 38,
+    "later_heap": 1,
+    "later_skipped": 67,
+    "leaves": 3,
+    "marked": 67,
+    "maxdead": 1247,
+    "price": 45,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 3
+   },
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 1010,
+    "case": "s07",
+    "covered": 0,
+    "dead": 0,
+    "heap": 16,
+    "later_heap": 16,
+    "later_skipped": 0,
+    "leaves": 11,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 28,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 0
+   },
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 2745,
+    "case": "s15",
+    "covered": 0,
+    "dead": 0,
+    "heap": 41,
+    "later_heap": 41,
+    "later_skipped": 0,
+    "leaves": 30,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 72,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 0
+   },
+   {
+    "arm": "pinned-before",
+    "attempts": 1,
+    "candidates": 336,
+    "case": "s00",
+    "covered": 335,
+    "dead": 335,
+    "heap": 7,
+    "later_heap": 1,
+    "later_skipped": 16,
+    "leaves": 1,
+    "marked": 16,
+    "maxdead": 335,
+    "price": 10,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 1
+   },
+   {
+    "arm": "pinned-before",
+    "attempts": 1,
+    "candidates": 381,
+    "case": "s01",
+    "covered": 380,
+    "dead": 380,
+    "heap": 7,
+    "later_heap": 1,
+    "later_skipped": 28,
+    "leaves": 1,
+    "marked": 28,
+    "maxdead": 380,
+    "price": 10,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 1
+   },
+   {
+    "arm": "pinned-before",
+    "attempts": 16,
+    "candidates": 1457,
+    "case": "s11",
+    "covered": 1456,
+    "dead": 1456,
+    "heap": 22,
+    "later_heap": 1,
+    "later_skipped": 1456,
+    "leaves": 16,
+    "marked": 1456,
+    "maxdead": 92,
+    "price": 55,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 16
+   },
+   {
+    "arm": "pinned-before",
+    "attempts": 2,
+    "candidates": 1647,
+    "case": "s09",
+    "covered": 1646,
+    "dead": 1646,
+    "heap": 25,
+    "later_heap": 1,
+    "later_skipped": 67,
+    "leaves": 2,
+    "marked": 67,
+    "maxdead": 1247,
+    "price": 30,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 2
+   },
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 1448,
+    "case": "s08",
+    "covered": 0,
+    "dead": 0,
+    "heap": 23,
+    "later_heap": 23,
+    "later_skipped": 0,
+    "leaves": 2,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 26,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 0
+   },
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 430,
+    "case": "s02",
+    "covered": 0,
+    "dead": 0,
+    "heap": 8,
+    "later_heap": 1,
+    "later_skipped": 19,
+    "leaves": 1,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 10,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 0
+   },
+   {
+    "arm": "pinned-before",
+    "attempts": 6,
+    "candidates": 474,
+    "case": "s03",
+    "covered": 473,
+    "dead": 473,
+    "heap": 8,
+    "later_heap": 1,
+    "later_skipped": 473,
+    "leaves": 6,
+    "marked": 473,
+    "maxdead": 92,
+    "price": 21,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 6
+   },
+   {
+    "arm": "pinned-before",
+    "attempts": 2,
+    "candidates": 1907,
+    "case": "s10",
+    "covered": 1906,
+    "dead": 1906,
+    "heap": 29,
+    "later_heap": 1,
+    "later_skipped": 31,
+    "leaves": 2,
+    "marked": 31,
+    "maxdead": 1247,
+    "price": 34,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 2
+   },
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 336,
+    "case": "s00",
+    "covered": 0,
+    "dead": 0,
+    "heap": 7,
+    "later_heap": 7,
+    "later_skipped": 0,
+    "leaves": 1,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 9,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 0
+   },
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 2550,
+    "case": "s13",
+    "covered": 0,
+    "dead": 0,
+    "heap": 38,
+    "later_heap": 38,
+    "later_skipped": 0,
+    "leaves": 3,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 42,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 0
+   },
+   {
+    "arm": "pinned-before",
+    "attempts": 1,
+    "candidates": 1202,
+    "case": "s04",
+    "covered": 1201,
+    "dead": 1201,
+    "heap": 19,
+    "later_heap": 1,
+    "later_skipped": 8,
+    "leaves": 1,
+    "marked": 8,
+    "maxdead": 1201,
+    "price": 22,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 1
+   },
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 1202,
+    "case": "s04",
+    "covered": 0,
+    "dead": 0,
+    "heap": 19,
+    "later_heap": 19,
+    "later_skipped": 0,
+    "leaves": 1,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 21,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 0
+   },
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 1106,
+    "case": "s05",
+    "covered": 0,
+    "dead": 0,
+    "heap": 18,
+    "later_heap": 18,
+    "later_skipped": 0,
+    "leaves": 1,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 20,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 0
+   },
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 474,
+    "case": "s03",
+    "covered": 0,
+    "dead": 0,
+    "heap": 8,
+    "later_heap": 1,
+    "later_skipped": 473,
+    "leaves": 6,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 15,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 0
+   },
+   {
+    "arm": "pinned-before",
+    "attempts": 11,
+    "candidates": 1010,
+    "case": "s07",
+    "covered": 1009,
+    "dead": 1009,
+    "heap": 16,
+    "later_heap": 1,
+    "later_skipped": 1009,
+    "leaves": 11,
+    "marked": 1009,
+    "maxdead": 92,
+    "price": 39,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 11
+   },
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 1457,
+    "case": "s11",
+    "covered": 0,
+    "dead": 0,
+    "heap": 22,
+    "later_heap": 22,
+    "later_skipped": 0,
+    "leaves": 16,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 39,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 0
+   },
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 2414,
+    "case": "s12",
+    "covered": 0,
+    "dead": 0,
+    "heap": 36,
+    "later_heap": 36,
+    "later_skipped": 0,
+    "leaves": 2,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 39,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 0
+   },
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 1907,
+    "case": "s10",
+    "covered": 0,
+    "dead": 0,
+    "heap": 29,
+    "later_heap": 29,
+    "later_skipped": 0,
+    "leaves": 2,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 32,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 0
+   },
+   {
+    "arm": "pinned-before",
+    "attempts": 1,
+    "candidates": 430,
+    "case": "s02",
+    "covered": 429,
+    "dead": 429,
+    "heap": 8,
+    "later_heap": 1,
+    "later_skipped": 19,
+    "leaves": 1,
+    "marked": 19,
+    "maxdead": 429,
+    "price": 11,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 1
+   },
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 2468,
+    "case": "s14",
+    "covered": 0,
+    "dead": 0,
+    "heap": 37,
+    "later_heap": 37,
+    "later_skipped": 0,
+    "leaves": 2,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 40,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 0
+   },
+   {
+    "arm": "pinned-before",
+    "attempts": 1,
+    "candidates": 1106,
+    "case": "s05",
+    "covered": 1105,
+    "dead": 1105,
+    "heap": 18,
+    "later_heap": 1,
+    "later_skipped": 6,
+    "leaves": 1,
+    "marked": 6,
+    "maxdead": 1105,
+    "price": 21,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 1
+   },
+   {
+    "arm": "pinned-before",
+    "attempts": 30,
+    "candidates": 2745,
+    "case": "s15",
+    "covered": 2744,
+    "dead": 2744,
+    "heap": 41,
+    "later_heap": 1,
+    "later_skipped": 2744,
+    "leaves": 30,
+    "marked": 2744,
+    "maxdead": 92,
+    "price": 102,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 30
+   },
+   {
+    "arm": "pinned-before",
+    "attempts": 1,
+    "candidates": 874,
+    "case": "s06",
+    "covered": 873,
+    "dead": 873,
+    "heap": 15,
+    "later_heap": 1,
+    "later_skipped": 19,
+    "leaves": 1,
+    "marked": 19,
+    "maxdead": 873,
+    "price": 18,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 1
+   },
+   {
+    "arm": "pinned-before",
+    "attempts": 2,
+    "candidates": 1448,
+    "case": "s08",
+    "covered": 1447,
+    "dead": 1447,
+    "heap": 23,
+    "later_heap": 1,
+    "later_skipped": 23,
+    "leaves": 2,
+    "marked": 23,
+    "maxdead": 1247,
+    "price": 28,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 2
+   },
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 381,
+    "case": "s01",
+    "covered": 0,
+    "dead": 0,
+    "heap": 7,
+    "later_heap": 1,
+    "later_skipped": 28,
+    "leaves": 1,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 9,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 0
+   },
+   {
+    "arm": "pinned-after",
+    "attempts": 0,
+    "candidates": 874,
+    "case": "s06",
+    "covered": 0,
+    "dead": 0,
+    "heap": 15,
+    "later_heap": 15,
+    "later_skipped": 0,
+    "leaves": 1,
+    "marked": 0,
+    "maxdead": 0,
+    "price": 17,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 0
+   },
+   {
+    "arm": "pinned-before",
+    "attempts": 2,
+    "candidates": 2414,
+    "case": "s12",
+    "covered": 2413,
+    "dead": 2413,
+    "heap": 36,
+    "later_heap": 1,
+    "later_skipped": 14,
+    "leaves": 2,
+    "marked": 14,
+    "maxdead": 1247,
+    "price": 41,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 2
+   }
+  ],
+  "reinsert": [
+   {
+    "arm": "released-same",
+    "attempts": 1,
+    "candidates": 1200,
+    "case": "replace7",
+    "covered": 1199,
+    "dead": 1199,
+    "heap": 19,
+    "later_heap": 1,
+    "later_skipped": 6,
+    "leaves": 1,
+    "marked": 6,
+    "maxdead": 1199,
+    "price": 22,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 1
+   },
+   {
+    "arm": "released-alias",
+    "attempts": 1,
+    "candidates": 1200,
+    "case": "replace7",
+    "covered": 1199,
+    "dead": 1199,
+    "heap": 19,
+    "later_heap": 19,
+    "later_skipped": 0,
+    "leaves": 1,
+    "marked": 7,
+    "maxdead": 1199,
+    "price": 22,
+    "rep": 0,
+    "skipped": 0,
+    "stats": null,
+    "writes": 1
+   },
+   {
+    "arm": "released-alias",
+    "attempts": 1,
+    "candidates": 1200,
+    "case": "replace7",
+    "covered": 1199,
+    "dead": 1199,
+    "heap": 19,
+    "later_heap": 19,
+    "later_skipped": 0,
+    "leaves": 1,
+    "marked": 7,
+    "maxdead": 1199,
+    "price": 22,
+    "rep": 1,
+    "skipped": 0,
+    "stats": null,
+    "writes": 1
+   },
+   {
+    "arm": "released-same",
+    "attempts": 1,
+    "candidates": 1200,
+    "case": "replace7",
+    "covered": 1199,
+    "dead": 1199,
+    "heap": 19,
+    "later_heap": 1,
+    "later_skipped": 6,
+    "leaves": 1,
+    "marked": 6,
+    "maxdead": 1199,
+    "price": 22,
+    "rep": 1,
+    "skipped": 0,
+    "stats": null,
+    "writes": 1
+   }
+  ]
+ },
+ "workloads": 614
+}

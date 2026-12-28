@@ -1,5 +1,7 @@
 # Timing scope
 
+Before any timed round, add compact to the lineup and wait for both B-only queues to finish. Keep the same seed, number of rounds and measurements. The two calibration runs exercised guard alone.
+
 Use 16 rounds of fresh clusters per build in alternating mirrored order. No diagnostic trace build. Unit is a cluster pair matched on round. Compare with project. Report both absolute microsecond differences and relative paired differences. A sign interval for median differences assumes independent rounds, which one shared VM cannot ensure. Do not rank statistically unresolved alternatives by a few nanoseconds. No adjustment for multiple comparisons.
 
 1. Explain the same generic lookup repeatedly after early release and the paid prior, 200 warmups then 4000 measured. Check the first line for drift. Includes dispatch, parsing, optimization and EXPLAIN formatting. Different selected paths may change this cost.

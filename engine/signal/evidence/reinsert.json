@@ -1,0 +1,129 @@
+{
+ "binaries": {
+  "guard": "7dc1ec5c90a38730343c0e5ff3bd722852d6eb0ac71c8c1205dc1fbb8b8c709f",
+  "project": "d72a433e1a0d32e5108cee9d0acbe80ce3a8668e0a1ca20590199f07db52147c",
+  "proxy": "c5532f3e52da0d460e7c5dca5b566ccca7ad19de04e5135f5a3ebc383da1af57",
+  "trace": "7147f50710acda0402f6048cb313889a54b4e484705d6c6063a5ff58cafca8ca"
+ },
+ "builds": [
+  "project",
+  "trace",
+  "guard",
+  "proxy"
+ ],
+ "code": {
+  "run_signal.py": "5921a9cbefc6a12258f295465dc0461a03ac91bd0b76a47f7ec3627ce168739f",
+  "trial.py": "32bcda29ba586e475cd52b7feb52afc2fb475ae851bbf440a4becf88fc356ab4"
+ },
+ "patches": {
+  "guard": "537cbbe0fa85d65130e230241fda9dd84f7ba6373c3648d599a481af89a6ebd6",
+  "project": "56c70ba0f8e24743a189c47f7f9ab36afda309994cdc2744466624788b190e5a",
+  "proxy": "285f4f40fd03014d704c828f2a8056e3eb5b2843d2b2b2be797127cc85147555",
+  "trace": "2cf6b8cd58b5644922047d9652dd9ccc7bc6811476d8db12d30b9bdcd73572c4"
+ },
+ "queue": [
+  [
+   "replace7",
+   "released-same",
+   "guard",
+   0
+  ],
+  [
+   "replace7",
+   "released-same",
+   "proxy",
+   0
+  ],
+  [
+   "replace7",
+   "released-same",
+   "trace",
+   0
+  ],
+  [
+   "replace7",
+   "released-same",
+   "project",
+   0
+  ],
+  [
+   "replace7",
+   "released-alias",
+   "proxy",
+   0
+  ],
+  [
+   "replace7",
+   "released-alias",
+   "project",
+   0
+  ],
+  [
+   "replace7",
+   "released-alias",
+   "guard",
+   0
+  ],
+  [
+   "replace7",
+   "released-alias",
+   "trace",
+   0
+  ],
+  [
+   "replace7",
+   "released-alias",
+   "trace",
+   1
+  ],
+  [
+   "replace7",
+   "released-alias",
+   "guard",
+   1
+  ],
+  [
+   "replace7",
+   "released-alias",
+   "project",
+   1
+  ],
+  [
+   "replace7",
+   "released-alias",
+   "proxy",
+   1
+  ],
+  [
+   "replace7",
+   "released-same",
+   "project",
+   1
+  ],
+  [
+   "replace7",
+   "released-same",
+   "trace",
+   1
+  ],
+  [
+   "replace7",
+   "released-same",
+   "proxy",
+   1
+  ],
+  [
+   "replace7",
+   "released-same",
+   "guard",
+   1
+  ]
+ ],
+ "reps": 2,
+ "seed": 2918,
+ "sql": {
+  "replace7-released-alias.sql": "4f2bc0606dae0bc8c0ffaea57d63d21fece9a4353e96e9ef895bfd569df71f92",
+  "replace7-released-same.sql": "dc57bbd1db741787e03dd001a6588ec1220efaa6cc74880ae2cc1d1e793134c9"
+ },
+ "stage": "reinsert"
+}
