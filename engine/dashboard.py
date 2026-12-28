@@ -43,22 +43,22 @@ def checked(data):
 
 
 HTML = r'''<!doctype html>
-<html lang="ru"><head>
+<html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
-<title>B-tree · Стоимость повторного поиска</title>
+<title>What does the second lookup cost?</title>
 <style>
-:root{--ink:#172e37;--sub:#526875;--line:#dce4e4;--bed:#f2f5f4;--green:#006e60;--blue:#305cb8;--rust:#ac462c;--orange:#b46213;--paper:#fff;--mono:ui-monospace,Consolas,monospace}
+:root{--ink:#172e37;--sub:#526875;--line:#dce4e4;--bed:#fff;--green:#006e60;--blue:#305cb8;--rust:#ac462c;--orange:#b46213;--paper:#fff;--mono:ui-monospace,Consolas,monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--bed);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
-main,header{width:min(1160px,94%);margin:auto}header,.row,.between,.actions,.legend,nav,.control,.tag{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-header,.between{justify-content:space-between}header{padding:18px 0;border-bottom:1px solid #d5dfdf;font-size:13px}.brand{display:flex;align-items:center;gap:10px;font-weight:720;letter-spacing:.03em}nav a{color:var(--sub);text-decoration:none;font-weight:550}nav a:hover{text-decoration:underline}
-h1,h2,p{margin:0}h1{font-size:clamp(28px,3.8vw,44px);letter-spacing:-.043em;line-height:1.13;font-weight:725}h2{font-size:clamp(19px,2.2vw,25px);letter-spacing:-.026em;line-height:1.2}
+main,header{width:min(1080px,92%);margin:auto}header,.row,.between,.actions,.legend,nav,.control,.tag{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.between{justify-content:space-between}header{padding:18px 0;border-bottom:1px solid #d5dfdf;font-size:13px}.brand{display:flex;align-items:center;gap:10px;font:14px var(--mono);color:var(--sub)}nav a{color:var(--sub);text-decoration:none;font-weight:550}nav a:hover{text-decoration:underline}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,3vw,32px);letter-spacing:-.025em;line-height:1.13;font-weight:650}h2{font-size:clamp(18px,2vw,21px);letter-spacing:-.026em;line-height:1.2}
 .hero{padding:26px 0 21px}.hero p,.desc{color:var(--sub);margin-top:8px;max-width:84ch}.hero .sample{font:13px var(--mono);color:var(--green);padding:11px 0 0}
-section{border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:22px;margin-bottom:16px;box-shadow:0 2px 6px #183a461f;scroll-margin:10px}
-.tag{color:var(--sub);font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.075em;gap:7px;margin-bottom:6px}
-button,select{cursor:pointer;border:1px solid #c7d4d7;border-radius:8px;padding:8px 11px;background:white;color:var(--ink);font:600 14px system-ui}select{font-family:var(--mono)}button:hover,select:hover{border-color:var(--green)}:focus-visible{outline:3px solid #53acbf;outline-offset:3px}
-.switch{background:#edf1f1;padding:3px;border-radius:9px;display:inline-flex}.switch button{border:0;background:transparent;font-size:13px;color:var(--sub)}.switch button[aria-pressed=true]{background:var(--ink);color:#fff}
+section{border-top:1px solid var(--line);padding:24px 0;margin-bottom:12px;scroll-margin:10px}
+.tag{color:var(--sub);font:13px var(--mono);gap:7px;margin-bottom:6px}
+button,select{cursor:pointer;border:1px solid #c7d4d7;border-radius:4px;padding:8px 11px;background:white;color:var(--ink);font:600 14px system-ui}select{font-family:var(--mono)}button:hover,select:hover{border-color:var(--green)}:focus-visible{outline:3px solid #53acbf;outline-offset:3px}
+.switch{background:#edf1f1;padding:3px;border-radius:5px;display:inline-flex}.switch button{border:0;background:transparent;font-size:13px;color:var(--sub)}.switch button[aria-pressed=true]{background:var(--ink);color:#fff}
 .control{gap:7px;font-size:13px;color:var(--sub)}.actions{gap:12px}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 278px;gap:23px;margin-top:18px}
 .panel{padding:17px;background:#f3f7f7;border-radius:13px;display:flex;flex-direction:column;justify-content:center;gap:11px}
@@ -79,43 +79,43 @@ td b{font-weight:675}td em{font:12px var(--mono);color:var(--sub);margin-left:4p
 @media print{body{background:white}section{box-shadow:none;break-inside:avoid}nav,.seek{display:none}}
 </style></head>
 <body>
-<header><div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#006e60"/><path d="M13 6v6M6 17v-5h14v5" stroke="white" fill="none" stroke-width="1.7"/><g fill="#fff"><circle cx="13" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><circle cx="13" cy="18" r="2.4"/><circle cx="20" cy="18" r="2.4"/></g><path d="M13 12v5" stroke="white" stroke-width="1.7"/></svg> B-tree / PostgreSQL</div>
-<nav><a href="#series">Повторы</a><a href="#horizon">Горизонт</a><a href="#matrix">Матрица</a></nav></header>
-<main><div class="hero"><h1>Стоимость повторного поиска</h1>
-<p>Считаем обращения к буферам у корня плана, включая повторные попадания и чтения. Меньше B означает меньше обращений. Время выполнения здесь не измеряется.</p>
+<header><div class="brand">PostgreSQL / Workbench</div>
+<nav><a href="#series">Repeats</a><a href="#horizon">Release</a><a href="#matrix">Comparisons</a></nav></header>
+<main><div class="hero"><h1>What does the second lookup cost?</h1>
+<p>I counted buffer hits and reads at the plan root. A second visit to the same block counts again. Here B measures accesses. I timed the calls in a separate experiment.</p>
 <div class="sample" id="sample"></div></div>
 <section id="series">
-<div class="between"><div><div class="tag">01 · Ключ 7</div><h2>Первые 16 вызовов</h2></div>
-<div class="actions"><label class="control">Сценарий <select id="case"></select></label><label class="control">Раунд <select id="rep"></select></label></div></div>
+<div class="between"><div><div class="tag">Key 7</div><h2>First 16 calls</h2></div>
+<div class="actions"><label class="control">Load <select id="case"></select></label><label class="control">Round <select id="rep"></select></label></div></div>
 <p class="caption" id="sampleSeries"></p><div class="stage"><div style="min-width:0">
-<div class="between"><div class="switch" id="mode"><button type="button" aria-pressed="true" data-mode="sum">Суммы B</button><button type="button" aria-pressed="false" data-mode="diff">Разность и прогноз</button></div><span class="small" id="match"></span></div>
+<div class="between"><div class="switch" id="mode"><button type="button" aria-pressed="true" data-mode="sum">Total accesses</button><button type="button" aria-pressed="false" data-mode="diff">Difference and prediction</button></div><span class="small" id="match"></span></div>
 <div class="legend" id="legend"></div>
-<svg id="plot" role="img" aria-label="Накопленные обращения за первые N вызовов"></svg>
-<div class="seek"><label for="n">Вызовов</label><input id="n" type="range" min="1" max="16" value="16"><output for="n" id="label">16 / 16</output></div>
+<svg id="plot" role="img" aria-label="Cumulative buffer accesses for the first N calls"></svg>
+<div class="seek"><label for="n">Calls</label><input id="n" type="range" min="1" max="16" value="16"><output for="n" id="label">16 / 16</output></div>
 </div>
 <div class="panel" id="panel" aria-live="polite"></div></div>
 <p class="caption" id="anchor"></p>
-<p class="caption">В каждом раунде один подготовленный запрос, без отдельного начального прогрева. Первый вызов входит в сумму. Условие проверки прогноза — совпадение всех 16 накопленных разностей в каждом из двух раундов.</p>
+<p class="caption">One prepared statement per round, including its first call. The prediction has to match all 16 cumulative differences in both rounds.</p>
 </section>
 <section id="horizon">
-<div class="tag">02 · t002844</div><h2>Когда сняли удержание горизонта</h2>
-<p class="desc">Сравниваем два порядка действий. В обоих случаях основной запрос планируется после освобождения старой транзакции. Различается её состояние во время предварительного чтения.</p>
+<div class="tag">t002844</div><h2>When did I close the old transaction?</h2>
+<p class="desc">In both cases I closed it before planning the main query. I changed whether it was still open during the earlier scan.</p>
 <div class="grid2" id="arms"></div>
-<p class="caption">В ячейках слева project, справа seen. U — индекс acct_u, V — acct_ver, S — последовательное чтение. Буква B перед путём обозначает bitmap. Итог каждого раунда включает предварительное чтение один раз и оба основных поиска.</p>
+<p class="caption">Each pair shows project and seen. U means acct_u, V acct_ver and S a sequential scan. B before a path means bitmap. Each total counts the earlier scan once and both lookups.</p>
 </section>
 <section id="matrix">
-<div class="between"><div><div class="tag">03 · Оба ключа</div><h2>Сравнение с project</h2></div>
-<label class="control">Сумма B <select id="account"><option value="including_prior">С предварительным чтением</option><option value="probes">Только основные запросы</option></select></label></div>
-<div class="legend"><span><i class="dot" style="background:#108373"></i>Выигрыш</span><span><i class="dot" style="background:#c9d5d9"></i>Равенство</span><span><i class="dot" style="background:#ca654a"></i>Проигрыш</span></div>
-<div class="matrix"><table><thead><tr><th>Этап / кандидат</th><th>Пар</th><th>Доли</th><th>В</th><th>Р</th><th>П</th><th>project → кандидат</th><th>Δ B</th></tr></thead><tbody id="body"></tbody></table></div>
+<div class="between"><div><div class="tag">Both keys</div><h2>Comparison with project</h2></div>
+<label class="control">Total B <select id="account"><option value="including_prior">Include earlier scan</option><option value="probes">Main queries only</option></select></label></div>
+<div class="legend"><span><i class="dot" style="background:#108373"></i>Win</span><span><i class="dot" style="background:#c9d5d9"></i>Tie</span><span><i class="dot" style="background:#ca654a"></i>Loss</span></div>
+<div class="matrix"><table><thead><tr><th>Stage / build</th><th>Pairs</th><th>Share</th><th>W</th><th>T</th><th>L</th><th>project → build</th><th>Δ B</th></tr></thead><tbody id="body"></tbody></table></div>
 <p class="caption" id="note"></p>
-</section><footer>Источник — парные результаты Workbench из results.json. Значение B включает Shared и Local, Hit и Read. Блоки дочерних узлов повторно не прибавляются.</footer></main>
+</section><footer>Paired Workbench runs from results.json. B includes shared and local buffer hits and reads. Child nodes are already in the root total.</footer></main>
 <script type="application/json" id="data">__DATA__</script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 const db=JSON.parse($('data').textContent);
-const f=n=>n.toLocaleString('ru-RU'), signed=x=>x>0?'+'+f(x):x<0?'−'+f(-x):'0';
+const f=n=>n.toLocaleString('en-US'), signed=x=>x>0?'+'+f(x):x<0?'−'+f(-x):'0';
 const color=x=>x<0?'negative':x>0?'positive':'';
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const cum=a=>{let sum=0;return a.map(x=>sum+=x)};
@@ -125,8 +125,8 @@ options('case',cases,c=>c);
 if(cases.includes('t002844'))$('case').value='t002844';
 const current=()=>db.series.filter(r=>r.case===$('case').value);
 let mode='sum', chartArea;
-$('sample').textContent='Весь опыт · '+f(db.workloads)+' запусков на свежих кластерах · '+f(db.plans)+' планов';
-$('sampleSeries').textContent=cases.length+' сценария · '+db.series.length+' серий по 16 вызовов на сборку · released-analyze';
+$('sample').textContent=f(db.workloads)+' fresh clusters · '+f(db.plans)+' plans';
+$('sampleSeries').textContent=cases.length+' cases · '+db.series.length+' sequences of 16 calls per build · released-analyze';
 function series(){
   const rep=$('rep').value;
   options('rep',current().map(r=>r.rep).sort((a,b)=>a-b),k=>String(k+1));
@@ -167,7 +167,7 @@ function graph(lines,n){
   }
   svg.setAttribute('viewBox','0 0 '+w+' '+h);
   svg.innerHTML=s;
-  svg.setAttribute('aria-label',lines.map(l=>l.label+' за '+n+' вызовов '+f(l.a[n-1])).join('. '));
+  svg.setAttribute('aria-label',lines.map(l=>l.label+' after '+n+' calls, '+f(l.a[n-1])).join('. '));
   $('legend').innerHTML=lines.map(l=>'<span><i class="key '+(l.dash?'dashed':'')+'" style="color:'+l.c+'"></i>'+l.label+'</span>').join('');
 }
 function draw(){
@@ -176,19 +176,19 @@ function draw(){
   const n=Number($('n').value),i=n-1,p=cum(r.project),b=cum(r.bridge);
   const d=r.delta[i],pred=r.predicted[i];
   const ok=group.filter(x=>x.matches).length;
-  $('match').textContent='Все 16 точек совпали в '+ok+' из '+group.length+' раундов';
+  $('match').textContent='All 16 predictions matched in '+ok+' of '+group.length+' rounds';
   $('label').textContent=n+' / 16';
   const lines=mode==='sum'?[
     {label:'project',a:p,c:'#305cb8'},{label:'bridge',a:b,c:'#00786a'},
-    {label:'bridge по прогнозу Δ',a:p.map((v,j)=>v+r.predicted[j]),c:'#b46213',dash:true}
-  ]:[{label:'Фактическая Δ B',a:r.delta,c:'#00786a'},{label:'Прогноз Δ B',a:r.predicted,c:'#b46213',dash:true}];
+    {label:'project + predicted Δ',a:p.map((v,j)=>v+r.predicted[j]),c:'#b46213',dash:true}
+  ]:[{label:'Observed Δ B',a:r.delta,c:'#00786a'},{label:'Predicted Δ B',a:r.predicted,c:'#b46213',dash:true}];
   graph(lines,n);
-  $('anchor').textContent=mode==='sum'?'Пунктир — измеренная сумма project плюс прогноз разности. Это условная линия сравнения, самостоятельного прогноза суммы bridge нет.':'Δ B = сумма bridge − сумма project. Отрицательная разность означает экономию. Если линии совпадают, пунктир проходит поверх фактической линии.';
+  $('anchor').textContent=mode==='sum'?'The dashed line adds the predicted difference to the observed project total. It depends on that observation.':'Δ B is bridge minus project. A negative value favours bridge. The dashed line covers the measured line when they agree.';
   const item=(t,x,c='')=>'<div class="price"><span>'+t+'</span><b class="'+c+'">'+x+'</b></div>';
-  $('panel').innerHTML='<div><div class="tag">Δ за N = '+n+'</div><div id="impact" class="'+color(d)+'">'+signed(d)+' B</div><div class="small">'+(d<0?'Меньше у bridge':d>0?'Меньше у project':'Суммы равны')+'</div></div>'+
-    '<div class="divider"></div>'+item('Σ project',f(p[i]),'blue')+item('Σ bridge',f(b[i]),'green')+item('Прогноз Δ',signed(pred),'amber')+item('Факт − прогноз',signed(d-pred))+
-    '<div class="divider"></div>'+item('Первое равенство',r.first_tie||'—')+item('Первый выигрыш bridge',r.first_win||'—')+
-    '<div class="small">Номера вызовов по всей серии. Прочерк — события за 16 вызовов не было.</div>';
+  $('panel').innerHTML='<div><div class="tag">Δ after call '+n+'</div><div id="impact" class="'+color(d)+'">'+signed(d)+' B</div><div class="small">'+(d<0?'bridge costs less':d>0?'project costs less':'Tie')+'</div></div>'+
+    '<div class="divider"></div>'+item('Σ project',f(p[i]),'blue')+item('Σ bridge',f(b[i]),'green')+item('Predicted Δ',signed(pred),'amber')+item('Prediction error',signed(d-pred))+
+    '<div class="divider"></div>'+item('First tie',r.first_tie||'—')+item('First bridge win',r.first_win||'—')+
+    '<div class="small">Call numbers cover the whole sequence. A dash means no such call in the first 16.</div>';
 }
 $('case').onchange=series;$('rep').onchange=draw;$('n').oninput=draw;
 for(const btn of $('mode').querySelectorAll('button')){
@@ -210,24 +210,24 @@ function showHorizon(){
     }
     const body=rows.map(r=>{
       const hot=r.items.find(i=>i.key==='hot'),cold=r.items.find(i=>i.key==='cold');
-      return '<tbody><tr><th>Раунд '+(r.rep+1)+'</th><th>project</th><th>seen</th><th>Δ B</th></tr>'+
-        cells('Проба',...r.prior)+cells('Ключ 7',hot.before,hot.after,hot.paths)+cells('Ключ 8',cold.before,cold.after,cold.paths)+
-        cells('Сумма B',r.prior[0]+hot.before+cold.before,r.prior[1]+hot.after+cold.after,[],true)+'</tbody>';
+      return '<tbody><tr><th>Round '+(r.rep+1)+'</th><th>project</th><th>seen</th><th>Δ B</th></tr>'+
+        cells('Prior',...r.prior)+cells('Key 7',hot.before,hot.after,hot.paths)+cells('Key 8',cold.before,cold.after,cold.paths)+
+        cells('Total B',r.prior[0]+hot.before+cold.before,r.prior[1]+hot.after+cold.after,[],true)+'</tbody>';
     }).join('');
-    return '<div class="arm"><h3>'+(k?'Сняли после пробы':'Сняли до пробы')+'</h3><div class="small">'+(k?'Проба → освобождение → запросы':'Освобождение → проба → запросы')+'</div><table>'+body+'</table></div>';
+    return '<div class="arm"><h3>'+(k?'Released after the scan':'Released before the scan')+'</h3><div class="small">'+(k?'Scan → release → queries':'Release → scan → queries')+'</div><table>'+body+'</table></div>';
   }).join('');
 }
 function matrix(){
   const order=['bridge/bridge','initial/bridge','prior7/seen','prior8/seen','newfirst/bridge','newfirst/seen','newsteady/bridge','newprior7/seen','newprior8/seen','horizon/seen','cross/seen'];
   const field=$('account').value;
-  const labels={bridge:'Матрица',initial:'Первый вызов',prior7:'Проба по 7',prior8:'Проба по 8',newfirst:'Новые · первый',newsteady:'Новые · повтор',newprior7:'Новые · проба 7',newprior8:'Новые · проба 8',horizon:'Горизонт',cross:'INCLUDE и режим плана'};
+  const labels={bridge:'Matrix',initial:'First call',prior7:'Prior 7',prior8:'Prior 8',newfirst:'Fresh · first',newsteady:'Fresh · repeat',newprior7:'Fresh · prior 7',newprior8:'Fresh · prior 8',horizon:'Release',cross:'INCLUDE and plan mode'};
   $('body').innerHTML=Object.entries(db.scores).sort(([a],[b])=>order.indexOf(a)-order.indexOf(b)).map(([id,s])=>{
     const [stage,bld]=id.split('/'),total=s.win+s.tie+s.loss,[a,b]=s[field];
     const parts=[s.win,s.tie,s.loss].map(n=>'<i style="width:'+(100*n/total)+'%"></i>').join('');
     const title=f(a)+' → '+f(b);
     return '<tr title="'+safe(id)+'"><td>'+safe(labels[stage]||stage)+' <code>'+safe(bld)+'</code><span class="mini">'+title+'</span></td><td>'+f(total)+'</td><td><div class="bar" aria-hidden="true">'+parts+'</div></td><td class="negative">'+s.win+'</td><td>'+s.tie+'</td><td class="positive">'+s.loss+'</td><td>'+title+'</td><td class="'+color(b-a)+'">'+signed(b-a)+'</td></tr>';
   }).join('');
-  $('note').textContent='Пара — один ключ в одном раунде на двух сборках. Ключ 7 выполняется первым, ключ 8 вторым. В, Р, П считаются только по основным автоматическим планам. '+(field==='probes'?'Суммы учитывают два ключа без пробы.':'К сумме по двум ключам добавлена каждая записанная проба один раз.')+' Прогревы без записи и принудительные пути исключены. Сравнивайте сборки внутри строки.';
+  $('note').textContent='A pair is one key and one round on two builds. Key 7 precedes key 8. Wins, ties and losses use the main free plans. '+(field==='probes'?'Totals include just the two lookups.':'Totals include each recorded prior scan once.')+' Unrecorded warm-ups and forced paths are excluded. Compare builds within a row.';
 }
 $('account').onchange=matrix;
 series();showHorizon();matrix();

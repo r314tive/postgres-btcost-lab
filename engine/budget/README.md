@@ -1,58 +1,115 @@
-# Одинаковые 12 байт, противоположный выбор индекса
+# Which key did the other session update?
 
-**Десять байт сохраняют поведение [compact](../signal/README.md) вместе с его ошибками.** На 194 парных последовательностях и 428 автоматических исполнениях совпали путь, оценка выбранного плана, обращения к буферам и поколение плана. Вариантов, сохраняющих исходный выигрыш и прошедших все новые проверки без ухудшений относительно project, пока нет.
+I queried key 7 twice. The planner saw the same 12 bytes and estimated
+8.42 both times. On one table I wanted the unique index. On the other
+I wanted the version index.
 
-[Результаты по сборкам](results.md) · [Интерактивная модель для скачивания](explorer.html) · [Подсчёт байтов](encoding.md) · [Патч ten на чистый PostgreSQL](ten-on-postgres.patch) · [Журнал измерений](evidence/) · [Шесть SQL-программ](sql/)
+| Where I made 1,061 updates | U on code | V on version | Sequence with U | Sequence with V |
+| --- | ---: | ---: | ---: | ---: |
+| Key 6 | 3 | 8 | 28 | 35 |
+| Key 7 | 20 | 9 | 45 | 36 |
 
-## Два неразличимых состояния для этой подсказки
+B counts buffer accesses at the plan root. The sequences include 22
+accesses for key 9. These are the choices made by compact and project
+on paired clusters. Forced scans ran later in a different state.
 
-На каждом новом кластере старая транзакция удерживала версии строки 9 при 1 199 обновлениях. После её закрытия второй процесс 1 061 раз обновил другую строку, вернув ей исходное значение ver. Во время записи выполнили ANALYZE. До предварительного чтения ключа 9 второй процесс завершил транзакцию. Затем проверили одинаковый запрос на ключе 7 и продолжили на 8.
+[Change the mix](explorer.html) · [Calculations](boundary.py) · [All builds](results.md) · [SQL](sql/) · [Records](evidence/)
 
-В [первой истории](sql/normal-pinned-key6.sql) цепочка версий осталась на ключе 6, во [второй](sql/normal-pinned-key7.sql) на 7. В обоих случаях учёт статистики включён. Момент публикации статистики зависит от исполнения. Есть и отдельная управляемая пара с выключенным учётом только у пишущего сеанса, [ключ 6](sql/silent-pinned-key6.sql) и [ключ 7](sql/silent-pinned-key7.sql).
+## What was the same?
 
-[Прямой вывод из C](patches/probe.patch) в точке применения скидки и [архив сверки](boundary.json) показывают совпадение OID 16436, xmax 1897, numDead 1199, оценки dead_tuples 1199, числа обновлений 1199, нулевых счётчиков HOT и удалений. Таблица занимала 61 страницу при планировании и при последнем ANALYZE. На момент чтения другая транзакция уже отпустила блокировку записи. Поле slot относится к ранее прочитанному ключу 9. У корня выбранного плана U одна и та же оценка 8,42.
+An old transaction held back cleanup while I updated key 9 1,199 times.
+After release, another session updated one row 1,061 times and restored
+the original `ver`. I ran ANALYZE while the write was in progress.
+The writer committed before the scan of key 9. Then I queried 7 and 8.
 
-| Где 1 061 обновление | U по коду | V по версии | Серия с U | Серия с V |
-|---|---:|---:|---:|---:|
-| На 6 | **3** | 8 | **28** | 35 |
-| На 7 | 20 | **9** | 45 | **36** |
+The old versions were on [key 6](sql/normal-pinned-key6.sql) or
+[key 7](sql/normal-pinned-key7.sql). Both runs collected statistics.
+Their publication time can vary. In a separate pair I disabled statistics
+on the writer alone for [6](sql/silent-pinned-key6.sql) and
+[7](sql/silent-pinned-key7.sql).
 
-B — обращения к буферам в корневом узле EXPLAIN. В обе суммы входит предварительное чтение за 22 B. Столбцы U и V получены из автоматического выбора compact и project на парных кластерах. Принудительные контроли в конце SQL выполняются в другом состоянии и в эти числа не входят.
+The [C probe](patches/probe.patch) at the discount and the
+[recorded comparison](boundary.json) agree. OID was 16436, xmax 1897
+and numDead 1199. Estimated dead tuples and updates were both 1199.
+HOT updates and deletes were zero. There were 61 pages both at ANALYZE
+and at planning. The writer had released its lock. The slot described
+the earlier scan of key 9.
 
-**Следствие.** Функция только от перечисленных наблюдений и общего текста запроса даст один ответ в обеих историях. При выборе между U и V она либо проиграет 11 B на 7, либо упустит 5 B на 6. Увеличение разрядности этих же полей проблему не решит. Другие внутренние признаки PostgreSQL могут различаться.
+A rule using only those fields and the common query has to give the
+same answer twice. U loses 11 accesses when I updated 7. V loses 5
+when I updated 6. More bits for the same fields cannot distinguish
+these cases. Other observations might.
 
-Пусть p — вероятность истории с обновлениями именно ключа 7 в смеси этих двух сценариев. По первому запросу математические ожидания равны 3 + 17p и 8 + p. Путь U выгоден при p < 5/16. По полной серии сравниваем 28 + 17p и 35 + p, граница равна 7/16. Состав реального потока неизвестен. [Расчёт из планов](boundary.py) и [модель](explorer.html) показывают зависимость решения от горизонта. Для просмотра модели сохраните HTML и откройте локально.
+If p is the share of histories with updates to key 7, the first lookup
+costs `3 + 17p` on U and `8 + p` on V. U wins below 5/16. For the
+sequence, compare `28 + 17p` with `35 + p`. The boundary moves to 7/16.
 
-## Что сломалось в кэше
+## What if I reuse the plan?
 
-Вторая транзакция через dblink держит незавершённые изменения кода 7. Ключ 9 ранее дал успешную пометку LP_DEAD. В одном варианте запись начинает работу уже после выбора generic-плана. [Трассировка](patches/cache.patch) пишет номер поколения при получении плана. Поэтому повторное использование проверяется независимо от сходства оценок.
+Another session kept its writes to 7 open through dblink. A previous
+scan of key 9 had marked dead items. In one test the writer started
+after PostgreSQL had chosen a generic plan. I
+[recorded its generation](patches/cache.patch) on each retrieval.
 
-| Вариант | Первое чтение 9 | EXECUTE на 9 | Четыре EXECUTE на 7 | На 8 | Всего |
-|---|---:|---:|---:|---:|---:|
+| Build | First scan of 9 | EXECUTE on 9 | Four calls on 7 | Key 8 | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
 | project | 22 | 8 | 5 + 5 + 5 + 5 | 5 | 55 |
 | compact | 22 | 3 | 21 + 21 + 21 + 21 | 3 | 112 |
 | lease | 22 | 3 | 8 + 5 + 5 + 5 | 5 | 53 |
 
-У compact поколение 1 сохраняется во всех шести вызовах. В lease после первого исполнения поколение меняется на 2. Сравните [повторное использование](sql/repeat-pinned-reuse.sql) и [явный DISCARD PLANS](sql/repeat-pinned-discard.sql). Базовый путь уже читал V на 9. Возврат на V после U зафиксирован с дополнительными тремя обращениями на первом запросе к 7. В другом опыте запись началась ещё до первого планирования, где compact показал 21 B против 8. Одной работой с кэшем это не исправить.
+Compact kept generation 1 for all six calls. Lease moved to 2 after
+the first. Compare [reuse](sql/repeat-pinned-reuse.sql) with
+[DISCARD PLANS](sql/repeat-pinned-discard.sql). Project had already
+read V for 9. Going back to V after U cost three extra accesses on the
+first 7. Starting the writer before planning also gave 21 against 8.
+A cache change alone would miss that case.
 
-## Инженерные решения
+## What fit in the hint?
 
-- **[ten](patches/ten.patch), 10 байт.** Полные OID и xmax, точный 16-битный счётчик. Объект из пяти uint16 проверен при сборке и [по таблице символов](builds.json). [Условная нижняя граница](encoding.md) относится к точному сравнению трёх независимых полей полного диапазона. Это не оценка RSS или CPU.
-- **[six](patches/six.patch), 6 байт.** Без xmax сохраняет 16 выигрышей и 220 совпадений старой серии. В stress/off при коммите с отключённым учётом статистики счётчики не изменились, xmax сменился. Получили 18 B против 8 у ten. С другой стороны, unrelated показывает отказ ten после постороннего коммита.
-- **[four](patches/four.patch) и [two](patches/two.patch).** С одним OID частичное покрытие двух ключей приводит к 22 вместо 10 B. Без OID другой индекс с тем же числом старых версий даёт 22 вместо 8. Упаковки [three](patches/three.patch) и [tiny](patches/tiny.patch) имеют ограниченный диапазон OID. В stress/tiny четыре выигрыша без проигрышей соответствуют только двум исполнениям одной последовательности. При высоком OID обе упаковки теряют исходный выигрыш.
-- **[lease](patches/lease.patch), 6 байт.** На 16 сценариях gate десять серий выиграли и шесть совпали. Семь отдельных запросов проиграли. Следующая серия stress нашла два проигрыша целиком. Чтение следующего XID берёт разделяемую блокировку XidGenLock. Эксперимент затрагивает все временно валидные планы с saved_xmin и не гарантирует неизменности таблицы до исполнения.
-- **[early](patches/early.patch) и [earlyoid](patches/earlyoid.patch).** Проверка числа версий перенесена к моменту после освобождения буфера листа. Потребовалось дополнительное чтение статистики. У этих вариантов и [holdten](patches/holdten.patch) две потерянные серии из 37 в repair. Пара twins ломает все три варианта.
-- **[fit](patches/fit.patch) и [fitten](patches/fitten.patch).** Отказ при подозрительно большом числе страниц давал 122 совпадения из 122 запросов и ни одного выигрыша. Оставлять такую оптимизацию нет оснований.
+- [ten](patches/ten.patch) stored the full OID and xmax and a 16-bit
+  count in five uint16 fields. I checked the size at build time and in
+  the [symbol table](builds.json). Across 194 paired sequences and 428
+  automatic executions the path, estimate, B and plan generation
+  matched [compact](../signal/README.md), including the losses.
+  The [10-byte bound](encoding.md) assumes exact comparisons of three
+  independent full-range fields. It says nothing about RSS or CPU.
+- [six](patches/six.patch) dropped xmax. It kept the 16 wins and 220
+  ties in the old series. A commit with statistics off changed xmax
+  alone in stress/off. Six took 18 against ten's 8. In unrelated, an
+  unrelated commit also made ten decline.
+- [four](patches/four.patch) kept just the OID. Partial coverage across
+  keys took 22 against 10. Without the OID [two](patches/two.patch)
+  took 22 against 8 after a different index had the same count.
+  [three](patches/three.patch) and [tiny](patches/tiny.patch) restricted
+  the OID range. Four wins without losses in stress/tiny came from two
+  executions of one sequence. High OIDs lost the original gain.
+- [lease](patches/lease.patch) used six bytes. Ten of 16 gate sequences
+  won, six tied, seven individual queries lost. Stress found two losing
+  sequences. Reading the next XID takes XidGenLock in shared mode. The
+  patch affects transient plans with saved_xmin and cannot guarantee
+  the table stays unchanged until execution.
+- [early](patches/early.patch) and [earlyoid](patches/earlyoid.patch)
+  rechecked the count after releasing the leaf buffer, with an extra
+  statistics read. Both and [holdten](patches/holdten.patch) lost two
+  of 37 repair sequences. The twins pair broke all three.
+- [fit](patches/fit.patch) and [fitten](patches/fitten.patch) declined
+  when page counts looked high. They tied on all 122 queries.
 
-Дальнейшая цель — наблюдение, которое различит две цепочки уже на момент выбора пути. Сравнивать следует при фиксированном покрытии. Для generic-плана конкретное значение параметра при планировании недоступно. Стоит отдельно измерить решение с доступом к нему при исполнении и цену повторного выбора пути.
+I found no variant that retained the gain and passed every new check
+against project. The [next test](../dispatch/README.md) uses the bound
+parameter during execution and charges for choosing the path.
 
-## Проверка и воспроизведение
+## Reproduction
 
-1 511 зачётных запусков через неизменённый [Workbench](https://github.com/r314tive/postgres-experiment-workbench/tree/165b9eded991c9604c072c9f0d8580ec822b023e), 23 сборки с общей диагностикой на [PostgreSQL](https://github.com/postgres/postgres/tree/9a96fa1fb5bb237355a81ae9580365c4193bb0fe), 10 923 записанных плана. Все корневые Shared Read Blocks равны нулю. Из этих опытов нельзя заключать о скорости диска, задержках CPU или пригодности патча для продакшена. Лучший результат по одному критерию не гарантирует выигрыша в другом.
+The unmodified [Workbench](https://github.com/r314tive/postgres-experiment-workbench/tree/165b9eded991c9604c072c9f0d8580ec822b023e)
+ran 1,511 accepted clusters across 23 builds of
+[PostgreSQL](https://github.com/postgres/postgres/tree/9a96fa1fb5bb237355a81ae9580365c4193bb0fe)
+with common tracing. All 10,923 plans had zero shared reads at the root.
+The counts cannot establish CPU or disk latency.
 
-[Протокол и исключения](protocol.md) · [Парные гипотезы](twins.md) · [Все сравнения](results.json) · [Сводка 243 основных тестов без диагностической печати на ten](core.tap).
+[Protocol and exclusions](protocol.md) · [Twins](twins.md) · [JSON](results.json) · [Core tests](core.tap)
 
-Автономная проверка из корня этой ветки использует Python 3.10+ и стандартную библиотеку.
+Run from the repository root with Python 3.10 or later.
 
 ```sh
 cd engine/budget
@@ -62,6 +119,18 @@ python3 -B boundary.py
 python3 -B -m unittest -q
 ```
 
-[Единый патч](ten-on-postgres.patch) включает экспериментальную базу project. Из чистой закреплённой ревизии PostgreSQL примените его командой `git apply /path/to/ten-on-postgres.patch`. Сверить состав можно через `python3 -B combine.py /path/to/pristine/postgres` из этой папки. Для каждой сборки в зачётных сериях поверх патча также применялся cache.patch. В независимой проверке [core.sh](core.sh) использовался только единый патч.
+[ten-on-postgres.patch](ten-on-postgres.patch) includes project.
+Apply it to the pinned clean source with
+`git apply /path/to/ten-on-postgres.patch`. Check its contents here with
+`python3 -B combine.py /path/to/pristine/postgres`. The measured runs
+also used cache.patch. The separate [core run](core.sh) used just the
+combined patch and passed 243 tests.
 
-Полное развёртывание требует отдельной одноразовой Linux-машины и [зависимостей движка](../README.md#fresh-linux-replay). Из корня репозитория запустите `bash engine/budget/replay.sh /path/to/postgres /path/to/workbench /tmp/bt-run`. Выберите новый каталог. Запуски шли по этапам с разными портами на изолированной VM. Обёртка для чистого развёртывания проверена синтаксически, полный повтор одним вызовом не выполнялся. Тестовые SQL предусматривают свежую БД, dblink, локальный сокет в каталоге данных и разрешённые подготовленные транзакции. Не запускайте их в рабочей БД. [Происхождение](../../README.en.md#attribution) и [лицензия PostgreSQL](../../COPYRIGHT.postgresql).
+Use the [Linux prerequisites](../README.md#fresh-linux-replay) on a
+disposable host with dblink, a socket in the data directory and prepared
+transactions enabled. From the repository root run
+`bash engine/budget/replay.sh /path/to/postgres /path/to/workbench /tmp/bt-run`
+with a new destination. I ran the stages separately on isolated ports.
+The combined wrapper was syntax checked only.
+
+[Attribution](../../README.en.md#attribution) · [PostgreSQL copyright](../../COPYRIGHT.postgresql)

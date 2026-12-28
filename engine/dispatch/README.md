@@ -1,38 +1,82 @@
-# Выбор индекса при исполнении generic-плана
+# Would the version statistics stop a bad switch?
 
-[Время в мкс](time.csv) · [Буферы первого чтения](buffers.csv) · [Планы, SQL, расписания и квитанции Workbench](runs.tar.gz)
+For one value of `ver`, 499 of 2,000 rows matched. Opening the second
+index after checking the unique one took 38.56 µs. With the frequency
+check it took 25.66 µs. Then I added the matches after `ANALYZE`.
 
-Вопрос эксперимента — окупится ли проверка первого пакета TID из U (уникальный code), когда можно перейти на V (tenant, ver). Ветка рассчитана только на лабораторную схему acct и сеанс btprobe. Используйте одноразовый стенд.
+| Key 7, µs per call | Always U | Always V | Check U | Check U and statistics |
+| --- | ---: | ---: | ---: | ---: |
+| Popular | 25.22 | 36.16 | 38.56 | 25.66 |
+| Stale | 25.53 | 34.35 | 38.56 | 38.13 |
+| After a new ANALYZE | 26.06 | 33.62 | 37.25 | 25.69 |
+| Rare | 25.35 | 7.12 | 11.35 | 11.58 |
+| Midhot | 19.86 | 17.87 | 21.57 | 20.41 |
 
-**На частом значении проверка статистики сократила время с 38,56 до 25,66 мкс (33,5%).** При устаревших частотах она пропустила дорогой переход. После обновления статистики выигрыш против plain составил 31%. В midhot проверка помогла против plain, но фиксированный V оказался быстрее обоих. На редком значении переход через U стоил 11,58 мкс против 7,12 мкс при прямом выборе V. Универсального победителя нет.
+The check saved 33.5% on the popular value and 31.0% after a refresh.
+It missed the stale case. With one match, taking V directly still saved
+4.46 µs over checking first. The [later test](../confidence/README.md)
+also includes the client.
 
-## Первый пакет
+[All times](time.csv) · [First reads](buffers.csv) · [SQL, plans and Workbench receipts](runs.tar.gz)
 
-В 102 запусках сравниваются первые чтения на отдельных кластерах. В normal для двух историй переключатель расходует 3 и 11 обращений против 3 и 20 у compact и 8 и 9 у project. В эти 11 входят два обращения за пакетом. При продолжении U первый пакет используется повторно. В matched и fanout при обновлениях 7 совпали 968 TID и расстояние 58 блоков. В обоих случаях U стоит 18, а V стоит 9 и 65. После оплаты решения получаем 11 и 67. Контроль matched добавлен после просмотра fanout.
+## The first batch
 
-## Проверка частоты
+In 102 runs on separate clusters, the switch took 3 and 11 accesses on
+the [two histories](../budget/README.md). Compact took 3 and 20.
+Project took 8 and 9. Two of the 11 went to the decision. Staying with U
+reuses the batch.
 
-Время измеряется отдельно с открытой пишущей транзакцией. В fixedu и fixedv исполняется обычный IndexScan по заданному индексу. plain выбирает V, когда в первом пакете U больше одного TID. mcv при планировании сохраняет значения ver с частотой от 1% в статистике столбца. При исполнении совпадение второго параметра с этим списком отменяет переход на V. Порог выбран до замеров и не оптимизировался.
+In matched and fanout, updating key 7 left 968 TIDs and a span of 58
+blocks in both cases. U cost 18 in each. V cost 9 and 65. After paying
+to choose V the totals were 11 and 67. I added matched after seeing
+fanout.
 
-Для каждого сочетания сценария и сборки на новых кластерах выполнено четыре повтора в statstime и три в statscheck. Порядок сборок перемешан, на чётных проходах очерёдность обращена. После двух EXPLAIN и прогрева по 32 исполнения на ключ таймер охватывает шесть серий по 500 вызовов. Внутри интервала находятся SPI, разбор EXECUTE, поиск готового плана, открытие индексов, решение, чтение и проверка строки. Создание generic-плана, извлечение списка частот при планировании и ANALYZE вне таймера. Диагностика LABGEN отключена. Для каждого ключа берём среднее трёх серий внутри кластера, затем медиану по кластерам. Положительный gain означает сокращение времени относительно plain. Различия в несколько процентов при таком числе повторов ненадёжны.
+## What the timer includes
 
-В popular из 2000 строк 499 имеют ver=7. В stale те же дополнительные совпадения появились после ANALYZE. В refresh добавлен повторный ANALYZE. В neighbor запись затрагивает ключ 6, запрос ищет 7. В rare совпадение одно. В midhot и rarehold число обновлений уменьшено с 967 до 723, в midhot добавлено 166 совпадений. Все серии содержат контрольный ключ 8.
+A writer held its transaction open. The `fixedu` and `fixedv` builds
+ran plain index scans on `acct_u (code)` and `acct_ver (tenant, ver)`.
+The `plain` rule switched to V if the first batch from U had more than
+one TID. At plan time `mcv` saved the values of `ver` with a frequency
+of at least 1% in the column statistics. At execution a matching second
+parameter vetoed V. I set the threshold before measuring.
 
-## Пересчёт из архива
+I shuffled the builds and reversed the order on alternate rounds. Each
+case and build had four clusters in statstime and three in statscheck.
+After two EXPLAINs and 32 warm-up calls per key I timed six blocks of
+500 calls. The timer covered SPI, parsing EXECUTE, plan lookup, opening
+indexes, deciding, reading and checking the row. Building the generic
+plan, reading the frequency list at plan time and running ANALYZE were
+outside it. LABGEN was disabled. For each key I averaged three blocks
+per cluster and took the median across clusters. Small differences are
+hard to interpret with this few repeats.
 
-В каталоге engine/dispatch на Python 3.10+ выполните
+In neighbor I updated 6 and queried 7. Rare had one match. Midhot and
+rarehold used 723 updates instead of 967, with 166 extra matches in
+midhot. All runs included key 8 as a control.
 
-~~~sh
+## Check the records
+
+From this directory with Python 3.10 or later,
+
+```sh
 mkdir evidence
 tar xzf runs.tar.gz -C evidence
-python3 compare.py evidence
-python3 summarize.py evidence statstime statscheck
-python3 -m unittest discover
-~~~
+python3 -B compare.py evidence
+python3 -B summarize.py evidence statstime statscheck
+python3 -B -m unittest discover
+```
 
-Для новых измерений после сборки project и compact по инструкции engine/budget положите exec.c, plan.c, paths.c и variants.sh в ~/lab. Запустите bash ~/lab/variants.sh по одному разу для mcv, plain, fixedu и fixedv. Для начального countprobe используйте отдельную копию стенда и файлы initial. Подготовьте задания stats_cases.py ~/lab/statstime и follow.py ~/lab/statscheck. На стенде с driver.py из budget выполните
+For new measurements use the disposable [budget setup](../budget/README.md)
+with project and compact. Copy exec.c, plan.c, paths.c and variants.sh
+to `~/lab`. Run `bash ~/lab/variants.sh BUILD` once each for mcv, plain,
+fixedu and fixedv. Use a separate copy and the initial directory for
+countprobe. Prepare the inputs with `stats_cases.py ~/lab/statstime`
+and `follow.py ~/lab/statscheck`. Run the budget driver from the guest
+home directory.
 
-~~~sh
+```sh
 python3 lab/driver.py statstime 451 4 15633 mcv plain fixedu fixedv
 python3 lab/driver.py statscheck 781 3 15633 mcv plain fixedu fixedv
-~~~
+```
+
+The patch is specific to the lab table `acct` and session `btprobe`.

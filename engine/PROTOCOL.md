@@ -1,30 +1,69 @@
-# Проверка двух гипотез на PostgreSQL
+# Two changes to the planner
 
-Контрпримеры и условия сравнения зафиксированы в [NEXT.md](../NEXT.md). Это продолжение после разбора основной контрольной серии. Пять известных загрузок служат для разработки, даже когда SQL выполняется заново. Это не независимая оценка частоты регрессий.
+I used [five known cases](../NEXT.md) for development. Repeating them
+can tell me if a proposed change fails on those cases. It cannot tell me
+how often it would fail elsewhere.
 
-**Единица наблюдения** — один свежий кластер PostgreSQL, одна загрузка, одна сборка, одна комбинация горизонта и обслуживания. Каждая комбинация имеет два свободных поиска и четыре принудительных. Суммируем попадания и чтения по буферам у корня EXPLAIN. Планы с неверным результатом или отсутствующим принудительным путём не дают зачёта. Миллисекунды и B не взаимозаменяемы.
+A run gets a fresh cluster, load, build, transaction horizon and
+maintenance operation. Each run has two free and four forced lookups.
+B counts shared and local buffer hits and reads at the plan root.
+A wrong result or a missing control invalidates the run. I report
+latency separately.
 
-## Исходная проверка
+## Controls
 
-[PostgreSQL](https://github.com/postgres/postgres/tree/9a96fa1fb5bb237355a81ae9580365c4193bb0fe), 8 КиБ, Linux x86-64. [Workbench](https://github.com/r314tive/postgres-experiment-workbench/tree/165b9eded991c9604c072c9f0d8580ec822b023e), неизменённый CLI с Go 1.26.12. Порядок задаётся в [batch.py](batch.py). Сначала два прогона base на каждой из пяти исходных загрузок. Если различаются форма дерева и имена индексов или B, очередь останавливается. Далее все четыре сборки проходят 20 сценариев, затем те же 80 запусков в обратном порядке. Два повтора позволяют найти расхождение, но не дают надёжной оценки распределения задержек.
+[PostgreSQL](https://github.com/postgres/postgres/tree/9a96fa1fb5bb237355a81ae9580365c4193bb0fe)
+uses 8 KiB blocks on Linux x86-64.
+[Workbench](https://github.com/r314tive/postgres-experiment-workbench/tree/165b9eded991c9604c072c9f0d8580ec822b023e)
+runs unchanged with Go 1.26.12. [batch.py](batch.py) runs base twice
+on each of the five loads and stops on a change in tree shape, index
+names or B. Next come 20 cases on four builds, followed by those 80
+runs in reverse order. Two rounds can reveal a discrepancy. They give
+little information on the distribution of latency.
 
-До измерения получаем счётчики на границе между подготовкой и запросами через pg_stat_force_next_flush и проверяем удержание старой транзакции. SQL воспроизводит тела сценариев. Дополнительные запросы к каталогу и проверка результата описаны в [trial.py](trial.py). Накопительные счётчики могут отставать или отражать изменения, уже учтённые ANALYZE. Их нельзя принимать за точное число строк.
+Before the queries, [trial.py](trial.py) calls `pg_stat_force_next_flush`,
+reads the catalog and checks the prepared transaction. Cumulative
+statistics can lag or include changes already counted by `ANALYZE`.
+The script also checks the returned rows.
 
-## Гипотезы
+## Hypotheses
 
-1. **bridge**. Для простого уникального текстового ключа без INCLUDE при коротком горизонте видимости и достаточно компактном представлении старых версий обычный поиск мог уже пометить старые указатели. В таком случае патч снижает обе составляющие завышенной цены. На старых данных ожидаем улучшение в t002808, t002827 и t002844. Риски — первое чтение, bitmap, другие ключи и цена проверки горизонта.
-2. **seen**. Снижение оценки посещений heap допустимо лишь после локального свидетельства оплаченной работы. Одиночный поиск в том же сеансе с несколькими полученными TID и одной выбранной строкой служит косвенным свидетельством. Отдельно проверяем поиск того же и соседнего ключа. Усилия первого чтения учитываем. Этот сигнал не доказывает тождество ключей или появление LP_DEAD.
+1. [bridge](patches/bridge.patch) lowers two cost terms for a simple
+   unique text key without INCLUDE when the horizon and compact history
+   suggest an earlier plain scan could have marked old items. The
+   expected improvements are t002808, t002827 and t002844. Try the
+   first read, a bitmap, other keys and the cost of checking the horizon.
+2. [seen](patches/seen.patch) lowers the estimated heap work only after a
+   local scan returned several TIDs for one selected row. Charge for the
+   earlier scan. Repeat it with the same key and the adjacent one. The
+   observation alone proves neither key identity nor an LP_DEAD change.
 
-Оба варианта — отдельные патчи поверх одной и той же исходной ревизии PostgreSQL. Они используют внутренние структуры статистики, а проверка горизонта может требовать обхода массива процессов. Цена планирования под конкурентной нагрузкой остаётся открытым вопросом.
+Each patch applies separately to the same clean source. Both use
+internal statistics. Checking the horizon can involve a process array
+scan. Concurrent planning cost remains open.
 
-## Критерий
+## Rejection rule
 
-Проверка bridge сначала повторяет заданные в NEXT.md требования против project. Нужен выигрыш хотя бы в одном случае двойного проигрыша на каждом повторе, без ухудшения B у любого другого ключа. На t002854 в released-analyze по ключу 7 требуется B ≤ 5. Дополнительное ограничение — ни одного ухудшения против project в парном опыте без пропуска первого выполнения. Отсутствие прогрева меняет историческое состояние, поэтому этот контрпример считается отдельно. Первый запрос сценария идёт к ключу 7, следующий — к 8. Принудительные пути идут позже в том же кластере и могут наследовать эффекты чтения.
+Compare bridge with project. Improve at least one double loss on each
+round, with no increase in B on any other key. Keep B at most 5 on key 7
+of t002854 after release and ANALYZE. Also reject any paired loss with
+the first execution included. The first call changes the history.
+Key 7 runs before key 8. Forced controls run later in the same cluster.
 
-Для seen сравниваем с project при том же предшествующем чтении. Одно и то же условие на улучшение и отсутствие проигрышей действует на сопоставимых запросах. Нулевое число изменений планов означает отсутствие показанной пользы. Сравнение без вызова, породившего сигнал, не даёт права на вывод об окупаемости добавочного поиска.
+Compare seen with project after identical prior work under the same
+gain and loss rule. Unchanged plans give no evidence of improvement.
+Include the observation before claiming a return on an extra scan.
 
-## Следующая выборка
+## Further inputs
 
-Для контрольного запуска seed 7609042451250. Первая попытка материализации остановилась до запуска PostgreSQL на новых условиях. Генератор предложил четыре численности выше ограничения 2 000 в исходном versions_sweep. Сохранены [исходная спецификация](frozen/holdout-original.json) и [принятая](frozen/holdout.json). Значения 2 037, 2 220, 2 401 и 2 429 ограничены сверху 2 000. Все остальные параметры и seed сохранены. Сборки зафиксированы до любых измерений на этих параметрах. Отдельно проверяем обе гипотезы, включая поиск границ неудачи после опровержения в основной матрице.
+[design.py](design.py) uses seed 7609042451250 for 12 configurations
+and four horizon and maintenance combinations. The cases exclude earlier
+versions tuples by row and update counts, padding, INCLUDE, plan mode
+and random_page_cost.
 
-[design.py](design.py) фиксирует генератор до испытаний новых патчей. Двенадцать конфигураций с четырьмя сочетаниями обслуживания и горизонта. Генератор исключает совпадения с предыдущими параметрами versions по числу строк и обновлений, заполнению, INCLUDE, режиму плана и random_page_cost. До запуска фиксируем seed, конфигурации и хеши кандидатов. При провале начального критерия разрешён дополнительный поиск границы регрессии. Он не меняет провал на успех. При подгонке параметров нужна следующая выборка.
+The [first draw](frozen/holdout-original.json) exceeded the generator's
+2,000-row limit before any new SQL ran. I capped 2,037, 2,220, 2,401
+and 2,429 at 2,000 in the [accepted file](frozen/holdout.json). All
+other parameters and the seed stayed fixed. The builds were frozen
+before measuring these cases. Further tests can locate the boundary
+of a failure. The original rejection stands. Tuning needs a new sample.

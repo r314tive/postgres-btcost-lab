@@ -1,63 +1,63 @@
 <!doctype html>
-<html lang="ru"><head>
+<html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Когда цена 8,42 означает 3 или 20 обращений</title>
+<title>Same estimate, 3 or 20 buffer accesses</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#172734;font:16px/1.53 system-ui,sans-serif}
-main{width:min(1010px,93%);margin:38px auto 58px}h1{font-size:clamp(29px,4vw,47px);line-height:1.13;letter-spacing:-.037em;margin:10px 0 16px}
-h2{font-size:22px;margin:0 0 14px;letter-spacing:-.02em}p{margin:0 0 16px}.kicker{color:#11685d;font-size:13px;font-weight:720;letter-spacing:.11em}
-article{background:white;border:1px solid #dfe5e3;border-radius:20px;padding:clamp(16px,3vw,30px);margin-top:20px}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#172734;font:16px/1.53 system-ui,sans-serif}
+main{width:min(940px,92%);margin:38px auto 58px}h1{font-size:clamp(25px,3vw,32px);line-height:1.13;letter-spacing:-.037em;margin:10px 0 16px}
+h2{font-size:19px;margin:0 0 14px;letter-spacing:-.02em}p{margin:0 0 16px}.kicker{color:#536066;font:14px ui-monospace,monospace}p{max-width:76ch}
+article{border-top:1px solid #d5dadd;padding-top:22px;margin-top:24px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.mini{font-size:14px;color:#425b68}
 code,.mono{font:600 15px/1.5 ui-monospace,Consolas,monospace}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}.tags code{background:#e2eee9;border-radius:6px;padding:5px 9px;color:#114c48}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}.tags code{padding-right:16px;color:#114c48}
 label{font-weight:600}input{width:100%;margin:16px 0 0;accent-color:#146e62}
 .scale,header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .output{font-size:27px;font-weight:680;min-width:94px;text-align:right;font-variant-numeric:tabular-nums}
-.cell{background:#f5f7f8;padding:18px;border-radius:14px}.cell b{display:block;font-size:16px}
+.cell{padding:0 12px 0 0}.cell b{display:block;font-size:16px}
 .row{display:grid;grid-template-columns:15px 1fr 56px;gap:8px;align-items:center;margin:15px 0;font-variant-numeric:tabular-nums}
-.bar{background:#e2e8eb;height:17px;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#167469}
+.bar{background:#e2e8eb;height:9px;overflow:hidden}.bar i{display:block;height:100%;background:#167469}
 .row.v .bar i{background:#b95826}.row .n{text-align:right;font-weight:620}.choice{font-weight:650;margin-top:8px}
 .b{color:#146e62;font-weight:680}.o{color:#a44920;font-weight:680}
-button{color:#194450;font-size:14px;padding:7px 12px;border:1px solid #c5d5d4;border-radius:9px;background:#fff;cursor:pointer}
+button{color:#194450;font-size:14px;padding:7px 12px;border:1px solid #c5d5d4;border-radius:4px;background:#fff;cursor:pointer}
 button:hover{background:#e2eee9}.preset{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 22px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{font-size:15px;padding:10px 5px;text-align:left;border-bottom:1px solid #e4e9e9}
 th{font-size:13px;color:#4f6269}.wrap{overflow-x:auto}a{color:#106960}
 @media(max-width:700px){.grid{grid-template-columns:1fr;gap:12px}main{margin:20px auto}h2{font-size:20px}th,td{font-size:13px} .output{font-size:22px}}
 </style></head>
 <body><main>
-<div class="kicker">POSTGRESQL · BTREE · WORKBENCH</div>
-<h1>Один сигнал, два разных решения</h1>
-<p>В обоих опытах запрашиваем ключ 7. Перед этим второй процесс обновил одну строку 1 061 раз и в конце вернул полю ver исходное значение. Если менялся ключ 6, поиск по уникальному индексу обошёлся в 3 обращения. Если менялся ключ 7, тот же поиск обошёлся в 20.</p>
+<div class="kicker">PostgreSQL / Workbench</div>
+<h1>Which account did I update?</h1>
+<p>I looked up key 7 twice. In each test a second session updated one row 1,061 times and restored its original version. When it had updated key 6, the unique lookup took 3 buffer accesses. When it had updated key 7, it took 20.</p>
 <article>
-<h2>Что видел планировщик в обоих опытах</h2>
-<p class="mini">После предварительного чтения ключа 9 с пометками LP_DEAD совпали все поля подсказки, число страниц и оценка выбранного пути.</p>
-<div class="tags"><code>OID 16436</code><code>xmax 1897</code><code>numDead 1199</code><code>страниц 61</code><code>cost 8,42</code></div>
-<div class="wrap"><table><thead><tr><th>Где остались версии</th><th class="b">U · код</th><th class="o">V · версия</th><th>Вся серия U / V</th></tr></thead>
-<tbody><tr><td>На другом ключе 6</td><td><strong>3</strong></td><td>8</td><td>28 / 35</td></tr>
-<tr><td>На искомом ключе 7</td><td>20</td><td><strong>9</strong></td><td>45 / 36</td></tr></tbody></table></div>
+<h2>What the planner saw</h2>
+<p class="mini">An earlier scan of key 9 had marked dead items. The hint fields, page count and estimated cost were identical.</p>
+<div class="tags"><code>OID 16436</code><code>xmax 1897</code><code>numDead 1199</code><code>61 pages</code><code>cost 8.42</code></div>
+<div class="wrap"><table><thead><tr><th>Old versions</th><th class="b">U · code</th><th class="o">V · version</th><th>All calls U / V</th></tr></thead>
+<tbody><tr><td>Key 6</td><td><strong>3</strong></td><td>8</td><td>28 / 35</td></tr>
+<tr><td>Key 7</td><td>20</td><td><strong>9</strong></td><td>45 / 36</td></tr></tbody></table></div>
 </article>
 <article>
-<h2>Как часто меняется именно искомый ключ?</h2>
-<header><label for="p">Доля историй с обновлениями ключа 7</label><output class="output" id="pct" for="p"></output></header>
-<input type="range" min="0" max="100" step="0.25" value="37.5" id="p"><div class="scale mini"><span>Всегда другой ключ</span><span>Всегда искомый</span></div>
-<div class="preset"><button data-p="0">0%</button><button data-p="31.25">31,25%</button><button data-p="37.5">37,5%</button><button data-p="43.75">43,75%</button><button data-p="100">100%</button></div>
+<h2>How often was it the same key?</h2>
+<header><label for="p">Histories with updates to key 7</label><output class="output" id="pct" for="p"></output></header>
+<input type="range" min="0" max="100" step="0.25" value="37.5" id="p"><div class="scale mini"><span>Always key 6</span><span>Always key 7</span></div>
+<div class="preset"><button data-p="0">0%</button><button data-p="31.25">31.25%</button><button data-p="37.5">37.5%</button><button data-p="43.75">43.75%</button><button data-p="100">100%</button></div>
 <div class="grid" aria-live="polite">
-<div class="cell" id="first"><b>Первый запрос на ключе 7</b><div class="mini">Средние обращения к буферам</div></div>
-<div class="cell" id="series"><b>Вся последовательность 9 → 7 → 8</b><div class="mini">Включает 22 обращения на ключе 9</div></div>
+<div class="cell" id="first"><b>First lookup of key 7</b><div class="mini">Mean buffer accesses</div></div>
+<div class="cell" id="series"><b>All three lookups, 9 → 7 → 8</b><div class="mini">Includes 22 accesses for key 9</div></div>
 </div>
 <p style="margin:18px 0 0" id="hint"></p>
 </article>
-<article><h2>Что происходит с кэшем плана</h2>
-<p>В отдельном опыте второй процесс оставил открытой транзакцию после 1 199 обновлений. Четыре одинаковых запроса по ключу 7 подряд воспроизводят ошибку.</p>
-<div class="wrap"><table><thead><tr><th>Решение</th><th>Поиск 9</th><th>План на 9</th><th>Четыре вызова на 7</th><th>Ключ 8</th><th>Всего</th></tr></thead>
+<article><h2>What if PostgreSQL keeps the plan?</h2>
+<p>In a separate run I left the other transaction open after 1,199 updates. I ran the same lookup of key 7 four times.</p>
+<div class="wrap"><table><thead><tr><th>Build</th><th>Scan 9</th><th>Plan on 9</th><th>Four calls for 7</th><th>Key 8</th><th>Total</th></tr></thead>
 <tbody><tr><td>project</td><td>22</td><td>8</td><td>5 + 5 + 5 + 5</td><td>5</td><td>55</td></tr>
 <tr><td>compact</td><td>22</td><td>3</td><td>21 + 21 + 21 + 21</td><td>3</td><td>112</td></tr>
 <tr><td>lease</td><td>22</td><td>3</td><td>8 + 5 + 5 + 5</td><td>5</td><td>53</td></tr></tbody></table></div>
-<p class="mini" style="margin:12px 0 0">Перепланирование спасло серию. Один вызов по-прежнему проиграл на 3 обращения. Его нельзя спрятать в общей сумме.</p>
+<p class="mini" style="margin:12px 0 0">Replanning saved two accesses over the sequence. The first lookup of 7 still cost three extra accesses.</p>
 </article>
-<p class="mini" style="margin-top:20px">Ползунок задаёт гипотетическую смесь двух измеренных историй. Средние значения выражены в обращениях к буферам, без пересчёта в миллисекунды. Для реальной нагрузки её состав неизвестен. <a href="https://github.com/r314tive/postgres-btcost-lab/tree/research/workbench/engine/budget">Протокол, патчи и планы</a></p>
+<p class="mini" style="margin-top:20px">The slider reweights two measured histories. The actual mix on a live server is unknown. All counts are buffer accesses. <a href="https://github.com/r314tive/postgres-btcost-lab/tree/main/engine/budget">Protocol, patches and plans</a></p>
 </main><script>
-const el=id=>document.getElementById(id),fmt=x=>x.toLocaleString("ru-RU",{maximumFractionDigits:3});
+const el=id=>document.getElementById(id),fmt=x=>x.toLocaleString("en-US",{maximumFractionDigits:3});
 for(const k of ["first","series"]){
   const node=el(k);
   for(const label of ["U","V"])node.insertAdjacentHTML("beforeend",'<div class="row '+label.toLowerCase()+'"><span>'+label+'</span><div class="bar"><i></i></div><span class="n"></span></div>');
@@ -66,12 +66,12 @@ for(const k of ["first","series"]){
 function paint(k,u,v,top) {
  const node=el(k);
  node.querySelectorAll(".row").forEach((row,i)=>{const a=i?v:u;row.querySelector("i").style.width=(100*a/top)+"%";row.querySelector(".n").textContent=fmt(a)});
- node.querySelector(".choice").textContent=u===v?"Равенство":(u<v?"U":"V")+" дешевле на "+fmt(Math.abs(u-v));
+ node.querySelector(".choice").textContent=u===v?"Tie":(u<v?"U":"V")+" costs less by "+fmt(Math.abs(u-v));
 }
 function update(){
  const p=+el("p").value/100;el("pct").textContent=fmt(p*100)+"%";
  paint("first",3+17*p,8+p,20);paint("series",28+17*p,35+p,45);
- el("hint").textContent=p>.3125&&p<.4375?"Выбор зависит от горизонта. Для первого запроса выгоднее V, а для всей серии выгоднее U.":"Равенство для первого запроса наступает при 31,25%, а для всей серии при 43,75%.";
+ el("hint").textContent=p>.3125&&p<.4375?"V is cheaper for the first lookup. U is cheaper for the full sequence.":"The first lookup breaks even at 31.25% and the sequence at 43.75%.";
 }
 el("p").addEventListener("input",update);document.querySelectorAll("button").forEach(b=>b.onclick=()=>{el("p").value=b.dataset.p;update()});update();
 </script></body></html>

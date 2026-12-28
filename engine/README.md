@@ -1,12 +1,21 @@
-# Which B-tree path should pay for the first lookup?
+# What happens on the first call?
 
-**[Failure of compact under concurrent writes](budget/README.md)** · [Byte budgets, plan generations and paired results](budget/results.md)
+One patch saved work every time I repeated a lookup. It still lost
+on the first call. I kept that call in the next test.
 
-**[Follow-up on B-tree batch hints (Russian)](signal/README.md)** · [Paired results and counterexamples](signal/results.md) · [Experimental PostgreSQL patch](signal/compact-on-postgres.patch)
+| Question | Experiment |
+| --- | --- |
+| How many calls until it pays? | [Two keys](MODEL.md), [20 cases](matrix.md), [repeats](dashboard.html) |
+| What did the earlier scan mark? | [LP_DEAD and B-tree batches](signal/README.md) |
+| Did the other session update this key? | [Concurrent writes and plan reuse](budget/README.md) |
+| What if the second index has too many matches? | [Version frequencies](dispatch/README.md) |
+| When should I keep the original plan? | [Confidence and fallback](confidence/README.md) |
+| Do two thresholds work as well? | [The same allocator on three rules](rules/README.md) |
 
-[Paired decisions](results.md) · [Machine-readable comparisons](results.json) · [20-cell matrix in Russian](matrix.md) · [Protocol](PROTOCOL.md) · [Evidence](evidence/) · [SQL witnesses](witnesses/)
+The commands below cover the first experiment. Each follow-up has its
+own inputs and checks. All patches are experimental.
 
-A PostgreSQL costing change can win every measured repeat and lose its first execution. This engine turns a proposed change to `btcostestimate()` into an experiment with a control, competing plans, a rejection rule and a runnable counterexample. The tested patches are research code.
+[Protocol](PROTOCOL.md) · [Paired results](results.md) · [JSON](results.json) · [Receipts](evidence/) · [SQL](witnesses/)
 
 ## Reproduce the analysis offline
 
@@ -22,7 +31,8 @@ python3 -B -m unittest -q
 
 The first command verifies the compressed receipts, reconstructs the scheduled SQL and checks the matrix. The second recomputes every comparison and compares the report and extracted SQL byte for byte. The third solves the [two-history decision problem](MODEL.md) in exact fractions. The tests include altered receipts, a missing job, duplicate jobs, a changed A/A measurement, both patch generators and the timing of the earlier query. Checksums guard against drift. They do not authenticate the experimenter.
 
-Generate the interactive Russian report with `python3 -B dashboard.py results.json dashboard.html` in the same directory. Choose an unused output filename. The resulting page works offline.
+Open [dashboard.html](dashboard.html) locally. To rebuild it, run
+`python3 -B dashboard.py results.json copy.html` with a fresh filename.
 
 ## What ran
 

@@ -1,60 +1,87 @@
-# Следующий опыт · когда штраф за старые версии уже лишний
+# When would I stop charging for old versions?
 
-**Сначала воспроизвести четыре проигрыша на обоих ключах и проверить механизм.** Менять формулу стоит после того, как станет ясно, что различает эти случаи и пример с дорогим поиском по уникальному индексу. Основной контроль для разработки — [project](snapshot/project.patch). Для сравнения нужны [v2](snapshot/v2.patch), штатный PostgreSQL и [tail](snapshot/tail.patch).
+I found four tables where [project](snapshot/project.patch) lost to
+[v2](snapshot/v2.patch) on both keys. All four were among the 40 tables
+where I had released the old transaction and only run `ANALYZE`. So was
+the table where project saved 299 buffer hits on key 7.
 
-## Почему именно эти случаи
+These are root buffer counts for keys 8 / 7, with 8 KiB blocks.
 
-В 176 загрузках с двумя ключами у project против v2 получено 89 обменов выигрыша на обновлённом ключе на проигрыш на соседнем, 83 полных совпадения и четыре проигрыша сразу на двух ключах. Все четыре относятся к 40 загрузкам с освобождённым горизонтом и одним ANALYZE. В том же режиме есть сильный обратный пример. Простое отключение штрафа для всего режима теряет его.
+| Load | v2 | project | What changed |
+| --- | ---: | ---: | --- |
+| [t002643](snapshot/summaries/t002643.json) | 3 / 8 | 9 / 9 | Sequential scan in place of the code index |
+| [t002808](snapshot/summaries/t002808.json) | 3 / 3 | 5 / 5 | Version index in place of the code index |
+| [t002827](snapshot/summaries/t002827.json) | 4 / 4 | 5 / 5 | Same, with random_page_cost at 1.1 |
+| [t002844](snapshot/summaries/t002844.json) | 3 / 3 | 5 / 5 | Code index cheaper on both keys |
+| [t002854](snapshot/summaries/t002854.json) | 4 / 304 | 5 / 5 | Version index cheaper on key 7 |
 
-В каждой ячейке сначала дан B для неизменённого ключа 8, затем для ключа 7. Все пять исходных загрузок используют блок 8 КиБ.
+I'd already seen these results when I selected the cases. I used them
+to test a mechanism. A new cost formula needs a separate sample.
 
-| Опыт | v2 | project | Что произошло |
-|---|---:|---:|---|
-| [t002643](snapshot/summaries/t002643.json) | 3 / 8 | 9 / 9 | Последовательное чтение вытеснило поиск по коду |
-| [t002808](snapshot/summaries/t002808.json) | 3 / 3 | 5 / 5 | Вместо поиска по коду выбран поиск по версии |
-| [t002827](snapshot/summaries/t002827.json) | 4 / 4 | 5 / 5 | То же при random_page_cost = 1,1 |
-| [t002844](snapshot/summaries/t002844.json) | 3 / 3 | 5 / 5 | Поиск по коду дешевле на обоих ключах |
-| [t002854](snapshot/summaries/t002854.json) | 4 / 304 | 5 / 5 | Отказ от поиска по коду экономит 299 B на ключе 7 |
+## Change one thing at a time
 
-Для последней строки переход с v2 на project добавляет одно обращение на ключе 8 и экономит 299 на ключе 7. В этой паре порог составляет 1/300. Он отличается от среднего порога по всем таблицам. Эти примеры отобраны после просмотра результатов. Они пригодны для диагностики и регрессионных тестов. Подтверждение новой формулы потребует других данных.
+The [original generator](snapshot/versions_sweep.py) had three combinations.
+I added `pinned-analyze` so that I could vary release and maintenance
+independently.
 
-## Какие идеи соединить
-
-| Предыдущая работа Ильмара | Связь со стендом | Проверка для следующей версии |
-|---|---|---|
-| [Широкий уникальный ключ и префикс](https://www.postgresql.org/message-id/CALCfnuq%2BafHgsZ8-8U-NkbLCAXNAcPHoMSG-Rs%3D2Ri6Spxjj4A%40mail.gmail.com) | Оценка одной строки не даёт доказательства уникальности. Уникальность не ограничивает число старых версий | Полный ключ, одноэлементный ANY, префикс и неудалённые версии должны идти вместе |
-| [Оценка строк по составному уникальному индексу](https://www.postgresql.org/message-id/CALCfnuq3A%2BKvqvaceFFBZ6Pd8wN4MeUNPg7GxzxtZGmHsTTpRg%40mail.gmail.com) | Ограничение на число видимых строк должно согласоваться с конкурирующими путями | Отдельно записать Plan Rows базового отношения, цену упорядоченного пути с LIMIT и оценку соединения |
-| [Физическая польза BitmapAnd](https://www.postgresql.org/message-id/CALCfnurpc0q8iwbz8%3DDRZB1x_xuc8V8HZG-0eRR8KsEXEb11Lg%40mail.gmail.com) | Логически избыточный предикат может убирать физические обращения. [На нашем стенде](snapshot/notes/horizon-results.md) одинаковые 65 TID ведут на 3 или 65 страниц | Измерить точные и lossy-блоки, перепроверки, обращения к heap и клиентское время отдельно |
-| [PostgreSQL Experiment Workbench](https://github.com/r314tive/postgres-experiment-workbench/tree/165b9eded991c9604c072c9f0d8580ec822b023e) | Внешний рецензент может сохранить исходный вопрос и поменять реализацию | Зафиксировать SQL, контроль и критерий проигрыша до прогона, сохранить неудачи вместе с выигрышами |
-
-## Матрица из 20 сценариев
-
-В [исходном протоколе](snapshot/versions_sweep.py) у старого горизонта и очистки три сочетания. Добавлен четвёртый контроль, удержание горизонта с одним ANALYZE. Это позволяет отдельно менять момент освобождения и способ обслуживания. Скрипт [matrix.py](matrix.py) собирает SQL из проверенных записей и не подключается к PostgreSQL.
-
-| Состояние при чтении | ANALYZE | VACUUM с очисткой индекса и ANALYZE |
-|---|---|---|
-| Удерживается старая подготовленная транзакция | pinned-analyze · новый контроль | pinned-vacuum |
-| Транзакция завершена до обслуживания | released-analyze · исходный сценарий | released-vacuum |
+| Before reading | ANALYZE | VACUUM with index cleanup and ANALYZE |
+| --- | --- | --- |
+| Keep the old prepared transaction | pinned-analyze | pinned-vacuum |
+| End it before maintenance | released-analyze | released-vacuum |
 
 ```sh
-python -B matrix.py --out .generated/cases
+python3 -B matrix.py --out .generated/cases
 ```
 
-Команда требует нового каталога назначения. Она создаёт 20 файлов SQL и SHA256SUMS. В пяти released-analyze побайтно восстановлены setup и probe. Файлы рассчитаны на Linux psql с автокоммитом и на отдельный пустой кластер на каждую ячейку и сборку. Нужны max_prepared_transactions ≥ 1 и выключенный autovacuum. Скрипты создают таблицу, удерживают подготовленную транзакцию bt_hold и временно удаляют конкурирующие индексы с откатом. Применять только на одноразовых кластерах. При прерывании кластер полностью выбрасывается.
+[matrix.py](matrix.py) writes 20 SQL files and a manifest to a new
+directory. It recovers the original setup and probe byte for byte in the
+five `released-analyze` cases. The script runs offline.
 
-**Статус** — входы сформированы и проверены. Новые запуски PostgreSQL по этой матрице ещё не выполнялись.
+For the SQL, use Linux psql with autocommit and a new disposable cluster
+per cell and build. Set `max_prepared_transactions` to at least 1 and
+disable autovacuum. The SQL creates tables, holds transaction `bt_hold`
+and drops indexes inside transactions that roll back. Discard the whole
+cluster if interrupted.
 
-### Условия проверки
+## What I wanted to check
 
-1. Сначала провести A/A на двух копиях одной сборки с независимой загрузкой и сравнить форму плана, результат и B. Далее менять порядок сборок попарно. Учитывать прогрев и положение пробы в последовательности. Измерения на новом кластере и чтения по сохранённой физической копии оценивать отдельно.
-2. Перед замерами записать ревизию, хеш бинарника, размер страницы и параметры. Сверить факт удержания горизонта, relpages, reltuples, число листьев, LP_DEAD и число блоков heap у версий каждого ключа. Диагностическое чтение страниц делать на отдельном экземпляре, чтобы не менять основной замер.
-3. Оставить свободный путь и оба принудительных контроля. Сравнить правильность результата, структуру плана и B у корня. Время подготовки и клиентскую задержку проверять отдельной серией с одинаковым прогревом. Вмешательство в набор доступных индексов может менять план.
-4. Успех для следующего кандидата на этих данных означает уменьшить хотя бы один двойной проигрыш относительно project, сохранить остальные ключи без ухудшения B относительно project и сохранить дешёвый путь на t002854. Потеря правильности результата сразу исключает кандидата. Затем проверить повторные вызовы и время. Эти условия выбраны для отладки и не заменяют новую отложенную серию.
+1. Run the same binary twice on independent loads. Compare plan shape,
+   result and B before reversing build order. Keep the first execution
+   separate from the repeats.
+2. Record revision, binary, settings and page size. Check the horizon
+   and relation statistics. Inspect leaf pages, dead items and heap
+   blocks on a separate copy where possible.
+3. Keep the planner's choice and both forced controls. Removing an index
+   and running an earlier query can each change the next measurement.
+   Measure planning and client time separately.
+4. Improve on project in at least one double loss. Keep all other keys
+   at or below project's B and preserve the cheap path on t002854.
+   Reject a wrong result immediately.
 
-### Как связать с Workbench
+I ran the [matrix](engine/matrix.md) through
+[Workbench](https://github.com/r314tive/postgres-experiment-workbench/tree/165b9eded991c9604c072c9f0d8580ec822b023e).
+The [profile](https://github.com/r314tive/postgres-experiment-workbench/blob/165b9eded991c9604c072c9f0d8580ec822b023e/docs/profile-authoring.md)
+needs DDL, SET, VACUUM and PREPARE TRANSACTION. A
+[query](https://github.com/r314tive/postgres-experiment-workbench/blob/165b9eded991c9604c072c9f0d8580ec822b023e/docs/query.md)
+on an existing schema would miss the history. The
+[negative controls](https://github.com/r314tive/postgres-experiment-workbench/blob/165b9eded991c9604c072c9f0d8580ec822b023e/docs/sql-review.md)
+include the v1 prefix regression and the v2 loss on t002854.
+[The first execution](engine/MODEL.md) changed the result.
 
-Использовать отдельный [профиль](https://github.com/r314tive/postgres-experiment-workbench/blob/165b9eded991c9604c072c9f0d8580ec822b023e/docs/profile-authoring.md) с одноразовым кластером. [Режим query](https://github.com/r314tive/postgres-experiment-workbench/blob/165b9eded991c9604c072c9f0d8580ec822b023e/docs/query.md) работает на заранее подготовленной схеме, а здесь нужны SET, DDL, PREPARE TRANSACTION и VACUUM. Для независимой проверки полезен принцип [отрицательного контроля](https://github.com/r314tive/postgres-experiment-workbench/blob/165b9eded991c9604c072c9f0d8580ec822b023e/docs/sql-review.md). Проверка обязана поймать старую регрессию v1 на префиксе и ухудшение v2 на t002854. Текущие SQL и проверочные скрипты самостоятельны. Интеграции в репозиторий Workbench пока нет.
+## Related checks
 
-## После проверки механизма
+- [Wide key and prefix](https://www.postgresql.org/message-id/CALCfnuq%2BafHgsZ8-8U-NkbLCAXNAcPHoMSG-Rs%3D2Ri6Spxjj4A%40mail.gmail.com).
+  Keep full equality, singleton ANY, a prefix and old versions together.
+  A one-row estimate alone cannot establish uniqueness.
+- [Multiple columns](https://www.postgresql.org/message-id/CALCfnuq3A%2BKvqvaceFFBZ6Pd8wN4MeUNPg7GxzxtZGmHsTTpRg%40mail.gmail.com).
+  Check base relation rows, an ordered path with LIMIT and join estimates.
+- [BitmapAnd](https://www.postgresql.org/message-id/CALCfnurpc0q8iwbz8%3DDRZB1x_xuc8V8HZG-0eRR8KsEXEb11Lg%40mail.gmail.com).
+  A redundant predicate may save heap work. In the
+  [earlier tests](snapshot/notes/horizon-results.md), 65 TIDs led to
+  3 or 65 pages. Count exact and lossy blocks, rechecks and elapsed time.
 
-Скрестить широкий составной уникальный ключ с историей изменений на одной строке. Удерживать старый горизонт, многократно менять индексированный id с возвратом к исходному значению. Сравнить полное равенство с фильтром по id и один префикс. Измерить число листьев L, оценку числа записей N и общее число страниц P. Если при L ≤ N < P − 1 точное вычитание внутренних страниц всё равно оставит проигрыш, уточнение геометрии индекса само по себе задачу не решит. Следующей проверкой станет цена информации о фактически затронутых блоках после построения первой bitmap.
+A further control would update an indexed id on a wide unique key,
+restore its value and compare full equality with a prefix. Let L be
+the leaf count, N the estimated entries and P all index pages. If the
+loss persists at `L ≤ N < P − 1` after subtracting the internal pages
+exactly, I'd look at the heap blocks in the first bitmap.

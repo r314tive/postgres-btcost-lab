@@ -1,54 +1,86 @@
-# Какая часть истории нужна планировщику
+# What did the earlier scan do?
 
-**В двух историях один и тот же патч оценивает путь в 8,37. Фактическая работа меняется с 3 до 22 обращений.** Строка одна, ключ один, на момент планирования старую транзакцию уже закрыли. Порядок событий до планирования меняет победителя.
+I closed the old transaction before preparing the query in both tests.
+In one test I closed it before the earlier index scan. In the other I
+closed it just after.
 
-[Точные расчёты](history.json) · [Воспроизвести на Python](history.py) · [Прогноз до опыта](horizon-prediction.md) · [Планы](evidence/horizon.jsonl.gz) · [Все сравнения](results.md)
+The `seen` patch chose the same index with the same estimated cost,
+8.37. The lookup took 3 buffer accesses in one case and 22 in the other.
 
-## Две истории t002844
+[Plans](evidence/horizon.jsonl.gz) · [Prediction](horizon-prediction.md) · [Exact fractions](history.json) · [Calculation](history.py)
 
-В обоих опытах подготовленная транзакция удерживала старые версии при обновлениях и ANALYZE. В том же сеансе на ключе 7 сначала выполнили обычный поиск по уникальному индексу U. До последующего PREPARE и первого EXECUTE старую транзакцию закрыли. Режим плана — generic. Ниже B у корня EXPLAIN. Полная сумма включает предварительный поиск, основной поиск по 7 и следующий по 8.
+## Two runs of t002844
 
-| Когда закрыли старую транзакцию | Первый U у обеих сборок | Ключ 7 у project, V | Ключ 7 у seen, U | Ключ 8 у project / seen | Полная сумма project / seen |
-|---|---:|---:|---:|---:|---:|
-| До первого U | 22 | 8 | 3 | 5 / 3 | 35 / 28 |
-| После первого U | 21 | 8 | 22 | 6 / 3 | 35 / 46 |
+A prepared transaction held back cleanup during the updates and
+`ANALYZE`. I first ran a plain scan of the unique code index U for key 7
+in the same session. I then used a generic plan for keys 7 and 8. The
+`project` patch chose the version index V at a cost of 12.58 for key 7.
 
-В обоих раундах одинаковы оценки выбранных планов для ключа 7. У project это 12,58 для индекса версии V, у seen — 8,37 для индекса кода U. Единица оценки планировщика отличается от B. Зафиксированная цена и выбор seen не разделили эти истории. Измерения не доказывают тождество всех возможных внутренних признаков. В частности, первый U сам стоил 22 или 21. Причину на уровне отдельных флагов страниц мы не измеряли.
+Each cell counts hits and reads at the plan root. The last two columns
+give project / seen. The totals include the previous scan.
 
-## Цена информации
+| Release | Previous U | Key 7, project | Key 7, seen | Key 8 | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Before U | 22 | 8 | 3 | 5 / 3 | 35 / 28 |
+| After U | 21 | 8 | 22 | 6 / 3 | 35 / 46 |
 
-Пусть p — доля раннего освобождения среди двух измеренных историй. Рассмотрим выбор между этими двумя реализациями с целью минимизировать ожидаемое число обращений только на ключе 7. Зафиксируем цены каждой истории по таблице.
+The chosen plan and cost failed to distinguish the histories. Other
+observations could still differ, including the cost of the earlier
+scan itself. This run did not record individual page flags.
 
-- E[B для project] = 8.
-- E[B для seen] = 3p + 22(1 − p) = 22 − 19p.
-- Равенство достигается при p = 14/19. При большей доле выигрывает seen.
-- Если перед выбором точно известна история, можно взять лучший из двух путей в каждом случае. Получится 3p + 8(1 − p) = 8 − 5p. Выигрыш относительно лучшего фиксированного решения равен min(5p, 14(1 − p)). При равной смеси это **2,5 B** на выбор. Это верхняя граница разумной платы за идеальный сигнал в данной постановке.
+## How much could I pay to tell them apart?
 
-Для полной последовательности разность seen − project равна −7 при раннем и +11 при позднем освобождении. Получаем 11 − 18p, границу 11/18 и ценность идеального сигнала 3,5 B при равной смеси. Предварительный U здесь уже входит в обе программы. Специально добавленный поиск за 21–22 B требует собственного расчёта окупаемости.
+Let p be the fraction of early releases. Keep the observed costs fixed
+and consider key 7 alone. The expected cost of project is 8. The cost
+of seen is `3p + 22(1 − p) = 22 − 19p`. They tie at p = 14/19.
 
-Без распределения можно минимизировать максимальное абсолютное сожаление. На ключе 7 лучший фиксированный вариант project рискует потерять 5 B, seen — 14 B. Для случайного выбора seen с вероятностью q в худшем случае теряем max(5(1 − q), 14q) в среднем. Пересечение даёт q = 5/19 и 70/19 B. Это ориентир для сравнения решений в конечной задаче. Для изменения кода нужны оценки издержек планирования и требования стабильности плана.
+If I knew which case I had, I'd pay `3p + 8(1 − p) = 8 − 5p`.
+The most I could save over the better fixed rule is
+`min(5p, 14(1 − p))`. At an even split that leaves 2.5 accesses to pay
+for the information.
 
-## Предсказание по числу повторов
+For the full sequence the difference is `11 − 18p`. The tie moves to
+11/18 and perfect information is worth 3.5 accesses at an even split.
+Both sequences already paid for the first scan. Adding a scan just for
+its signal would cost another 21 or 22.
 
-Отдельный опыт с bridge и project на одном подготовленном запросе к ключу 7. Для n от 1 до 16 предсказали сумму разностей по первой паре цен и последующей прогретой разнице. Источники параметров — начальная и прогретая серии. В новой последовательности не было чтения ключа 8 между повторами.
+Without a prior, the worst regret is 5 for project and 14 for seen.
+Choosing seen with probability q gives worst expected regret
+`max(5(1 − q), 14q)`. The minimum is 70/19 at q = 5/19. This finite
+comparison leaves planning cost and plan stability open.
 
-| Сценарий | Сумма bridge − project | Первое равенство | Первый строгий выигрыш bridge | Разность на 16 |
-|---|---|---:|---:|---:|
-| t002808 и t002844 | 14 − 2(n − 1) | 8 | 9 | −16 |
+## How many repeats?
+
+I used the first and warmed costs to [predict](series-prediction.md)
+what would happen on 16 consecutive calls for key 7 without an
+intervening read of key 8.
+
+| Cases | Cumulative bridge − project | Tie | First win | At 16 |
+| --- | --- | ---: | ---: | ---: |
+| t002808 and t002844 | 14 − 2(n − 1) | 8 | 9 | −16 |
 | t002827 | 1 − (n − 1) | 2 | 3 | −14 |
 
-[Предсказание](series-prediction.md) совпало во всех 96 точках, по 16 вложенных сумм для каждого из трёх сценариев в двух зеркальных раундах. Эти суммы зависимы. Граница относится к конкретным последовательностям. Первые проигрыши по-прежнему нарушают критерий допуска.
+All 96 prefixes agreed across the three cases and two reversed runs.
+The prefixes overlap. The initial losses still fail the original rule.
 
-## Почему один успешный поиск недостаточен
+## A preceding lookup
 
-На 12 новых конфигурациях с четырьмя сочетаниями обслуживания и удержания версий после поиска по ключу 7 у seen оказалось 9 побед, 78 равенств и 9 поражений. С учётом оплаченного поиска сумма выросла с 1 605 до 1 629 B. После поиска по соседнему ключу все 96 сравнений совпали.
+On 12 fresh configurations and four maintenance and horizon settings,
+seen won 9, tied 78 and lost 9 comparisons after a lookup of key 7.
+Including that lookup raised the sum from 1,605 to 1,629. After a
+lookup of the other key all 96 comparisons tied.
 
-После этой проверки выбрали h04, h06 и h11 и скрестили наличие INCLUDE (pad) с режимом плана. [Прогноз](cross-prediction.md) зафиксирован до отдельного запуска. Два раунда дали одинаковые результаты. У seen поиск по ключу 7 стоил 7 вместо 3 B в h04, 16 вместо 3 в h06 и **31 вместо 5** в h11 при добавлении INCLUDE. Предыдущий U на h11 тоже подорожал с 47 до 99 B. У project основной поиск по 7 оставался на 8 B.
+I then [crossed](cross-prediction.md) `INCLUDE (pad)` with the plan
+mode on h04, h06 and h11. Both orders agreed. With INCLUDE, seen's
+costs on key 7 rose from 3 to 7, 3 to 16 and 5 to 31 respectively.
+The earlier U on h11 went from 47 to 99. Project stayed at 8 on key 7.
 
-На следующем ключе у seen режим generic сохранил U за 3 B во всех этих случаях. В режиме custom выбран V за 8 B. У project тот же V после предыдущего V потребовал 5 B. Поэтому даже одинаковый путь второго запроса не гарантирует равную работу. Эта выборка подобрана по результату и служит для объяснения механизма. Из неё нельзя оценить распространённость эффекта.
+On key 8 the generic plan kept U at 3. A custom plan chose V at 8.
+Project also used V, but after a previous V it needed 5. Even the same
+second path can do different work. I selected these cases after the
+first comparison.
 
-Пять [сокращённых сценариев](witnesses/) дополнительно исполнены без Workbench через psql. Все [десять повторных планов](rechecked.jsonl.gz) совпали по пути и B с соответствующими полными сценариями. Эти десять проверок учитываются отдельно от 846 запусков с 5 600 планами.
-
-## Следующий эксперимент
-
-Научиться различать качество предыдущего поиска. В инструментированной сборке отдельно наблюдать момент удержания горизонта, фактически помеченные указатели, посещённые листья и переходы к heap. Держать эти сведения в журнале эталонного опыта, сначала скрывая их от планировщика. Затем сравнить дешёвый доступный признак с этим эталоном и ценой идеальной информации. Перед новым отбором проверить стоимость самого наблюдения, многосеансовую нагрузку, чередование ключей и повторные планы.
+I reran five [short SQL examples](witnesses/) in psql. The
+[ten plans](rechecked.jsonl.gz) agreed on path and B. These are separate
+from the 846 Workbench runs with 5,600 plans. I then
+[recorded the leaf visits and dead items](signal/README.md).

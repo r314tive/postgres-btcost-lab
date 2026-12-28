@@ -1,100 +1,50 @@
-# Что на самом деле стоит поиск по уникальному B-tree
+# How much does a unique index lookup cost?
 
-**[Когда проверка второго индекса окупается](engine/confidence/README.md)** · [Время и контроль ошибок](engine/confidence/results.md) · [Цена дополнительной информации](engine/confidence/decision.md) · [Интерактивное сравнение](engine/confidence/explorer.html)
+I ran this query for two account codes.
 
-**[Выбор индекса при исполнении generic-плана](engine/dispatch/README.md)** · [Время с учётом решения](engine/dispatch/time.csv) · 202 запуска Workbench
-
-**[Как конкурентная запись ломает compact](engine/budget/README.md)** · [Цена ошибки и размер подсказки](engine/budget/encoding.md) · [Новые измерения](engine/budget/results.md)
-
-**[Как различить две истории по пометкам LP_DEAD](engine/signal/README.md)** · [614 запусков Workbench](engine/signal/results.md) · [Экспериментальный патч для PostgreSQL](engine/signal/compact-on-postgres.patch)
-
-**[Эксперименты через Workbench](engine/README.md)** · [Цена информации и пороги окупаемости](engine/MODEL.md) · [20 сценариев](engine/matrix.md) · [Решения по патчам и SQL](engine/results.md)
-
-В двух опытах один и тот же план с оценкой 8,37 стоил 3 или 22 обращения к буферам. Порядок закрытия старой транзакции относительно предыдущего чтения меняет победителя. Движок сохраняет обе истории и проверяет решения по исходным планам.
-
-[English summary](README.en.md) · [Происхождение патчей и тестов](README.en.md#attribution) · [Условия использования кода PostgreSQL](COPYRIGHT.postgresql)
-
-В одном опыте PostgreSQL вернул одну строку по каждому из двух ключей. Патч v2 оценил обе операции в **8,41**. На неизменённом ключе запрос обошёлся в **4** обращения к буферам, на обновлённом — в **304**. Конкурирующий путь потребовал **5** в обоих случаях. [Исходные планы t002854](snapshot/records/t002854.json.gz) · [Сводка](snapshot/summaries/t002854.json)
-
-**Инженерный вопрос** — какие наблюдения нужны для выбора пути и сколько за них стоит заплатить? Уникальность ограничивает число видимых строк. Версии строк, посещённые блоки таблицы и стоимость альтернативы требуют отдельного учёта.
-
-[Итоги исследования](snapshot/notes/conclusion.md) · [Модель](snapshot/notes/model-results.md) · [Формулы](snapshot/notes/formulas.md) · [Все испытания](snapshot/results.md) · [Следующий эксперимент](NEXT.md)
-
-## Два способа посмотреть данные
-
-Скачайте репозиторий и откройте нужный HTML локально. Оба файла автономны.
-
-- [Состав нагрузки](mix.html) позволяет менять частоту запроса к ключу 7, сравнивать восемь сборок и смотреть пределы выигрыша при той же общей частоте.
-- [Отдельные планы](snapshot/notes/explorer.html) показывает 919 запросов, проигрыши относительно базы, измеренные альтернативы и окупаемость ANALYZE.
-
-## Откуда взялись контрпримеры
-
-Исходный случай и изменения v1 и v2 предложил **Ishay Wayner**. [Ревью Ильмара Юнусова](https://www.postgresql.org/message-id/CALCfnuq%2BafHgsZ8-8U-NkbLCAXNAcPHoMSG-Rs%3D2Ri6Spxjj4A%40mail.gmail.com) добавило конкурирующий индекс для префикса, историю удалений и проверку узкого условия скидки. В ревью использовалась другая платформа. Ниже указаны результаты лабораторного воспроизведения на [9a96fa1](https://github.com/postgres/postgres/tree/9a96fa1fb5bb237355a81ae9580365c4193bb0fe).
-
-| Контроль | base | v1 | v2 |
-|---|---:|---:|---:|
-| Полное равенство по широкому ключу | 9 098 | 14 | 14 |
-| Вариант с одноэлементным ANY | 9 098 | 14 | 9 098 |
-| Префикс плюс фильтр по id | 10 | 16 678 | 10 |
-| Старые записи до VACUUM | 5 | 4 070 | 5 |
-
-Таблица пересчитывается из [исходного комплекта](snapshot/baseline.zip). В ней B складывает Shared и Local, Hit и Read **только у корня** EXPLAIN ANALYZE. Дочерние узлы уже входят в итог. B зависит от числа повторных обращений и не даёт времени исполнения.
-
-## Что показал независимый контроль
-
-Основная серия в изолированном PostgreSQL 20devel на Linux x86-64 с блоками 8 и 32 КиБ включает **2 991 загрузку** и **182 828 планов**. Из них после фиксации кода проведено 365 загрузок с 919 допустимыми запросами. [Протокол](snapshot/notes/holdout-spec.md) · [Результаты](snapshot/notes/holdout-results.md) · [Фиксация кода](snapshot/frozen.json)
-
-| Сборка | Сумма B | p95 отношения к лучшему измеренному пути | Лучше / равно / хуже base |
-|---|---:|---:|---:|
-| base | 522 917 | 337,385 | — |
-| v2 | 425 998 | 278,385 | 65 / 820 / 34 |
-| tail | 240 499 | 124,167 | 109 / 768 / 42 |
-| locality | 6 286 | 1,667 | 247 / 606 / 66 |
-| project | 6 293 | 1,667 | 247 / 603 / 69 |
-| btmiss | 6 293 | 1,667 | 247 / 603 / 69 |
-
-Заранее выбранный btmiss и контроль project совпали по B во всех 919 решениях. Сумму определяют несколько дорогих сканирований. У locality на семь обращений меньше. Ретроспективный минимум требует проверки на новых данных. У project и btmiss прошли 243 из 243 штатных тестов на 8 КиБ. На 32 КиБ осталось 30 несовпадений, с тем же diff, что у base. [Разбор](snapshot/notes/build-review.md)
-
-## Когда меняется выбор
-
-Ниже приведён **дополнительный анализ** после завершения основной серии. У каждой из 176 загрузок `versions` одинаковый вес. Доля p обозначает запросы к ключу 7, на котором генератор моделирует обновления. Остальные запросы идут к ключу 8. Слова hot и cold обозначают ключи независимо от прогрева кеша. Включены и конфигурации с нулём обновлений.
-
-Если p одинаково для всех загрузок, средняя разность B между project и v2 равна
-
-$$
-\Delta(p) = \frac{161-8720p}{176}.
-$$
-
-При доле 1,8463 % запросов к ключу 7 средние затраты этих двух сборок равны. Здесь меньшие затраты даёт третья сборка. Если сравнивать все восемь, минимум меняется так.
-
-| Доля p | Минимум среднего B при одинаковой доле |
-|---|---|
-| До 0,9113 % | v2 |
-| От 0,9113 % до 3,0672 % | tail |
-| Более 3,0672 % | project, btmiss, center, hedge и locality поровну |
-
-На точных границах соседние решения равноценны. Этот расчёт относится только к серии версий строк. Широкие ключи меняют картину.
-
-**Одного общего процента недостаточно.** При p = 2 % равномерная оценка разности project − v2 равна −0,076 B на запрос. При том же среднем p и разных долях по таблицам возможен диапазон **от −5,085 до +0,915**. Для минимума сначала отдаём запросы к ключу 7 загрузкам, на которых переход с ключа 8 сильнее всего снижает разность. Для максимума меняем порядок. Перенос доли между двумя загрузками до насыщения меньшего коэффициента доказывает оптимальность сортировки. Расчёт с точными дробями находится в [mix.py](mix.py).
-
-Границы описывают перевзвешивание фиксированных измерений. Они не учитывают изменение состояния от повторных запросов, конкуренцию, частоты в рабочих БД и стоимость планирования. [Пример влияния предыдущих чтений](snapshot/notes/cold-results.md)
-
-## Локальная проверка
-
-Достаточно Python 3.9+ со стандартной библиотекой. Команды выполняются из корня репозитория.
-
-```sh
-python -B mix.py --verify
-python -B mix.py --case t002854
-python -B mix.py --hot 0.02
-python -B mix.py --hot 1/50 --horizon dirty
-python -B visual.py --verify
-python -B matrix.py
-python -B snapshot/audit.py snapshot
-python -B snapshot/notes/holdout_review.py --verify
-python -B snapshot/notes/conclusion.py --verify
+```sql
+SELECT * FROM acct WHERE code = $1 AND ver = $2;
 ```
 
-[Снимок](snapshot/README.md) сохраняет исходные байты 11 577 файлов и [контрольные суммы](snapshot/SHA256SUMS). Его воспроизведение на Linux описано в [replay.md](snapshot/replay.md). Локальная оркестрация виртуальной машины исключена. Воспроизведение отдельного опыта выполняется через `replay.py`. Служебный `runner.py` сохранён для сверки хеша протокола.
+`code` is unique. I got one row each time.
 
-Экспериментальные патчи применяются по отдельности к чистой ревизии. Исследование не устанавливает готовность к внедрению.
+With [v2](snapshot/v2.patch), PostgreSQL estimated the same cost for
+both lookups, 8.41. Then I looked at the bitmap index scan.
+
+| | Code 8 | Code 7 |
+| --- | ---: | ---: |
+| Rows from the index | 1 | 11,961 |
+| Heap blocks visited | 1 | 172 |
+| Shared buffer hits | 4 | 304 |
+
+I had updated `ver` 11,960 times for code 7 while an old transaction
+was open. I never changed the code.
+
+There was another index on `(tenant, ver)`. Unmodified PostgreSQL used
+it for both queries. Each took five buffer hits.
+
+I'd save one hit on code 8 and spend another 299 on code 7. How often
+would I have to look up code 7 for that to matter?
+
+[The two plans](snapshot/records/t002854.json.gz) · [The calculation](README.en.md#how-often-do-i-look-up-code-7)
+
+## Try it
+
+Run these from the repository root with Python 3.10 or later.
+
+```sh
+python3 -B mix.py --case t002854
+python3 -B mix.py --hot 0.02
+```
+
+The first command reads the saved plans. The second tries the same
+question on 176 tables. You can change the mix in [mix.html](mix.html)
+offline.
+
+## Would I pay to check the other index?
+
+I tried that in the executor on a smaller example with a plain index
+scan. [The client test](engine/rules/README.md) includes the time spent
+checking the other index, even when PostgreSQL keeps its original plan.
+
+[Experiments](engine/README.md) · [Original review and patches](README.en.md#attribution) · [Reproduction](README.en.md#reproduction)

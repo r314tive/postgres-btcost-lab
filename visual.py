@@ -17,14 +17,28 @@ def render():
     return shell.replace("@PAIRS@", context).encode("utf-8")
 
 
+def plans():
+    """Use exactly the payload of the original, checksummed page."""
+    base = Path(__file__).resolve().parent
+    original = (base / "snapshot/notes/explorer.html").read_bytes()
+    marker = b'<script type="application/json" id="payload">'
+    require(original.count(marker) == 1, "plan data missing")
+    body = original.split(marker)[1].split(b"</script>")[0]
+    data = json.loads(body)
+    require(len(data["rows"]) == 919 and len(data["meta"]) == 365, "wrong sample")
+    template = (base / "plans.template.html").read_bytes()
+    require(template.count(b"@PLANS@") == 1 and b"<" not in body, "bad template or data")
+    return template.replace(b"@PLANS@", body)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
-    out = Path(__file__).with_name("mix.html")
-    body = render()
-    if args.verify:
-        require(out.read_bytes() == body, "regenerate mix.html")
-    else:
-        out.write_bytes(body)
-    print("OK", out.name, len(body), "bytes")
+    for name, body in (("mix.html", render()), ("plans.html", plans())):
+        out = Path(__file__).with_name(name)
+        if args.verify:
+            require(out.read_bytes() == body, "regenerate " + name)
+        else:
+            out.write_bytes(body)
+        print("OK", out.name, len(body), "bytes")

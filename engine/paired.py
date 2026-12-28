@@ -220,10 +220,10 @@ def _threshold(pair):
     p = crossing(pair)
     if p is not None:
         return ("p > " if h < c else "p < ") + _fmt(p) if 0 < p < 1 else (
-            "p > 0" if h < 0 else "p < 1" if c < 0 else f"нет, = при {_fmt(p)}")
+            "p > 0" if h < 0 else "p < 1" if c < 0 else f"never, tie at {_fmt(p)}")
     if c == h == 0:
-        return "равны"
-    return "любой p" if max(pair) < 0 else "нет"
+        return "tie"
+    return "all p" if max(pair) < 0 else "never"
 
 
 def _describe(obs):
@@ -245,60 +245,60 @@ def _describe_paths(result, case, arm, build, reps):
 
 def _priority(result):
     if result["missing"]:
-        return f"Сначала завершить матрицу. Первый пропуск — {_short(result['missing'][0])}."
+        return f"Complete the matrix. The first missing record is {_short(result['missing'][0])}."
     if result["forced"]:
         key, q, z = result["forced"][0]
-        return f"Сначала проверить контроль {_short(key)} {q}, получен {_describe(z)}."
+        return f"Check control {_short(key)} {q}. It returned {_describe(z)}."
     if result["unstable"]:
         key, q, obs = result["unstable"][0]
-        return f"Сначала повторить A/A для {' '.join(key)} {q}. B или путь меняются между повторами."
+        return f"Repeat A/A for {' '.join(key)} {q}. B or the path changed between runs."
     if result["original"]:
         key, q, expected, actual = max(result["original"], key=lambda x: abs(x[2].b-x[3].b))
-        return (f"Сначала воспроизвести {_short(key)} {q}. В исходнике {_describe(expected)}, "
-                f"в измерении {_describe(actual)}. Проверить блок, бинарник, загрузку и порядок прогрева.")
+        return (f"Repeat {_short(key)} {q}. Expected {_describe(expected)}, "
+                f"got {_describe(actual)}. Check the block size, binary, load and warm-up order.")
     if result["drift"]:
         c, a, r, q = result["drift"][0][0]
-        return f"Сначала сверить физические копии и способ доступа в контроле {c} {SHORT[a]} #{r} {q}."
-    first = ("Сначала сделать независимую загрузку A/A с тем же бинарником. "
+        return f"Compare copies and access methods for control {c} {SHORT[a]} #{r} {q}."
+    first = ("Run A/A on independent loads of the same binary first. "
              if not result["repeated"] else "")
     items = [(sum(d), c, a, r, d) for (c, a, m), by_rep in result["samples"].items()
              if m == "project-v2" for r, d in by_rep.items() if min(d) > 0]
     if items:
         _, c, a, r, d = max(items)
-        return first + (f"Проверить {c} {SHORT[a]} #{r}. Здесь максимальна сумма двух одновременных "
-                f"проигрышей project относительно v2 ({_pair(d)}). Сверить U−V, число листьев, "
-                "LP_DEAD и блоки heap на отдельной копии. Сохранить дешёвый hot на t002854 RA.")
-    return first + "Двойных проигрышей project относительно v2 нет. Проверить сохранность выигрыша hot на t002854 RA."
+        return first + (f"Check {c} {SHORT[a]} #{r}. Here project lost the most to v2 "
+                f"across both keys ({_pair(d)}). Compare U−V, leaf counts, LP_DEAD and heap blocks "
+                "on a separate copy. Keep the cheap lookup of key 7 on t002854 RA.")
+    return first + "No double losses for project against v2. Check key 7 on t002854 RA."
 
 
 def _source_report(out, result):
     total = sum(k[1] == RA for k in result["data"]) * len(QUERIES)
     diff = result["original"]
-    out.extend(["## Воспроизведение исходного released-analyze", "",
-                f"Совпали B и форма пути у {total-len(diff)} из {total} доступных планов. "
-                f"Ожидалось {120*len(result['rounds'])}. Форма описывает типы узлов и имена индексов. "
-                "Совпадение измерений само по себе не подтверждает идентичность бинарников.", "",
-                "| Сборка | Совпало свободных | Совпало принудительных |", "|---|---:|---:|"])
+    out.extend(["## After release and ANALYZE", "",
+                f"B and path shape matched on {total-len(diff)} of {total} available plans. "
+                f"The full set has {120*len(result['rounds'])}. Shape includes node types and index names. "
+                "Agreement on those fields cannot establish binary identity.", "",
+                "| Build | Free plans matched | Forced plans matched |", "|---|---:|---:|"])
     for v in BUILDS:
         n = sum(key[1:3] == (RA, v) for key in result["data"])
         g = Counter(q in KEYS for key, q, _, _ in diff if key[2] == v)
-        out.append(f"| {v} | {2*n-g[True]} из {2*n} | {4*n-g[False]} из {4*n} |")
+        out.append(f"| {v} | {2*n-g[True]} of {2*n} | {4*n-g[False]} of {4*n} |")
     out.append("")
     if diff:
         for key, q, expected, actual in sorted(diff, key=lambda x: -abs(x[2].b-x[3].b))[:8]:
-            out.append(f"- {_short(key)} {q} · ожидалось {_describe(expected)}, получено {_describe(actual)}")
+            out.append(f"- {_short(key)} {q} · expected {_describe(expected)}, observed {_describe(actual)}")
         out.append("")
 
 
 def _diagnostics(out, result):
-    out.extend(["## Повторяемость и контроли", "",
-                f"Сочетаний сценария и сборки с повторными измерениями — {result['repeated']}. "
-                f"Запросов с расхождением B или формы плана внутри таких сочетаний — {len(result['unstable'])}. "
-                "Для A/A требуется подтверждение независимости загрузок и одинакового бинарника.", "",
-                f"Принудительных планов без ожидаемого пути — {len(result['forced'])}. "
-                "Такие строки исключены из U−V. Свободные пути сохранены. "
-                f"Расхождений B или пути между сборками для одного принудительного запроса — {len(result['drift'])}. "
-                "Удаление индекса может поменять способ доступа.", ""])
+    out.extend(["## Repeats and controls", "",
+                f"I repeated {result['repeated']} case and build combinations. "
+                f"In {len(result['unstable'])} queries B or shape changed between runs. "
+                "A/A also requires independent loads of the same binary.", "",
+                f"{len(result['forced'])} forced plans missed the intended path. "
+                "I exclude those from U−V and keep the free plans. "
+                f"In {len(result['drift'])} forced controls, B or the path varied across builds. "
+                "Dropping an index can change the scan type.", ""])
     for key, q, obs in result["unstable"][:4]:
         out.append(f"- {' '.join(key)} {q} · {', '.join(map(_describe, obs))}")
     for key, q, obs in result["forced"][:4]:
@@ -311,23 +311,23 @@ def _diagnostics(out, result):
 
 def _regressions(out, result):
     samples = result["samples"]
-    out.extend(["## Проигрыши project", "",
-                "Единица счёта — сценарий и повтор с обеими сборками. Больше B означает проигрыш. "
-                "В столбце выигрышей учтены улучшения одного или двух ключей без ухудшения второго.", "",
-                "| Относительно | Пар | Хуже оба | Хуже один, второй равен | Обмен | Равны | Выигрыш |",
+    out.extend(["## Where project lost", "",
+                "Count one case and round with both builds. A loss means more accesses. "
+                "A win saves accesses on at least one key without losing on the other.", "",
+                "| Reference | Pairs | Both worse | One worse, one tied | Trade-off | Both tied | Win |",
                 "|---|---:|---:|---:|---:|---:|---:|"])
     for m in METRICS:
         counts = Counter(_classify(p) for c in CASES for a in ARMS for p in samples[c, a, m].values())
         out.append(f"| {m[8:]} | {sum(counts.values())} | {counts['both_worse']} | "
                    f"{counts['one_worse']} | {counts['trade']} | {counts['equal']} | {counts['better']} |")
-    out.extend(["", "PA и PV удерживают старую транзакцию, RA и RV завершают её до обслуживания. "
-                "A означает ANALYZE. V в обозначении сценария означает VACUUM с очисткой индекса и ANALYZE. "
-                "В путях U — acct_u, V — acct_ver, S — Seq Scan, B перед именем — bitmap, O — index only.", "",
-                "Для каждого сценария усреднены только совпадающие rep. Δ = project − v2. "
-                "U−V — разность принудительных путей на project по тем же rep, если все они подтверждены. "
-                "В последнем столбце указана доля hot p, при которой среднее B у project строго меньше. "
-                "При изменении знака между повторами ориентируйтесь также на диапазон ниже.", "",
-                "| Случай | Режим | Пар | v2 | project | Пути v2 → project | Δ | U−V | Хуже оба | project выгоднее |",
+    out.extend(["", "PA and PV keep the transaction open. RA and RV release it before maintenance. "
+                "A is ANALYZE and V is VACUUM with index cleanup and ANALYZE. "
+                "In paths U means acct_u, V acct_ver and S a sequential scan. Prefix B means bitmap and O index only.", "",
+                "Each case uses matched rounds. Δ is project − v2. "
+                "U−V compares forced paths on project for the same rounds when both paths are verified. "
+                "The last column gives the share p of requests for key 7 where project costs strictly less. "
+                "Check the ranges below if the sign differs between runs.", "",
+                "| Load | State | Pairs | v2 | project | v2 → project | Δ | U−V | Both worse | project wins |",
                 "|---|---|---:|---:|---:|---|---:|---:|---:|---|"])
     for c in CASES:
         for a in ARMS:
@@ -348,36 +348,36 @@ def _regressions(out, result):
         for a in ARMS:
             values = list(samples[c, a, "project-v2"].values())
             if len(set(values)) > 1:
-                out.append(f"- {c} {SHORT[a]} · диапазон Δ по координатам от "
-                           f"{_pair(tuple(map(min, zip(*values))))} до {_pair(tuple(map(max, zip(*values))))}")
+                out.append(f"- {c} {SHORT[a]} · Δ by key ranges from "
+                           f"{_pair(tuple(map(min, zip(*values))))} to {_pair(tuple(map(max, zip(*values))))}")
     out.append("")
 
 
 def _factor_report(out, result):
-    out.extend(["## Влияние освобождения транзакции и обслуживания", "",
-                "Y берётся отдельно для каждого повтора. Δ оценивает разность свободных планов project − v2. "
-                "U−V сравнивает два принудительных пути на project. В таблице приведены средние парные "
-                "разности по полным четвёркам одного случая и rep. Последний столбец равен (RV−PV)−(RA−PA). "
-                "Он показывает, насколько VACUUM меняет эффект освобождения транзакции.", "",
-                "| Случай | Y | Четвёрок | RA−PA | RV−PV | PV−PA | RV−RA | Взаимодействие |",
+    out.extend(["## Release and maintenance", "",
+                "For each round, Δ compares the free plans on project and v2. "
+                "U−V compares the two forced plans on project. Each entry averages paired differences "
+                "over complete groups of four in a load and round. The last column is (RV−PV)−(RA−PA). "
+                "It measures how VACUUM changes the effect of release.", "",
+                "| Load | Y | Groups | RA−PA | RV−PV | PV−PA | RV−RA | Interaction |",
                 "|---|---|---:|---:|---:|---:|---:|---:|"])
     for c in CASES:
         for m, label in (("project-v2", "Δ"), ("U-V:project", "U−V")):
             matched = result["effects"][c, m]
             avg = [mean(values) for values in zip(*matched.values())] if matched else [None]*5
             out.append(f"| {c} | {label} | {len(matched)} | " + " | ".join(map(_pair, avg)) + " |")
-    out.extend(["", "Эти разности описывают весь протокол, в том числе прогрев. "
-                "Число обращений исполнителя не измеряет длительность или количество различных страниц.", ""])
+    out.extend(["", "The differences include the effects of warm-up. "
+                "Repeated accesses count again. Elapsed time needs a separate test.", ""])
 
 
 def _sensitivity(out, result):
     samples = result["samples"]
-    out.extend(["## Устойчивость к составу нагрузки", "",
-                "Для p от 0 до 1 ожидаемая разность равна (1−p)·Δcold + p·Δhot. "
-                "Здесь у случаев одинаковые веса и общая доля hot. "
-                "В каждой строке используются только повторы, доступные для всех пяти случаев. "
-                "Это диагностическая выборка после отбора исходных проигрышей.", "",
-                "| Режим | Повторов | Все пять, Δ | project выгоднее | Без t002854, Δ | project выгоднее |",
+    out.extend(["## Query mix", "",
+                "For p between 0 and 1 the expected difference is (1−p)·Δcold + p·Δhot. "
+                "The loads have equal weight and a common share p. "
+                "Each row uses only rounds available for all five loads. "
+                "I picked these cases after seeing the original losses.", "",
+                "| State | Rounds | All five, Δ | project wins | Without t002854, Δ | project wins |",
                 "|---|---:|---:|---|---:|---|"])
     for a in ARMS:
         by_case = {c: samples[c, a, "project-v2"] for c in CASES}
@@ -393,8 +393,8 @@ def _sensitivity(out, result):
     risk = samples[GUARD, RA, "project-v2"]
     if risk:
         d = mean(risk.values())
-        out.extend([f"Отдельно t002854 RA даёт Δ {_pair(d)}. Для project условие строгого выигрыша "
-                    f"— {_threshold(d)}. Исходная контрольная граница — 1/300.", ""])
+        out.extend([f"On t002854 RA alone Δ is {_pair(d)}. Project wins when "
+                    f"{_threshold(d)}. The original break-even point was 1/300.", ""])
 
 
 
@@ -419,32 +419,32 @@ def gate(result, candidate):
 
 
 def _gate_report(out, result):
-    out.extend(["## Проверка альтернатив относительно project", "",
-                "На каждом повторе хотя бы одного из первых четырёх случаев RA требуем "
-                "двойной проигрыш project против v2 и улучшение хотя бы одного ключа альтернативой. "
-                "Ухудшения относительно project запрещены на обоих ключах во всех 20 сценариях. "
-                "Для hot в t002854 RA дополнительно проверен путь через acct_ver с B ≤ 5.", ""])
+    out.extend(["## Alternatives to project", "",
+                "For at least one of the first four RA loads, require a double loss for project "
+                "against v2 and an improvement on at least one key in every round. "
+                "Reject any loss against project on either key in any of the 20 cases. "
+                "On t002854 RA also require acct_ver with B ≤ 5 for key 7.", ""])
     if result["missing"]:
-        out.extend(["Проверка отложена до получения полной матрицы.", ""])
+        out.extend(["This check needs the complete matrix.", ""])
         return
-    out.extend(["| Сборка | Исправлено случаев RA | Ухудшений на ключ × повтор × сценарий | t002854 сохранён | Условие по B |",
+    out.extend(["| Build | RA cases improved | Losses by key, round and case | Kept t002854 | B rule passed |",
                 "|---|---:|---:|---|---|"])
     for build in BUILDS[:-1]:
         g = gate(result, build)
         out.append(f"| {build} | {len(g['fixed'])} | {g['worse']} | "
-                   f"{'да' if g['kept'] else 'нет'} | {'да' if g['passed'] else 'нет'} |")
-    out.extend(["", "Оценка относится к наблюдаемым свободным планам. Перед сменой формулы проверить "
-                "фактический горизонт, правильность ответа, порядок загрузок, планирование и клиентское "
-                "время отдельно. Нужна независимая отложенная серия.", ""])
+                   f"{'yes' if g['kept'] else 'no'} | {'yes' if g['passed'] else 'no'} |")
+    out.extend(["", "This test covers the observed free plans. Check the horizon, result values, "
+                "load order, planning time and client time separately before changing the formula. "
+                "A new formula needs a fresh sample.", ""])
 
 def render(result):
     n = len(result["data"])
-    out = ["# PostgreSQL · 20 сценариев с двумя ключами", "",
-           f"Загружено {n} из {n+len(result['missing'])} возможных строк при всех наблюдаемых номерах повторов. "
-           f"Проверено {n*6} планов. Все пары ниже имеют порядок **cold / hot**. "
-           "B — сумма Shared и Local Hit и Read у корня EXPLAIN. "
-           "Каждый корень сообщил ровно одну строку за один цикл. Содержание строки по EXPLAIN проверить нельзя.",
-           "", "**Что проверить первым**", "", _priority(result), ""]
+    out = ["# Two keys in 20 PostgreSQL tests", "",
+           f"Read {n} of {n+len(result['missing'])} possible records across the observed rounds "
+           f"and checked {n*6} plans. Each pair shows **key 8 / key 7** (cold / hot). "
+           "B counts shared and local buffer hits and reads at the plan root. "
+           "Each root returned one row in one loop. EXPLAIN alone cannot verify the values.",
+           "", "## First check", "", _priority(result), ""]
     _source_report(out, result)
     _diagnostics(out, result)
     _regressions(out, result)
