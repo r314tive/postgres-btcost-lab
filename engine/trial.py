@@ -96,6 +96,15 @@ def decode(log, arm, hotver):
         if "_force_" in k:
             require(indexes(p) == ["acct_" + k.split("_force_")[1]], k)
         plans[k] = body[0]
+    prior = list(re.finditer(r"^OBS prior\r?\n\s*", log, re.M))
+    if prior:
+        require(len(prior) == 1, "duplicate prior observation")
+        observed, _ = json.JSONDecoder().raw_decode(log, prior[0].end())
+        require(len(observed) == 1, "prior quantity")
+        po = observed[0]["Plan"]
+        require(po["Node Type"] == "Index Scan" and indexes(po) == ["acct_u"]
+                and po["Actual Rows"] == 1 and po["Actual Loops"] == 1, "prior path")
+        catalog["prior"] = observed[0]
     return plans, catalog, result
 
 
@@ -144,6 +153,7 @@ def run(case, arm, build, rep, source, port=55633):
                 and receipt["exit_code"] == 0 and receipt["workload_kind"] == "sql", receipt)
         try:
             plans, catalog, result = decode(p.stderr, arm, hotver)
+            require(("prior" in catalog) == ("\\echo OBS prior" in sql), "missing prior")
         except Exception:
             print(p.stderr[:650].replace(env["POSTGRES_PASSWORD"], "***"), flush=True)
             raise

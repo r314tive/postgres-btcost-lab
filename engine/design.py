@@ -44,7 +44,8 @@ def generate(seed, count=12):
     for i in range(count):
         while True:
             lo, hi = [(90, 490), (750, 1150), (1151, 1420), (1600, 3300)][i % 4]
-            p = dict(family="versions", n=rng.randint(80, 2600), updates=rng.randint(lo, hi),
+            # Preserve the original draw sequence. The frozen SQL renderer accepts n <= 2000.
+            p = dict(family="versions", n=min(2000, rng.randint(80, 2600)), updates=rng.randint(lo, hi),
                      padding=rng.choice([0, 2400, 12000]), bloat=rng.choice([0, 3000, 17000]),
                      include=i % 3 == 2, mode="custom" if (i // 2 + i) % 2 else "generic",
                      rpc=rng.choice([1.1, 4]))
