@@ -127,6 +127,39 @@ def stress():
             cases[name+label[label.index("-"):]]=(ddl+body).encode()
     return cases
 
+def repair():
+    cases={**cut(),**race(),**stress()}
+    # Measure size with the new chain in progress. Commit after the prior.
+    # No new relation growth between the two reader snapshots.
+    for n in (759,1133):
+        body=concurrent("before",count=n,refresh=True).decode()
+        start="SELECT dblink_exec('writer','BEGIN');"
+        body=once(body,start,"SELECT dblink_exec('writer','SET track_counts = off');\n"+start)
+        body=once(body,"SELECT dblink_exec('writer','ROLLBACK');\n","")
+        body=once(body,PREP+"\\echo STEP readstate",
+            "SELECT dblink_exec('writer','COMMIT');\n"+PREP+"\\echo STEP readstate")
+        body=body.replace("', 7)","', %d)"%(5000+n))
+        cases["stale%d-pinned-before.sql"%n]=body.encode()
+    return cases
+
+def twins():
+    cases={}
+    for mode,n in (("silent",1061),("normal",1061),("short",513)):
+        for key in (6,7):
+            body=concurrent("before",key=key,count=n,refresh=True).decode()
+            start="SELECT dblink_exec('writer','BEGIN');"
+            setup=("SELECT dblink_exec('writer','SET track_counts = off');\n" if mode!="normal"
+                else "SELECT dblink_exec('writer','DO $$BEGIN PERFORM pg_stat_force_next_flush(); END$$;');\n")
+            body=once(body,start,setup+start)
+            body=once(body,"SET ver=5000+i WHERE",
+                "SET ver=CASE WHEN i=%d THEN %d ELSE 5000+i END WHERE"%(n,key))
+            body=once(body,"SELECT dblink_exec('writer','ROLLBACK');\n","")
+            start_read="BEGIN;\nSELECT current_setting('enable_seqscan')"
+            body=once(body,start_read,"SELECT dblink_exec('writer','COMMIT');\n"+start_read)
+            # At read time the input digest of both reader suffixes is identical.
+            cases[mode+"-pinned-key%d.sql"%key]=body.encode()
+    return cases
+
 def classic():
     return {f"{i}{name}":sql for i,group in enumerate((fixtures.controls(),compact.fresh(),regress.stretch(),compact.repair()))
             for name,sql in group.items()}
