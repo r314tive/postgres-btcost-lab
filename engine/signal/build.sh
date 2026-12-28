@@ -8,7 +8,7 @@ test -e ready
 mkdir -p variants
 files=(src/backend/access/nbtree/{nbtree,nbtreadpage}.c src/backend/access/heap/heapam_indexscan.c src/backend/utils/adt/selfuncs.c)
 for name in "$@"; do
-  case "$name" in project|trace|pulse|guard|compact|seen) ;; *) exit 2 ;; esac
+  case "$name" in project|trace|pulse|guard|proxy|compact|seen) ;; *) exit 2 ;; esac
   dest="$H/variants/$name"
   test ! -e "$dest"
   tar xf /tmp/pg.tar -C src "${files[@]}"
