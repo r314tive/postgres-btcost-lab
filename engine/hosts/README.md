@@ -6,6 +6,22 @@ I saw a gap between running a client on the same CPU as its PostgreSQL
 backend and moving it to another CPU. I can vary how a Linux guest
 waits for work. Both runs still use a virtual machine.
 
+## Check the records
+
+I saved [the short controls](default/samples/check) and
+[the first full pair](scatter-plan.md). From this directory run
+
+```sh
+python3 -B -m unittest -q
+python3 -B readback.py default/samples/1
+python3 -B readback.py poll/samples/1
+```
+
+The first pair has 70,778,880 measured Workbench calls.
+I checked the same five server hashes and the same paths on both boots.
+One pair is too little to estimate repeatability. The short controls
+are separate from all six pairs.
+
 ## Try it on Linux
 
 Use an unprivileged user on an idle, disposable x86-64 machine.
