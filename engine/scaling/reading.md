@@ -59,6 +59,8 @@ For the gap I apply the same difference in savings as for the whole
 block. I also look at which reader finished last. In a packed block
 the busy readers are the ones with at least one call on key 7.
 
+[A further check with one backend per CPU](../placement/protocol.md)
+
 These are secondary measurements. I use the intervals to see the
 spread over epochs and keep the original four-reader question separate.
 The guest shares a machine with other work. Its counters can't isolate
