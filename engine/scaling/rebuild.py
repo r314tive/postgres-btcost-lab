@@ -9,6 +9,7 @@ import json
 
 import study
 import contrasts
+import triples
 import records
 import verify
 from evidence import digest, require
@@ -83,6 +84,7 @@ def write_tables(folder,out,sql,*,details=False):
         save(out/"clusters.csv",[{k:x.get(k) for k in cols} for x in rows])
     timed = [x for x in rows if x["stage"] in study.TIMED]
     cells = contrasts.partition(timed)
+    save(out/"triples.csv",list(triples.run(cells)))
     for name,table in contrasts.tables(cells):
         save(out/(name+".csv"),table)
         print(name,len(table))

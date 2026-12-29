@@ -2,6 +2,7 @@ from itertools import product
 import unittest
 
 import study
+import triples
 import contrasts as ct
 
 
@@ -36,6 +37,12 @@ class EstimatesTest(unittest.TestCase):
             self.assertEqual(row["gap"],0)
         self.assertEqual(self.cell.pooled("cpu"),(12,)*6)
         self.assertEqual(self.cell.pooled("queue"),(3,)*6)
+
+    def test_overlapping_subsets(self):
+        rows = list(triples.run({self.key:self.cell}))
+        self.assertEqual(len(rows),60)
+        self.assertEqual(len({r["epochs"] for r in rows}),20)
+        self.assertTrue(all(r["d"]==(2 if r["arm"]=="B" else 1) for r in rows))
 
     def test_aligned_epochs(self):
         self.assertEqual(self.cell.epochs("kpool","even"),(21,22,23,24,25,26))

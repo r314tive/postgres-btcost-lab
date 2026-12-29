@@ -65,3 +65,12 @@ These are secondary measurements. I use the intervals to see the
 spread over epochs and keep the original four-reader question separate.
 The guest shares a machine with other work. Its counters can't isolate
 the time a virtual CPU spent waiting on the host.
+
+## The old median
+
+After the first epoch I added an exploratory check on run length.
+The [earlier comparison](../readers/protocol.md) used three shuffled
+orders with their reverses. I take [all twenty triples](triples.py)
+of the six new epochs and repeat that median calculation on each.
+I keep the forward and reverse order together. These subsets overlap.
+Only 1-2-3 and 4-5-6 make up the first and second halves in time.

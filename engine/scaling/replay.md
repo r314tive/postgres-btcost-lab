@@ -1,6 +1,6 @@
 # Run it again
 
-I used six virtual CPUs on one Linux guest. The
+I used [six virtual CPUs on one Linux guest](host.md). The
 [server builds](../rules/README.md#run-it-again) take a clean
 PostgreSQL checkout, a clean Workbench checkout at the stated commit
 and the Go modules in the local cache. Use an unprivileged user on

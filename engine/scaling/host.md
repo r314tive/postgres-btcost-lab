@@ -1,0 +1,29 @@
+# Where I ran it
+
+A single QEMU guest with WHPX on a shared Windows host, six vCPUs
+and 11,000 MiB assigned to the guest. I used Alpine 3.22.8 x86-64,
+Linux 6.12.115-0-virt, GCC 14.2.0 and Python 3.12.16. The guest used
+`hyperv_clocksource_tsc_page`. Its data directories were on tmpfs.
+CPU numbers in the records are relative to the guest.
+
+The five PostgreSQL programs and Workbench have the
+[same hashes as the single-reader repeat](../rules/repeat/platform.txt).
+I used [these server settings](../trial.py) with a local socket in
+each disposable cluster. All reader traffic stayed within the guest.
+The server and the C client shared those six CPUs.
+
+```text
+182da62bdf781e516405dd500d6a4b5d5b0990a4ad6878a7179fd439adac059b  scale
+7efdb487140cc9ccaece8cdf3d7e698cd416c715b22b71ac06cfe2a819337dc0  libpq.so
+9e1bb82bf8d70f9c1dca9cf8b42b90533fd66862c78a5c4491377dfe9d7fa47f  pgworkbench
+```
+
+The guest reads `/proc/PID/schedstat` before releasing the workers and
+after collecting their replies. Those readings include boundaries
+and omit blocked time. The elapsed time uses `CLOCK_MONOTONIC`.
+I copied new Workbench records out of the guest about every 150
+seconds. Those copies and other work on the host could affect timing.
+
+The results describe these local synchronous clients, these twelve
+histories and this machine. A remote client would have a different
+round trip. I made no measurement on dedicated hardware.
