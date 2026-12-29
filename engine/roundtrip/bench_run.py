@@ -33,6 +33,14 @@ def sql(study,server,other,reverse):
     return body.replace(old,client.encode()).replace(b"STEP scale",b"STEP pgbench")
 
 
+def configure_workbench():
+    import driver
+    import trial
+    # run_signal.execute normally installs this parser. Here we call trial.run directly.
+    driver.configure()
+    trial.decode = driver.decode
+
+
 def run(base,out):
     require(os.geteuid()!=0 and (base/"rules-built").is_file(),"use the lab installation")
     out.mkdir(mode=0o700)
@@ -46,13 +54,13 @@ def run(base,out):
     os.environ.update(HOME=str(out),TMPDIR=str(out/"tmp"))
     import turns
     import trial
-    import driver
-    driver.configure()
+    configure_workbench()
     allowed = os.sched_getaffinity(0)
     require(len(allowed)>=6,"need six CPUs for the full check")
     cpus = sorted(allowed)[:6]
     bindir = base/"b8/variants/native/bin"
     data = dict(server=trial.sha((bindir/"postgres").read_bytes()),
+                workbench=trial.sha((base/"pgworkbench").read_bytes()),
                 pgbench=trial.sha((bindir/"pgbench").read_bytes()),
                 client=trial.sha((conf/"pgbench.py").read_bytes()),
                 cpus=cpus,runs=[])
@@ -72,6 +80,9 @@ def run(base,out):
                         row = trial.run("s24","pinned-live","native",i,source,15633)
                     finally:
                         os.sched_setaffinity(0,allowed)
+                    report = row["catalog"]["steps"]["pgbench"]
+                    require(report["server"]==server and report["other"]==pair[1-i],"CPU pair")
+                    bench.rates(report)
                     items.append(row)
             r[label] = items
             with (out/f"{j}-{label}.json").open("x") as f:
@@ -90,6 +101,9 @@ def check(data):
     cpus = data["cpus"]
     require(cpus==sorted(set(cpus)) and min(cpus)>=0 and len(cpus)==6,"CPU list")
     require(len(data["runs"])==3,"CPU pairs")
+    config = trial.CONF
+    if not config.endswith("unix_socket_directories='.'\n"):
+        config += "unix_socket_directories='.'\n"
     print("Server Other   Setup      Same     Other    Extra   Full same   Full other")
     for j,item in enumerate(data["runs"]):
         pair = cpus[2*j:2*j+2]
@@ -102,10 +116,12 @@ def check(data):
                             wb["workload_spec"]=="sql/bt" and r["arm"]=="pinned-live" and
                             r["case"]=="s24" and r["build"]=="native" and r["rep"]==i and
                             r["postgres"]==trial.PG_REV and r["workbench"]==trial.WB_REV and
-                            r["binary_sha"]==data["server"] and
+                            r["binary_sha"]==data["server"] and r["cli_sha"]==data["workbench"] and
+                            r["config_sha"]==trial.sha(config.encode()) and
                             r["catalog"]["steps"]["readstate"]["writer"],"Workbench receipt")
-                    require(r["source_sha"]==trial.sha(sql(turns.study,pair[i],pair[1-i],i)),
-                            "SQL")
+                    source = sql(turns.study,pair[i],pair[1-i],i)
+                    require(r["source_sha"]==trial.sha(source) and
+                            r["script_sha"]==trial.sha(trial.wrap(source.decode()).encode()),"SQL")
                     require(r["result"]=={"pins":0,"keys":[[1,"7",7,"x"],[1,"8",8,"x"]]},
                             "fixture")
                     r = r["catalog"]["steps"]["pgbench"]
@@ -136,4 +152,6 @@ if __name__=="__main__":
         if not args.file:
             native = json.loads((HERE.parent/"scaling/tables/binaries.json").read_bytes())["native"]
             require(data["server"]==native,"original server")
+            platform = (HERE.parent/"rules/repeat/platform.txt").read_text().splitlines()
+            require(data["workbench"]+"  pgworkbench" in platform,"original Workbench")
         check(data)

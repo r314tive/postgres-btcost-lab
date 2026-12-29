@@ -1,4 +1,5 @@
 from unittest import TestCase
+from unittest.mock import patch
 
 import bench_run
 import pgbench
@@ -23,6 +24,28 @@ class TestPgbench(TestCase):
                         ("without","with"),("prepared","simple"),("clients: 1","clients: 2")):
             with self.assertRaises(ValueError):
                 pgbench.parse(text.replace(old,new))
+
+    def test_driver_keeps_report(self):
+        import driver
+        import run_signal
+        import trial
+        import json
+        report = {"server":2,"rows":[{"report":example(25000)}]}
+        text = "STEP pgbench\n"+json.dumps(report)+"\n"
+        with patch.dict(vars(trial)),patch.dict(vars(run_signal)):
+            trial.decode = lambda *args: ({},{},{})
+            self.assertNotIn("steps",trial.decode(text,"pinned-live",7)[1])
+            bench_run.configure_workbench()
+            self.assertIs(trial.decode,driver.decode)
+            _,catalog,_ = trial.decode(text,"pinned-live",7)
+            self.assertEqual(catalog["steps"],{"pgbench":report})
+            with self.assertRaises(ValueError):
+                trial.decode(text+text,"pinned-live",7)
+
+    def test_invalid_rate(self):
+        for speed in [0,"9"*400]:
+            with self.assertRaises(ValueError):
+                pgbench.parse(example(speed))
 
     def test_flip(self):
         for flip in range(2):

@@ -4,6 +4,7 @@ from pathlib import Path
 from statistics import mean
 from tempfile import mkdtemp
 import json
+import math
 import os
 import re
 import shutil
@@ -27,7 +28,9 @@ def parse(text):
                   "number of failed transactions: 0 (0.000%)"):
         require(lines.count(entry)==1,entry)
     tps, = re.findall(r"^tps = ([0-9.]+) \(without initial connection time\)$",text,re.M)
-    return 1e6/float(tps)
+    speed = float(tps)
+    require(math.isfinite(speed) and speed>0,"invalid TPS")
+    return 1e6/speed
 
 
 def pinned(cmd,cpu,env,sql=""):
@@ -65,7 +68,7 @@ def rates(run):
     wall = [[],[]]
     for i,r in zip(ORDER,run["rows"]):
         k = i^run["reverse"]
-        require(r["client"]==(server,other)[k] and r["wall_ns"]>0,"client")
+        require(r["client"]==(server,other)[k] and type(r["wall_ns"]) is int and r["wall_ns"]>0,"client")
         by[k].append(parse(r["report"]))
         wall[k].append(r["wall_ns"]/(1000*N))
     return tuple(map(mean,by+wall))
