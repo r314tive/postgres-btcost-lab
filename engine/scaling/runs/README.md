@@ -12,6 +12,7 @@ The controls use earlier inputs and stay out of the comparison.
 | [03.tar.gz](03.tar.gz) | w3, p3, s3 | 312 | 39,936 | 42,762,240 |
 | [04.tar.gz](04.tar.gz) | w4, p4, s4 | 312 | 39,936 | 42,762,240 |
 | [05.tar.gz](05.tar.gz) | w5, p5, s5 | 312 | 39,936 | 42,762,240 |
+| [06.tar.gz](06.tar.gz) | w6, p6, s6 | 312 | 39,936 | 42,762,240 |
 
 The width test comes first in each epoch, then placement at four
 readers, then connection startup. To verify an archive, run the
