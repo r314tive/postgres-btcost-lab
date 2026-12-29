@@ -12,6 +12,7 @@ on the first call. I kept that call in the next test.
 | When should I keep the original plan? | [Confidence and fallback](confidence/README.md) |
 | Do two thresholds work as well? | [The same allocator on three rules](rules/README.md) |
 | Does it matter who gets key 7? | [Four readers](readers/README.md) |
+| Which reader finishes last? | [One to twelve readers](scaling/README.md) |
 
 The commands below cover the first experiment. Each follow-up has its
 own inputs and checks. All patches are experimental.
