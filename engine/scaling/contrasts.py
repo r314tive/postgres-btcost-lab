@@ -172,6 +172,17 @@ class Cell:
         return tuple(map(mean,zip(*all_b)))
 
 
+def pooled(cells):
+    """Use the same four builds, on B only, at every width and placement."""
+    for cell in cells.values():
+        for k in ("elapsed","work","gap","cpu","queue","client_wait","backend_wait","monitor"):
+            if k not in cell.fields:
+                continue
+            values = cell.pooled(k)
+            yield dict(**cell.id,metric=k,**columns("us",values),
+                       **{f"e{i+1}":x for i,x in enumerate(values)})
+
+
 def placement(cells):
     pin = {k[1]:v for k,v in cells.items() if k[0]=="pin"}
     for x,y in (("paired","four"), ("two","four"), ("long","wide"), ("plain","wide")):
@@ -193,4 +204,5 @@ def placement(cells):
 def tables(cells):
     for name in ("rates","comparisons","within","interactions","histories","epoch_rows"):
         yield name, [row for cell in cells.values() for row in getattr(cell,name)()]
+    yield "pooled",list(pooled(cells))
     yield "placement",list(placement(cells))

@@ -9,7 +9,8 @@ CPU numbers in the records are relative to the guest.
 The five PostgreSQL programs and Workbench have the
 [same hashes as the single-reader repeat](../rules/repeat/platform.txt).
 I used [these server settings](../trial.py) with a local socket in
-each disposable cluster. All reader traffic stayed within the guest.
+each disposable cluster. I turned off autovacuum, JIT and synchronous
+commit and used 256 MiB of shared buffers. All reader traffic stayed within the guest.
 The server and the C client shared those six CPUs.
 
 ```text

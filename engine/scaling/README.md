@@ -24,9 +24,11 @@ and measure new connections.
 python3 -B previous.py --verify
 python3 -B study.py
 python3 -B rebuild.py --check 01
+python3 -B four.py
 ```
 
-I will compare the six epochs together. Each complete epoch has
+[four.py](four.py) reads the parent timers directly without importing
+the analysis code. I will compare the six epochs together. Each complete epoch has
 312 clusters and 42,762,240 timed calls.
 
 ## Two separate checks
