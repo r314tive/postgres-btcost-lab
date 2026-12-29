@@ -74,3 +74,4 @@ python3 -B -m unittest -q
 - [What if I give every statement the same positions?](../rotation/README.md)
 - [Can I see it without an index?](../roundtrip/README.md)
 - [Why four?](../masks/README.md)
+- [Can I keep four connections and use fewer clients?](../sockets/README.md)

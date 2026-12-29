@@ -91,7 +91,7 @@ each cluster before comparing the two builds.
 These are separate checks on the [original question](../scaling/README.md).
 I used two mixes here and four in the original run.
 
-[Both statements](tables/interactions.csv) · [After subtraction](tables/adjusted.csv) · [The same CPUs with fixed pairs](../placement/README.md)
+[Both statements](tables/interactions.csv) · [After subtraction](tables/adjusted.csv) · [The same CPUs with fixed pairs](../placement/README.md) · [Four connections with fewer clients](../sockets/README.md)
 
 ## Check the records
 

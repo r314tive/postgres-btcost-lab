@@ -81,11 +81,18 @@ of CPUs](engine/masks/README.md), the increase moved to three
 readers on four CPUs and two on two. I could see it with two
 names for the same query on unmodified PostgreSQL.
 
+I [kept the four connections](engine/sockets/README.md) and let
+two client processes handle them. The estimates agreed more closely
+on both four and six CPUs. On four CPUs the work took longer.
+
 I also tried [the same reply without a table](engine/roundtrip/README.md).
 On this guest even [SELECT 1 with pgbench](engine/roundtrip/pgbench.md)
 took 7.61 µs on the same CPU as the server and 84.21 on another.
 You can try that part with [one file](engine/roundtrip/pgbench.py).
 
 [One block on unmodified PostgreSQL](engine/placement/one.md) · [One to twelve readers](engine/scaling/README.md) · [What the choice cost](engine/rotation/README.md#what-did-the-choice-cost) · [Including training](engine/scaling/results.md#at-100-million-calls) · [Change the comparison offline](engine/scaling/readers.html)
+
+To check the reader results offline, run
+`python3 -B engine/check_readers.py` in a clean checkout.
 
 [Experiments](engine/README.md) · [Notes](notes.md) · [Original review and patches](README.en.md#attribution) · [Reproduction](README.en.md#reproduction)

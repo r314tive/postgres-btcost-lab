@@ -21,7 +21,8 @@ The server and the C client shared those six CPUs.
 
 I used the same guest for the [placement test](../placement/README.md),
 [path replay](../price/README.md), the [window test](../roundtrip/README.md),
-the [CPU masks](../masks/README.md) and the [rotation](../rotation/README.md).
+the [CPU masks](../masks/README.md), the [rotation](../rotation/README.md),
+[pgbench](../roundtrip/pgbench.md) and the [four sockets](../sockets/README.md).
 Path replay and rotation use the same extra
 [diagnostic server](../price/tables/binaries.json). Here are the
 hashes for the separate clients.
@@ -33,9 +34,11 @@ hashes for the separate clients.
 dd556ad58dff4272e46b389d703b75cad5fb70f47fc3523e6dea1e8073d2ec54  turns (repeat)
 b421f221432fe2e2f3d0c4209aab32ac31ed5074e7836b1b83b1f7edb7a10faa  masks
 fcd19fcf1da3cdd6c47af93004d759911b7be09bd25019330fc7ab0d8ec31699  rotate
+8de30898748bb646318a9ea37ee85960b7b2495feca9b050711e65048f446789  pgbench
+82aea0b48d590c0e9d39164e75e9556fd52b538619f393f2641acf5be5fefc37  sockets
 ```
 
-The guest reads `/proc/PID/schedstat` before releasing the workers and
+The reader tests sample `/proc/PID/schedstat` before releasing the workers and
 after collecting their replies. Those readings include boundaries
 and omit blocked time. The elapsed time uses `CLOCK_MONOTONIC`.
 I copied new Workbench records out of the guest about every 150

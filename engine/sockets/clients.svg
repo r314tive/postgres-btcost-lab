@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="432" viewBox="0 0 840 432" role="img" aria-labelledby="name description">
+<title id="name">Four connections, 960 calls</title>
+<desc id="description">Four connections, 960 calls. Times in µs per completed call. Each column has its own scale, starting at zero. 6 CPUs, 4 clients, poll. Wait to run 13.79, Disagreement 2.02, Elapsed 30.93. 6 CPUs, 2 clients, poll. Wait to run 0.65, Disagreement 0.74, Elapsed 30.52. 6 CPUs, 1 clients, poll. Wait to run 0.17, Disagreement 1.19, Elapsed 31.22. 6 CPUs, 4 clients, blocking. Wait to run 13.95, Disagreement 1.82, Elapsed 31.09. 4 CPUs, 4 clients, poll. Wait to run 29.22, Disagreement 5.03, Elapsed 30.58. 4 CPUs, 2 clients, poll. Wait to run 22.60, Disagreement 1.42, Elapsed 32.91. 4 CPUs, 1 clients, poll. Wait to run 7.31, Disagreement 0.94, Elapsed 32.74. 4 CPUs, 4 clients, blocking. Wait to run 28.89, Disagreement 6.11, Elapsed 30.58.</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;fill:#162c33;font-size:15px;text-anchor:middle}
+.title{font-size:19px;font-weight:620}.head{font-size:16px;font-weight:600}.note{font-size:14px;fill:#4a6066}
+.left{text-anchor:start}.num{text-anchor:end;font-weight:600}.bg{fill:white}
+.wait{fill:#4b6c81}.spread{fill:#a43f21}.time{fill:#116664}.rule{stroke:#dbe4e5;stroke-width:1}
+@media (prefers-color-scheme:dark) {
+text{fill:#e2ebec}.note{fill:#b5c4c6}.bg{fill:#101519}
+.wait{fill:#96bbd5}.spread{fill:#ffb390}.time{fill:#8ed5d4}.rule{stroke:#345056}}
+</style>
+<rect width="840" height="432" class="bg"/>
+<text x="420" y="27" class="title">Four connections, 960 calls</text>
+<text x="420" y="51" class="note">Times in µs per completed call. Each column has its own scale, starting at zero.</text>
+<text x="35" y="86" class="head">CPUs</text>
+<text x="76" y="86" class="head left">Clients</text>
+<text x="297" y="86" class="head">Wait to run</text>
+<text x="507" y="86" class="head">Disagreement</text>
+<text x="717" y="86" class="head">Elapsed</text>
+<text x="35" y="168" class="head">6</text>
+<path class="rule" d="M12 99h816"/>
+<path class="rule" d="M205 109v110"/>
+<path class="rule" d="M415 109v110"/>
+<path class="rule" d="M625 109v110"/>
+<text x="76" y="122" class="left">4, poll</text>
+<rect class="wait" x="205" y="111" width="63.69" height="12"/>
+<text x="395" y="122" class="num wait">13.79</text>
+<rect class="spread" x="415" y="111" width="44.54" height="12"/>
+<text x="605" y="122" class="num spread">2.02</text>
+<rect class="time" x="625" y="111" width="126.90" height="12"/>
+<text x="815" y="122" class="num time">30.93</text>
+<text x="76" y="153" class="left">2, poll</text>
+<rect class="wait" x="205" y="142" width="3.03" height="12"/>
+<text x="395" y="153" class="num wait">0.65</text>
+<rect class="spread" x="415" y="142" width="16.30" height="12"/>
+<text x="605" y="153" class="num spread">0.74</text>
+<rect class="time" x="625" y="142" width="125.19" height="12"/>
+<text x="815" y="153" class="num time">30.52</text>
+<text x="76" y="184" class="left">1, poll</text>
+<rect class="wait" x="205" y="173" width="0.78" height="12"/>
+<text x="395" y="184" class="num wait">0.17</text>
+<rect class="spread" x="415" y="173" width="26.24" height="12"/>
+<text x="605" y="184" class="num spread">1.19</text>
+<rect class="time" x="625" y="173" width="128.07" height="12"/>
+<text x="815" y="184" class="num time">31.22</text>
+<path class="rule" d="M76 195h746" stroke-dasharray="3 4"/>
+<text x="76" y="215" class="left">4, blocking</text>
+<rect class="wait" x="205" y="204" width="64.43" height="12"/>
+<text x="395" y="215" class="num wait">13.95</text>
+<rect class="spread" x="415" y="204" width="40.16" height="12"/>
+<text x="605" y="215" class="num spread">1.82</text>
+<rect class="time" x="625" y="204" width="127.53" height="12"/>
+<text x="815" y="215" class="num time">31.09</text>
+<text x="35" y="309" class="head">4</text>
+<path class="rule" d="M12 240h816"/>
+<path class="rule" d="M205 250v110"/>
+<path class="rule" d="M415 250v110"/>
+<path class="rule" d="M625 250v110"/>
+<text x="76" y="263" class="left">4, poll</text>
+<rect class="wait" x="205" y="252" width="135.00" height="12"/>
+<text x="395" y="263" class="num wait">29.22</text>
+<rect class="spread" x="415" y="252" width="111.16" height="12"/>
+<text x="605" y="263" class="num spread">5.03</text>
+<rect class="time" x="625" y="252" width="125.42" height="12"/>
+<text x="815" y="263" class="num time">30.58</text>
+<text x="76" y="294" class="left">2, poll</text>
+<rect class="wait" x="205" y="283" width="104.40" height="12"/>
+<text x="395" y="294" class="num wait">22.60</text>
+<rect class="spread" x="415" y="283" width="31.28" height="12"/>
+<text x="605" y="294" class="num spread">1.42</text>
+<rect class="time" x="625" y="283" width="135.00" height="12"/>
+<text x="815" y="294" class="num time">32.91</text>
+<text x="76" y="325" class="left">1, poll</text>
+<rect class="wait" x="205" y="314" width="33.78" height="12"/>
+<text x="395" y="325" class="num wait">7.31</text>
+<rect class="spread" x="415" y="314" width="20.85" height="12"/>
+<text x="605" y="325" class="num spread">0.94</text>
+<rect class="time" x="625" y="314" width="134.32" height="12"/>
+<text x="815" y="325" class="num time">32.74</text>
+<path class="rule" d="M76 336h746" stroke-dasharray="3 4"/>
+<text x="76" y="356" class="left">4, blocking</text>
+<rect class="wait" x="205" y="345" width="133.45" height="12"/>
+<text x="395" y="356" class="num wait">28.89</text>
+<rect class="spread" x="415" y="345" width="135.00" height="12"/>
+<text x="605" y="356" class="num spread">6.11</text>
+<rect class="time" x="625" y="345" width="125.44" height="12"/>
+<text x="815" y="356" class="num time">30.58</text>
+<path class="rule" d="M12 373h816"/>
+<text x="420" y="396" class="note">Wait and elapsed time use unmodified PostgreSQL. Wait is summed over clients and backends.</text>
+<text x="420" y="418" class="note">Disagreement is the absolute difference between two estimates of the change in saving, averaged over histories.</text>
+</svg>

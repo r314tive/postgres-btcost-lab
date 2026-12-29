@@ -3,6 +3,9 @@ from copy import deepcopy
 from itertools import product
 from tempfile import TemporaryDirectory
 import unittest
+import xml.etree.ElementTree as ET
+
+import clients
 
 import sockets as f
 import check_sockets as check
@@ -29,6 +32,26 @@ def workers(j,method):
 
 
 class SocketsTest(unittest.TestCase):
+    def test_figure(self):
+        with TemporaryDirectory() as work:
+            folder = f.Path(work)
+            stock = folder/"stock.csv"
+            seq = [f"{k},{j},{method}," for k,j,method in f.GROUPS]
+            header = "cpus,clients,method,"
+            data = header+"metric,value\n"+"".join(
+                key+metric+",1\n" for key in seq for metric in ("elapsed","queue"))
+            stock.write_text(data)
+            (folder/"interactions.csv").write_text(header+"comparison,g\n"+"".join(
+                key+"choice,2\n" for key in seq))
+            chart = ET.fromstring(clients.draw(clients.read(folder)))
+            for key in ("wait","spread","time"):
+                self.assertEqual(len(chart.findall(f".//{{*}}rect[@class='{key}']")),8)
+            for bad in (data+seq[0]+"queue,1\n",data.replace("queue,1","queue,nan",1),
+                        data.replace("4,blocking","0,blocking"),data.split(seq[-1])[0]):
+                stock.write_text(bad)
+                with self.assertRaises(ValueError):
+                    clients.read(folder)
+
     def test_schedule(self):
         files = f.frozen()
         jobs = {k:len(files[k])*r*len(b) for k,(_,r,b) in f.STAGES.items()}

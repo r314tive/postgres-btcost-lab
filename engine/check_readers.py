@@ -1,0 +1,50 @@
+"""Verify the reader measurements from a checkout. No server or network."""
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+HERE = Path(__file__).resolve().parent
+TASKS = (
+    ("readers",("check.py","control.py --verify")),
+    ("scaling",("previous.py --verify","four.py","predict.py","rebuild.py",
+                "plot.py","pairs.py","viewer.py")),
+    ("placement",("check_place.py","diagram.py","one.py")),
+    ("price",("check_price.py",)),
+    ("roundtrip",("stopped.py","check_turns.py","windows.py","bench_run.py")),
+    ("masks",("check_masks.py","boundary.py")),
+    ("rotation",("check_rotate.py","swap.py")),
+    ("sockets",("check_sockets.py","clients.py")),
+)
+
+
+def check_tests(folder):
+    # Isolate tests with different modules of the same name.
+    if Path.cwd()!=HERE/folder:
+        raise SystemExit("test directory")
+    sys.path.insert(0,str(Path.cwd()))
+    suite = unittest.defaultTestLoader.discover(".")
+    result = unittest.TextTestRunner(verbosity=0).run(suite)
+    if not result.wasSuccessful() or result.skipped or not result.testsRun:
+        raise SystemExit("failed, skipped or empty suite in "+folder)
+
+
+def main():
+    if not __debug__ or sys.version_info<(3,10):
+        raise SystemExit("use Python 3.10 or later without -O")
+    if len(sys.argv)==2 and sys.argv[1] in dict(TASKS):
+        return check_tests(sys.argv[1])
+    if len(sys.argv)!=1:
+        raise SystemExit("usage: python3 -B engine/check_readers.py")
+    python = [sys.executable,"-B","-X","utf8"]
+    for folder,commands in TASKS:
+        print(folder,"tests",flush=True)
+        subprocess.run([*python,str(HERE/"check_readers.py"),folder],cwd=HERE/folder,check=True)
+        for command in commands:
+            print(folder,command,flush=True)
+            subprocess.run([*python,*command.split()],cwd=HERE/folder,check=True)
+    print("Matched the saved reader results.")
+
+
+if __name__=="__main__":
+    main()
