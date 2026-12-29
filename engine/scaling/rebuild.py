@@ -81,6 +81,7 @@ def write_tables(folder,out,sql,*,details=False):
     save(out/"stages.csv",times)
     save(out/"paths.csv",list(paths(folder)))
     save(out/"order.csv",list(early.rows(folder,sql)))
+    save(out/"sequence.csv",list(early.sequence(folder,sql)))
     if details:
         cols = ("stage","case","build","rep","slot","policy","n","calls","mode",
                 "arm","paths")+verify.CLOCKS+verify.STATS+verify.EXTRA

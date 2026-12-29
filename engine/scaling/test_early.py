@@ -19,6 +19,7 @@ class OrderTest(unittest.TestCase):
             records.unpack(study.HERE/"runs/01.tar.gz",folder,one,study.STAGES)
             rows = list(early.rows(folder,one))
             cls.rows = {(r["stage"],r["policy"],r["pair"],r["first"]):r for r in rows}
+            cls.seq = list(early.sequence(folder,one))
             cls.direct = []
             for f in (folder/"results/w1").glob("0*.json"):
                 r = json.loads(f.read_bytes())
@@ -29,6 +30,14 @@ class OrderTest(unittest.TestCase):
                 for mode,arm,i,_,_,ns,*_ in block["blocks"]:
                     if mode<2 and arm:
                         cls.direct.append((i,sign*(2*mode-1)*ns))
+
+    def test_block_positions(self):
+        self.assertEqual(len(self.seq),32+16*6)
+        for r in self.seq:
+            self.assertEqual(r["blocks"],24)
+            self.assertIsNone(r["before"])
+            self.assertGreaterEqual(r["elapsed"],r["gap"])
+            self.assertEqual(r["cpu"] is None,r["policy"]=="plain")
 
     def test_from_parent_clock(self):
         self.assertEqual(len(self.rows),7*6*3)

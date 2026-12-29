@@ -1,5 +1,5 @@
 """Follow the four pairs in order. Use only checked receipts, at four readers."""
-from collections import defaultdict
+from collections import Counter, defaultdict
 from itertools import product
 import json
 
@@ -102,3 +102,46 @@ def rows(root,stages,policies=study.SCHEDULING):
             for (pair,indices),arm in product(PAIRS,("both","A","B")):
                 yield dict(stage=stage,policy=policy,pair=pair,first=arm,
                            **summarize(cell,indices,arm))
+
+
+def sequence(root,stages,policies=study.SCHEDULING):
+    """Unmodified server, both arms, by position since connection warm-up."""
+    data = defaultdict(list)
+    count = Counter()
+    for stage in stages:
+        if stage.endswith("check") or stage.startswith("s"):
+            continue
+        count[stage[0]] += 24
+        label = "place" if stage[0]=="t" else "scale"
+        for path in sorted((root/"results"/stage).glob("[0-9][0-9][0-9][0-9].json")):
+            r = json.loads(path.read_bytes())
+            if r["build"]!="native":
+                continue
+            for g in r["catalog"]["steps"][label]["groups"]:
+                if g["n"]!=4:
+                    continue
+                policy = "wide" if stage[0]=="w" else policies[g["code"]]
+                calls = g["calls"]*4
+                for pos,block in enumerate(g["blocks"],1):
+                    m,a,pair,hot,first,wall,monitor,*workers = block
+                    stat = verify.measure(wall,monitor,workers,calls,first)
+                    row = dict(elapsed=stat["elapsed"],gap=stat["gap"],cpu=None,queue=None,
+                               before=None,after=None,stable_together=None)
+                    if monitor:
+                        row.update(cpu=stat["client"]+stat["backend"],
+                                   queue=stat["client_wait"]+stat["backend_wait"])
+                    if label=="place":
+                        row.update(before=mean(w[12]==w[13] for w in workers),
+                                   after=mean(w[14]==w[15] for w in workers),
+                                   stable_together=mean(w[12]==w[13] and w[10]==w[11]==0
+                                                        for w in workers))
+                    data[stage[0],policy,pos].append((m,a,row))
+    for (profile,policy,pos),seq in sorted(data.items()):
+        modes = 4 if profile=="w" else 2
+        n = count[profile]
+        require(len(seq)==n and sum(a for _,a,_ in seq)==n//2,"arm balance")
+        for mode in range(modes):
+            require(sum(m==mode for m,_,_ in seq)==n//modes,"mix balance")
+        rates = {k:mean(r[k] for _,_,r in seq) if v is not None else None
+                 for k,v in seq[0][2].items()}
+        yield dict(profile=profile,policy=policy,position=pos,blocks=len(seq),**rates)
