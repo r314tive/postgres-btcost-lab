@@ -135,6 +135,13 @@ class Cell:
                        positive_cases=sum(x>0 for x in case),
                        smallest=min(case),largest=max(case))
 
+    def loads(self):
+        for b in self.builds:
+            even,packed = (self.epochs(b,m,"B") for m in study.MODES[:2])
+            penalty = subtract(packed,even)
+            yield dict(**self.id,build=b,even=mean(even),packed=mean(packed),
+                       **columns("extra",penalty),**columns("pct",penalty,even))
+
     def within(self):
         if "A" in self.arms:
             for b,m in product(self.builds,self.modes):
@@ -233,7 +240,7 @@ def placement(cells):
 
 
 def tables(cells):
-    for name in ("rates","comparisons","within","interactions","histories","epoch_rows"):
+    for name in ("rates","comparisons","loads","within","interactions","histories","epoch_rows"):
         yield name, [row for cell in cells.values() for row in getattr(cell,name)()]
     yield "spread",[r for c in cells.values() for a in c.arms for r in spread(c,a)]
     yield "pooled",list(pooled(cells))

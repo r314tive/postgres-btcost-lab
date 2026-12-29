@@ -38,6 +38,14 @@ class EstimatesTest(unittest.TestCase):
         self.assertEqual(self.cell.pooled("cpu"),(12,)*6)
         self.assertEqual(self.cell.pooled("queue"),(3,)*6)
 
+    def test_cost_of_packing(self):
+        rows = {r["build"]:r for r in self.cell.loads()}
+        self.assertEqual(rows["kpool"]["extra"],0)
+        fixed = rows["kfixed"]
+        self.assertEqual(fixed["extra"],-2)
+        self.assertEqual(fixed["pct"],-200/21.5)
+        self.assertEqual(fixed["packed"]-fixed["even"],fixed["extra"])
+
     def test_placement_matches_clusters(self):
         cells = {}
         for policy in study.SCHEDULING:
