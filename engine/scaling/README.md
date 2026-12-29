@@ -12,15 +12,24 @@ contribution from the average time in the loop changed sign.
 
 [Clocks and protocol](protocol.md) · [Earlier runs](previous.csv) · [Histories](previous-cases.csv)
 
-## Next run
+## One to twelve readers
 
-I fixed the SQL and order before timing. Each block contains 960 calls.
-I vary the number of readers from one to twelve. I also change CPU
-placement at four readers, try longer blocks and measure new connections.
+I fixed the SQL and order before timing. Most blocks contain 960
+calls. I also change CPU placement at four readers, try longer blocks
+and measure new connections.
 
-[Inputs](inputs.json) · [Schedule](study.py) · [Run it again](replay.md)
+[Inputs](inputs.json) · [Calculations](reading.md) · [Workbench records](runs/README.md) · [Run it again](replay.md)
 
 ```sh
 python3 -B previous.py --verify
 python3 -B study.py
+python3 -B rebuild.py --check 01
 ```
+
+I will compare the six epochs together. Each complete epoch has
+312 clusters and 42,762,240 timed calls.
+
+## Two separate checks
+
+- [What if I already knew which index to use?](../price/protocol.md)
+- [Can I move just the backends?](../placement/protocol.md)
