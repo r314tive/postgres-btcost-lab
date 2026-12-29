@@ -33,6 +33,24 @@ def contrast(arms):
                 against_stock=live(native)-live(fixed),storage=live(native)-live(pool))
 
 
+def positions(arms):
+    by = {}
+    for row in arms:
+        if row["rotation"] in (0,2) and row["metric"]=="elapsed":
+            key = row["build"],row["mode"],row["rotation"],row["epoch"]
+            require(key not in by,"duplicate position")
+            by[key] = row["B"]-row["D"]
+    for b,m in product(f.BUILDS,study.MODES):
+        def series(i):
+            return tuple(by[b,m,i,e+1] for e in EPOCHS)
+        x,y = series(0),series(2)
+        label = tuple((a+c)/2 for a,c in zip(x,y))
+        position = tuple((a-c)/2 for a,c in zip(x,y))
+        for name,seq in (("x",x),("y",y),("label",label),("position",position)):
+            yield dict(build=b,mode=m,comparison=name,**columns("value",seq),
+                       **{f"e{i}":v for i,v in enumerate(seq,1)})
+
+
 def tables(rows):
     cells = group(rows)
     arms,comparisons,histories = [],[],[]
@@ -65,5 +83,6 @@ def tables(rows):
         data = {b:split(*(time(b,a) for a in q.ARMS)) for b in f.BUILDS}
         histories.append(dict(case=c,mode=m,**contrast(data)))
     yield "arms",arms
+    yield "positions",list(positions(arms))
     yield "comparisons",comparisons
     yield "histories",histories

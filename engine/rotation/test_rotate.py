@@ -79,6 +79,18 @@ class RotationTest(unittest.TestCase):
         v = {(r["rotation"],r["mode"],r["comparison"]):r["value"]
              for r in tables["comparisons"] if r["metric"]=="elapsed"}
         self.assertEqual(v[0,"packed","duplicate"],4)
+        self.assertEqual(len(tables["positions"]),64)
+        labels = {row["comparison"]:row["value"] for row in tables["positions"]
+                  if row["build"]=="kfixed" and row["mode"]=="packed"}
+        self.assertEqual(labels,dict(x=4,y=-4,label=0,position=4))
+        for row in tables["arms"]:
+            if row["build"]=="native":
+                row["B"] += 1
+        values = {row["comparison"]:row["value"] for row in stats.positions(tables["arms"])
+                  if row["build"]=="native" and row["mode"]=="packed"}
+        self.assertEqual(values,dict(x=5,y=-3,label=1,position=4))
+        with self.assertRaises(ValueError):
+            list(stats.positions(tables["arms"]*2))
         self.assertEqual(v["all","packed","duplicate"],0)
         self.assertEqual(v["all","packed","control"],0)
         self.assertEqual(v["all","packed","cost"],2)

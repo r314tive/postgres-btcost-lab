@@ -43,6 +43,10 @@ combination of rotation, statement and mix.
   The arm named D always means the second run of the live decision
   on a build that can choose.
 
+For [the position check](positions.md) I compare rotations 0 and 2 in `positions.csv`.
+Columns `e1` to `e6` give the six runs for each comparison.
+I use the same positions and number of blocks in both pairings.
+
 All times are µs per completed call. `elapsed` uses the parent timer.
 `backend` and `queue` sum CPU and runnable queue time on the four
 backends. `gap` is the last finish minus the mean finish.
