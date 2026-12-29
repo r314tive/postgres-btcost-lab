@@ -2,6 +2,7 @@ from collections import Counter
 from copy import deepcopy
 from itertools import permutations
 from unittest import TestCase
+import csv
 
 import loads as j
 import check_jobs as c
@@ -9,8 +10,8 @@ import check_jobs as c
 
 def pair():
     def job(pid,cpu):
-        return dict(pid=pid,cpu=cpu,policy=5,total_us=35,cpu_ns=[4000,8000,2000,3000])
-    return dict(position=2,window_ns=70000,brackets_ns=[11000]*4,jobs=[job(25,2),job(26,3)])
+        return dict(pid=pid,cpu=cpu,policy=5,total_us=35)
+    return dict(position=2,window_ns=70000,jobs=[job(25,2),job(26,3)])
 
 
 def check(test):
@@ -31,8 +32,8 @@ class Jobs(TestCase):
 
     def test_operating_times(self):
         check(pair())
-        for field,bad in (("cpu",3),("pid",24),("pid",26),("total_us",14),
-                          ("total_us",80),("cpu_ns",[5000]*3),("cpu_ns",[18000,0,0,0]),
+        for field,bad in (("cpu",3),("pid",24),("pid",26),("total_us",0),
+                          ("total_us",80),("cpu_ns",[0]*4),
                           ("policy",0)):
             rec = pair()
             rec["jobs"][0][field] = bad
@@ -49,8 +50,45 @@ class Jobs(TestCase):
         timed = b"        b->start=ns();\n        notify_all('G',b->first);\n        wait_all('D');\n        b->finish=ns();"
         for code in (original,changed):
             self.assertEqual(code.count(timed),1)
-        self.assertLess(changed.index(b"sample_jobs(g,j%4,0);"),changed.index(timed))
-        self.assertLess(changed.index(timed),changed.index(b"sample_jobs(g,j%4,1);"))
+        self.assertLess(changed.index(b"launch_jobs(g,b->pair);"),changed.index(timed))
+        self.assertLess(changed.index(timed),changed.index(b"stop_jobs(g);"))
+        self.assertNotIn(b"clock_getcpuclockid",changed)
+        self.assertIn(b"wait4(j->pid",changed)
+
+    def test_accounting(self):
+        self.assertEqual(c.contribution(35,70000,40000),(3000,37000))
+        self.assertEqual(c.contribution(27,70000,40000),(0,29000))
+        self.assertEqual(c.contribution(70,70000,40000),(38000,40000))
+        for total,window,timed in ((0,1,1),(73,70000,40000),(1,30,31)):
+            with self.assertRaises(ValueError):
+                c.contribution(total,window,timed)
+        # Compare with every legal split at whole microseconds.
+        for when in range(41):
+            for outside in range(31):
+                if when+outside:
+                    lo,hi = c.contribution(when+outside,70000,40000)
+                    self.assertLessEqual(lo,when*1000)
+                    self.assertGreaterEqual(hi,when*1000)
+
+    def test_rejected_clocks(self):
+        with (j.HERE/"rejected.csv").open(newline="",encoding="ascii") as f:
+            points = [{k:int(v) for k,v in r.items()} for r in csv.DictReader(f)]
+        self.assertEqual(len(points),720)
+        diff = [r["process_ns"]-r["elapsed_ns"] for r in points]
+        self.assertEqual(sum(d>2000 for d in diff),52)
+        self.assertEqual(max(diff),871600)
+        jobs = {}
+        for r in points:
+            key = tuple(r[k] for k in ("cluster","layout","pair","position","cpu"))
+            jobs.setdefault(key,[]).append(r)
+        self.assertEqual(len(jobs),180)
+        for group in jobs.values():
+            self.assertEqual([r["block"] for r in group],list(range(4)))
+            for key in ("lifetime_us","window_ns"):
+                self.assertEqual(len({r[key] for r in group}),1)
+            full = group[0]["lifetime_us"]*1000
+            self.assertLessEqual(sum(r["process_ns"] for r in group),full)
+            self.assertLess(full,group[0]["window_ns"])
 
     def test_known_answers(self):
         fake = []
@@ -76,7 +114,7 @@ class Jobs(TestCase):
                                 pos = j.POSITIONS[square[pair]] if layout in j.PINNED else "off"
                                 row.append(dict(case=case,stage=stage,rep=rep,build=build,layout=layout,
                                                 pair=pair,hot=hot,position=pos,arm="AB"[a],wall_ns=960000,
-                                                loop_ns=0,mode=("even","packed")[m],ab=1,cd=1,cd_last=.5))
+                                                mode=("even","packed")[m],ab=1,cd=1,cd_last=.5))
             cells = list(c.cells(row))
             self.assertEqual(len(cells),40)
             self.assertTrue(all(g["blocks"]==24 and g["vs_native"]==0 for g in cells))

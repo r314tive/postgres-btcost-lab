@@ -12,6 +12,9 @@ CPUs. Leave the clients and backends alone.
 This changes scheduling too. A loop can compete with the other
 process on that CPU. I can't use it to put a price on a VM exit.
 
+Update before the main run. I [changed how I read CPU time](clocks.md)
+after two rejected pilots.
+
 ## Four positions
 
 Number the six CPUs after the usual rotation for the schedule

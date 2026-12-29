@@ -17,31 +17,57 @@ from rebuild import save
 def block_rows(stage,r):
     for group in r["catalog"]["steps"]["place"]["groups"]:
         layout = j.POLICIES[group["code"]]
-        for q,b in enumerate(group["blocks"]):
+        for b in group["blocks"]:
             m,a,pair,hot,_,wall,_ = b[:7]
             rec = group["background"][pair]
             active = j.POSITIONS[rec["position"]]
-            cpu = sum(x["cpu_ns"][q%4] for x in rec["jobs"])
             side = w.check_place.sides(b[7:]) if group["n"]==4 else {}
             yield dict(stage=stage,case=r["case"],rep=r["rep"],build=r["build"],layout=layout,
                        position=active,mode=("even","packed")[m],arm="AB"[a],pair=pair,hot=hot,
-                       wall_ns=wall,loop_ns=cpu,**side)
+                       wall_ns=wall,**side)
 
 
-def clocks(groups):
-    counts = seconds = zero = windows = padding = 0
+def contribution(total_us,window,timed):
+    # A single loop cannot run on two CPUs at once. Allow two microseconds
+    # for the sum of user and system times returned in whole microseconds.
+    require(0<timed<window and 0<total_us*1000<=window+2000,"loop times")
+    low = max(0,total_us*1000-2000-(window-timed))
+    high = min(timed,total_us*1000+2000)
+    require(low<=high,"loop bounds")
+    return low,high
+
+
+def clocks(groups,build):
     for g in groups:
+        layout = j.POLICIES[g["code"]]
         for i,bg in enumerate(g["background"]):
-            group = g["blocks"][i*4:i*4+4]
-            windows += bg["window_ns"]
-            for job in bg["jobs"]:
-                counts += 1
-                seconds += job["total_us"]
-                zero += int(not sum(job["cpu_ns"]))
-            if bg["jobs"]:
-                padding += sum(bg["brackets_ns"])-sum(b[5] for b in group)
-    require(counts==30,"expected two loops in three positions on five groups")
-    return counts,seconds,zero,windows,padding
+            timed = sum(b[5] for b in g["blocks"][i*4:i*4+4])
+            win = bg["window_ns"]
+            values = [child["total_us"] for child in bg["jobs"]]
+            limits = [contribution(t,win,timed) for t in values]
+            yield dict(build=build,layout=layout,position=j.POSITIONS[bg["position"]],
+                       timed_ns=timed,window_ns=win,jobs=len(values),cpu_us=sum(values),
+                       low_ns=sum(a for a,b in limits),high_ns=sum(b for a,b in limits),
+                       active=sum(a>0 for a,b in limits))
+
+
+def activity(stage,records):
+    selected = defaultdict(list)
+    for r in records:
+        if r["layout"] in j.PINNED:
+            selected[r["layout"],r["position"],r["build"]].append(r)
+    require(len(selected)==60,"loop group count")
+    for (layout,pos,build),items in sorted(selected.items()):
+        require(len(items)==24,"two orders and twelve histories")
+        calls = 4*960*len(items)
+        def total(k):
+            return sum(r[k] for r in items)
+        jobs = total("jobs")
+        require(jobs==(0 if pos=="off" else 48),"loop processes")
+        yield dict(stage=stage,layout=layout,position=pos,build=build,calls=calls,
+                   jobs=jobs,positive_floor=total("active"),total_us=total("cpu_us")/calls,
+                   timed_min_us=total("low_ns")/(1000*calls),timed_max_us=total("high_ns")/(1000*calls),
+                   window_us=total("window_ns")/(1000*calls),wall_us=total("timed_ns")/(1000*calls))
 
 
 def setup(folder,stage):
@@ -67,7 +93,7 @@ def setup(folder,stage):
     return host,bins,clock["elapsed_ns"]
 
 
-def read(folder,stage):
+def read(folder,stage,details=None):
     host,bins,elapsed = setup(folder,stage)
     sql = j.inputs(stage)
     small = stage=="jcheck"
@@ -92,17 +118,23 @@ def read(folder,stage):
                     and r["cli_sha"]==bins["pgworkbench"],"measured binaries")
             rows.extend(block_rows(stage,r))
             wall.append(r["wall_s"])
-            usage.append(clocks(r["catalog"]["steps"]["place"]["groups"]))
+            usage.extend(clocks(r["catalog"]["steps"]["place"]["groups"],r["build"]))
     require(len(rows)==clusters*128,"block count")
     timed = sum(r["wall_ns"] for r in rows)
-    loop = sum(r["loop_ns"] for r in rows)
-    jobs,cost,zero,windows,padding = map(sum,zip(*usage))
-    require(0<timed<windows<fsum(wall)*1e9<=elapsed+clusters*1000000,"stage time")
-    require(0<loop<=cost*1000+jobs*2000,"loop time")
+    require(len(usage)==clusters*32,"loop groups")
+    def total(k):
+        return sum(r[k] for r in usage)
+    require(total("jobs")==clusters*30,"two loops in three positions on five groups")
+    require(0<timed==total("timed_ns")<total("window_ns")<fsum(wall)*1e9<=elapsed+clusters*1000000,
+            "stage time")
+    require(0<total("low_ns")<=total("high_ns")<=2*timed,"activity")
     budget = dict(stage=stage,clusters=clusters,blocks=len(rows),calls=len(rows)*960,
-                  driver_s=elapsed/1e9,clusters_s=fsum(wall),window_s=windows/1e9,timed_s=timed/1e9,
-                  jobs=jobs,zero_for_four_blocks=zero,loop_cpu_s=cost/1e6,
-                  loop_cpu_in_brackets_s=loop/1e9,bracket_extra_s=padding/1e9)
+                  driver_s=elapsed/1e9,clusters_s=fsum(wall),window_s=total("window_ns")/1e9,
+                  timed_s=timed/1e9,jobs=total("jobs"),positive_floor=total("active"),
+                  loop_cpu_s=total("cpu_us")/1e6,timed_min_s=total("low_ns")/1e9,
+                  timed_max_s=total("high_ns")/1e9)
+    if details is not None and not small:
+        details.extend(activity(stage,usage))
     return host,bins,rows,budget
 
 
@@ -134,7 +166,7 @@ def cells(rows):
                            native=native,kpool=pool,kfixed=live,
                            vs_native=native-live,vs_pool=pool-live,within=elapsed("kfixed","A")-live,
                            same_statement=elapsed("native","A")-native,
-                           job_cpu=mean(x["loop_ns"] for x in blocks)/960000,**sides)
+                           **sides)
 
 
 def outcomes(groups):
@@ -171,11 +203,11 @@ def balance(rows):
 def verify(source,out):
     expected = list(j.STAGES)
     require({p.name for p in source.iterdir()}==set(expected),"boot list")
-    all_cells,clocks,metrics = [],[],{}
+    all_cells,clocks,metrics,details = [],[],{},[]
     control = None
     part = []
     for stage in expected:
-        host,bins,rows,budget = read(source/stage,stage)
+        host,bins,rows,budget = read(source/stage,stage,details)
         if control is None:
             control = host,bins
         require(control==(host,bins),"guest or binary changed")
@@ -206,7 +238,9 @@ def verify(source,out):
         summary.append(dict(metric=key,mean_us=mean(vals),first_four=mean(vals[:4]),last_four=mean(vals[4:]),
                             positive=sum(t>0 for t in vals),**series))
     out.mkdir()
-    for name,data in (("boots",all_cells),("groups",totals),("gaps",summary),("budget",clocks)):
+    require(len(details)==480,"activity table")
+    for name,data in (("boots",all_cells),("groups",totals),("gaps",summary),
+                      ("budget",clocks),("loops",details)):
         save(out/(name+".csv"),data)
     for r in summary:
         if r["metric"] in ("first","second","unused","symmetric"):

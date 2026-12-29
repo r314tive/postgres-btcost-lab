@@ -13,13 +13,12 @@ static const int sequence[4]={OFF,SPARE,CD,AB};
 typedef struct {
     pid_t pid;
     int cpu;
-    clockid_t timer;
-    uint64_t stamp, elapsed[4], total;
+    uint64_t total;
 } Job;
 
 typedef struct {
     int position;
-    uint64_t opened, closed, brackets[4];
+    uint64_t opened, closed;
     Job jobs[2];
 } Background;
 
@@ -78,29 +77,11 @@ static void launch_jobs(Background *g, int pair) {
             expect(ready[0],'I');
             close(ready[0]);
             check_job(j);
-            if (clock_getcpuclockid(j->pid,&j->timer)) fail("loop clock");
         }
     }
     /* Leave the same pause before the first block in every position. */
     struct timespec pause={.tv_nsec=3000000};
     if (nanosleep(&pause,NULL)) fail("pause");
-}
-
-static void sample_jobs(Background *g, int index, int after) {
-    if (g->position==OFF) return;
-    if (!after) g->brackets[index]=ns();
-    for (int i=0;i<2;++i) {
-        Job *j=&g->jobs[i];
-        struct timespec t;
-        if (clock_gettime(j->timer,&t)) fail("loop time");
-        uint64_t now=(uint64_t)t.tv_sec*1000000000+t.tv_nsec;
-        if (!after) j->stamp=now;
-        else {
-            if (now<j->stamp) fail("loop clock reversed");
-            j->elapsed[index]=now-j->stamp;
-        }
-    }
-    if (after) g->brackets[index]=ns()-g->brackets[index];
 }
 
 static uint64_t us(struct timeval t) {
@@ -127,16 +108,12 @@ static void print_jobs(void) {
     printf("],\"background\":[");
     for (int k=0;k<4;++k) {
         Background *g=&bg[k];
-        printf("%s{\"position\":%d,\"window_ns\":%" PRIu64 ",\"brackets_ns\":[",
+        printf("%s{\"position\":%d,\"window_ns\":%" PRIu64 ",\"jobs\":[",
                k?",":"",g->position,g->closed-g->opened);
-        for (int v=0;v<4;++v) printf("%s%" PRIu64,v?",":"",g->brackets[v]);
-        printf("],\"jobs\":[");
         if (g->position!=OFF) for (int i=0;i<2;++i) {
             Job *j=&g->jobs[i];
-            printf("%s{\"pid\":%d,\"cpu\":%d,\"policy\":%d,\"total_us\":%" PRIu64 ",\"cpu_ns\":[",
+            printf("%s{\"pid\":%d,\"cpu\":%d,\"policy\":%d,\"total_us\":%" PRIu64 "}",
                    i?",":"",(int)j->pid,j->cpu,SCHED_IDLE,j->total);
-            for (int v=0;v<4;++v) printf("%s%" PRIu64,v?",":"",j->elapsed[v]);
-            printf("]}");
         }
         printf("]}");
     }

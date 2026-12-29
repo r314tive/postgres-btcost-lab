@@ -46,10 +46,8 @@ def program():
         (b"    memset(schedule,0,", b"    memset(bg,0,sizeof(bg));\n    memset(schedule,0,"),
         (b"        snapshot(b,0);", b"""        Background *g=&bg[b->pair];
         if (j%4==0) launch_jobs(g,b->pair);
-        snapshot(b,0);
-        sample_jobs(g,j%4,0);"""),
-        (b"        snapshot(b,1);", b"""        sample_jobs(g,j%4,1);
-        snapshot(b,1);
+        snapshot(b,0);"""),
+        (b"        snapshot(b,1);", b"""        snapshot(b,1);
         if (j%4==3) stop_jobs(g);"""),
         (b"argc!=12",b"argc!=13"),
         (b"    choose_cpus();",b"""    if (!getuid() || argv[12][0]<'0' || argv[12][0]>'3' || argv[12][1])
@@ -81,27 +79,19 @@ def inputs(stage):
 
 
 def check_pair(rec,blocks,pos,cpus,pids):
-    require(set(rec)=={"position","window_ns","brackets_ns","jobs"},"loop record")
+    require(set(rec)=={"position","window_ns","jobs"},"loop record")
     require(type(rec["position"]) is int and rec["position"]==pos,"wrong position")
     mask = [cpus[i] for i in MASKS[pos]]
     require([j["cpu"] for j in rec["jobs"]]==mask,"wrong loop CPUs")
     window = rec["window_ns"]
     require(type(window) is int and sum(b[5] for b in blocks)<window<240*10**9,"loop window")
-    limits = rec["brackets_ns"]
-    require(len(limits)==len(blocks)==4 and all(type(t) is int for t in limits),"loop count")
-    if pos==0:
-        require(limits==[0]*4,"off position")
-        return
-    require(all(t>=b[5] for t,b in zip(limits,blocks)) and sum(limits)<window,"clock brackets")
+    require(len(blocks)==4,"four blocks per position")
     for j in rec["jobs"]:
-        require(set(j)=={"pid","policy","cpu","cpu_ns","total_us"},"loop fields")
+        require(set(j)=={"pid","policy","cpu","total_us"},"loop fields")
         w.width.add_pid(pids,j["pid"])
         require(type(j["cpu"]) is int and type(j["policy"]) is int and j["policy"]==5,"SCHED_IDLE")
-        values,total = j["cpu_ns"],j["total_us"]
+        total = j["total_us"]
         require(type(total) is int and 0<total*1000<=window+2000,"loop CPU time")
-        require(len(values)==4 and all(type(v) is int and 0<=v<=b+2000
-                for v,b in zip(values,limits)),"loop samples")
-        require(sum(values)<=total*1000+2000,"loop CPU budget")
 
 
 def client(data,stage,job):
