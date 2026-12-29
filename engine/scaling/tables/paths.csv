@@ -1,0 +1,61 @@
+case,build,key7_plan,decision,plans
+below,kfixed,V,confident V,2304
+below,klinear,V,confident V,1728
+below,kplus,U,abstain before V,2304
+below,kpool,U,original,2304
+below,native,U,original,2304
+both,kfixed,V,confident V,2304
+both,klinear,V,confident V,1728
+both,kplus,V,confident V,2304
+both,kpool,U,original,2304
+both,native,U,original,2304
+broad,kfixed,V,confident V,2304
+broad,klinear,U,recent negative evidence,1728
+broad,kplus,U,recent negative evidence,2304
+broad,kpool,U,original,2304
+broad,native,U,original,2304
+cheap,kfixed,U,abstain before V,2304
+cheap,klinear,U,abstain before V,1728
+cheap,kplus,U,abstain before V,2304
+cheap,kpool,U,original,2304
+cheap,native,U,original,2304
+common,kfixed,U,abstain on frequent value,2304
+common,klinear,U,abstain on frequent value,1728
+common,kplus,U,abstain on frequent value,2304
+common,kpool,U,original,2304
+common,native,U,original,2304
+drift,kfixed,U,recent negative evidence,2304
+drift,klinear,U,recent negative evidence,1728
+drift,kplus,U,recent negative evidence,2304
+drift,kpool,U,original,2304
+drift,native,U,original,2304
+hidden,kfixed,U,recent negative evidence,2304
+hidden,klinear,U,recent negative evidence,1728
+hidden,kplus,U,recent negative evidence,2304
+hidden,kpool,U,original,2304
+hidden,native,U,original,2304
+long,kfixed,V,confident V,2304
+long,klinear,V,confident V,1728
+long,kplus,V,confident V,2304
+long,kpool,U,original,2304
+long,native,U,original,2304
+many,kfixed,V,confident V,2304
+many,klinear,U,abstain before V,1728
+many,kplus,U,abstain before V,2304
+many,kpool,U,original,2304
+many,native,U,original,2304
+middle,kfixed,V,confident V,2304
+middle,klinear,V,confident V,1728
+middle,kplus,U,recent negative evidence,2304
+middle,kpool,U,original,2304
+middle,native,U,original,2304
+other,kfixed,U,small or unavailable U,2304
+other,klinear,U,small or unavailable U,1728
+other,kplus,U,small or unavailable U,2304
+other,kpool,U,original,2304
+other,native,U,original,2304
+small,kfixed,V,confident V,2304
+small,klinear,U,abstain before V,1728
+small,kplus,U,abstain before V,2304
+small,kpool,U,original,2304
+small,native,U,original,2304

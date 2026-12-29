@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="438" viewBox="0 0 800 438" role="img" aria-labelledby="title desc">
+<title id="title">Time saved by two thresholds over the original plan with the same batch allocator</title>
+<desc id="desc">The first two columns give savings per completed call. The plot is packed minus even. Whiskers cover the central 95 percent of whole epoch draws.</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;fill:#162c33;font-variant-numeric:tabular-nums}
+.head{font-weight:620}.sub{fill:#4a6066;font-size:14px}.bg{fill:#fff}
+.band{fill:#edf5f4}.grid{stroke:#dbe4e5;stroke-width:1}.zero{stroke:#73898b;stroke-width:1.3}
+.ink{stroke:#165e67;fill:#165e67}.label{fill:#165e67;font-weight:600}
+@media (prefers-color-scheme:dark){
+text{fill:#e2ebec}.bg{fill:#101519}.sub{fill:#b5c4c6}.band{fill:#1b3032}
+.grid{stroke:#2e4144}.zero{stroke:#8da0a3}.ink{stroke:#8ed5d4;fill:#8ed5d4}.label{fill:#8ed5d4}}
+</style>
+<rect width="800" height="438" class="bg"/>
+<text x="18" y="30" text-anchor="start" class="head">Time saved per completed call, µs</text>
+<text x="780" y="30" text-anchor="end" class="sub">Thresholds vs. original plan · same allocator</text>
+<text x="18" y="72" text-anchor="start" class="head">Readers</text>
+<text x="172" y="72" text-anchor="end" class="head">Even</text>
+<text x="275" y="72" text-anchor="end" class="head">Packed</text>
+<text x="497" y="72" text-anchor="middle" class="head">Packed − even</text>
+<text x="780" y="72" text-anchor="end" class="head">Change</text>
+<rect x="4" y="215" width="792" height="42" rx="3" class="band"/>
+<path d="M12 89H788" class="grid"/>
+<path d="M12 131H788" class="grid"/>
+<path d="M12 173H788" class="grid"/>
+<path d="M12 215H788" class="grid"/>
+<path d="M12 257H788" class="grid"/>
+<path d="M12 299H788" class="grid"/>
+<path d="M12 341H788" class="grid"/>
+<path d="M12 383H788" class="grid"/>
+<path d="M319 89V383" class="grid"/>
+<path d="M494.5 89V383" class="zero"/>
+<path d="M670 89V383" class="grid"/>
+<text x="51" y="115" text-anchor="middle" class="">1</text>
+<text x="172" y="115" text-anchor="end" class="">−0.70</text>
+<text x="275" y="115" text-anchor="end" class="">−0.78</text>
+<text x="780" y="115" text-anchor="end" class="label">−0.07</text>
+<g class="ink"><path stroke-width="2" d="M419.19 110H540.27M419.19 105v10M540.27 105v10"/><circle cx="478.63" cy="110" r="4.3"/></g>
+<text x="51" y="157" text-anchor="middle" class="">2</text>
+<text x="172" y="157" text-anchor="end" class="">−0.41</text>
+<text x="275" y="157" text-anchor="end" class="">−0.04</text>
+<text x="780" y="157" text-anchor="end" class="label">+0.36</text>
+<g class="ink"><path stroke-width="2" d="M552.56 152H590.39M552.56 147v10M590.39 147v10"/><circle cx="573.59" cy="152" r="4.3"/></g>
+<text x="51" y="199" text-anchor="middle" class="">3</text>
+<text x="172" y="199" text-anchor="end" class="">−0.22</text>
+<text x="275" y="199" text-anchor="end" class="">+0.13</text>
+<text x="780" y="199" text-anchor="end" class="label">+0.35</text>
+<g class="ink"><path stroke-width="2" d="M558.44 194H582.63M558.44 189v10M582.63 189v10"/><circle cx="570.31" cy="194" r="4.3"/></g>
+<text x="51" y="241" text-anchor="middle" class="head">4</text>
+<text x="172" y="241" text-anchor="end" class="head">+0.03</text>
+<text x="275" y="241" text-anchor="end" class="head">+0.38</text>
+<text x="780" y="241" text-anchor="end" class="label">+0.35</text>
+<g class="ink"><path stroke-width="2" d="M476.80 236H649.22M476.80 231v10M649.22 231v10"/><circle cx="572.24" cy="236" r="4.3"/></g>
+<text x="51" y="283" text-anchor="middle" class="">6</text>
+<text x="172" y="283" text-anchor="end" class="">+0.61</text>
+<text x="275" y="283" text-anchor="end" class="">+0.47</text>
+<text x="780" y="283" text-anchor="end" class="label">−0.14</text>
+<g class="ink"><path stroke-width="2" d="M374.85 278H544.09M374.85 273v10M544.09 273v10"/><circle cx="463.59" cy="278" r="4.3"/></g>
+<text x="51" y="325" text-anchor="middle" class="">8</text>
+<text x="172" y="325" text-anchor="end" class="">−0.08</text>
+<text x="275" y="325" text-anchor="end" class="">−0.07</text>
+<text x="780" y="325" text-anchor="end" class="label">+0.01</text>
+<g class="ink"><path stroke-width="2" d="M443.78 320H546.96M443.78 315v10M546.96 315v10"/><circle cx="497.03" cy="320" r="4.3"/></g>
+<text x="51" y="367" text-anchor="middle" class="">12</text>
+<text x="172" y="367" text-anchor="end" class="">−0.14</text>
+<text x="275" y="367" text-anchor="end" class="">+0.04</text>
+<text x="780" y="367" text-anchor="end" class="label">+0.18</text>
+<g class="ink"><path stroke-width="2" d="M512.24 362H558.77M512.24 357v10M558.77 357v10"/><circle cx="534.85" cy="362" r="4.3"/></g>
+<text x="319" y="404" text-anchor="middle" class="sub">−0.80</text>
+<text x="494.5" y="404" text-anchor="middle" class="sub">0</text>
+<text x="670" y="404" text-anchor="middle" class="sub">+0.80</text>
+<text x="18" y="427" text-anchor="start" class="sub">240 of 960 calls on key 7. Lines show 95% intervals from resampling six epochs.</text>
+</svg>

@@ -23,6 +23,8 @@ That gave +0.487 and +0.481 µs. Both intervals included zero.
 
 [Protocol](protocol.md) · [Repeat](repeat/protocol.md) · [Inputs](inputs.json) · [Client](readers.c)
 
+[One to twelve readers and the time of the last reply](../scaling/README.md)
+
 ## Check the numbers
 
 Run these in this directory with Python 3.10 or later.

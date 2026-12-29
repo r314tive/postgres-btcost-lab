@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Who gets key 7? · PostgreSQL</title>
+<style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#152e35;--dim:#4d646b;--rule:#dbe4e5;--soft:#edf5f4;--accent:#116664;--loss:#a23f22;--line:#7a9397}
+@media(prefers-color-scheme:dark){
+:root{--paper:#101519;--ink:#edf2f2;--dim:#b1c2c6;--rule:#2e4144;--soft:#1b3032;--accent:#8ed5d4;--loss:#ffab91;--line:#8da0a3}}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:970px;margin:auto;padding:36px 32px 64px}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.2;font-weight:625;letter-spacing:-.035em}
+h1{font-size:clamp(29px,4vw,39px);margin:6px 0 12px}
+h2{font-size:clamp(20px,3vw,24px);margin:28px 0 9px}
+p{max-width:76ch}p+p{margin-top:7px}
+small,.note,label,footer{font-size:14px;color:var(--dim)}
+small{font-family:ui-monospace,monospace}
+.controls{margin:26px 0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+select,input[type=number]{background:var(--paper);color:var(--ink);font:inherit;font-size:16px;width:100%;margin-top:4px;padding:8px 9px;border:1px solid var(--line);border-radius:5px;min-height:42px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#chart{margin:15px 0 5px}
+.row{display:grid;grid-template-columns:1.2fr 1fr 1fr 3.2fr 1fr;gap:12px;align-items:center;text-align:right}
+.row>span:first-child{text-align:left}
+.header{font-size:14px;font-weight:550;color:var(--dim);padding:4px 13px 10px}
+.header span:nth-child(4){text-align:center}
+button.row{width:100%;color:inherit;font:inherit;font-variant-numeric:tabular-nums;cursor:pointer;background:var(--paper);padding:11px 13px;border:0;border-top:1px solid var(--rule)}
+button.row:last-child{border-bottom:1px solid var(--rule)}
+button.row:hover,button[aria-pressed=true]{background:var(--soft)}
+button[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--accent)}
+button[aria-pressed=true]>span:first-child{font-weight:680}
+.bar{height:20px;position:relative;display:block;background:linear-gradient(to right,transparent calc(50% - .5px),var(--line) calc(50% - .5px),var(--line) calc(50% + .5px),transparent calc(50% + .5px))}
+.bar i,.bar b{position:absolute;background:var(--accent);top:9px;height:2px}
+.bar i::before,.bar i::after{content:"";position:absolute;top:-4px;left:0;width:1.5px;height:10px;background:inherit}
+.bar i::after{left:auto;right:0}
+.bar b{width:9px;height:9px;top:5.5px;transform:translateX(-50%);border-radius:50%}
+.delta,.pos{color:var(--accent);font-weight:615}.neg{color:var(--loss);font-weight:615}
+#axis{padding:0 13px;color:var(--dim);font-size:13px}
+#axis span{display:flex;justify-content:space-between;grid-column:4}
+#caption{margin-bottom:20px}
+.detail{margin:25px 0 10px;padding-top:20px;border-top:2px solid var(--ink)}
+.detail h2{margin-top:0}
+#estimate{margin-top:5px}
+#project{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:18px;align-items:center}
+#project label:first-child{white-space:nowrap;display:flex;align-items:center;gap:9px}
+#project input[type=number]{width:125px;margin:0}
+input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;vertical-align:-3px;margin:0 7px 0 0}
+#bill{margin:8px 0 16px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+th,td{font-weight:400;text-align:right;padding:8px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:550;color:var(--dim);font-size:14px}
+th:first-child,td:first-child{text-align:left;padding-left:4px}
+details{border-bottom:1px solid var(--rule);padding:12px 0}
+details table{margin-bottom:10px}summary{cursor:pointer;font-weight:550}
+details p{margin:10px 0 8px}footer{margin-top:22px}
+code{font-size:.96em} [hidden]{display:none!important}
+@media(max-width:720px){
+main{padding:24px 18px 44px}
+.controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.controls label:first-child{grid-column:1/-1}
+.row{gap:7px;grid-template-columns:1.3fr 1fr 1fr 2fr 1fr}
+.header,button.row{padding:10px 8px}
+th,td{padding:7px 5px}
+}
+@media(max-width:560px){
+body{font-size:15px}
+.row{grid-template-columns:1.18fr 1fr 1fr 1.05fr;gap:5px}
+.header span:nth-child(4){display:none}
+button.row .bar{grid-area:2/1/3/-1;margin:0 3px;height:16px}
+button.row{padding:7px 8px 10px}
+#axis{padding:0 11px}#axis span{grid-column:1/-1}
+.controls{grid-template-columns:1fr}
+select{max-width:100%}input[type=number]{max-width:115px}
+table{table-layout:fixed}td,th{font-size:13px;overflow-wrap:anywhere;padding:8px 3px}
+#bill th:nth-child(2),#bill th:nth-child(3){width:20%}
+#bill th:first-child{width:18%}
+#bill td:last-child,#bill th:last-child{width:23%}
+}
+@media(max-width:370px){
+main{padding:18px 10px 38px}.row,.header{font-size:13px!important}
+#bill td,#bill th{font-size:12px;padding:7px 1px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<small>PostgreSQL / B-tree</small>
+<h1>Who gets key 7?</h1>
+<p>One in four calls uses key 7. I spread them evenly or gave as many as possible to the same reader. Each reader makes the same number of calls. The block ends at the last reply.</p>
+</header>
+<section class="controls" aria-label="Comparison">
+<label>Experiment<select id="profile"><option value="width">Warmed statements</option><option value="startup">Fresh connections</option><option value="pin">Four readers, CPU placement</option></select></label>
+<label>Choice<select id="build"></select></label>
+<label>Compare with<select id="base"></select></label>
+</section>
+<h2>Time saved per completed call</h2>
+<p id="guide" class="note"></p>
+<div id="chart" role="group" aria-label="Select a row"></div>
+<div class="row" id="axis"><span></span></div>
+<p class="note" id="caption">The dot is packed minus even. The line shows a 95% interval from resampling six epochs. A positive change can mean a smaller loss.</p>
+<section class="detail">
+<h2 id="selected"></h2>
+<p id="estimate" aria-live="polite"></p>
+<div id="project">
+<label><input id="volume" type="number" value="100" step="any" min="0" max="1000000"> million calls</label>
+<label id="feeSwitch"><input type="checkbox" id="charge" checked>Charge for training once</label>
+</div>
+<p class="note" id="cost"></p>
+<table id="bill"><thead><tr><th>Mix</th><th>Base, µs</th><th>Choice, µs</th><th>Saved, µs</th><th>Net, s</th></tr></thead><tbody></tbody></table>
+<p class="note" id="bounds"></p>
+</section>
+<details><summary>Each of the six epochs</summary>
+<p class="note">Change in saving when the calls on key 7 are packed, in µs per completed call. Each epoch uses one order and its reverse.</p>
+<p id="epochs"></p>
+</details>
+<details><summary>Twelve update histories</summary>
+<p class="note" id="caseNote"></p>
+<table id="history"><thead><tr><th>History</th><th id="planTitle">Index</th><th>Even</th><th>Packed</th></tr></thead><tbody></tbody></table>
+</details>
+<details><summary>What the clock includes</summary>
+<p>These are local, synchronous calls to PostgreSQL in a six-vCPU guest. Elapsed time for the block divided by its call count measures throughput. Individual calls overlap.</p>
+<p>The client checks every row. The switch between test statements is outside the block. The clock includes checking another index and keeping the original plan. New connections include connect, prepare, calls, deallocate and disconnect. I read scheduler counters outside the block.</p>
+<p>The batch allocator keeps the PostgreSQL plan. The other rules use that allocator too. The two thresholds require at least 384 tuple identifiers in the first index and 1 to 128 in the second, with additional checks. I chose the thresholds after earlier tests.</p>
+<p>The confidence table and the linear estimate share 357.12 seconds of training. The linear estimate adds 0.046 seconds. Net time saved assumes the measured rates hold for the chosen volume. These projections exclude development and running the experiments.</p>
+</details>
+<footer>12 fixed histories · 6 epochs · 1,872 timed Workbench clusters<br>postgres-btcost-lab / engine / scaling</footer>
+<noscript>Enable JavaScript to compare the saved tables.</noscript>
+</main>
+<script type="application/json" id="data">@@READERS@@</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el("data").textContent);
+const names={native:"PostgreSQL",kpool:"Batch allocator",kfixed:"Two thresholds",kplus:"Confidence table",klinear:"Linear estimate"};
+const policies={wide:"Wide",four:"Four",paired:"Paired",two:"Two",long:"Long",plain:"Plain"};
+const notes={wide:"Six shared CPUs",four:"Four shared CPUs",paired:"Each client shares a CPU with its backend",two:"Two shared CPUs",long:"Six shared CPUs and four times the work",plain:"Six shared CPUs without scheduler counters"};
+const labels={even:"Even",packed:"Packed",only7:"Only 7",only8:"Only 8"};
+const builds=["native","kpool","kfixed","kplus","klinear"];
+let items=[],selected=0,pair="";
+const sign=(v,d=3)=>Math.abs(v)<.5*10**(-d)?(0).toFixed(d):(v>0?"+":"−")+Math.abs(v).toFixed(d);
+const seconds=v=>Math.abs(v)>=10000?sign(v/1000,1)+"k":sign(v,2);
+const style=v=>v<0?"neg":v>0?"pos":"";
+const label=x=>x.profile==="pin"?policies[x.policy]:String(x.n);
+function choose(id,keys,fallback){
+  const node=el(id),old=node.value;
+  node.replaceChildren(...keys.map(k=>new Option(names[k],k)));
+  node.value=keys.includes(old)?old:fallback;
+}
+function comparison(reset){
+  const kind=el("profile").value;
+  items=data.filter(r=>r.profile===kind);
+  if(reset) selected=kind==="pin"?0:items.findIndex(i=>i.n===4);
+  choose("build",kind==="width"?builds.slice(1):builds.slice(1,4),"kfixed");
+  const b=el("build").value;
+  choose("base",builds.slice(0,builds.indexOf(b)),b==="kpool"?"native":"kpool");
+  pair=el("base").value+"/"+b;
+  const desc=kind==="pin"?"Wide uses six shared CPUs. Each block contains 960 calls except Long, which has 3,840.":"Each block contains 960 calls.";
+  el("guide").textContent="Positive values save time, in µs. "+desc+" Select a row for the costs.";
+  const changes=items.map(x=>x.pairs[pair].change);
+  const max=Math.max(.01,...changes.flatMap(x=>x.slice(0,3).map(Math.abs)));
+  const limit=Math.ceil(max*10)/10;
+  const pos=x=>50+50*x/limit;
+  const c=el("chart");
+  c.innerHTML='<div class="row header"><span>'+(kind==="pin"?"Setting":"Readers")+'</span><span>Even</span><span>Packed</span><span>Packed − even</span><span>Change</span></div>';
+  items.forEach((g,i)=>{
+    const x=g.pairs[pair], [d,l,h]=x.change;
+    const row=document.createElement("button");
+    row.className="row";
+    row.type="button";
+    row.innerHTML='<span>'+label(g)+'</span><span>'+sign(x.even[2])+'</span><span>'+sign(x.packed[2])+'</span>'+
+      '<span class="bar" aria-hidden="true"><i style="left:'+pos(l)+'%;width:'+(pos(h)-pos(l))+'%"></i><b style="left:'+pos(d)+'%"></b></span>'+
+      '<span class="delta">'+sign(d)+'</span>';
+    row.setAttribute("aria-label",label(g)+(kind==="pin"?"":g.n===1?" reader":" readers")+", even "+sign(x.even[2])+", packed "+sign(x.packed[2])+", change "+sign(d)+" microseconds");
+    row.onclick=()=>{selected=i;detail()};
+    c.append(row);
+  });
+  el("axis").firstElementChild.innerHTML="<span>"+sign(-limit,1)+"</span><span>0</span><span>"+sign(limit,1)+"</span>";
+  detail();
+}
+function detail(){
+  [...el("chart").querySelectorAll("button")].forEach((b,i)=>b.setAttribute("aria-pressed",i===selected));
+  const g=items[selected],x=g.pairs[pair], [d,l,h,...epochs]=x.change;
+  const heading=g.profile==="pin"?notes[g.policy]:g.n+(g.n===1?" reader":" readers")+(g.profile==="startup"?" with fresh connections":" with warmed statements");
+  el("selected").textContent=heading;
+  const hot=g.calls/4, calls=g.calls/g.n;
+  let left=hot,queues=[];
+  while(left>0){queues.push(Math.min(left,calls));left-=calls}
+  const split=g.n===1?"Both mixes use exactly the same key sequence.":"Even gives each reader "+(hot/g.n)+" calls on key 7. Packed gives "+queues.join(" + ")+(queues.length===1?" to one reader.":" to "+queues.length+" readers.");
+  el("estimate").textContent=split+" The change in saving is "+sign(d)+" µs per call, with an interval from "+sign(l)+" to "+sign(h)+".";
+  el("epochs").textContent=epochs.map(v=>sign(v)).join("   ·   ");
+  const [base,choice]=pair.split("/");
+  const extra=x.packed[1]-x.even[1];
+  if(g.n>1) el("estimate").textContent+=" With the selected build, packed took "+Math.abs(extra).toFixed(3)+" µs "+(extra>=0?"more":"less")+" per call than even.";
+  el("caseNote").textContent="Time saved, µs per completed call. "+(g.profile==="startup"?"I didn't check plans in the fresh connections.":"I checked the choice for key 7 before timing. U is the unique index on code. V is the index on tenant and version.");
+  el("planTitle").textContent=g.profile==="startup"?"":"Index";
+  el("history").tBodies[0].innerHTML=Object.entries(g.cases).map(([name,v])=>{
+    const a=v[base],b=v[choice];
+    return "<tr><td>"+name+"</td><td>"+b[0]+"</td><td>"+sign(a[1]-b[1])+"</td><td>"+sign(a[2]-b[2])+"</td></tr>";
+  }).join("");
+  el("feeSwitch").hidden=!x.fee;
+  bill();
+}
+function bill(){
+  const x=items[selected].pairs[pair], volume=el("volume").valueAsNumber;
+  const valid=Number.isFinite(volume)&&volume>=0&&volume<=1e6;
+  const fee=el("charge").checked?x.fee:0;
+  let note=fee?"Subtract "+fee.toFixed(3)+" s once from each projection.":x.fee?"Training already paid.":"No additional training charge.";
+  el("volume").setAttribute("aria-invalid",!valid);
+  el("cost").textContent=valid?note:"Enter 0 to 1,000,000 million calls.";
+  el("bill").tBodies[0].innerHTML=Object.entries(labels).filter(([k])=>x[k]).map(([k,name])=>{
+    const [a,b,v]=x[k], net=volume*v-fee;
+    return "<tr><td>"+name+"</td><td>"+a.toFixed(2)+"</td><td>"+b.toFixed(2)+
+      "</td><td>"+sign(v)+'</td><td class="'+(valid?style(net):"")+'">'+(valid?seconds(net):"–")+"</td></tr>";
+  }).join("");
+  const limits=["even","packed"].map(k=>{
+    const [,,v,l,h]=x[k];
+    const be=fee&&v>0?" Break-even at "+(fee/v).toLocaleString("en-US",{maximumFractionDigits:2})+" million.":"";
+    return labels[k]+" gave a saving of "+sign(v)+" µs, with an interval from "+sign(l)+" to "+sign(h)+"."+be;
+  });
+  el("bounds").textContent=limits.join(" ");
+}
+el("profile").onchange=()=>comparison(true);
+el("build").onchange=el("base").onchange=()=>comparison(false);
+el("volume").oninput=el("charge").onchange=bill;
+comparison(true);
+</script>
+</body>
+</html>

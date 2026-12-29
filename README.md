@@ -53,6 +53,22 @@ and 3.26% in the [repeat](engine/rules/repeat/results.md) against PostgreSQL.
 A fitted table saved 2.40% and 1.71% before charging for training.
 Both versions reuse memory for the B-tree batch.
 
-[Four connections](engine/readers/README.md) · [Which reader finishes last?](engine/scaling/README.md)
+## Which reader finishes last?
+
+I split 960 lookups across four local connections on six guest CPUs.
+I gave each reader 60 calls on code 7 or gave one reader all 240.
+With the same batch allocator on both sides, the thresholds saved
+0.026 and 0.380 µs per completed call.
+
+The [difference](engine/scaling/README.md) was +0.354 µs. My 95%
+interval was −0.081 to +0.705. I still finished sooner with the
+even mix.
+
+Then I limited the clients and backends to four CPUs. I got a
+steadier result when each client shared a CPU with its backend.
+
+![Six runs with four shared CPUs and with each client on the same CPU as its backend](engine/scaling/pairs.svg)
+
+[One to twelve readers](engine/scaling/README.md) · [What the choice cost](engine/scaling/results.md) · [Change the comparison offline](engine/scaling/readers.html)
 
 [Experiments](engine/README.md) · [Notes](notes.md) · [Original review and patches](README.en.md#attribution) · [Reproduction](README.en.md#reproduction)

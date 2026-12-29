@@ -58,10 +58,19 @@ writes the tables. `--details` adds one row per cluster, reader count,
 placement, mix and statement. The rates in this file are means of four
 blocks. The [calculation notes](reading.md) describe the differences.
 
-The checks on the archived controls use only Python 3.10 or later.
+To check the saved tables, figures and page, use Python 3.10 or later.
 
 ```sh
 python3 -B -m unittest -q
+python3 -B rebuild.py
+python3 -B plot.py
+python3 -B pairs.py
+python3 -B viewer.py
 ```
+
+[predict.py](predict.py) reads w1 to w3 in this checkout. For a fresh
+run [score.py](score.py) still compares against the [saved
+predictions](prediction.csv). None of these calculations runs in
+the server.
 
 [Protocol](protocol.md) · [Calculations](reading.md) · [Earlier four-reader test](../readers/README.md)

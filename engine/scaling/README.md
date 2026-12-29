@@ -1,41 +1,74 @@
 # Which reader finishes last?
 
-I got a different answer when I repeated the
-[four-reader experiment](../readers/README.md).
-The first time, concentrating calls on one reader improved the
-saving from two thresholds by 0.920 µs per completed call.
-The second time I got 0.342 µs and the interval included zero.
+I got different answers when I repeated the [four-reader test](../readers/README.md).
+I kept the same twelve update histories and tried one to twelve
+readers on [six guest CPUs](host.md).
 
-I split the time at the barrier into four parts. The gap between the
-average and the last finish contributed +0.773 and +0.597 µs. The
-contribution from the average time in the loop changed sign.
+Of the 960 lookups in each block, 240 use key 7. With four readers I can
+give each reader 60 of those calls or give one reader all 240.
+The block ends when the last reply arrives.
 
-[Clocks and protocol](protocol.md) · [Earlier runs](previous.csv) · [Histories](previous-cases.csv)
+| Four readers, µs per completed call | Even | Packed |
+| --- | ---: | ---: |
+| Unmodified PostgreSQL | 25.651 | 27.556 |
+| Same plan, reuse batch memory | 25.731 | 27.595 |
+| Reuse and [two thresholds](../rules/README.md) | 25.705 | 27.215 |
+| Saved by choosing an index | +0.026 | +0.380 |
 
-## One to twelve readers
+The thresholds saved more when one reader had all 240 calls.
+The difference was +0.354 µs, or 1.38% of the even baseline.
+My [95% interval](reading.md) was −0.081 to +0.705. I'd leave
+the [original question](protocol.md) open.
 
-I fixed the SQL and order before timing. Most blocks contain 960
-calls. I also change CPU placement at four readers, try longer blocks
-and measure new connections.
+I still finished [sooner with the even mix](tables/loads.csv).
+With the thresholds, packing the calls took another 1.510 µs per
+completed call.
 
-[Inputs](inputs.json) · [Calculations](reading.md) · [Workbench records](runs/README.md) · [Run it again](replay.md)
+![Savings at one to twelve readers and the interval for the difference between mixes](readers.svg)
+
+[Change the comparison offline](readers.html) · [Costs](results.md) · [All tables](tables.md)
+
+## Why did the answer move?
+
+I checked the plan before timing. The thresholds chose the second
+index on the same seven histories in every run. On the other five
+they kept the original scan.
+
+In run 3 I got −3.371 µs for the [first pair of blocks](first.md)
+and +0.257 for the next three. I kept all four. I could see a large
+gap between the last and the average finish even on unmodified
+PostgreSQL, with both statements using the original scan.
+
+I tried four readers on four CPUs. First I let them share the CPUs.
+Then I gave each client a CPU to share with its own backend.
+
+![Change in saving in six runs on four shared CPUs and with one CPU per connection](pairs.svg)
+
+With four shared CPUs I got −1.46 to +2.95 µs. With the pairs
+fixed I got +0.79 to +0.91. The estimate was much steadier.
+I couldn't tell from these six runs whether pinning increased
+the average benefit of choosing an index.
+
+[Time at the barrier](results.md#the-last-reply) · [A prediction from one reader](prediction.md) · [How close it came](errors.md)
+
+## Check the numbers
+
+Run these in this directory with Python 3.10 or later.
+[four.py](four.py) reads the parent clocks directly from the
+[Workbench records](runs/README.md). The checks run offline.
 
 ```sh
-python3 -B previous.py --verify
-python3 -B study.py
-python3 -B rebuild.py --check 01
 python3 -B four.py
+python3 -B predict.py
+python3 -B rebuild.py
+python3 -B -m unittest -q
 ```
 
-[four.py](four.py) reads the parent timers directly without importing
-the analysis code. I will compare the six epochs together. Each complete epoch has
-312 clusters and 42,762,240 timed calls.
-
-[Why did the third run change sign?](order.md) · [A prediction from one reader](prediction.md)
+[Run it again](replay.md) · [Earlier runs](previous.csv) · [Plan checks](previous-cases.csv)
 
 ## Separate checks
 
-- [What if I already knew which index to use?](../price/protocol.md)
 - [Can I move just the backends?](../placement/protocol.md)
+- [What if I already knew which index to use?](../price/protocol.md)
 - [Can I see it without an index?](../roundtrip/protocol.md)
 - [Why four?](../masks/protocol.md)
