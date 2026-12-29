@@ -24,6 +24,10 @@ def paths(s,build,calls,sevens):
         plans.append(p)
     a,hot,cold,ch,cc,after = plans
     require("Route" not in a and route(a)=="U","A must be unwrapped")
+    if build in ("kpool","native"):
+        require(all("Route" not in p and route(p)=="U" and
+                    not set(METERS+OPENS).intersection(p) for p in plans),"expected U")
+        return "U"
     require(all("Route" in p for p in plans[1:]),"lost generic wrapper")
     require(route(cold)==route(cc)=="U","changed cold path")
     require(route(hot)==route(ch)==route(after),"changed hot path")
@@ -50,16 +54,23 @@ def paths(s,build,calls,sevens):
     return route(hot)
 
 
-def client(data,stage,job):
+def client(data,stage,job,*,fixture=f,source=SOURCE):
     case,_,build,rep = job
-    rank = f.cases(stage).index(case)
-    e = f.epoch(stage)
+    rank = fixture.cases(stage).index(case)
+    e = fixture.epoch(stage)
     require((data["rank"],data["epoch"])==(rank,e),job)
-    require(data["source"]==SOURCE and data["libpq"]>=190000,"client")
+    require(data["source"]==source and data["libpq"]>=190000,"client")
     cpus = data["cpus"]
     require(len(cpus)==6 and cpus==sorted(set(cpus)) and min(cpus)>=0,"CPU list")
-    require(len(data["groups"])==3,job)
-    for group,n in zip(data["groups"],f.order(e,rank)):
+    order = fixture.order(e,rank)
+    require(len(data["groups"])==len(order),job)
+    for group,setting in zip(data["groups"],order):
+        if fixture is f:
+            n,shift,extra = setting,0,{}
+            require("rotation" not in group,"unexpected rotation")
+        else:
+            require(group["rotation"]==setting,"wrong rotation")
+            n,shift,extra = 4,setting,dict(rotation=setting)
         calls = 960//n
         readers = group["workers"]
         label = (stage,job,n)
@@ -78,7 +89,7 @@ def client(data,stage,job):
                     after = s["plans"][-1][0]["Plan"]
                     for j,k in enumerate(METERS+OPENS):
                         counts[m][j] += after[k]
-        design = list(f.design(e,rank,n))
+        design = [(m,(a+shift)%4,i,h,t) for m,a,i,h,t in f.design(e,rank,n)]
         require(len(group["blocks"])==len(design)==64,label)
         blocks = defaultdict(list)
         for block,expected in zip(group["blocks"],design):
@@ -98,23 +109,23 @@ def client(data,stage,job):
         require(len(blocks)==16,label)
         for (m,a),rows in sorted(blocks.items()):
             require(len(rows)==4,label)
-            yield dict(stage=stage,case=case,build=build,rep=rep,n=n,
+            yield dict(stage=stage,case=case,build=build,rep=rep,n=n,**extra,
                        mode=study.MODES[m],arm=f.ARMS[a],paths="".join(routes[m]),
                        **{k:(v if a==1 and build=="kknown" else None)
                           for k,v in zip(METERS+OPENS,counts[m])},
                        **{k:fsum(r[k] for r in rows)/4 for k in rows[0]})
 
 
-def openings(rows):
+def openings(rows,readers=f.READERS,repeats=12):
     by = defaultdict(list)
     for x in rows:
         if x["build"]=="kknown" and x["arm"]=="B":
             by[x["case"],x["n"],x["mode"]].append(x)
-    require(len(by)==len(study.CASES)*len(f.READERS)*len(study.MODES),"opening groups")
+    require(len(by)==len(study.CASES)*len(readers)*len(study.MODES),"opening groups")
     for (case,n,m),seq in sorted(by.items()):
-        require(len(seq)==12,"opening observations")
+        require(len(seq)==repeats and n in readers,"opening observations")
         k7,k8,r7,r8,o7,o8,v7,v8 = [sum(x[k] for x in seq) for k in METERS+OPENS]
-        require(k7+k8==960*8*12 and r7+r8==960*4*12,"exposure")
+        require(k7+k8==960*8*repeats and r7+r8==960*4*repeats,"exposure")
         require(o7>=2*v7 and o8>=2*v8,"selection counts")
         yield dict(case=case,readers=n,mode=m,live7=k7,open7=o7,choose7=2*v7,
                    decline7=o7-2*v7,live8=k8,open8=o8,choose8=2*v8,decline8=o8-2*v8,

@@ -51,3 +51,5 @@ first. Exclude these eight clusters. Use six new shuffled schedules
 and their reverses. Keep all blocks. Stop on a wrong result, a path
 mismatch on replay, a bad counter, a missing position or an incomplete
 schedule. This gives 576 timed clusters and 141,557,760 calls.
+
+[Schedule](rotation.py) · [Frozen inputs](inputs.json) · [Reproduction](replay.md)
