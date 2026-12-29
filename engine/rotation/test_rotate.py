@@ -1,5 +1,10 @@
 from itertools import permutations, product
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+import xml.etree.ElementTree as ET
+
+import swap
 
 import rotation as f
 import rotate_stats as stats
@@ -14,6 +19,20 @@ def groups(e,rank):
 
 
 class RotationTest(unittest.TestCase):
+    def test_plot(self):
+        with TemporaryDirectory() as work:
+            path = Path(work)/"positions.csv"
+            head = "build,mode,comparison,value,e1,e2,e3,e4,e5,e6\n"
+            body = "".join(f"{b},packed,{a},"+",".join([str(v)]*7)+"\n"
+                           for b in swap.HEADS for a,v in (("x",-.1),("y",.5)))
+            path.write_text(head+body)
+            svg = ET.fromstring(swap.plot(swap.read(path)))
+            self.assertEqual(len(svg.findall(".//{*}path[@class='join']")),14)
+            for s in ("",body+body,body.replace("0.5","nan",1),body.replace("0.5","0.1",1)):
+                path.write_text(head+s)
+                with self.assertRaises(ValueError):
+                    swap.read(path)
+
     def test_schedule(self):
         files = f.frozen()
         jobs = {k:len(files[k])*r*len(b) for k,(_,r,b) in f.STAGES.items()}
