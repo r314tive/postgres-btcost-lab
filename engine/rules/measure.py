@@ -77,11 +77,20 @@ def draws(n, pairs, count=DRAWS):
     return [rng.choices(range(pairs ** pairs), k=n) for _ in range(count)]
 
 
+def ordered_sum(values):
+    # The published CSV used left-to-right addition. Built-in sum on
+    # floats changed in Python 3.12. Keep the saved endpoints identical.
+    total = 0.0
+    for value in values:
+        total += value
+    return total
+
+
 def resample(data, cases, pairs, samples):
     cache = [[medians(data, c, p) for p in product(range(pairs), repeat=pairs)]
              for c in cases]
     for sample in samples:
-        yield list(map(sum, zip(*(a[i] for a, i in zip(cache, sample)))))
+        yield list(map(ordered_sum, zip(*(a[i] for a, i in zip(cache, sample)))))
 
 
 def gain(base, test):
@@ -106,7 +115,7 @@ def summarize(data, cases, pairs, condition, samples):
     dist = list(resample(data, cases, pairs, samples))
     # Exploratory check for drift shared by a whole order. Give all
     # histories the same draw and enumerate the 27 (short, four) draws.
-    joint = {p: list(map(sum, zip(*(medians(data, c, p) for c in cases))))
+    joint = {p: list(map(ordered_sum, zip(*(medians(data, c, p) for c in cases))))
              for p in product(range(pairs), repeat=pairs)}
     per_pair = [joint[(i,) * pairs] for i in range(pairs)]
     contrasts = []

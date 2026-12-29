@@ -23,6 +23,10 @@ class MathTest(unittest.TestCase):
                      for case, build, i in product(["x", "y"], measure.BUILDS, range(6))
                      for j in [measure.BUILDS.index(build)]}
 
+    def test_recorded_addition(self):
+        # The two half-ulp increments round away separately.
+        self.assertEqual(measure.ordered_sum([1., 2.**-53, 2.**-53]), 1.)
+
     def test_paired_samples(self):
         samples = measure.draws(2, 3, 80)
         choices = list(product(range(3), repeat=3))
