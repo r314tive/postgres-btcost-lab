@@ -7,7 +7,7 @@ or the number of runs.
 Four readers, two thresholds against the same allocator. The columns
 show the change in saving when all calls on key 7 went to one reader.
 Each pair contains one block per statement and mix. Both statements
-were already warm. The order alternates between AB and BA.
+were already warm. The order is AB, BA, BA, AB or its inverse.
 
 | Run | Pair 1 | Pair 2 | Pair 3 | Pair 4 | All, µs/call |
 | --- | ---: | ---: | ---: | ---: | ---: |

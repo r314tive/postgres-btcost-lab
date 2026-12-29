@@ -10,6 +10,7 @@ import json
 import study
 import contrasts
 import triples
+import early
 import records
 import verify
 from evidence import digest, require
@@ -78,6 +79,7 @@ def write_tables(folder,out,sql,*,details=False):
         times = list(stage_times(rows,read_audit(audit/"experiment_time.csv")))
     save(out/"stages.csv",times)
     save(out/"paths.csv",list(paths(folder)))
+    save(out/"order.csv",list(early.rows(folder,sql)))
     if details:
         cols = ("stage","case","build","rep","slot","policy","n","calls","mode",
                 "arm","paths")+verify.CLOCKS+verify.STATS+verify.EXTRA
