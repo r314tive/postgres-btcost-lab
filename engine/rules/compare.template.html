@@ -26,7 +26,8 @@ th{font-size:14px;color:var(--muted);font-weight:550}
 th:first-child,td:first-child{text-align:left;padding-left:0}th:last-child,td:last-child{padding-right:0}
 .gain{color:var(--gain)}.loss{color:var(--loss)}
 b,output{font-weight:620}
-#bill{display:block;margin:10px 0;font-size:18px}
+#bill{display:block;margin:10px 0}
+#totals td:nth-child(2){font-weight:620}
 details{border-bottom:1px solid var(--rule);padding:14px 0}summary{cursor:pointer;font-weight:600}
 .bar{width:23%}.track{display:block;position:relative;height:7px}
 .track:before{content:"";position:absolute;left:50%;height:13px;border-left:1px solid var(--muted);top:-3px}
@@ -69,6 +70,7 @@ details{border-bottom:1px solid var(--rule);padding:14px 0}summary{cursor:pointe
 <h2>Does training pay for itself?</h2>
 <p><label>Millions of calls<input id="volume" type="number" step="any" min="0" max="1000000" inputmode="decimal" value="100"></label></p>
 <output id="bill" for="volume"></output>
+<table id="totals"><thead><tr><th>Run</th><th>Net saved (s)</th><th>Break-even calls</th></tr></thead><tbody aria-live="polite"></tbody></table>
 <p class="note" id="charge"></p>
 </section>
 <section>
@@ -114,9 +116,16 @@ function show(){
   el('rates').tBodies[0].innerHTML=rows.map(([x,y,p],i)=>'<tr>'+td(names[i])+td(fmt(x))+td(fmt(y))+td(signed(p)+'%',shade(p))+'</tr>').join('');
   tag('interval',rows.map(([x,y,p,lo,hi],i)=>names[i]+' 95% interval, '+signed(lo)+'% to '+signed(hi)+'%').join('. ')+'.');
   const n=el('volume').valueAsNumber, cost=fees[b]-fees[a];
-  tag('bill',!el('volume').validity.valid||!Number.isFinite(n)?'Enter a number from 0 to 1,000,000.':
-    rows.map(([x,y],i)=>names[i]+' net saving, '+signed(n*(x-y)-cost,1)+' s').join('. ')+'.');
-  tag('charge','I charged '+fmt(fees[a],3)+' s for '+a+' and '+fmt(fees[b],3)+' s for '+b+' once. This covers the measured training procedure. Development and future refits are excluded. The calculation uses the observed means.');
+  const ok=el('volume').validity.valid&&Number.isFinite(n);
+  tag('bill',ok?'':'Enter a number from 0 to 1,000,000.');
+  el('bill').hidden=ok;
+  el('totals').tBodies[0].innerHTML=rows.map(([x,y],i)=>{
+    const net=n*(x-y)-cost;
+    const calls=x<=y?'No saving':cost===0?'From the start':
+      (1e6*cost/(x-y)).toLocaleString('en-US',{maximumSignificantDigits:3});
+    return '<tr>'+td(names[i])+td(ok?signed(net,1):'—',ok?shade(net):'')+td(calls)+'</tr>';
+  }).join('');
+  tag('charge','I charged '+fmt(fees[a],3)+' s for '+a+' and '+fmt(fees[b],3)+' s for '+b+' once. Break-even uses the observed means. Training is included. Development and future refits are excluded.');
   const times=runs[+el('run').value][condition].t;
   const list=Object.entries(times).map(([c,v])=>[c,v[a],v[b],100*(v[a]-v[b])/v[a]]).sort((a,b)=>a[3]-b[3]);
   const scale=49/Math.max(1,...list.map(row=>Math.abs(row[3])));

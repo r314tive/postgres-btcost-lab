@@ -66,10 +66,21 @@ for(const [i,root] of roots.entries()) {
       assert.equal(cases.length,+row.cases);
       assert.equal(cases[0][0],row.worst);
       close(cases[0][3],row.worst_pct);
-      if(kind==='warm') {
-        const bill = bills.find(b=>['mode','pct','baseline','build'].every(k=>b[k]===row[k]));
-        const shown = [...fields.bill.textContent.matchAll(/([+\-]?[\d,.]+) s/g)];
-        close(shown[i][1],bill.at_100M_s,0.050001);
+      const bill = bills.find(b=>b.baseline===row.baseline&&b.build===row.build&&
+        (kind==='short'||b.mode===row.mode&&b.pct===row.pct));
+      const delta=+row.saved_us, fee=+bill.setup_s;
+      const [,net,calls]=table('totals')[i];
+      close(net,kind==='warm'?bill.at_100M_s:100*delta-fee,0.050001);
+      if(delta<=0) assert.equal(calls,'No saving');
+      else if(fee===0) assert.equal(calls,'From the start');
+      else {
+        const breakeven=1e6*(kind==='warm'?bill.break_even_million:fee/delta);
+        close(calls,breakeven,breakeven*0.005001);
+      }
+      for(const volume of [0,1.25,1000000,100]){
+        fields.volume.valueAsNumber=volume;
+        fields.volume.oninput();
+        close(table('totals')[i][1],volume*delta-fee,0.050001);
       }
       n++;
     }
@@ -78,5 +89,6 @@ for(const [i,root] of roots.entries()) {
 fields.volume.valueAsNumber=NaN;
 fields.volume.oninput();
 assert(fields.bill.textContent.startsWith('Enter a number'));
+assert.equal(table('totals')[0][1],'—');
 assert.equal(n,roots.length*400);
 console.log('Checked',n,'comparisons against the saved CSV files');
