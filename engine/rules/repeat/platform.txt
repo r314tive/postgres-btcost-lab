@@ -1,0 +1,17 @@
+kernel 6.12.115-0-virt
+Alpine 3.22.8
+GCC 14.2.0
+git version 2.49.1
+Python 3.12.16
+CPUs 6
+Online 0-5
+9e1bb82bf8d70f9c1dca9cf8b42b90533fd66862c78a5c4491377dfe9d7fa47f  pgworkbench
+af32b019efa0da487a7ef42af32751fe9c5ae59ed46a7d658528b9f840e34d84  b8/variants/kfixed/bin/postgres
+dfb0b91433dad4470107190577515dfd058854025535605f6efba4dde83e6c64  b8/variants/klinear/bin/postgres
+a8616f9ca0447f2e8ed5c3d8586d78395c0a651ad38c2fe5faa903619135b6de  b8/variants/kplus/bin/postgres
+3f1154fa782276430be97c7accca68b14722e310d4cc4a90b18e88853f5979f7  b8/variants/kpool/bin/postgres
+cb2c526d68a4a79afa053c37cf60407a75ec6c98393006c9b3128459d256094a  b8/variants/native/bin/postgres
+b88df3df8f8deb681012de2d4cbd5a9ab3e9b07acd235a5e44f14cfc8e0e996e  lab/conf/perf
+3bae416bf079d02055fe2d5f4ed29cbfbd2b82b7ac8a030bc3778029b861a9fb  lab/conf/horizon
+PostgreSQL 20devel
+ '--prefix=/home/lab/r/b8/inst' '--without-icu' '--without-llvm' '--with-blocksize=8' 'CFLAGS=-O1 -g0'

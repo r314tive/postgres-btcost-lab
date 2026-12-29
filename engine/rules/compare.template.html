@@ -114,7 +114,8 @@ function show(){
   tag('method',(warm?'30 histories, six clusters per build and history. Each block contains 120 calls. ':'Ten histories, four clusters per build and history. Includes connection, preparation and deallocation. ')+unit);
   tag('a',a+' (µs)');tag('b',b+' (µs)');tag('ha',a);tag('hb',b);
   el('rates').tBodies[0].innerHTML=rows.map(([x,y,p],i)=>'<tr>'+td(names[i])+td(fmt(x))+td(fmt(y))+td(signed(p)+'%',shade(p))+'</tr>').join('');
-  tag('interval',rows.map(([x,y,p,lo,hi],i)=>names[i]+' 95% interval, '+signed(lo)+'% to '+signed(hi)+'%').join('. ')+'.');
+  const bands=rows.map(([x,y,p,lo,hi])=>signed(lo)+'% to '+signed(hi)+'%');
+  tag('interval','The 95% interval was '+bands[0]+' in the first run and '+bands[1]+' in the repeat.');
   const n=el('volume').valueAsNumber, cost=fees[b]-fees[a];
   const ok=el('volume').validity.valid&&Number.isFinite(n);
   tag('bill',ok?'':'Enter a number from 0 to 1,000,000.');

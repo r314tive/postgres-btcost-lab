@@ -47,8 +47,10 @@ I tried that in the executor on a smaller example with a plain index
 scan. [The client test](engine/rules/README.md) includes the time spent
 checking the other index, even when PostgreSQL keeps its original plan.
 
-On 30 update histories I measured 108.23 µs per call for PostgreSQL,
-104.56 µs with two thresholds and 105.63 µs with a confidence table.
-These are [warmed calls on key 7](engine/rules/results.md) in autocommit.
+I ran the same 30 update histories twice. On warmed calls for code 7
+in autocommit, two thresholds saved 3.39% in the [first run](engine/rules/results.md)
+and 3.26% in the [repeat](engine/rules/repeat/results.md) against PostgreSQL.
+A fitted table saved 2.40% and 1.71% before charging for training.
+Both versions reuse memory for the B-tree batch.
 
 [Experiments](engine/README.md) · [Notes](notes.md) · [Original review and patches](README.en.md#attribution) · [Reproduction](README.en.md#reproduction)

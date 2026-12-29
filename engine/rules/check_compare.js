@@ -43,7 +43,7 @@ function close(s,x,eps=0.005001) {
   assert(Math.abs(n-x)<eps, s+' vs '+x);
 }
 let n = 0;
-const roots = fs.existsSync('repeat/tables') ? ['tables/', 'repeat/tables/'] : ['tables/'];
+const roots = ['tables/', 'repeat/tables/'];
 assert.equal(roots.length,fields.run.opts.length);
 assert.equal(fields.pair.opts.length,10);
 for(const [i,root] of roots.entries()) {
@@ -62,6 +62,10 @@ for(const [i,root] of roots.entries()) {
       close(x,row.baseline_us);
       close(y,row.tested_us);
       close(gain,row.gain_pct);
+      const intervals=[...fields.interval.textContent.matchAll(/([+-][\d,.]+)% to ([+-][\d,.]+)%/g)];
+      assert.equal(intervals.length,2);
+      close(intervals[i][1],row.low);
+      close(intervals[i][2],row.high);
       const cases=table('history');
       assert.equal(cases.length,+row.cases);
       assert.equal(cases[0][0],row.worst);

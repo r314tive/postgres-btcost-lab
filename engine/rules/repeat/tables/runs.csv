@@ -1,0 +1,7 @@
+stage,sql,builds,rounds,clusters,clusters_with_warm_timer
+rcheck,24,2,1,48,4
+rfirst,30,5,2,300,0
+rlifea,10,5,2,100,0
+rlifeb,10,5,2,100,0
+rsecond,30,5,2,300,0
+rthird,30,5,2,300,0

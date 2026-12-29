@@ -4,6 +4,7 @@ import csv
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import hashlib
+import json
 
 import records
 import measure
@@ -26,13 +27,17 @@ def workload(folder, sql, dest):
     records.pack(folder, dest, sql)
 
 
-def analyze(archive, sql, dest):
+def analyze(archive, sql, dest, platform=None):
     out = dest / "tables"
     out.mkdir()
     with TemporaryDirectory() as td:
         folder = Path(td)
         records.unpack(archive, folder, sql)
         perf, short, plans = measure.collect(records.check(folder, out, sql), out)
+        if platform is not None:
+            row = json.loads((folder / "results/rcheck/0000.json").read_bytes())
+            binaries = json.loads((out / "binaries.json").read_bytes())
+            check_builds(platform, binaries, row["cli_sha"])
     warm = measure.reduce_grid(perf, out)
     life = measure.reduce_grid(short, out, short=True)
     costs = measure.costs(warm[2], out)
@@ -48,6 +53,13 @@ def analyze(archive, sql, dest):
     (dest / "results.md").write_bytes(report.encode())
     print("Verified 1,148 clusters, 13,824,000 warmed calls and 19,200 fresh connections")
     print("\n".join(report.splitlines()[5:8]))
+
+
+def check_builds(platform, binaries, cli):
+    lines = set(platform.read_text().splitlines())
+    require(f"{cli}  pgworkbench" in lines, "Workbench binary")
+    for build, sha in binaries.items():
+        require(f"{sha}  b8/variants/{build}/bin/postgres" in lines, build)
 
 
 def compare(dest, saved=ROOT):
@@ -81,11 +93,22 @@ def main():
             source = dest / "runs.tar.gz"
             workload(args.lab, sql, source)
         analyze(source, sql, dest)
-    else:
+        print("Archive SHA-256", hashlib.sha256(source.read_bytes()).hexdigest())
+        return
+
+    # Both archives must match the same SQL, seeds and schedules. Keep
+    # their estimates separate and check the recorded workload dates.
+    end = ""
+    for saved in (ROOT, ROOT / "repeat"):
+        source = saved / "runs.tar.gz"
         with TemporaryDirectory() as td:
-            analyze(source, sql, Path(td))
-            compare(Path(td))
-    print("Archive SHA-256", hashlib.sha256(source.read_bytes()).hexdigest())
+            analyze(source, sql, Path(td), saved / "platform.txt")
+            compare(Path(td), saved)
+        with (saved / "tables/experiment_time.csv").open(newline="") as f:
+            dates = list(csv.DictReader(f))
+        require(min(x["first_workload"] for x in dates) > end, "overlapping runs")
+        end = max(x["last_workload"] for x in dates)
+        print("Archive SHA-256", hashlib.sha256(source.read_bytes()).hexdigest())
 
 
 if __name__ == "__main__":

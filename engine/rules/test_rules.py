@@ -107,6 +107,19 @@ class RecordTest(unittest.TestCase):
             cls.spec = json.load(t.extractfile("results/rfirst/schedule.json"))
             cls.row = json.load(t.extractfile("results/rfirst/0000.json"))
 
+    def test_platform(self):
+        import verify
+        path = records.ROOT / "platform.txt"
+        check = verify.check_builds
+        binaries = self.spec["binaries"]
+        cli = self.row["cli_sha"]
+        check(path, binaries, cli)
+        for build in binaries:
+            with self.assertRaises(ValueError):
+                check(path, {**binaries, build: "other"}, cli)
+        with self.assertRaises(ValueError):
+            check(path, binaries, "other")
+
     def test_receipt_identity(self):
         records.receipt(self.row, self.spec, 0, self.sql)
         for key in ["case", "arm", "binary_sha", "postgres", "workbench", "source_sha", "stage"]:

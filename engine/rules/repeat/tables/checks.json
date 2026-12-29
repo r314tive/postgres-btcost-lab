@@ -1,0 +1,817 @@
+{
+ "tap": {},
+ "cases": [
+  {
+   "stage": "rcheck",
+   "case": "kpairmultiple",
+   "arm": "pinned-live",
+   "build": "kfixed",
+   "paths": "U",
+   "decisions": [
+    "extra V batch"
+   ],
+   "first_v": 10,
+   "first_cost": 26,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kpairmultiple",
+   "arm": "pinned-live",
+   "build": "klinear",
+   "paths": "U",
+   "decisions": [
+    "extra V batch"
+   ],
+   "first_v": 10,
+   "first_cost": 26,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kverifysteady",
+   "arm": "pinned-live",
+   "build": "klinear",
+   "paths": "VVVVVVVVVVV",
+   "decisions": [
+    "confident V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "confident V",
+    "bounded reuse V",
+    "bounded reuse V"
+   ],
+   "first_v": 1,
+   "first_cost": 10,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kverifysteady",
+   "arm": "pinned-live",
+   "build": "kfixed",
+   "paths": "VVVVVVVVVVV",
+   "decisions": [
+    "confident V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "confident V",
+    "bounded reuse V",
+    "bounded reuse V"
+   ],
+   "first_v": 1,
+   "first_cost": 10,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kauditwidepop",
+   "arm": "pinned-inspect",
+   "build": "klinear",
+   "paths": "U",
+   "decisions": [
+    "abstain after V"
+   ],
+   "first_v": 638,
+   "first_cost": 39,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kauditwidepop",
+   "arm": "pinned-inspect",
+   "build": "kfixed",
+   "paths": "U",
+   "decisions": [
+    "abstain after V"
+   ],
+   "first_v": 638,
+   "first_cost": 39,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "next",
+   "arm": "pinned-live",
+   "build": "klinear",
+   "paths": "U",
+   "decisions": [
+    "extra V batch"
+   ],
+   "first_v": 2,
+   "first_cost": 24,
+   "absent": "empty or unavailable V"
+  },
+  {
+   "stage": "rcheck",
+   "case": "next",
+   "arm": "pinned-live",
+   "build": "kfixed",
+   "paths": "U",
+   "decisions": [
+    "extra V batch"
+   ],
+   "first_v": 2,
+   "first_cost": 24,
+   "absent": "empty or unavailable V"
+  },
+  {
+   "stage": "rcheck",
+   "case": "kauditskip16",
+   "arm": "pinned-inspect",
+   "build": "klinear",
+   "paths": "U",
+   "decisions": [
+    "unwrapped"
+   ],
+   "first_v": null,
+   "first_cost": 19,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kauditskip16",
+   "arm": "pinned-inspect",
+   "build": "kfixed",
+   "paths": "U",
+   "decisions": [
+    "unwrapped"
+   ],
+   "first_v": null,
+   "first_cost": 19,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kverifyhigh",
+   "arm": "pinned-live",
+   "build": "klinear",
+   "paths": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+   "decisions": [
+    "abstain after V",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "abstain after V",
+    "recent negative evidence",
+    "recent negative evidence"
+   ],
+   "first_v": 471,
+   "first_cost": 24,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kverifyhigh",
+   "arm": "pinned-live",
+   "build": "kfixed",
+   "paths": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+   "decisions": [
+    "abstain after V",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "abstain after V",
+    "recent negative evidence",
+    "recent negative evidence"
+   ],
+   "first_v": 471,
+   "first_cost": 24,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kverifygrow",
+   "arm": "pinned-live",
+   "build": "klinear",
+   "paths": "VUUUUUUUUUU",
+   "decisions": [
+    "confident V",
+    "abstain after V",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence"
+   ],
+   "first_v": 1,
+   "first_cost": 10,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kverifygrow",
+   "arm": "pinned-live",
+   "build": "kfixed",
+   "paths": "VUUUUUUUUUU",
+   "decisions": [
+    "confident V",
+    "abstain after V",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence"
+   ],
+   "first_v": 1,
+   "first_cost": 10,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "early",
+   "arm": "pinned-live",
+   "build": "klinear",
+   "paths": "U",
+   "decisions": [
+    "V work limit"
+   ],
+   "first_v": 1,
+   "first_cost": 29,
+   "absent": "V work limit"
+  },
+  {
+   "stage": "rcheck",
+   "case": "early",
+   "arm": "pinned-live",
+   "build": "kfixed",
+   "paths": "U",
+   "decisions": [
+    "V work limit"
+   ],
+   "first_v": 1,
+   "first_cost": 29,
+   "absent": "V work limit"
+  },
+  {
+   "stage": "rcheck",
+   "case": "kverifyrollback",
+   "arm": "pinned-live",
+   "build": "kfixed",
+   "paths": "VVVVVVVVVVV",
+   "decisions": [
+    "confident V",
+    "confident V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "confident V",
+    "bounded reuse V"
+   ],
+   "first_v": 1,
+   "first_cost": 10,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kverifyrollback",
+   "arm": "pinned-live",
+   "build": "klinear",
+   "paths": "VVVVVVVVVVV",
+   "decisions": [
+    "confident V",
+    "confident V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "confident V",
+    "bounded reuse V"
+   ],
+   "first_v": 1,
+   "first_cost": 10,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "flat",
+   "arm": "pinned-live",
+   "build": "klinear",
+   "paths": "V",
+   "decisions": [
+    "confident V"
+   ],
+   "first_v": 1,
+   "first_cost": 11,
+   "absent": "empty or unavailable V"
+  },
+  {
+   "stage": "rcheck",
+   "case": "flat",
+   "arm": "pinned-live",
+   "build": "kfixed",
+   "paths": "V",
+   "decisions": [
+    "confident V"
+   ],
+   "first_v": 1,
+   "first_cost": 11,
+   "absent": "empty or unavailable V"
+  },
+  {
+   "stage": "rcheck",
+   "case": "kauditneighbor",
+   "arm": "pinned-inspect",
+   "build": "klinear",
+   "paths": "U",
+   "decisions": [
+    "small or unavailable U"
+   ],
+   "first_v": -1,
+   "first_cost": 3,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kauditneighbor",
+   "arm": "pinned-inspect",
+   "build": "kfixed",
+   "paths": "U",
+   "decisions": [
+    "small or unavailable U"
+   ],
+   "first_v": -1,
+   "first_cost": 3,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kauditskew16",
+   "arm": "pinned-inspect",
+   "build": "klinear",
+   "paths": "U",
+   "decisions": [
+    "unwrapped"
+   ],
+   "first_v": null,
+   "first_cost": 20,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kauditskew16",
+   "arm": "pinned-inspect",
+   "build": "kfixed",
+   "paths": "U",
+   "decisions": [
+    "unwrapped"
+   ],
+   "first_v": null,
+   "first_cost": 20,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kauditt002844",
+   "arm": "pinned-after",
+   "build": "kfixed",
+   "paths": "V",
+   "decisions": [
+    "confident V"
+   ],
+   "first_v": 1,
+   "first_cost": 10,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kauditt002844",
+   "arm": "pinned-after",
+   "build": "klinear",
+   "paths": "V",
+   "decisions": [
+    "confident V"
+   ],
+   "first_v": 1,
+   "first_cost": 10,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kauditrefresh",
+   "arm": "pinned-inspect",
+   "build": "kfixed",
+   "paths": "U",
+   "decisions": [
+    "abstain on frequent value"
+   ],
+   "first_v": -1,
+   "first_cost": 19,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kauditrefresh",
+   "arm": "pinned-inspect",
+   "build": "klinear",
+   "paths": "U",
+   "decisions": [
+    "abstain on frequent value"
+   ],
+   "first_v": -1,
+   "first_cost": 19,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kauditpopular",
+   "arm": "pinned-inspect",
+   "build": "klinear",
+   "paths": "U",
+   "decisions": [
+    "abstain on frequent value"
+   ],
+   "first_v": -1,
+   "first_cost": 18,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kauditpopular",
+   "arm": "pinned-inspect",
+   "build": "kfixed",
+   "paths": "U",
+   "decisions": [
+    "abstain on frequent value"
+   ],
+   "first_v": -1,
+   "first_cost": 18,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "late",
+   "arm": "pinned-live",
+   "build": "klinear",
+   "paths": "U",
+   "decisions": [
+    "V work limit"
+   ],
+   "first_v": 1,
+   "first_cost": 29,
+   "absent": "V work limit"
+  },
+  {
+   "stage": "rcheck",
+   "case": "late",
+   "arm": "pinned-live",
+   "build": "kfixed",
+   "paths": "U",
+   "decisions": [
+    "V work limit"
+   ],
+   "first_v": 1,
+   "first_cost": 29,
+   "absent": "V work limit"
+  },
+  {
+   "stage": "rcheck",
+   "case": "kverifyothercommit",
+   "arm": "pinned-live",
+   "build": "klinear",
+   "paths": "VVVVVVVVVVV",
+   "decisions": [
+    "confident V",
+    "confident V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "confident V",
+    "bounded reuse V"
+   ],
+   "first_v": 1,
+   "first_cost": 10,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kverifyothercommit",
+   "arm": "pinned-live",
+   "build": "kfixed",
+   "paths": "VVVVVVVVVVV",
+   "decisions": [
+    "confident V",
+    "confident V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "bounded reuse V",
+    "confident V",
+    "bounded reuse V"
+   ],
+   "first_v": 1,
+   "first_cost": 10,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kauditt002844",
+   "arm": "pinned-before",
+   "build": "klinear",
+   "paths": "U",
+   "decisions": [
+    "small or unavailable U"
+   ],
+   "first_v": -1,
+   "first_cost": 3,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kauditt002844",
+   "arm": "pinned-before",
+   "build": "kfixed",
+   "paths": "U",
+   "decisions": [
+    "small or unavailable U"
+   ],
+   "first_v": -1,
+   "first_cost": 3,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kverifyskip",
+   "arm": "pinned-live",
+   "build": "klinear",
+   "paths": "VUUUUUUUUUU",
+   "decisions": [
+    "confident V",
+    "V work limit",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence"
+   ],
+   "first_v": 1,
+   "first_cost": 10,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kverifyskip",
+   "arm": "pinned-live",
+   "build": "kfixed",
+   "paths": "VUUUUUUUUUU",
+   "decisions": [
+    "confident V",
+    "V work limit",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence"
+   ],
+   "first_v": 1,
+   "first_cost": 10,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kauditstale",
+   "arm": "pinned-inspect",
+   "build": "kfixed",
+   "paths": "U",
+   "decisions": [
+    "abstain after V"
+   ],
+   "first_v": 507,
+   "first_cost": 24,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kauditstale",
+   "arm": "pinned-inspect",
+   "build": "klinear",
+   "paths": "U",
+   "decisions": [
+    "abstain after V"
+   ],
+   "first_v": 507,
+   "first_cost": 24,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kpairsingle",
+   "arm": "pinned-live",
+   "build": "klinear",
+   "paths": "V",
+   "decisions": [
+    "confident V"
+   ],
+   "first_v": 10,
+   "first_cost": 26,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kpairsingle",
+   "arm": "pinned-live",
+   "build": "kfixed",
+   "paths": "V",
+   "decisions": [
+    "confident V"
+   ],
+   "first_v": 10,
+   "first_cost": 26,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kverifyself",
+   "arm": "pinned-live",
+   "build": "kfixed",
+   "paths": "VUUUUUUUUUU",
+   "decisions": [
+    "confident V",
+    "abstain after V",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence"
+   ],
+   "first_v": 1,
+   "first_cost": 10,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kverifyself",
+   "arm": "pinned-live",
+   "build": "klinear",
+   "paths": "VUUUUUUUUUU",
+   "decisions": [
+    "confident V",
+    "abstain after V",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence",
+    "recent negative evidence"
+   ],
+   "first_v": 1,
+   "first_cost": 10,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kauditlong",
+   "arm": "pinned-inspect",
+   "build": "klinear",
+   "paths": "V",
+   "decisions": [
+    "confident V"
+   ],
+   "first_v": 1,
+   "first_cost": 10,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "kauditlong",
+   "arm": "pinned-inspect",
+   "build": "kfixed",
+   "paths": "V",
+   "decisions": [
+    "confident V"
+   ],
+   "first_v": 1,
+   "first_cost": 10,
+   "absent": null
+  },
+  {
+   "stage": "rcheck",
+   "case": "decoy",
+   "arm": "pinned-live",
+   "build": "klinear",
+   "paths": "U",
+   "decisions": [
+    "V work limit"
+   ],
+   "first_v": 2,
+   "first_cost": 26,
+   "absent": "V work limit"
+  },
+  {
+   "stage": "rcheck",
+   "case": "decoy",
+   "arm": "pinned-live",
+   "build": "kfixed",
+   "paths": "U",
+   "decisions": [
+    "V work limit"
+   ],
+   "first_v": 2,
+   "first_cost": 26,
+   "absent": "V work limit"
+  }
+ ]
+}

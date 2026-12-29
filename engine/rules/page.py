@@ -55,9 +55,7 @@ if __name__ == "__main__":
     ap = ArgumentParser(description=__doc__)
     ap.add_argument("--verify", action="store_true")
     args = ap.parse_args()
-    roots = [HERE]
-    if (HERE / "repeat/tables").is_dir():
-        roots.append(HERE / "repeat")
+    roots = [HERE, HERE / "repeat"]
     target = HERE / "compare.html"
     raw = render(roots)
     if args.verify:
