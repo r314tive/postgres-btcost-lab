@@ -2,7 +2,10 @@
 # Run only on a fresh isolated Linux host with a disposable HOME.
 set -euo pipefail
 export LC_ALL=C
-[[ $# == 3 && $EUID -ne 0 ]] || { echo "usage: bash replay.sh PG_GIT WB_GIT NEW_RUN_DIRECTORY" >&2; exit 2; }
+if [[ $EUID == 0 || ( $# != 3 && $# != 4 ) || ( $# == 4 && $4 != --build-only ) ]]; then
+    echo "usage: bash replay.sh PG_GIT WB_GIT NEW_RUN_DIRECTORY [--build-only]" >&2
+    exit 2
+fi
 src=$(cd "$(dirname "$0")" && pwd -P)
 pg=$(cd "$1" && pwd -P)
 wb=$(cd "$2" && pwd -P)
@@ -32,5 +35,6 @@ python3 -B "$src/inputs.py" "$HOME/lab"
 sed 's@tar xf /tmp/pg.tar@tar xf "$HOME/pg.tar"@' "$src/../../snapshot/compile.sh" > compile.sh
 bash compile.sh 8
 bash lab/build.sh
+if [[ ${4:-} == --build-only ]]; then exit 0; fi
 bash lab/run.sh
 python3 -B "$src/verify.py" "$HOME/analysis" --lab "$HOME/lab"

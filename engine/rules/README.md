@@ -91,6 +91,8 @@ bash replay.sh /path/to/postgres /path/to/postgres-experiment-workbench /tmp/bt-
 
 This builds five servers and starts a fresh cluster for each of the
 1,148 jobs. It saves the analysis in `/tmp/bt-rerun/analysis`.
+To build the servers for the multi-reader tests and stop there, add
+`--build-only` as the last argument.
 [patches.py](patches.py) checks that the three selectors differ only in
 the rule. The patches assume one lab query.
 
