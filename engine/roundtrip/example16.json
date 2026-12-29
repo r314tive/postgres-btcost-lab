@@ -1,0 +1,96 @@
+[
+ {
+  "server": 3,
+  "other": 7,
+  "reverse": 0,
+  "rows": [
+   {
+    "client": 3,
+    "wall_ns": 87816200,
+    "report": "pgbench (16.16 (Ubuntu 16.16-0ubuntu0.24.04.1))\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.006 ms\ninitial connection time = 4.366 ms\ntps = 164020.469755 (without initial connection time)\n"
+   },
+   {
+    "client": 7,
+    "wall_ns": 673777500,
+    "report": "pgbench (16.16 (Ubuntu 16.16-0ubuntu0.24.04.1))\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.067 ms\ninitial connection time = 1.788 ms\ntps = 14987.627713 (without initial connection time)\n"
+   },
+   {
+    "client": 7,
+    "wall_ns": 676200200,
+    "report": "pgbench (16.16 (Ubuntu 16.16-0ubuntu0.24.04.1))\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.067 ms\ninitial connection time = 1.202 ms\ntps = 14910.529369 (without initial connection time)\n"
+   },
+   {
+    "client": 3,
+    "wall_ns": 65219600,
+    "report": "pgbench (16.16 (Ubuntu 16.16-0ubuntu0.24.04.1))\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.006 ms\ninitial connection time = 1.221 ms\ntps = 169459.931199 (without initial connection time)\n"
+   },
+   {
+    "client": 7,
+    "wall_ns": 679527600,
+    "report": "pgbench (16.16 (Ubuntu 16.16-0ubuntu0.24.04.1))\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.067 ms\ninitial connection time = 1.201 ms\ntps = 14835.210482 (without initial connection time)\n"
+   },
+   {
+    "client": 3,
+    "wall_ns": 66140600,
+    "report": "pgbench (16.16 (Ubuntu 16.16-0ubuntu0.24.04.1))\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.006 ms\ninitial connection time = 1.262 ms\ntps = 166928.187494 (without initial connection time)\n"
+   },
+   {
+    "client": 3,
+    "wall_ns": 66741000,
+    "report": "pgbench (16.16 (Ubuntu 16.16-0ubuntu0.24.04.1))\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.006 ms\ninitial connection time = 2.719 ms\ntps = 169201.874757 (without initial connection time)\n"
+   },
+   {
+    "client": 7,
+    "wall_ns": 664379700,
+    "report": "pgbench (16.16 (Ubuntu 16.16-0ubuntu0.24.04.1))\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.066 ms\ninitial connection time = 1.150 ms\ntps = 15175.497035 (without initial connection time)\n"
+   }
+  ]
+ },
+ {
+  "server": 7,
+  "other": 3,
+  "reverse": 1,
+  "rows": [
+   {
+    "client": 3,
+    "wall_ns": 665905300,
+    "report": "pgbench (16.16 (Ubuntu 16.16-0ubuntu0.24.04.1))\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.066 ms\ninitial connection time = 1.396 ms\ntps = 15169.557732 (without initial connection time)\n"
+   },
+   {
+    "client": 7,
+    "wall_ns": 70286800,
+    "report": "pgbench (16.16 (Ubuntu 16.16-0ubuntu0.24.04.1))\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.006 ms\ninitial connection time = 0.670 ms\ntps = 154777.198223 (without initial connection time)\n"
+   },
+   {
+    "client": 7,
+    "wall_ns": 64316500,
+    "report": "pgbench (16.16 (Ubuntu 16.16-0ubuntu0.24.04.1))\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.006 ms\ninitial connection time = 0.731 ms\ntps = 169995.750106 (without initial connection time)\n"
+   },
+   {
+    "client": 3,
+    "wall_ns": 678890100,
+    "report": "pgbench (16.16 (Ubuntu 16.16-0ubuntu0.24.04.1))\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.067 ms\ninitial connection time = 1.193 ms\ntps = 14850.147165 (without initial connection time)\n"
+   },
+   {
+    "client": 7,
+    "wall_ns": 65196400,
+    "report": "pgbench (16.16 (Ubuntu 16.16-0ubuntu0.24.04.1))\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.006 ms\ninitial connection time = 1.324 ms\ntps = 167985.351677 (without initial connection time)\n"
+   },
+   {
+    "client": 3,
+    "wall_ns": 670694100,
+    "report": "pgbench (16.16 (Ubuntu 16.16-0ubuntu0.24.04.1))\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.067 ms\ninitial connection time = 1.201 ms\ntps = 15033.208357 (without initial connection time)\n"
+   },
+   {
+    "client": 3,
+    "wall_ns": 675741800,
+    "report": "pgbench (16.16 (Ubuntu 16.16-0ubuntu0.24.04.1))\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.067 ms\ninitial connection time = 1.257 ms\ntps = 14922.522264 (without initial connection time)\n"
+   },
+   {
+    "client": 7,
+    "wall_ns": 64426900,
+    "report": "pgbench (16.16 (Ubuntu 16.16-0ubuntu0.24.04.1))\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.006 ms\ninitial connection time = 0.709 ms\ntps = 169307.869430 (without initial connection time)\n"
+   }
+  ]
+ }
+]

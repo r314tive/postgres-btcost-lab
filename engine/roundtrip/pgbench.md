@@ -69,4 +69,17 @@ To check all the [saved reports](pgbench_runs.json) offline,
 run `python3 -B bench_run.py` from this directory. The preliminary
 one-file run on the first pair is outside these numbers.
 
+## With the Ubuntu packages
+
+I also tried the standalone script with PostgreSQL and pgbench
+16.16 from Ubuntu 24.04.5. I limited it to guest CPUs 3 and 7.
+Moving the client to the other CPU added 60.80 and 60.65 µs per
+call in the two directions. All 160,000 calls completed. I kept
+this check separate from the six directions above.
+
+I used Ubuntu user space on Linux 6.12.115-0-virt in a fresh
+eight-vCPU WHPX guest. No Workbench or index rule ran in this
+check. To read [the output](example16.json) offline, run
+`python3 -B pgbench.py --check example16.json`.
+
 [Plan and commands](pgbench-plan.md) · [Four connections with pgbench](../sockets/threads.md) · [Sending eight requests](README.md) · [Moving two backends](../placement/README.md)
