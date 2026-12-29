@@ -5,6 +5,7 @@ import positions as p
 import check_place as check
 import placement_stats as ps
 import make_client
+import at_release as pre
 
 
 class AssignmentTest(unittest.TestCase):
@@ -61,6 +62,24 @@ class AssignmentTest(unittest.TestCase):
         self.assertEqual(check.sides(w),dict(ab=2.0,cd=2.0,cd_last=.5,ties=1))
         w[3][2] += 240000
         self.assertEqual(check.sides(w),dict(ab=2.0,cd=2.5,cd_last=1.0,ties=0))
+
+    def test_release(self):
+        def read(x):
+            w = [[60,0,10+i]+[0]*9+[i,i if i<x else 5] for i in range(4)]
+            return dict(elapsed=100-4*x,**pre.readings(w,100-4*x))
+        trial = [read(i) for i in range(5)]
+        self.assertAlmostEqual(pre.slope(trial),-4.0)
+        self.assertEqual(pre.last(trial),dict(blocks=20,mixed=12,share=.5,last=1.0))
+        self.assertIsNone(pre.last([trial[0],trial[-1]])["last"])
+        with self.assertRaises(ValueError):
+            pre.slope([trial[2]]*4)
+
+    def test_release_contrast(self):
+        index = {}
+        for rep,m,b in product((0,1),("even","packed"),("kpool","kfixed")):
+            v = (9 if rep else 4) if (b,m)==("kfixed","packed") else 1
+            index["case","A",rep,m,b] = {"elapsed":v}
+        self.assertEqual(pre.contrast(index,"case","A","elapsed"),5)
 
     def test_pairing(self):
         rows = []

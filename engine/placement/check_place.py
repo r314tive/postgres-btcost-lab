@@ -3,6 +3,7 @@ from collections import defaultdict
 
 import make_client
 import positions as p
+import at_release
 from positions import study, width, require
 from estimate import mean
 from followup import Followup
@@ -82,6 +83,7 @@ def client(data,stage,job,*,fixture=p,source=SOURCE,split=False):
             part.update(locations(readers,workers,960))
             if fixture is p and n==4:
                 part.update(sides(workers))
+                part.update(at_release.readings(workers,part["elapsed"]))
             blocks[m,a].append((hot,part))
         require(len(blocks)==4,label)
         for (m,a),seq in sorted(blocks.items()):
@@ -91,6 +93,7 @@ def client(data,stage,job,*,fixture=p,source=SOURCE,split=False):
             row = {k:mean(r[k] for _,r in seq) for k in seq[0][1]}
             if fixture is p and n==1:
                 row.update(ab=None,cd=None,cd_last=None,ties=None)
+                row.update(dict.fromkeys(at_release.FIELDS))
             if split:
                 for k,parts in (("early",seq[:1]),("later",seq[1:])):
                     row[k] = mean(r["elapsed"] for _,r in parts)
@@ -104,6 +107,11 @@ def client(data,stage,job,*,fixture=p,source=SOURCE,split=False):
                        paths="".join(routes[m]) if a else "U"*n,**row)
 
 
-if __name__=="__main__":
+def tables(rows):
     import placement_stats
-    Followup(p,"place",client,placement_stats.tables,32,70778880).main()
+    yield from placement_stats.tables(rows)
+    yield from at_release.tables(rows)
+
+
+if __name__=="__main__":
+    Followup(p,"place",client,tables,32,70778880).main()

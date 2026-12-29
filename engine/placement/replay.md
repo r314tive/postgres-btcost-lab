@@ -31,3 +31,8 @@ the CPU numbers on both sides of the socket.
 compares conditions in the same Workbench clusters. The optional
 `clusters.csv` file keeps the means over four blocks. The complete
 block records are in the archive.
+
+[at_release.py](at_release.py) reads the CPU numbers observed before
+release. The additional columns for this check and for the [two
+sides](sides.md) come from the same blocks. I added both calculations
+during the run. I made no change to the client or its schedule.
