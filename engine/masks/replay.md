@@ -25,3 +25,11 @@ and measures B on unmodified PostgreSQL. It also compares kpool
 with kfixed on both statements. The optional `--details` table
 gives the mean of four blocks per cluster, condition, mix and arm,
 including the first and later readings separately.
+
+In `spread.csv` I use all four blocks and compare the two orders
+within each history. The first and second columns of times are the
+mean absolute disagreements before and after adding a reader.
+`other_change` repeats the increment with two more CPUs available.
+`difference` subtracts this from the first change in each run, as
+in [the additional prediction](spread.md). The last comparison
+would need eight CPUs. I left those fields empty.

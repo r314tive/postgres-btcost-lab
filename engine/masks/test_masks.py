@@ -25,6 +25,26 @@ class MaskTest(unittest.TestCase):
         self.assertIn(b"k<2*(1+policy/4)",src)
         self.assertIn(b"argc!=16",src)
 
+    def test_disagreement(self):
+        # Opposite signs on adjacent histories must not cancel.
+        x = tuple((1-2*(c%2))*(e+1)*r for e,c,r in product(range(6),range(12),range(2)))
+        self.assertEqual(check.by_order(x),(1,2,3,4,5,6))
+        with self.assertRaises(ValueError):
+            check.by_order(x[:-1])
+
+    def test_increment(self):
+        g = {(k,n,a):(2,)*6 for k,n,a in product((2,4,6),range(1,5),"AB")}
+        g[4,3,"B"] = (4,5,4,5,4,5)
+        g[6,3,"B"] = (3,4,3,4,3,4)
+        data = {(r["cpus"],r["arm"]):r for r in check.spread(g)}
+        row = data[4,"B"]
+        self.assertEqual((row["before"],row["after"],row["other_cpus"]),(2,3,6))
+        self.assertEqual((row["change"],row["other_change"]),(2.5,1.5))
+        self.assertEqual((row["difference"],row["difference_lo"],row["difference_hi"]),(1,1,1))
+        self.assertEqual(data[4,"A"]["difference"],0)
+        self.assertIsNone(data[6,"B"]["difference"])
+        self.assertEqual(data[6,"B"]["change"],-1.5)
+
     def test_grid(self):
         def rows():
             for e,p,b,m,a,c,r in product(range(1,7),f.POLICIES,f.BUILDS,
@@ -39,6 +59,10 @@ class MaskTest(unittest.TestCase):
         data = list(rows())
         result = dict(check.tables(data))
         self.assertEqual(len(result["stock"]),144)
+        self.assertEqual(len(result["spread"]),6)
+        for row in result["spread"]:
+            self.assertEqual(row["change"],0)
+            self.assertEqual(row["first"],2 if row["arm"]=="B" else 0)
         self.assertEqual([x["change"] for x in result["boundaries"]],[3]*3)
         for x in result["interactions"]:
             self.assertEqual(x["d"],2 if x["arm"]=="B" else 0)

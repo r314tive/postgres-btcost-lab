@@ -39,7 +39,10 @@ def by_epoch(values):
 
 
 def by_order(values):
-    return mean(abs(x-y) for x,y in zip(values[::2],values[1::2]))
+    require(len(values)==2*len(CASES)*len(EPOCHS),"incomplete pair of orders")
+    pairs = tuple(abs(x-y) for x,y in zip(values[::2],values[1::2]))
+    n = len(CASES)
+    return tuple(mean(pairs[i:i+n]) for i in range(0,len(pairs),n))
 
 
 def comparison(cell,a,key):
@@ -48,14 +51,37 @@ def comparison(cell,a,key):
                      for e,c,r in product(EPOCHS,CASES,(0,1)))
     x,y = map(saved,MODES)
     d = subtract(y,x)
-    return dict(arm=a,pairs={"elapsed":"all","early":"1","later":"2-4"}[key],
-                **columns("even",by_epoch(x)),**columns("packed",by_epoch(y)),
-                **columns("d",by_epoch(d)),mean_absolute=by_order(d))
+    g = by_order(d)
+    row = dict(arm=a,pairs={"elapsed":"all","early":"1","later":"2-4"}[key],
+               **columns("even",by_epoch(x)),**columns("packed",by_epoch(y)),
+               **columns("d",by_epoch(d)),mean_absolute=mean(g))
+    return row,g
+
+
+def spread(disagreement):
+    """Match the same reader increment with two more CPUs, when available."""
+    for k,a in product(f.CPUS,"BA"):
+        n = k//2
+        x,y = (disagreement[k,j,a] for j in (n,n+1))
+        change = subtract(y,x)
+        row = dict(arm=a,cpus=k,before=n,after=n+1,first=mean(x),second=mean(y),
+                   **columns("change",change),**{f"e{i}":v for i,v in enumerate(change,1)})
+        if k+2 in f.CPUS:
+            u,v = (disagreement[k+2,j,a] for j in (n,n+1))
+            other = subtract(v,u)
+            row.update(other_cpus=k+2,other_first=mean(u),other_second=mean(v),
+                       **columns("other_change",other),**columns("difference",subtract(change,other)))
+        else:
+            for field in ("other_cpus","other_first","other_second","other_change","other_change_lo",
+                          "other_change_hi","difference","difference_lo","difference_hi"):
+                row[field] = None
+        yield row
 
 
 def tables(rows):
     by = index(rows)
     rates,interactions,edges = [],[],[]
+    g = {}
     for k in f.CPUS:
         for n in range(1,5):
             cond = dict(cpus=k,readers=n)
@@ -72,10 +98,14 @@ def tables(rows):
                         edges.append(dict(cpus=k,at=n-1,above=n,first=mean(before),second=mean(seq),
                                           **columns("change",subtract(seq,before))))
             for a,key in product("BA",PHASES):
-                interactions.append(dict(**cond,**comparison(cell,a,key)))
+                result,seq = comparison(cell,a,key)
+                interactions.append(dict(**cond,**result))
+                if key=="elapsed":
+                    g[k,n,a] = seq
     yield "stock",rates
     yield "boundaries",edges
     yield "interactions",interactions
+    yield "spread",list(spread(g))
 
 
 if __name__=="__main__":
