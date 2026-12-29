@@ -7,6 +7,7 @@ SELECT 1 AS tenant, $1::text AS code, $2::integer AS ver, 'x'::text AS pad;
 ```
 
 I got the same four values. The plan was just a Result node.
+I also tried [SELECT 1 with pgbench](pgbench.md) on an empty cluster.
 
 I put one client and one backend on each of four guest CPUs. Then
 I [moved all four backends](../placement/README.md) so each client

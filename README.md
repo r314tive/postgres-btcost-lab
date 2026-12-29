@@ -82,6 +82,9 @@ readers on four CPUs and two on two. I could see it with two
 names for the same query on unmodified PostgreSQL.
 
 I also tried [the same reply without a table](engine/roundtrip/README.md).
+On this guest even [SELECT 1 with pgbench](engine/roundtrip/pgbench.md)
+took 7.61 µs on the same CPU as the server and 84.21 on another.
+You can try that part with [one file](engine/roundtrip/pgbench.py).
 
 [One block on unmodified PostgreSQL](engine/placement/one.md) · [One to twelve readers](engine/scaling/README.md) · [What the choice cost](engine/scaling/results.md) · [Change the comparison offline](engine/scaling/readers.html)
 

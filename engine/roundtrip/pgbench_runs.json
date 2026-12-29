@@ -1,0 +1,3268 @@
+{
+ "client": "bd1616596dc91c6af45384536383ffac337183a74f3335c0e6c050cac9fdafa5",
+ "cpus": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "pgbench": "8de30898748bb646318a9ea37ee85960b7b2495feca9b050711e65048f446789",
+ "runs": [
+  {
+   "local": [
+    {
+     "other": 1,
+     "reverse": 0,
+     "rows": [
+      {
+       "client": 0,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.008 ms\ninitial connection time = 1.158 ms\ntps = 132164.994779 (without initial connection time)\n",
+       "wall_ns": 80396800
+      },
+      {
+       "client": 1,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.087 ms\ninitial connection time = 1.320 ms\ntps = 11439.710438 (without initial connection time)\n",
+       "wall_ns": 878619000
+      },
+      {
+       "client": 1,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.085 ms\ninitial connection time = 0.922 ms\ntps = 11806.542714 (without initial connection time)\n",
+       "wall_ns": 850954800
+      },
+      {
+       "client": 0,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.008 ms\ninitial connection time = 1.049 ms\ntps = 128455.451649 (without initial connection time)\n",
+       "wall_ns": 80950600
+      },
+      {
+       "client": 1,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.084 ms\ninitial connection time = 1.252 ms\ntps = 11852.203028 (without initial connection time)\n",
+       "wall_ns": 848203200
+      },
+      {
+       "client": 0,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.008 ms\ninitial connection time = 0.991 ms\ntps = 132640.067912 (without initial connection time)\n",
+       "wall_ns": 78558900
+      },
+      {
+       "client": 0,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.008 ms\ninitial connection time = 1.066 ms\ntps = 132107.376876 (without initial connection time)\n",
+       "wall_ns": 78510400
+      },
+      {
+       "client": 1,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.085 ms\ninitial connection time = 0.948 ms\ntps = 11815.191501 (without initial connection time)\n",
+       "wall_ns": 850496500
+      }
+     ],
+     "server": 0
+    },
+    {
+     "other": 0,
+     "reverse": 1,
+     "rows": [
+      {
+       "client": 0,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.083 ms\ninitial connection time = 1.417 ms\ntps = 12054.597684 (without initial connection time)\n",
+       "wall_ns": 836124300
+      },
+      {
+       "client": 1,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.008 ms\ninitial connection time = 0.957 ms\ntps = 132742.188122 (without initial connection time)\n",
+       "wall_ns": 78308300
+      },
+      {
+       "client": 1,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.008 ms\ninitial connection time = 1.045 ms\ntps = 133249.830106 (without initial connection time)\n",
+       "wall_ns": 78251700
+      },
+      {
+       "client": 0,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.083 ms\ninitial connection time = 0.941 ms\ntps = 12020.140948 (without initial connection time)\n",
+       "wall_ns": 836118100
+      },
+      {
+       "client": 1,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.008 ms\ninitial connection time = 1.035 ms\ntps = 132013.201320 (without initial connection time)\n",
+       "wall_ns": 79161100
+      },
+      {
+       "client": 0,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.084 ms\ninitial connection time = 0.928 ms\ntps = 11866.126362 (without initial connection time)\n",
+       "wall_ns": 846642100
+      },
+      {
+       "client": 0,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.082 ms\ninitial connection time = 0.958 ms\ntps = 12157.138307 (without initial connection time)\n",
+       "wall_ns": 826670900
+      },
+      {
+       "client": 1,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 1.024 ms\ntps = 133424.061695 (without initial connection time)\n",
+       "wall_ns": 78021400
+      }
+     ],
+     "server": 1
+    }
+   ],
+   "wb": [
+    {
+     "arm": "pinned-live",
+     "binary_sha": "cb2c526d68a4a79afa053c37cf60407a75ec6c98393006c9b3128459d256094a",
+     "build": "native",
+     "case": "s24",
+     "catalog": {
+      "block": 8192,
+      "counts": {
+       "n_dead_tup": 1199,
+       "n_live_tup": 16000,
+       "n_tup_del": 0,
+       "n_tup_hot_upd": 0,
+       "n_tup_ins": 8000,
+       "n_tup_upd": 1199
+      },
+      "events": [],
+      "generations": [],
+      "physical": [
+       {
+        "bytes": 1081344,
+        "relallvisible": 0,
+        "relname": "acct",
+        "relpages": 132,
+        "reltuples": 8000
+       },
+       {
+        "bytes": 811008,
+        "relallvisible": 0,
+        "relname": "acct_u",
+        "relpages": 99,
+        "reltuples": 8000
+       },
+       {
+        "bytes": 229376,
+        "relallvisible": 0,
+        "relname": "acct_ver",
+        "relpages": 28,
+        "reltuples": 8000
+       }
+      ],
+      "pin": 1,
+      "prior": {
+       "Execution Time": 0.108,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Index Cond": "(code = 'account-code-with-long-name-0000000000000000000000000000000000000009'::text)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 23,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 19,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.039,
+       "Triggers": []
+      },
+      "steps": {
+       "pgbench": {
+        "other": 1,
+        "reverse": 0,
+        "rows": [
+         {
+          "client": 0,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 0.978 ms\ntps = 138127.270467 (without initial connection time)\n",
+          "wall_ns": 75601900
+         },
+         {
+          "client": 1,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.080 ms\ninitial connection time = 1.550 ms\ntps = 12507.551434 (without initial connection time)\n",
+          "wall_ns": 804226300
+         },
+         {
+          "client": 1,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.079 ms\ninitial connection time = 0.956 ms\ntps = 12645.310423 (without initial connection time)\n",
+          "wall_ns": 795213400
+         },
+         {
+          "client": 0,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 1.079 ms\ntps = 136275.057576 (without initial connection time)\n",
+          "wall_ns": 76378300
+         },
+         {
+          "client": 1,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.081 ms\ninitial connection time = 1.023 ms\ntps = 12292.623443 (without initial connection time)\n",
+          "wall_ns": 817642500
+         },
+         {
+          "client": 0,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 1.372 ms\ntps = 137614.047642 (without initial connection time)\n",
+          "wall_ns": 76325100
+         },
+         {
+          "client": 0,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 1.088 ms\ntps = 135314.335201 (without initial connection time)\n",
+          "wall_ns": 77384100
+         },
+         {
+          "client": 1,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.085 ms\ninitial connection time = 1.318 ms\ntps = 11728.623118 (without initial connection time)\n",
+          "wall_ns": 857615500
+         }
+        ],
+        "server": 0
+       },
+       "priorstate": {
+        "dead": 1199,
+        "oid": "16436",
+        "pages": 132,
+        "prior_pages": 132,
+        "updates": 1199,
+        "writer": false,
+        "xmax": "1895",
+        "xmin": "1895"
+       },
+       "readstate": {
+        "dead": 1199,
+        "oid": "16436",
+        "pages": 139,
+        "prior_pages": 132,
+        "updates": 1199,
+        "writer": true,
+        "xmax": "1895",
+        "xmin": "1895"
+       }
+      },
+      "version": "20devel"
+     },
+     "cli_sha": "9e1bb82bf8d70f9c1dca9cf8b42b90533fd66862c78a5c4491377dfe9d7fa47f",
+     "config_sha": "e9c0b119c0744ba67986c61eb0ab9c9696a8aa7cb2ff9adb8829b2e66c696938",
+     "plans": {
+      "cold": {
+       "Execution Time": 0.007,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 4,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.003,
+       "Triggers": []
+      },
+      "cold_force_u": {
+       "Execution Time": 0.009,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 4,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.004,
+       "Triggers": []
+      },
+      "cold_force_ver": {
+       "Execution Time": 0.015,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(code = $1)",
+        "Index Cond": "(ver = $2)",
+        "Index Name": "acct_ver",
+        "Index Searches": 2,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 5,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.29,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 12.6
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.003,
+       "Triggers": []
+      },
+      "hot": {
+       "Execution Time": 0.034,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 12,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.044,
+       "Triggers": []
+      },
+      "hot_force_u": {
+       "Execution Time": 0.058,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 13,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 5,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.065,
+       "Triggers": []
+      },
+      "hot_force_ver": {
+       "Execution Time": 0.111,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(code = $1)",
+        "Index Cond": "(ver = $2)",
+        "Index Name": "acct_ver",
+        "Index Searches": 2,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 108,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 1,
+        "Shared Hit Blocks": 64,
+        "Shared Read Blocks": 1,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.29,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 12.6
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 21,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.074,
+       "Triggers": []
+      }
+     },
+     "postgres": "9a96fa1fb5bb237355a81ae9580365c4193bb0fe",
+     "rep": 0,
+     "result": {
+      "keys": [
+       [
+        1,
+        "7",
+        7,
+        "x"
+       ],
+       [
+        1,
+        "8",
+        8,
+        "x"
+       ]
+      ],
+      "pins": 0
+     },
+     "script_sha": "8250f60d88dac4d023434ecc20252d667b202b48e4663c90257d1fe94231e3da",
+     "source_sha": "4bf5f2a484246df22c01e7bf3a21748c4ab788a160e6d788aed46fa878e35298",
+     "wall_s": 4.531,
+     "wb": {
+      "command": [
+       "$WORKBENCH/scripts/run_workload.sh",
+       "run",
+       "$WORKBENCH/workloads/sql/bt.env"
+      ],
+      "duration_ms": 3772,
+      "exit_code": 0,
+      "finished_at": "2026-12-29T10:49:12Z",
+      "logging": false,
+      "requires_postgres": true,
+      "spec_path": "$WORKBENCH/workloads/sql/bt.env",
+      "started_at": "2026-12-29T10:49:08Z",
+      "status": "passed",
+      "workload_kind": "sql",
+      "workload_name": "B-tree paired plans",
+      "workload_spec": "sql/bt"
+     },
+     "workbench": "165b9eded991c9604c072c9f0d8580ec822b023e"
+    },
+    {
+     "arm": "pinned-live",
+     "binary_sha": "cb2c526d68a4a79afa053c37cf60407a75ec6c98393006c9b3128459d256094a",
+     "build": "native",
+     "case": "s24",
+     "catalog": {
+      "block": 8192,
+      "counts": {
+       "n_dead_tup": 1199,
+       "n_live_tup": 16000,
+       "n_tup_del": 0,
+       "n_tup_hot_upd": 0,
+       "n_tup_ins": 8000,
+       "n_tup_upd": 1199
+      },
+      "events": [],
+      "generations": [],
+      "physical": [
+       {
+        "bytes": 1081344,
+        "relallvisible": 0,
+        "relname": "acct",
+        "relpages": 132,
+        "reltuples": 8000
+       },
+       {
+        "bytes": 811008,
+        "relallvisible": 0,
+        "relname": "acct_u",
+        "relpages": 99,
+        "reltuples": 8000
+       },
+       {
+        "bytes": 229376,
+        "relallvisible": 0,
+        "relname": "acct_ver",
+        "relpages": 28,
+        "reltuples": 8000
+       }
+      ],
+      "pin": 1,
+      "prior": {
+       "Execution Time": 0.097,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Index Cond": "(code = 'account-code-with-long-name-0000000000000000000000000000000000000009'::text)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 23,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 19,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.052,
+       "Triggers": []
+      },
+      "steps": {
+       "pgbench": {
+        "other": 0,
+        "reverse": 1,
+        "rows": [
+         {
+          "client": 0,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.082 ms\ninitial connection time = 1.081 ms\ntps = 12224.774483 (without initial connection time)\n",
+          "wall_ns": 823768800
+         },
+         {
+          "client": 1,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 1.007 ms\ntps = 136037.764083 (without initial connection time)\n",
+          "wall_ns": 76719700
+         },
+         {
+          "client": 1,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 1.091 ms\ntps = 133722.018668 (without initial connection time)\n",
+          "wall_ns": 78008500
+         },
+         {
+          "client": 0,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.085 ms\ninitial connection time = 1.011 ms\ntps = 11757.734238 (without initial connection time)\n",
+          "wall_ns": 855426300
+         },
+         {
+          "client": 1,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.009 ms\ninitial connection time = 1.879 ms\ntps = 114229.578607 (without initial connection time)\n",
+          "wall_ns": 93151100
+         },
+         {
+          "client": 0,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.084 ms\ninitial connection time = 1.043 ms\ntps = 11954.844163 (without initial connection time)\n",
+          "wall_ns": 840715000
+         },
+         {
+          "client": 0,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.084 ms\ninitial connection time = 0.953 ms\ntps = 11924.977581 (without initial connection time)\n",
+          "wall_ns": 842671700
+         },
+         {
+          "client": 1,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 0.959 ms\ntps = 135840.034775 (without initial connection time)\n",
+          "wall_ns": 76721700
+         }
+        ],
+        "server": 1
+       },
+       "priorstate": {
+        "dead": 1199,
+        "oid": "16436",
+        "pages": 132,
+        "prior_pages": 132,
+        "updates": 1199,
+        "writer": false,
+        "xmax": "1895",
+        "xmin": "1895"
+       },
+       "readstate": {
+        "dead": 1199,
+        "oid": "16436",
+        "pages": 139,
+        "prior_pages": 132,
+        "updates": 1199,
+        "writer": true,
+        "xmax": "1895",
+        "xmin": "1895"
+       }
+      },
+      "version": "20devel"
+     },
+     "cli_sha": "9e1bb82bf8d70f9c1dca9cf8b42b90533fd66862c78a5c4491377dfe9d7fa47f",
+     "config_sha": "e9c0b119c0744ba67986c61eb0ab9c9696a8aa7cb2ff9adb8829b2e66c696938",
+     "plans": {
+      "cold": {
+       "Execution Time": 0.008,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 4,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.005,
+       "Triggers": []
+      },
+      "cold_force_u": {
+       "Execution Time": 0.01,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 4,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.004,
+       "Triggers": []
+      },
+      "cold_force_ver": {
+       "Execution Time": 0.013,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(code = $1)",
+        "Index Cond": "(ver = $2)",
+        "Index Name": "acct_ver",
+        "Index Searches": 2,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 5,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.29,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 12.6
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.003,
+       "Triggers": []
+      },
+      "hot": {
+       "Execution Time": 0.039,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 12,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.1,
+       "Triggers": []
+      },
+      "hot_force_u": {
+       "Execution Time": 0.058,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 13,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 5,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.068,
+       "Triggers": []
+      },
+      "hot_force_ver": {
+       "Execution Time": 0.113,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(code = $1)",
+        "Index Cond": "(ver = $2)",
+        "Index Name": "acct_ver",
+        "Index Searches": 2,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 108,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 1,
+        "Shared Hit Blocks": 64,
+        "Shared Read Blocks": 1,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.29,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 12.6
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 21,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.077,
+       "Triggers": []
+      }
+     },
+     "postgres": "9a96fa1fb5bb237355a81ae9580365c4193bb0fe",
+     "rep": 1,
+     "result": {
+      "keys": [
+       [
+        1,
+        "7",
+        7,
+        "x"
+       ],
+       [
+        1,
+        "8",
+        8,
+        "x"
+       ]
+      ],
+      "pins": 0
+     },
+     "script_sha": "d6124c131e86ea10f700d3d9dfde6429261062abe3a471a4c01eb4e8b87f304a",
+     "source_sha": "b14682c91d3d6bdd197b2e53e6f05471016a33af53701331c3bd12e2b0dced60",
+     "wall_s": 4.603,
+     "wb": {
+      "command": [
+       "$WORKBENCH/scripts/run_workload.sh",
+       "run",
+       "$WORKBENCH/workloads/sql/bt.env"
+      ],
+      "duration_ms": 3882,
+      "exit_code": 0,
+      "finished_at": "2026-12-29T10:49:17Z",
+      "logging": false,
+      "requires_postgres": true,
+      "spec_path": "$WORKBENCH/workloads/sql/bt.env",
+      "started_at": "2026-12-29T10:49:13Z",
+      "status": "passed",
+      "workload_kind": "sql",
+      "workload_name": "B-tree paired plans",
+      "workload_spec": "sql/bt"
+     },
+     "workbench": "165b9eded991c9604c072c9f0d8580ec822b023e"
+    }
+   ]
+  },
+  {
+   "local": [
+    {
+     "other": 3,
+     "reverse": 0,
+     "rows": [
+      {
+       "client": 2,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.008 ms\ninitial connection time = 1.108 ms\ntps = 132560.944894 (without initial connection time)\n",
+       "wall_ns": 80215200
+      },
+      {
+       "client": 3,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.084 ms\ninitial connection time = 1.209 ms\ntps = 11891.497223 (without initial connection time)\n",
+       "wall_ns": 845428200
+      },
+      {
+       "client": 3,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.082 ms\ninitial connection time = 1.202 ms\ntps = 12166.367780 (without initial connection time)\n",
+       "wall_ns": 824995200
+      },
+      {
+       "client": 2,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.008 ms\ninitial connection time = 0.980 ms\ntps = 133038.873959 (without initial connection time)\n",
+       "wall_ns": 78172300
+      },
+      {
+       "client": 3,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.084 ms\ninitial connection time = 0.895 ms\ntps = 11912.689516 (without initial connection time)\n",
+       "wall_ns": 843454000
+      },
+      {
+       "client": 2,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.008 ms\ninitial connection time = 0.993 ms\ntps = 132422.268129 (without initial connection time)\n",
+       "wall_ns": 78596500
+      },
+      {
+       "client": 2,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.008 ms\ninitial connection time = 1.111 ms\ntps = 123540.675767 (without initial connection time)\n",
+       "wall_ns": 84126700
+      },
+      {
+       "client": 3,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.087 ms\ninitial connection time = 1.291 ms\ntps = 11536.566879 (without initial connection time)\n",
+       "wall_ns": 871462900
+      }
+     ],
+     "server": 2
+    },
+    {
+     "other": 2,
+     "reverse": 1,
+     "rows": [
+      {
+       "client": 2,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.085 ms\ninitial connection time = 1.051 ms\ntps = 11794.831269 (without initial connection time)\n",
+       "wall_ns": 853949100
+      },
+      {
+       "client": 3,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.009 ms\ninitial connection time = 1.357 ms\ntps = 110466.721900 (without initial connection time)\n",
+       "wall_ns": 94436200
+      },
+      {
+       "client": 3,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.008 ms\ninitial connection time = 1.099 ms\ntps = 132332.896635 (without initial connection time)\n",
+       "wall_ns": 78596900
+      },
+      {
+       "client": 2,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.084 ms\ninitial connection time = 0.944 ms\ntps = 11877.373248 (without initial connection time)\n",
+       "wall_ns": 845855000
+      },
+      {
+       "client": 3,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.008 ms\ninitial connection time = 1.011 ms\ntps = 132020.172682 (without initial connection time)\n",
+       "wall_ns": 78844100
+      },
+      {
+       "client": 2,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.081 ms\ninitial connection time = 1.268 ms\ntps = 12337.195287 (without initial connection time)\n",
+       "wall_ns": 815105900
+      },
+      {
+       "client": 2,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.083 ms\ninitial connection time = 0.892 ms\ntps = 12076.492504 (without initial connection time)\n",
+       "wall_ns": 831937800
+      },
+      {
+       "client": 3,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 0.996 ms\ntps = 133816.858248 (without initial connection time)\n",
+       "wall_ns": 77790300
+      }
+     ],
+     "server": 3
+    }
+   ],
+   "wb": [
+    {
+     "arm": "pinned-live",
+     "binary_sha": "cb2c526d68a4a79afa053c37cf60407a75ec6c98393006c9b3128459d256094a",
+     "build": "native",
+     "case": "s24",
+     "catalog": {
+      "block": 8192,
+      "counts": {
+       "n_dead_tup": 1199,
+       "n_live_tup": 16000,
+       "n_tup_del": 0,
+       "n_tup_hot_upd": 0,
+       "n_tup_ins": 8000,
+       "n_tup_upd": 1199
+      },
+      "events": [],
+      "generations": [],
+      "physical": [
+       {
+        "bytes": 1081344,
+        "relallvisible": 0,
+        "relname": "acct",
+        "relpages": 132,
+        "reltuples": 8000
+       },
+       {
+        "bytes": 811008,
+        "relallvisible": 0,
+        "relname": "acct_u",
+        "relpages": 99,
+        "reltuples": 8000
+       },
+       {
+        "bytes": 229376,
+        "relallvisible": 0,
+        "relname": "acct_ver",
+        "relpages": 28,
+        "reltuples": 8000
+       }
+      ],
+      "pin": 1,
+      "prior": {
+       "Execution Time": 0.075,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Index Cond": "(code = 'account-code-with-long-name-0000000000000000000000000000000000000009'::text)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 23,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 19,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.04,
+       "Triggers": []
+      },
+      "steps": {
+       "pgbench": {
+        "other": 3,
+        "reverse": 0,
+        "rows": [
+         {
+          "client": 2,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 1.107 ms\ntps = 140364.667406 (without initial connection time)\n",
+          "wall_ns": 74460300
+         },
+         {
+          "client": 3,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.078 ms\ninitial connection time = 0.910 ms\ntps = 12835.042747 (without initial connection time)\n",
+          "wall_ns": 783111800
+         },
+         {
+          "client": 3,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.082 ms\ninitial connection time = 1.314 ms\ntps = 12178.680732 (without initial connection time)\n",
+          "wall_ns": 825742900
+         },
+         {
+          "client": 2,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 0.954 ms\ntps = 138713.570349 (without initial connection time)\n",
+          "wall_ns": 75093400
+         },
+         {
+          "client": 3,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.083 ms\ninitial connection time = 0.910 ms\ntps = 12080.898529 (without initial connection time)\n",
+          "wall_ns": 831897500
+         },
+         {
+          "client": 2,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.008 ms\ninitial connection time = 1.032 ms\ntps = 132893.897512 (without initial connection time)\n",
+          "wall_ns": 78367500
+         },
+         {
+          "client": 2,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 0.998 ms\ntps = 134987.378680 (without initial connection time)\n",
+          "wall_ns": 77343400
+         },
+         {
+          "client": 3,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.079 ms\ninitial connection time = 0.964 ms\ntps = 12608.353034 (without initial connection time)\n",
+          "wall_ns": 797445200
+         }
+        ],
+        "server": 2
+       },
+       "priorstate": {
+        "dead": 1199,
+        "oid": "16436",
+        "pages": 132,
+        "prior_pages": 132,
+        "updates": 1199,
+        "writer": false,
+        "xmax": "1895",
+        "xmin": "1895"
+       },
+       "readstate": {
+        "dead": 1199,
+        "oid": "16436",
+        "pages": 139,
+        "prior_pages": 132,
+        "updates": 1199,
+        "writer": true,
+        "xmax": "1895",
+        "xmin": "1895"
+       }
+      },
+      "version": "20devel"
+     },
+     "cli_sha": "9e1bb82bf8d70f9c1dca9cf8b42b90533fd66862c78a5c4491377dfe9d7fa47f",
+     "config_sha": "e9c0b119c0744ba67986c61eb0ab9c9696a8aa7cb2ff9adb8829b2e66c696938",
+     "plans": {
+      "cold": {
+       "Execution Time": 0.006,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 4,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.002,
+       "Triggers": []
+      },
+      "cold_force_u": {
+       "Execution Time": 0.007,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 4,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.003,
+       "Triggers": []
+      },
+      "cold_force_ver": {
+       "Execution Time": 0.013,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(code = $1)",
+        "Index Cond": "(ver = $2)",
+        "Index Name": "acct_ver",
+        "Index Searches": 2,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 5,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.29,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 12.6
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.003,
+       "Triggers": []
+      },
+      "hot": {
+       "Execution Time": 0.031,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 12,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.045,
+       "Triggers": []
+      },
+      "hot_force_u": {
+       "Execution Time": 0.058,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 13,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 5,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.073,
+       "Triggers": []
+      },
+      "hot_force_ver": {
+       "Execution Time": 0.104,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(code = $1)",
+        "Index Cond": "(ver = $2)",
+        "Index Name": "acct_ver",
+        "Index Searches": 2,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 108,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 1,
+        "Shared Hit Blocks": 64,
+        "Shared Read Blocks": 1,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.29,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 12.6
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 21,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.062,
+       "Triggers": []
+      }
+     },
+     "postgres": "9a96fa1fb5bb237355a81ae9580365c4193bb0fe",
+     "rep": 0,
+     "result": {
+      "keys": [
+       [
+        1,
+        "7",
+        7,
+        "x"
+       ],
+       [
+        1,
+        "8",
+        8,
+        "x"
+       ]
+      ],
+      "pins": 0
+     },
+     "script_sha": "3b1d8e0d1fb1e101b548dea4f6997065d070c27d16afc01e8204a4f5e8be57ef",
+     "source_sha": "d8f82586b61903d494d37d92e5fb15dac9f4e73de1e4a477da0de5c7a6afad4b",
+     "wall_s": 4.456,
+     "wb": {
+      "command": [
+       "$WORKBENCH/scripts/run_workload.sh",
+       "run",
+       "$WORKBENCH/workloads/sql/bt.env"
+      ],
+      "duration_ms": 3728,
+      "exit_code": 0,
+      "finished_at": "2026-12-29T10:49:38Z",
+      "logging": false,
+      "requires_postgres": true,
+      "spec_path": "$WORKBENCH/workloads/sql/bt.env",
+      "started_at": "2026-12-29T10:49:34Z",
+      "status": "passed",
+      "workload_kind": "sql",
+      "workload_name": "B-tree paired plans",
+      "workload_spec": "sql/bt"
+     },
+     "workbench": "165b9eded991c9604c072c9f0d8580ec822b023e"
+    },
+    {
+     "arm": "pinned-live",
+     "binary_sha": "cb2c526d68a4a79afa053c37cf60407a75ec6c98393006c9b3128459d256094a",
+     "build": "native",
+     "case": "s24",
+     "catalog": {
+      "block": 8192,
+      "counts": {
+       "n_dead_tup": 1199,
+       "n_live_tup": 16000,
+       "n_tup_del": 0,
+       "n_tup_hot_upd": 0,
+       "n_tup_ins": 8000,
+       "n_tup_upd": 1199
+      },
+      "events": [],
+      "generations": [],
+      "physical": [
+       {
+        "bytes": 1081344,
+        "relallvisible": 0,
+        "relname": "acct",
+        "relpages": 132,
+        "reltuples": 8000
+       },
+       {
+        "bytes": 811008,
+        "relallvisible": 0,
+        "relname": "acct_u",
+        "relpages": 99,
+        "reltuples": 8000
+       },
+       {
+        "bytes": 229376,
+        "relallvisible": 0,
+        "relname": "acct_ver",
+        "relpages": 28,
+        "reltuples": 8000
+       }
+      ],
+      "pin": 1,
+      "prior": {
+       "Execution Time": 0.082,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Index Cond": "(code = 'account-code-with-long-name-0000000000000000000000000000000000000009'::text)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 23,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 19,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.053,
+       "Triggers": []
+      },
+      "steps": {
+       "pgbench": {
+        "other": 2,
+        "reverse": 1,
+        "rows": [
+         {
+          "client": 2,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.080 ms\ninitial connection time = 1.004 ms\ntps = 12533.244431 (without initial connection time)\n",
+          "wall_ns": 802265600
+         },
+         {
+          "client": 3,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 0.937 ms\ntps = 137835.975190 (without initial connection time)\n",
+          "wall_ns": 75527500
+         },
+         {
+          "client": 3,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 1.019 ms\ntps = 135742.306805 (without initial connection time)\n",
+          "wall_ns": 76907000
+         },
+         {
+          "client": 2,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.085 ms\ninitial connection time = 1.050 ms\ntps = 11764.636679 (without initial connection time)\n",
+          "wall_ns": 854451300
+         },
+         {
+          "client": 3,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 1.000 ms\ntps = 136483.369501 (without initial connection time)\n",
+          "wall_ns": 76516400
+         },
+         {
+          "client": 2,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.083 ms\ninitial connection time = 0.992 ms\ntps = 12044.680948 (without initial connection time)\n",
+          "wall_ns": 834417100
+         },
+         {
+          "client": 2,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.083 ms\ninitial connection time = 1.022 ms\ntps = 11990.882133 (without initial connection time)\n",
+          "wall_ns": 838225800
+         },
+         {
+          "client": 3,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 1.065 ms\ntps = 137147.872836 (without initial connection time)\n",
+          "wall_ns": 76194600
+         }
+        ],
+        "server": 3
+       },
+       "priorstate": {
+        "dead": 1199,
+        "oid": "16436",
+        "pages": 132,
+        "prior_pages": 132,
+        "updates": 1199,
+        "writer": false,
+        "xmax": "1895",
+        "xmin": "1895"
+       },
+       "readstate": {
+        "dead": 1199,
+        "oid": "16436",
+        "pages": 139,
+        "prior_pages": 132,
+        "updates": 1199,
+        "writer": true,
+        "xmax": "1895",
+        "xmin": "1895"
+       }
+      },
+      "version": "20devel"
+     },
+     "cli_sha": "9e1bb82bf8d70f9c1dca9cf8b42b90533fd66862c78a5c4491377dfe9d7fa47f",
+     "config_sha": "e9c0b119c0744ba67986c61eb0ab9c9696a8aa7cb2ff9adb8829b2e66c696938",
+     "plans": {
+      "cold": {
+       "Execution Time": 0.006,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 4,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.003,
+       "Triggers": []
+      },
+      "cold_force_u": {
+       "Execution Time": 0.008,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 4,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.004,
+       "Triggers": []
+      },
+      "cold_force_ver": {
+       "Execution Time": 0.012,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(code = $1)",
+        "Index Cond": "(ver = $2)",
+        "Index Name": "acct_ver",
+        "Index Searches": 2,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 5,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.29,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 12.6
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.003,
+       "Triggers": []
+      },
+      "hot": {
+       "Execution Time": 0.034,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 12,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.058,
+       "Triggers": []
+      },
+      "hot_force_u": {
+       "Execution Time": 0.063,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 13,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 5,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.074,
+       "Triggers": []
+      },
+      "hot_force_ver": {
+       "Execution Time": 0.112,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(code = $1)",
+        "Index Cond": "(ver = $2)",
+        "Index Name": "acct_ver",
+        "Index Searches": 2,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 108,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 1,
+        "Shared Hit Blocks": 64,
+        "Shared Read Blocks": 1,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.29,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 12.6
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 21,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.072,
+       "Triggers": []
+      }
+     },
+     "postgres": "9a96fa1fb5bb237355a81ae9580365c4193bb0fe",
+     "rep": 1,
+     "result": {
+      "keys": [
+       [
+        1,
+        "7",
+        7,
+        "x"
+       ],
+       [
+        1,
+        "8",
+        8,
+        "x"
+       ]
+      ],
+      "pins": 0
+     },
+     "script_sha": "627bc0b4ea61a20d35754457202a74544d10472e99343c07682cf4fe265ce205",
+     "source_sha": "5c9dae65a941cc62e38d6bd462efb887a0f56bc75896809532fdb7a501d7c46b",
+     "wall_s": 4.542,
+     "wb": {
+      "command": [
+       "$WORKBENCH/scripts/run_workload.sh",
+       "run",
+       "$WORKBENCH/workloads/sql/bt.env"
+      ],
+      "duration_ms": 3829,
+      "exit_code": 0,
+      "finished_at": "2026-12-29T10:49:43Z",
+      "logging": false,
+      "requires_postgres": true,
+      "spec_path": "$WORKBENCH/workloads/sql/bt.env",
+      "started_at": "2026-12-29T10:49:39Z",
+      "status": "passed",
+      "workload_kind": "sql",
+      "workload_name": "B-tree paired plans",
+      "workload_spec": "sql/bt"
+     },
+     "workbench": "165b9eded991c9604c072c9f0d8580ec822b023e"
+    }
+   ]
+  },
+  {
+   "local": [
+    {
+     "other": 5,
+     "reverse": 0,
+     "rows": [
+      {
+       "client": 4,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 1.327 ms\ntps = 133641.599957 (without initial connection time)\n",
+       "wall_ns": 79845800
+      },
+      {
+       "client": 5,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.088 ms\ninitial connection time = 1.007 ms\ntps = 11338.099871 (without initial connection time)\n",
+       "wall_ns": 885954100
+      },
+      {
+       "client": 5,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.087 ms\ninitial connection time = 1.414 ms\ntps = 11448.773607 (without initial connection time)\n",
+       "wall_ns": 878590600
+      },
+      {
+       "client": 4,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.008 ms\ninitial connection time = 0.983 ms\ntps = 132855.055135 (without initial connection time)\n",
+       "wall_ns": 78562800
+      },
+      {
+       "client": 5,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.087 ms\ninitial connection time = 0.991 ms\ntps = 11510.075920 (without initial connection time)\n",
+       "wall_ns": 873275200
+      },
+      {
+       "client": 4,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 0.998 ms\ntps = 135908.343413 (without initial connection time)\n",
+       "wall_ns": 76665800
+      },
+      {
+       "client": 4,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.008 ms\ninitial connection time = 0.994 ms\ntps = 132436.298141 (without initial connection time)\n",
+       "wall_ns": 78599900
+      },
+      {
+       "client": 5,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.086 ms\ninitial connection time = 0.930 ms\ntps = 11678.341115 (without initial connection time)\n",
+       "wall_ns": 860722000
+      }
+     ],
+     "server": 4
+    },
+    {
+     "other": 4,
+     "reverse": 1,
+     "rows": [
+      {
+       "client": 4,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.084 ms\ninitial connection time = 1.197 ms\ntps = 11953.815239 (without initial connection time)\n",
+       "wall_ns": 842722300
+      },
+      {
+       "client": 5,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 0.984 ms\ntps = 133739.902637 (without initial connection time)\n",
+       "wall_ns": 77921700
+      },
+      {
+       "client": 5,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 1.025 ms\ntps = 133709.502734 (without initial connection time)\n",
+       "wall_ns": 77846200
+      },
+      {
+       "client": 4,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.083 ms\ninitial connection time = 0.921 ms\ntps = 12100.311583 (without initial connection time)\n",
+       "wall_ns": 830269500
+      },
+      {
+       "client": 5,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 1.052 ms\ntps = 134823.583341 (without initial connection time)\n",
+       "wall_ns": 77339200
+      },
+      {
+       "client": 4,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.082 ms\ninitial connection time = 0.992 ms\ntps = 12163.659607 (without initial connection time)\n",
+       "wall_ns": 826239600
+      },
+      {
+       "client": 4,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.081 ms\ninitial connection time = 1.237 ms\ntps = 12357.716343 (without initial connection time)\n",
+       "wall_ns": 813445800
+      },
+      {
+       "client": 5,
+       "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 1.081 ms\ntps = 134017.717142 (without initial connection time)\n",
+       "wall_ns": 77748000
+      }
+     ],
+     "server": 5
+    }
+   ],
+   "wb": [
+    {
+     "arm": "pinned-live",
+     "binary_sha": "cb2c526d68a4a79afa053c37cf60407a75ec6c98393006c9b3128459d256094a",
+     "build": "native",
+     "case": "s24",
+     "catalog": {
+      "block": 8192,
+      "counts": {
+       "n_dead_tup": 1199,
+       "n_live_tup": 16000,
+       "n_tup_del": 0,
+       "n_tup_hot_upd": 0,
+       "n_tup_ins": 8000,
+       "n_tup_upd": 1199
+      },
+      "events": [],
+      "generations": [],
+      "physical": [
+       {
+        "bytes": 1081344,
+        "relallvisible": 0,
+        "relname": "acct",
+        "relpages": 132,
+        "reltuples": 8000
+       },
+       {
+        "bytes": 811008,
+        "relallvisible": 0,
+        "relname": "acct_u",
+        "relpages": 99,
+        "reltuples": 8000
+       },
+       {
+        "bytes": 229376,
+        "relallvisible": 0,
+        "relname": "acct_ver",
+        "relpages": 28,
+        "reltuples": 8000
+       }
+      ],
+      "pin": 1,
+      "prior": {
+       "Execution Time": 0.061,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Index Cond": "(code = 'account-code-with-long-name-0000000000000000000000000000000000000009'::text)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 23,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 19,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.037,
+       "Triggers": []
+      },
+      "steps": {
+       "pgbench": {
+        "other": 5,
+        "reverse": 0,
+        "rows": [
+         {
+          "client": 4,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 0.913 ms\ntps = 135259.427582 (without initial connection time)\n",
+          "wall_ns": 78274000
+         },
+         {
+          "client": 5,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.082 ms\ninitial connection time = 0.914 ms\ntps = 12257.500671 (without initial connection time)\n",
+          "wall_ns": 820037800
+         },
+         {
+          "client": 5,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.080 ms\ninitial connection time = 1.250 ms\ntps = 12445.333871 (without initial connection time)\n",
+          "wall_ns": 808018800
+         },
+         {
+          "client": 4,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 1.043 ms\ntps = 139733.109760 (without initial connection time)\n",
+          "wall_ns": 74808600
+         },
+         {
+          "client": 5,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.079 ms\ninitial connection time = 0.959 ms\ntps = 12585.930440 (without initial connection time)\n",
+          "wall_ns": 798662600
+         },
+         {
+          "client": 4,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 0.974 ms\ntps = 137076.433819 (without initial connection time)\n",
+          "wall_ns": 76202400
+         },
+         {
+          "client": 4,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 1.085 ms\ntps = 135365.622546 (without initial connection time)\n",
+          "wall_ns": 77329000
+         },
+         {
+          "client": 5,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.081 ms\ninitial connection time = 0.961 ms\ntps = 12308.767905 (without initial connection time)\n",
+          "wall_ns": 816641400
+         }
+        ],
+        "server": 4
+       },
+       "priorstate": {
+        "dead": 1199,
+        "oid": "16436",
+        "pages": 132,
+        "prior_pages": 132,
+        "updates": 1199,
+        "writer": false,
+        "xmax": "1895",
+        "xmin": "1895"
+       },
+       "readstate": {
+        "dead": 1199,
+        "oid": "16436",
+        "pages": 139,
+        "prior_pages": 132,
+        "updates": 1199,
+        "writer": true,
+        "xmax": "1895",
+        "xmin": "1895"
+       }
+      },
+      "version": "20devel"
+     },
+     "cli_sha": "9e1bb82bf8d70f9c1dca9cf8b42b90533fd66862c78a5c4491377dfe9d7fa47f",
+     "config_sha": "e9c0b119c0744ba67986c61eb0ab9c9696a8aa7cb2ff9adb8829b2e66c696938",
+     "plans": {
+      "cold": {
+       "Execution Time": 0.005,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 4,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.002,
+       "Triggers": []
+      },
+      "cold_force_u": {
+       "Execution Time": 0.007,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 4,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.003,
+       "Triggers": []
+      },
+      "cold_force_ver": {
+       "Execution Time": 0.012,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(code = $1)",
+        "Index Cond": "(ver = $2)",
+        "Index Name": "acct_ver",
+        "Index Searches": 2,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 5,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.29,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 12.6
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.002,
+       "Triggers": []
+      },
+      "hot": {
+       "Execution Time": 0.025,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 12,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.029,
+       "Triggers": []
+      },
+      "hot_force_u": {
+       "Execution Time": 0.06,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 13,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 5,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.064,
+       "Triggers": []
+      },
+      "hot_force_ver": {
+       "Execution Time": 0.111,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(code = $1)",
+        "Index Cond": "(ver = $2)",
+        "Index Name": "acct_ver",
+        "Index Searches": 2,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 108,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 1,
+        "Shared Hit Blocks": 64,
+        "Shared Read Blocks": 1,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.29,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 12.6
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 21,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.064,
+       "Triggers": []
+      }
+     },
+     "postgres": "9a96fa1fb5bb237355a81ae9580365c4193bb0fe",
+     "rep": 0,
+     "result": {
+      "keys": [
+       [
+        1,
+        "7",
+        7,
+        "x"
+       ],
+       [
+        1,
+        "8",
+        8,
+        "x"
+       ]
+      ],
+      "pins": 0
+     },
+     "script_sha": "69f40e055178b0e23904f9c2a18819096e5ed175a1722bda3fdef36bb2fc0935",
+     "source_sha": "e8391d26ee98bc3c57b08fe2c041afa839520e467c64299cd1986d46b166d2c5",
+     "wall_s": 4.466,
+     "wb": {
+      "command": [
+       "$WORKBENCH/scripts/run_workload.sh",
+       "run",
+       "$WORKBENCH/workloads/sql/bt.env"
+      ],
+      "duration_ms": 3740,
+      "exit_code": 0,
+      "finished_at": "2026-12-29T10:49:47Z",
+      "logging": false,
+      "requires_postgres": true,
+      "spec_path": "$WORKBENCH/workloads/sql/bt.env",
+      "started_at": "2026-12-29T10:49:44Z",
+      "status": "passed",
+      "workload_kind": "sql",
+      "workload_name": "B-tree paired plans",
+      "workload_spec": "sql/bt"
+     },
+     "workbench": "165b9eded991c9604c072c9f0d8580ec822b023e"
+    },
+    {
+     "arm": "pinned-live",
+     "binary_sha": "cb2c526d68a4a79afa053c37cf60407a75ec6c98393006c9b3128459d256094a",
+     "build": "native",
+     "case": "s24",
+     "catalog": {
+      "block": 8192,
+      "counts": {
+       "n_dead_tup": 1199,
+       "n_live_tup": 16000,
+       "n_tup_del": 0,
+       "n_tup_hot_upd": 0,
+       "n_tup_ins": 8000,
+       "n_tup_upd": 1199
+      },
+      "events": [],
+      "generations": [],
+      "physical": [
+       {
+        "bytes": 1081344,
+        "relallvisible": 0,
+        "relname": "acct",
+        "relpages": 132,
+        "reltuples": 8000
+       },
+       {
+        "bytes": 811008,
+        "relallvisible": 0,
+        "relname": "acct_u",
+        "relpages": 99,
+        "reltuples": 8000
+       },
+       {
+        "bytes": 229376,
+        "relallvisible": 0,
+        "relname": "acct_ver",
+        "relpages": 28,
+        "reltuples": 8000
+       }
+      ],
+      "pin": 1,
+      "prior": {
+       "Execution Time": 0.066,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Index Cond": "(code = 'account-code-with-long-name-0000000000000000000000000000000000000009'::text)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 23,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 19,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.051,
+       "Triggers": []
+      },
+      "steps": {
+       "pgbench": {
+        "other": 4,
+        "reverse": 1,
+        "rows": [
+         {
+          "client": 4,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.084 ms\ninitial connection time = 1.052 ms\ntps = 11856.081399 (without initial connection time)\n",
+          "wall_ns": 847426100
+         },
+         {
+          "client": 5,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 1.016 ms\ntps = 136600.825069 (without initial connection time)\n",
+          "wall_ns": 76451700
+         },
+         {
+          "client": 5,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 1.074 ms\ntps = 137226.918432 (without initial connection time)\n",
+          "wall_ns": 76138600
+         },
+         {
+          "client": 4,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.083 ms\ninitial connection time = 1.233 ms\ntps = 11992.535846 (without initial connection time)\n",
+          "wall_ns": 838642500
+         },
+         {
+          "client": 5,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 0.990 ms\ntps = 137617.835271 (without initial connection time)\n",
+          "wall_ns": 75868400
+         },
+         {
+          "client": 4,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.087 ms\ninitial connection time = 0.974 ms\ntps = 11484.458083 (without initial connection time)\n",
+          "wall_ns": 874835200
+         },
+         {
+          "client": 4,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.088 ms\ninitial connection time = 0.987 ms\ntps = 11305.439047 (without initial connection time)\n",
+          "wall_ns": 888655800
+         },
+         {
+          "client": 5,
+          "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 0.959 ms\ntps = 137134.707423 (without initial connection time)\n",
+          "wall_ns": 76077000
+         }
+        ],
+        "server": 5
+       },
+       "priorstate": {
+        "dead": 1199,
+        "oid": "16436",
+        "pages": 132,
+        "prior_pages": 132,
+        "updates": 1199,
+        "writer": false,
+        "xmax": "1895",
+        "xmin": "1895"
+       },
+       "readstate": {
+        "dead": 1199,
+        "oid": "16436",
+        "pages": 139,
+        "prior_pages": 132,
+        "updates": 1199,
+        "writer": true,
+        "xmax": "1895",
+        "xmin": "1895"
+       }
+      },
+      "version": "20devel"
+     },
+     "cli_sha": "9e1bb82bf8d70f9c1dca9cf8b42b90533fd66862c78a5c4491377dfe9d7fa47f",
+     "config_sha": "e9c0b119c0744ba67986c61eb0ab9c9696a8aa7cb2ff9adb8829b2e66c696938",
+     "plans": {
+      "cold": {
+       "Execution Time": 0.006,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 4,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.002,
+       "Triggers": []
+      },
+      "cold_force_u": {
+       "Execution Time": 0.007,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 4,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.003,
+       "Triggers": []
+      },
+      "cold_force_ver": {
+       "Execution Time": 0.011,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(code = $1)",
+        "Index Cond": "(ver = $2)",
+        "Index Name": "acct_ver",
+        "Index Searches": 2,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 5,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.29,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 12.6
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.002,
+       "Triggers": []
+      },
+      "hot": {
+       "Execution Time": 0.027,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 12,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.029,
+       "Triggers": []
+      },
+      "hot_force_u": {
+       "Execution Time": 0.06,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(ver = $2)",
+        "Index Cond": "(code = $1)",
+        "Index Name": "acct_u",
+        "Index Searches": 1,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 0,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 13,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.41,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 8.43
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 5,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.067,
+       "Triggers": []
+      },
+      "hot_force_ver": {
+       "Execution Time": 0.11,
+       "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1.0,
+        "Alias": "acct",
+        "Async Capable": false,
+        "Disabled": false,
+        "Filter": "(code = $1)",
+        "Index Cond": "(ver = $2)",
+        "Index Name": "acct_ver",
+        "Index Searches": 2,
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 1,
+        "Plan Width": 79,
+        "Relation Name": "acct",
+        "Rows Removed by Filter": 108,
+        "Rows Removed by Index Recheck": 0,
+        "Scan Direction": "Forward",
+        "Shared Dirtied Blocks": 1,
+        "Shared Hit Blocks": 64,
+        "Shared Read Blocks": 1,
+        "Shared Written Blocks": 0,
+        "Startup Cost": 0.29,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Total Cost": 12.6
+       },
+       "Planning": {
+        "Local Dirtied Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Written Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Hit Blocks": 21,
+        "Shared Read Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+       },
+       "Planning Time": 0.053,
+       "Triggers": []
+      }
+     },
+     "postgres": "9a96fa1fb5bb237355a81ae9580365c4193bb0fe",
+     "rep": 1,
+     "result": {
+      "keys": [
+       [
+        1,
+        "7",
+        7,
+        "x"
+       ],
+       [
+        1,
+        "8",
+        8,
+        "x"
+       ]
+      ],
+      "pins": 0
+     },
+     "script_sha": "81ecf247b4586b6ec4c74a91f8e22cd7ba1ecfc2b21a37dfb2fe4e6412e31169",
+     "source_sha": "b4672447a8167211eb9d4824f2c53dc206ac82c3bf6a2fbc442d8335e834dc7d",
+     "wall_s": 4.674,
+     "wb": {
+      "command": [
+       "$WORKBENCH/scripts/run_workload.sh",
+       "run",
+       "$WORKBENCH/workloads/sql/bt.env"
+      ],
+      "duration_ms": 3942,
+      "exit_code": 0,
+      "finished_at": "2026-12-29T10:49:52Z",
+      "logging": false,
+      "requires_postgres": true,
+      "spec_path": "$WORKBENCH/workloads/sql/bt.env",
+      "started_at": "2026-12-29T10:49:48Z",
+      "status": "passed",
+      "workload_kind": "sql",
+      "workload_name": "B-tree paired plans",
+      "workload_spec": "sql/bt"
+     },
+     "workbench": "165b9eded991c9604c072c9f0d8580ec822b023e"
+    }
+   ]
+  }
+ ],
+ "server": "cb2c526d68a4a79afa053c37cf60407a75ec6c98393006c9b3128459d256094a",
+ "workbench": "9e1bb82bf8d70f9c1dca9cf8b42b90533fd66862c78a5c4491377dfe9d7fa47f"
+}
