@@ -25,6 +25,20 @@ def half(c):
         yield dict(build=build,across=mean(x),together=mean(y),**columns("change",subtract(x,y)))
 
 
+def by_side(rows):
+    for pol in ("together","half","across"):
+        for stage in p.STAGES:
+            if stage.endswith("check"):
+                continue
+            seq = [r for r in rows if r["policy"]==pol and r["stage"]==stage
+                   and r["build"]=="native" and r["mode"]=="even" and r["arm"]=="B"]
+            require(len(seq)==24,"missing native blocks")
+            ab,cd = (mean(r[k] for r in seq) for k in ("ab","cd"))
+            yield dict(policy=pol,stage=stage,blocks=4*len(seq),ab=ab,cd=cd,diff=cd-ab,
+                       cd_last=sum(4*r["cd_last"] for r in seq),
+                       ties=sum(int(4*r["ties"]) for r in seq))
+
+
 def tables(rows):
     by = {pol:[] for pol in p.POLICIES}
     for r in rows:
@@ -49,6 +63,7 @@ def tables(rows):
         for k in ("elapsed","cpu","queue","gap","monitor","migrations","stable_together"):
             a,b = cells[left].pooled(k),cells[right].pooled(k)
             comparison.append(dict(first=left,second=right,metric=k,**differences(a,b)))
+    yield "sides",list(by_side(rows))
     yield "placement",comparison
     yield "locations",location
     yield "savings",effects

@@ -56,6 +56,12 @@ class AssignmentTest(unittest.TestCase):
         self.assertIn(b"calls=960/n;",src)
         self.assertNotIn(b"3840",src)
 
+    def test_side_clocks(self):
+        w = [[60,0,240000],[60,0,720000],[60,0,480000],[60,240000,720000]]
+        self.assertEqual(check.sides(w),dict(ab=2.0,cd=2.0,cd_last=.5,ties=1))
+        w[3][2] += 240000
+        self.assertEqual(check.sides(w),dict(ab=2.0,cd=2.5,cd_last=1.0,ties=0))
+
     def test_pairing(self):
         rows = []
         axes = (range(8),range(6),p.study.CASES,p.BUILDS,("even","packed"),"AB",range(2))
@@ -67,8 +73,12 @@ class AssignmentTest(unittest.TestCase):
                                               "start","gap","reply","monitor","last_hot"),0)
             wall = cost+e-gain
             rows.append(dict(policy=name,stage=f"t{e+1}",case=case,build=b,mode=m,arm=a,
+                             ab=20,cd=40,cd_last=.75,ties=0,
                              rep=r,elapsed=wall,work=wall,hot_together=wall-1,hot_across=wall+1,**data))
         tables = dict(ps.tables(rows))
+        self.assertEqual(len(tables["sides"]),18)
+        for block in tables["sides"]:
+            self.assertEqual((block["cd_last"],block["diff"],block["blocks"]),(72,20,96))
         self.assertEqual(tables["placement"][0]["change"],15)
         self.assertEqual(tables["half"][-1]["change"],2)
         for r in tables["spread"]:

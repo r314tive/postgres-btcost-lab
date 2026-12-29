@@ -32,6 +32,16 @@ def locations(readers,workers,total):
                 stable=stable/n,stable_together=stable_same/n)
 
 
+def sides(workers):
+    # Per-reader loop times. A tie gives each last finisher equal weight.
+    require(len(workers)==4,"four readers")
+    finish = max(w[2] for w in workers)
+    winners = [i for i,w in enumerate(workers) if w[2]==finish]
+    times = [(w[2]-w[1])/240_000 for w in workers]
+    return dict(ab=mean(times[:2]),cd=mean(times[2:]),
+                cd_last=mean(i>=2 for i in winners),ties=int(len(winners)>1))
+
+
 def client(data,stage,job,*,fixture=p,source=SOURCE,split=False):
     case,_,build,rep = job
     e,rank = fixture.epoch(stage),fixture.cases(stage).index(case)
@@ -70,6 +80,8 @@ def client(data,stage,job,*,fixture=p,source=SOURCE,split=False):
                 require(min(w[i] for i in (4,6,7,9))>0,"scheduler counters")
             part = width.measure(wall,monitor,workers,960,first)
             part.update(locations(readers,workers,960))
+            if fixture is p and n==4:
+                part.update(sides(workers))
             blocks[m,a].append((hot,part))
         require(len(blocks)==4,label)
         for (m,a),seq in sorted(blocks.items()):
@@ -77,6 +89,8 @@ def client(data,stage,job,*,fixture=p,source=SOURCE,split=False):
             if n==4:
                 require(sorted(hot for hot,_ in seq)==[0,1,2,3],label)
             row = {k:mean(r[k] for _,r in seq) for k in seq[0][1]}
+            if fixture is p and n==1:
+                row.update(ab=None,cd=None,cd_last=None,ties=None)
             if split:
                 for k,parts in (("early",seq[:1]),("later",seq[1:])):
                     row[k] = mean(r["elapsed"] for _,r in parts)
