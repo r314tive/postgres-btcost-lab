@@ -31,7 +31,7 @@ original plan and the other could choose. On key 7 alone the choice
 saved 0.847 µs. On key 8 alone I kept the original scan and lost
 0.248 µs. That loss includes any effect of the wrapper on the scan.
 
-[Across builds](tables/comparisons.csv) · [Within a cluster](tables/within.csv) · [What if I knew the path?](../price/README.md)
+[Across builds](tables/comparisons.csv) · [Within a cluster](tables/within.csv) · [What if I knew the path?](../price/README.md) · [After rotating the order](../rotation/README.md#what-did-the-choice-cost)
 
 ## How many readers?
 

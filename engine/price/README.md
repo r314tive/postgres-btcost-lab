@@ -38,7 +38,7 @@ of 0.401 to 0.748. Subtracting the control gave 0.709 µs with an
 interval of 0.509 to 0.911. I wouldn't quote one number for the
 cost without this check.
 
-[Count the positions](order.py) · [Both estimates](tables/adjusted.csv) · [Give each arm every position](../rotation/protocol.md)
+[Count the positions](order.py) · [Both estimates](tables/adjusted.csv) · [I repeated this with each arm in every position](../rotation/README.md)
 
 ## Did I save time?
 

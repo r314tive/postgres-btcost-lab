@@ -21,7 +21,7 @@ The server and the C client shared those six CPUs.
 
 I used the same guest for the [placement test](../placement/README.md),
 [path replay](../price/README.md), the [window test](../roundtrip/README.md),
-the [CPU masks](../masks/README.md) and the [rotation](../rotation/protocol.md).
+the [CPU masks](../masks/README.md) and the [rotation](../rotation/README.md).
 Path replay and rotation use the same extra
 [diagnostic server](../price/tables/binaries.json). Here are the
 hashes for the separate clients.
