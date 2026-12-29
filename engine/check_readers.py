@@ -19,6 +19,7 @@ TASKS = (
     ("hosts",("boot_pairs.py","boot_plot.py","compare_page.py","kit.py","check_counters.py")),
     ("hosts/ready",()),
     ("wakeup",("check_wake.py",)),
+    ("spare",("check_jobs.py","figure.py")),
 )
 
 

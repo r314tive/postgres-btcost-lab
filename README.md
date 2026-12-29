@@ -104,6 +104,7 @@ completed call on unmodified PostgreSQL. With `idle=poll` in the
 [same Linux guest](engine/hosts/README.md) it added 3.15 µs.
 QEMU used nearly six CPUs even without clients. I [traced the
 wakeups](engine/wakeup/README.md) in a separate run.
+I also tried [moving two low-priority loops](engine/spare/README.md).
 
 With four readers free to run on six CPUs, the two thresholds
 saved 0.42 µs on Packed at the default setting and 2.03 with

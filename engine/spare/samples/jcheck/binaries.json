@@ -1,0 +1,8 @@
+{
+ "b8/inst/lib/libpq.so": "7efdb487140cc9ccaece8cdf3d7e698cd416c715b22b71ac06cfe2a819337dc0",
+ "b8/variants/kfixed/bin/postgres": "af32b019efa0da487a7ef42af32751fe9c5ae59ed46a7d658528b9f840e34d84",
+ "b8/variants/kpool/bin/postgres": "3f1154fa782276430be97c7accca68b14722e310d4cc4a90b18e88853f5979f7",
+ "b8/variants/native/bin/postgres": "cb2c526d68a4a79afa053c37cf60407a75ec6c98393006c9b3128459d256094a",
+ "lab/conf/place": "0ec0508cb329b71d9b4b562c9c7f4a9f87d7cff7bb806abe8dd6d8aa0902b3f6",
+ "pgworkbench": "9e1bb82bf8d70f9c1dca9cf8b42b90533fd66862c78a5c4491377dfe9d7fa47f"
+}
