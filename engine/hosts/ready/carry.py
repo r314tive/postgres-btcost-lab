@@ -14,7 +14,7 @@ import sys
 import tarfile
 
 PACKAGE = "btcost-ready.tar.gz"
-FILES = ("__main__.py","keep.py",PACKAGE)
+FILES = ("__main__.py","keep.py","compare_runs.py",PACKAGE)
 
 
 def require(ok,why):
@@ -61,7 +61,7 @@ def build():
     require(args.output.suffix==".pyz","choose a .pyz filename")
     here = Path(__file__).resolve().parent
     data = {"__main__.py":Path(__file__).read_bytes(),"keep.py":(here.parent/"keep.py").read_bytes(),
-            PACKAGE:args.package.read_bytes()}
+            "compare_runs.py":(here/"compare_runs.py").read_bytes(),PACKAGE:args.package.read_bytes()}
     with TemporaryDirectory() as work:
         kit = install(data[PACKAGE],Path(work))
         require((kit/"bench.py").read_bytes()==(here/"bench.py").read_bytes(),"different launcher")
@@ -94,13 +94,17 @@ def options(argv):
     mode.add_argument("--finish",action="store_true",help="continue after successful controls")
     mode.add_argument("--from-samples",type=Path,help="recover a complete run without starting a server")
     mode.add_argument("--check",type=Path,help="recheck a saved ZIP without starting a server")
+    mode.add_argument("--compare",type=Path,nargs=2,metavar=("FIRST","SECOND"),
+                      help="verify two saved ZIPs and write a new offline comparison page")
     parser.add_argument("--cpus",help="six available Linux CPUs for a fresh run")
-    parser.add_argument("--save",type=Path,help="unused path for the full results ZIP")
+    parser.add_argument("--save",type=Path,help="unused path for a results ZIP or comparison HTML")
     args = parser.parse_args(argv)
     if args.cpus is not None and not args.kind:
         parser.error("--cpus requires --kind")
     if args.check and args.save:
         parser.error("use --check alone")
+    if args.compare and (not args.save or args.save.suffix.lower()!=".html"):
+        parser.error("--compare requires --save with a new .html file")
     if (args.finish or args.from_samples) and not args.save:
         parser.error("provide --save for the results")
     if args.save:
@@ -132,6 +136,10 @@ def run(argv):
 
         if args.check:
             return call("Verification",keep,"--check",args.check)
+        if args.compare:
+            compare = root/"compare_runs.py"
+            compare.write_bytes(parts["compare_runs.py"])
+            return call("Comparison",compare,*args.compare,args.save)
         kit = install(parts[PACKAGE],root,only_source=not execute)
         if args.kind:
             extra = ["--cpus",args.cpus] if args.cpus is not None else []

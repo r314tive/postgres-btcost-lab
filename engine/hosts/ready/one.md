@@ -42,6 +42,23 @@ machine with Python 3.10 or later. On Windows use `py` for `python3`.
 python3 -I -B btcost-ubuntu.pyz --check "$HOME/run.zip"
 ```
 
+## Compare two runs
+
+Keep the two ZIPs in the order you want to read them.
+
+```sh
+python3 -I -B btcost-ubuntu.pyz --compare first.zip second.zip --save runs.html
+```
+
+This checks both runs before writing a local page. It refuses to use
+a run twice, checks the index paths and lists any program hashes that
+differ. The page shows six schedules per run and the decision cost
+over replay. No server, network or browser extension is needed.
+
+I use the same build on both machines when possible. A direct run
+and a guest run on different machines can differ for many reasons.
+The page keeps their estimates and intervals separate.
+
 ## Stop after the controls
 
 Omit `--save` on the first command. To continue in the same boot, run
