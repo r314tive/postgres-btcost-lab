@@ -80,6 +80,19 @@ class MaskTest(unittest.TestCase):
         self.assertEqual((result["g1"],result["g6"]),(2,12))
         self.assertEqual((result["mean_absolute"],result["next_five"]),(7,8))
 
+    def test_subtract_original(self):
+        cell = {}
+        for a,b,m,e,c,r in product("AB",("kfixed","kpool"),check.MODES,
+                                   check.EPOCHS,check.CASES,(0,1)):
+            drift = e*5*(m=="packed" and b=="kfixed")
+            shift = 2*(m=="packed" and a=="B" and b=="kpool")
+            cell[b,a,m,e,c,r] = {"elapsed":10+drift+shift}
+        row,g = check.comparison(cell,"B-A","elapsed")
+        self.assertEqual((row["d"],row["d_lo"],row["d_hi"]),(2,2,2))
+        self.assertEqual(g,(0,)*6)
+        with self.assertRaises(ValueError):
+            check.comparison(cell,"A-B","elapsed")
+
     def test_grid(self):
         def rows():
             for e,p,b,m,a,c,r in product(range(1,7),f.POLICIES,f.BUILDS,
@@ -96,6 +109,9 @@ class MaskTest(unittest.TestCase):
         self.assertEqual(len(result["stock"]),144)
         self.assertEqual(len(result["spread"]),6)
         self.assertEqual(len(result["same"]),12)
+        self.assertEqual(len(result["adjusted"]),12)
+        for row in result["adjusted"]:
+            self.assertEqual((row["d"],row["mean_absolute"]),(2,2))
         for row in result["same"]:
             self.assertEqual((row["d"],row["mean_absolute"]),(0,0))
         for row in result["spread"]:

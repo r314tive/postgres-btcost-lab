@@ -46,8 +46,13 @@ def by_order(values):
 
 
 def comparison(cell,a,key):
+    require(a in ("A","B","B-A"),"statement")
+    def time(build,m,e,c,r):
+        def read(arm):
+            return cell[build,arm,m,e,c,r][key]
+        return read("B")-read("A") if a=="B-A" else read(a)
     def saved(m):
-        return tuple(cell["kpool",a,m,e,c,r][key]-cell["kfixed",a,m,e,c,r][key]
+        return tuple(time("kpool",m,e,c,r)-time("kfixed",m,e,c,r)
                      for e,c,r in product(EPOCHS,CASES,(0,1)))
     x,y = map(saved,MODES)
     d = subtract(y,x)
@@ -95,6 +100,7 @@ def spread(disagreement):
 def tables(rows):
     by = index(rows)
     rates,interactions,edges,same = [],[],[],[]
+    adjusted = []
     g = {}
     for k in f.CPUS:
         for n in range(1,5):
@@ -112,6 +118,7 @@ def tables(rows):
                     if n==k//2+1:
                         edges.append(dict(cpus=k,at=n-1,above=n,first=mean(before),second=mean(seq),
                                           **columns("change",subtract(seq,before))))
+            adjusted.append(dict(**cond,**comparison(cell,"B-A","elapsed")[0]))
             for a,key in product("BA",PHASES):
                 result,seq = comparison(cell,a,key)
                 interactions.append(dict(**cond,**result))
@@ -119,6 +126,7 @@ def tables(rows):
                     g[k,n,a] = seq
     yield "stock",rates
     yield "same",same
+    yield "adjusted",adjusted
     yield "boundaries",edges
     yield "interactions",interactions
     yield "spread",list(spread(g))

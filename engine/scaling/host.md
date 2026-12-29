@@ -20,8 +20,9 @@ The server and the C client shared those six CPUs.
 ```
 
 I used the same guest for the [placement test](../placement/README.md),
-[path replay](../price/README.md), the [window test](../roundtrip/README.md)
-and the [CPU masks](../masks/protocol.md). Path replay adds a
+[path replay](../price/README.md), the [window test](../roundtrip/README.md),
+the [CPU masks](../masks/README.md) and the [rotation](../rotation/protocol.md).
+Path replay and rotation use the same extra
 [diagnostic server](../price/tables/binaries.json). Here are the
 hashes for the separate clients.
 
@@ -31,6 +32,7 @@ hashes for the separate clients.
 8bccdc5cae05e30d1f3c8a200b1059573e8e33512f081cbee9345c96e9b9b25f  turns (first, stopped)
 dd556ad58dff4272e46b389d703b75cad5fb70f47fc3523e6dea1e8073d2ec54  turns (repeat)
 b421f221432fe2e2f3d0c4209aab32ac31ed5074e7836b1b83b1f7edb7a10faa  masks
+fcd19fcf1da3cdd6c47af93004d759911b7be09bd25019330fc7ab0d8ec31699  rotate
 ```
 
 The guest reads `/proc/PID/schedstat` before releasing the workers and

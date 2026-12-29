@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="460" viewBox="0 0 840 460" role="img" aria-labelledby="name description">
+<title id="name">When does adding a reader make a difference?</title>
+<desc id="description">Time waiting to run on unmodified PostgreSQL. One to four readers, in µs per completed call. 2 shared CPUs, 0.33, 8.85, 17.02, 31.35. 4 shared CPUs, 0.32, 0.28, 15.48, 22.42. 6 shared CPUs, 0.26, 0.25, 0.37, 11.86. Disagreement between the two orders on the change in saving. One to four readers, in µs per completed call. 2 shared CPUs, 1.62, 15.16, 8.08, 7.36. 4 shared CPUs, 2.48, 1.05, 4.57, 7.31. 6 shared CPUs, 2.57, 0.98, 0.82, 1.91.</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;fill:#162c33;font-size:15px;text-anchor:middle}
+.title{font-weight:620;font-size:19px}.head{font-size:16px;font-weight:600}.note{font-size:14px;fill:#4a6066}
+.num{font-size:14px;font-weight:600}.bg{fill:white}.queue{fill:#116664}.spread{fill:#a43f21}
+.rule{stroke:#94a9ac;stroke-width:1}.cut{stroke:#788f93;stroke-width:1.25;stroke-dasharray:3 4}
+@media (prefers-color-scheme:dark) {
+text{fill:#e2ebec}.note{fill:#b5c4c6}.bg{fill:#101519}.queue{fill:#8ed5d4}.spread{fill:#ffb390}
+.rule{stroke:#668083}.cut{stroke:#a8babc}}
+</style>
+<rect width="840" height="460" class="bg"/>
+<text x="420" y="27.00" class="title">When does adding a reader make a difference?</text>
+<text x="420" y="51.00" class="note">Each reader has a client and a backend. To the right of each dashed line they outnumber the CPUs.</text>
+<text x="148" y="84.00" class="head">2 shared CPUs</text>
+<text x="420" y="84.00" class="head">4 shared CPUs</text>
+<text x="692" y="84.00" class="head">6 shared CPUs</text>
+<text x="420" y="113.00" class="head queue">Time waiting to run on unmodified PostgreSQL</text>
+<path class="rule" d="M28 219h240"/>
+<path class="cut" d="M88 124v96"/>
+<rect class="queue" x="45" y="218.19" width="26" height="0.81"/>
+<text x="58" y="212.19" class="num queue">0.33</text>
+<text x="58" y="237.00" class="note">1</text>
+<rect class="queue" x="105" y="197.27" width="26" height="21.73"/>
+<text x="118" y="191.27" class="num queue">8.85</text>
+<text x="118" y="237.00" class="note">2</text>
+<rect class="queue" x="165" y="177.19" width="26" height="41.81"/>
+<text x="178" y="171.19" class="num queue">17.02</text>
+<text x="178" y="237.00" class="note">3</text>
+<rect class="queue" x="225" y="142.00" width="26" height="77.00"/>
+<text x="238" y="136.00" class="num queue">31.35</text>
+<text x="238" y="237.00" class="note">4</text>
+<path class="rule" d="M300 219h240"/>
+<path class="cut" d="M420 124v96"/>
+<rect class="queue" x="317" y="218.22" width="26" height="0.78"/>
+<text x="330" y="212.22" class="num queue">0.32</text>
+<text x="330" y="237.00" class="note">1</text>
+<rect class="queue" x="377" y="218.32" width="26" height="0.68"/>
+<text x="390" y="212.32" class="num queue">0.28</text>
+<text x="390" y="237.00" class="note">2</text>
+<rect class="queue" x="437" y="180.96" width="26" height="38.04"/>
+<text x="450" y="174.96" class="num queue">15.48</text>
+<text x="450" y="237.00" class="note">3</text>
+<rect class="queue" x="497" y="163.94" width="26" height="55.06"/>
+<text x="510" y="157.94" class="num queue">22.42</text>
+<text x="510" y="237.00" class="note">4</text>
+<path class="rule" d="M572 219h240"/>
+<path class="cut" d="M752 124v96"/>
+<rect class="queue" x="589" y="218.37" width="26" height="0.63"/>
+<text x="602" y="212.37" class="num queue">0.26</text>
+<text x="602" y="237.00" class="note">1</text>
+<rect class="queue" x="649" y="218.38" width="26" height="0.62"/>
+<text x="662" y="212.38" class="num queue">0.25</text>
+<text x="662" y="237.00" class="note">2</text>
+<rect class="queue" x="709" y="218.09" width="26" height="0.91"/>
+<text x="722" y="212.09" class="num queue">0.37</text>
+<text x="722" y="237.00" class="note">3</text>
+<rect class="queue" x="769" y="189.86" width="26" height="29.14"/>
+<text x="782" y="183.86" class="num queue">11.86</text>
+<text x="782" y="237.00" class="note">4</text>
+<text x="420" y="261.00" class="head spread">Disagreement between the two orders on the change in saving</text>
+<path class="rule" d="M28 367h240"/>
+<path class="cut" d="M88 272v96"/>
+<rect class="spread" x="45" y="358.77" width="26" height="8.23"/>
+<text x="58" y="352.77" class="num spread">1.62</text>
+<text x="58" y="385.00" class="note">1</text>
+<rect class="spread" x="105" y="290.00" width="26" height="77.00"/>
+<text x="118" y="284.00" class="num spread">15.16</text>
+<text x="118" y="385.00" class="note">2</text>
+<rect class="spread" x="165" y="325.95" width="26" height="41.05"/>
+<text x="178" y="319.95" class="num spread">8.08</text>
+<text x="178" y="385.00" class="note">3</text>
+<rect class="spread" x="225" y="329.60" width="26" height="37.40"/>
+<text x="238" y="323.60" class="num spread">7.36</text>
+<text x="238" y="385.00" class="note">4</text>
+<path class="rule" d="M300 367h240"/>
+<path class="cut" d="M420 272v96"/>
+<rect class="spread" x="317" y="354.38" width="26" height="12.62"/>
+<text x="330" y="348.38" class="num spread">2.48</text>
+<text x="330" y="385.00" class="note">1</text>
+<rect class="spread" x="377" y="361.67" width="26" height="5.33"/>
+<text x="390" y="355.67" class="num spread">1.05</text>
+<text x="390" y="385.00" class="note">2</text>
+<rect class="spread" x="437" y="343.80" width="26" height="23.20"/>
+<text x="450" y="337.80" class="num spread">4.57</text>
+<text x="450" y="385.00" class="note">3</text>
+<rect class="spread" x="497" y="329.88" width="26" height="37.12"/>
+<text x="510" y="323.88" class="num spread">7.31</text>
+<text x="510" y="385.00" class="note">4</text>
+<path class="rule" d="M572 367h240"/>
+<path class="cut" d="M752 272v96"/>
+<rect class="spread" x="589" y="353.95" width="26" height="13.05"/>
+<text x="602" y="347.95" class="num spread">2.57</text>
+<text x="602" y="385.00" class="note">1</text>
+<rect class="spread" x="649" y="362.02" width="26" height="4.98"/>
+<text x="662" y="356.02" class="num spread">0.98</text>
+<text x="662" y="385.00" class="note">2</text>
+<rect class="spread" x="709" y="362.85" width="26" height="4.15"/>
+<text x="722" y="356.85" class="num spread">0.82</text>
+<text x="722" y="385.00" class="note">3</text>
+<rect class="spread" x="769" y="357.27" width="26" height="9.73"/>
+<text x="782" y="351.27" class="num spread">1.91</text>
+<text x="782" y="385.00" class="note">4</text>
+<text x="420" y="414.00" class="head">Readers per block</text>
+<text x="420" y="441.00" class="note">µs per completed call. Each row has its own scale. Queue times are summed across processes.</text>
+</svg>

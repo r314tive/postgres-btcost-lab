@@ -75,6 +75,14 @@ the clients in place. The change in saving went from +0.844
 to −0.609 µs per completed call. None of those processes changed
 CPUs during a block.
 
+On six guest CPUs a shuffled run and its reverse disagreed
+more at four readers than at three. When I [changed the number
+of CPUs](engine/masks/README.md), the increase moved to three
+readers on four CPUs and two on two. I could see it with two
+names for the same query on unmodified PostgreSQL.
+
+I also tried [the same reply without a table](engine/roundtrip/README.md).
+
 [One block on unmodified PostgreSQL](engine/placement/one.md) · [One to twelve readers](engine/scaling/README.md) · [What the choice cost](engine/scaling/results.md) · [Change the comparison offline](engine/scaling/readers.html)
 
 [Experiments](engine/README.md) · [Notes](notes.md) · [Original review and patches](README.en.md#attribution) · [Reproduction](README.en.md#reproduction)

@@ -39,3 +39,9 @@ alone. Columns `d1` to `d6` give the signed difference between the
 two mixes in each run, Packed minus Even. Columns `g1` to `g6` give
 the mean absolute disagreement between orders as above. `next_five`
 averages `g2` through `g6` for the [check after m1](spread.md#after-m1).
+
+I added `adjusted.csv` after m6. I subtract the time for A from
+that for B inside each cluster and mix. I compare kpool with
+kfixed on this difference, as in the [width test](../scaling/reading.md).
+The clock on B already includes the choice. This subtraction checks
+sensitivity to differences on the original scan.
