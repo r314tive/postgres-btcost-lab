@@ -23,13 +23,29 @@ These are separate clusters for each build. Differences use the
 unrounded times. [Default](tables/default/estimates.csv) ·
 [Poll](tables/poll/estimates.csv) · [Earlier test with new connections](../scaling/results.md#new-connections)
 
+## When the larger saving took longer
+
+I looked at Packed again with each client and backend sharing a CPU.
+
+| µs per completed call | Default | Poll |
+| --- | ---: | ---: |
+| Unmodified PostgreSQL | 8.236 | 12.543 |
+| Reuse and two thresholds | 6.899 | 10.775 |
+| Saved against unmodified | +1.337 | +1.768 |
+
+The saving grew in all six pairs of boots. In all six the live
+calls also took longer. The original plan slowed down more.
+These are the [Together rows](tables/pairs.csv), with the CPU
+assignments in place before the clock started.
+
 ## If I knew the path
 
-I repeated the [four rotations](../rotation/protocol.md). On a
-diagnostic build I recorded one path for each key. I compared
-choosing the path at every call with looking it up on the same
-connection. That lookup still uses the wrapper and opens the first
-scan. I kept all the work done on the live calls.
+I went back to six shared CPUs for the
+[four rotations](../rotation/protocol.md). On a diagnostic build I
+recorded one path for each key. I compared choosing the path at
+every call with looking it up on the same connection.
+The lookup still uses the wrapper and opens the first scan.
+I kept all the work done on the live calls.
 
 | µs per completed call | Default Even | Default Packed | Poll Even | Poll Packed |
 | --- | ---: | ---: | ---: | ---: |
@@ -51,6 +67,15 @@ The two methods disagree on the sign against unmodified PostgreSQL
 on Even at the default setting. The placement run measured −0.051 µs.
 With rotations I got +0.107 (+0.072 to +0.158). I keep the two tests
 separate. They differ in sequence, connections and number of blocks.
+
+I also split the saving on the same connection without the diagnostic.
+On Packed it grew by 1.307 µs with polling. Of that, 0.932 µs came
+from the [gap between the average and the last finish](technique.md#the-last-finish).
+The rest, 0.375 µs, includes the average reader loop, release and
+collection. I used the `within` rows for `elapsed` and `gap` in
+[pairs.csv](tables/pairs.csv). This accounts for a difference in
+mean savings. The [variation between orders](technique.md) is a
+separate question.
 
 For key 7 the rule chose the other index in seven of twelve histories.
 In `drift` and `hidden` it sometimes opened that index and returned
