@@ -1,0 +1,49 @@
+# Run it again
+
+I used six virtual CPUs on one Linux guest. The
+[server builds](../rules/README.md#run-it-again) take a clean
+PostgreSQL checkout, a clean Workbench checkout at the stated commit
+and the Go modules in the local cache. Use an unprivileged user on
+a disposable machine. The test starts its own clusters on port 15633.
+
+Allow six CPUs, local Unix sockets, access to `/proc/PID/schedstat`
+and the ability to set affinity for the client's own processes,
+including the PostgreSQL backends. Pick two short, unused paths.
+From this directory run
+
+```sh
+bash ../rules/replay.sh /path/to/postgres /path/to/postgres-experiment-workbench /tmp/bt-r --build-only
+bash run.sh /tmp/bt-r /tmp/bt-w
+```
+
+If the five servers are already built, use just the second command.
+I ran the two parts of that command separately.
+
+```sh
+bash run.sh /tmp/bt-r /tmp/bt-w --controls
+bash run.sh /tmp/bt-r /tmp/bt-w --resume
+```
+
+`--controls` records [26 clusters](runs/checks.tar.gz) on s24 and s43. `--resume` checks
+the build, reads back completed records, checks the controls and
+continues the queue. Each receipt lives under `/tmp/bt-w/lab/results`.
+The SQL and run order come from [study.py](study.py).
+
+[launch.py](launch.py) runs width, placement and connection startup
+in that order in each of six epochs. The first epoch is w1, p1, s1.
+The second is w2, p2, s2. Each stage finishes with a check of its
+records before the next stage can start. To check a stage again use
+
+```sh
+python3 -B verify.py --lab /tmp/bt-w/lab --stage w1
+```
+
+The [client](scale.c) forks before opening connections. The parent
+takes the elapsed time across the release and the last reply.
+`application_name` opts in to a lab patch. The patches assume one
+query on two indexes. [verify.py](verify.py) checks plans for key 7
+before timing warmed statements. The client also checks the prepared
+statement counters and the data in every result. The startup test
+uses fresh connections without running EXPLAIN on them.
+
+[Protocol](protocol.md) · [Earlier four-reader test](../readers/README.md)

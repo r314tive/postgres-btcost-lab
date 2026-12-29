@@ -18,7 +18,7 @@ I fixed the SQL and order before timing. Each block contains 960 calls.
 I vary the number of readers from one to twelve. I also change CPU
 placement at four readers, try longer blocks and measure new connections.
 
-[Inputs](inputs.json) · [Schedule](study.py)
+[Inputs](inputs.json) · [Schedule](study.py) · [Run it again](replay.md)
 
 ```sh
 python3 -B previous.py --verify

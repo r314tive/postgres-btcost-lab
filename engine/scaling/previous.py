@@ -12,7 +12,6 @@ OLD = HERE.parent / "readers"
 FIELDS = ("elapsed", "release", "work", "tail", "reply")
 MODES = ("only8", "even", "one", "only7")
 STAGES = ("cfirst", "csecond", "cthird")
-IDS = ("kpool", "kfixed", "kplus", "native", "klinear")
 
 
 def check(ok, label):
