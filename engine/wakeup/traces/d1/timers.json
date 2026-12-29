@@ -1,0 +1,18 @@
+{
+ "deadline": [
+  false,
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "devices": [
+  "Hyper-V clockevent",
+  "Hyper-V clockevent",
+  "Hyper-V clockevent",
+  "Hyper-V clockevent",
+  "Hyper-V clockevent",
+  "Hyper-V clockevent"
+ ]
+}

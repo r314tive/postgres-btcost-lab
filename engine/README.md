@@ -20,6 +20,7 @@ on the first call. I kept that call in the next test.
 | Why four readers? | [Two, four or six CPUs](masks/README.md) |
 | What if I keep all four connections? | [One, two or four clients](sockets/README.md), [pgbench threads](sockets/threads.md) |
 | What if the guest stays awake? | [Six pairs of boots](hosts/README.md), [Linux kit](hosts/linux.md) |
+| When did the other process run? | [Guest scheduler events](wakeup/README.md) |
 
 The commands below cover the first experiment. Each follow-up has its
 own inputs and checks. All patches are experimental.

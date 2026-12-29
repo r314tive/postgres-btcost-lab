@@ -102,7 +102,8 @@ per connection.
 Moving four backends away from their clients added 21.25 µs per
 completed call on unmodified PostgreSQL. With `idle=poll` in the
 [same Linux guest](engine/hosts/README.md) it added 3.15 µs.
-QEMU used nearly six CPUs even without clients.
+QEMU used nearly six CPUs even without clients. I [traced the
+wakeups](engine/wakeup/README.md) in a separate run.
 
 With four readers free to run on six CPUs, the two thresholds
 saved 0.42 µs on Packed at the default setting and 2.03 with

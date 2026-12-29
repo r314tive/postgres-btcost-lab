@@ -37,6 +37,8 @@ behaviour. I can't say how much of the delay would remain on a direct
 Linux boot. With no queries running, QEMU used 0.01 logical CPUs on
 average in the default guest and 5.99 with polling.
 
+I also [traced the wakeups](../wakeup/README.md) on four separate boots.
+
 ## Choosing an index
 
 I let the four readers and their backends use any of six CPUs.

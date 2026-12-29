@@ -1,0 +1,922 @@
+[
+ {
+  "buffers": {
+   "cpu0": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 3851,
+    "overrun": 0
+   },
+   "cpu1": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 13,
+    "overrun": 0
+   },
+   "cpu2": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 8,
+    "overrun": 0
+   },
+   "cpu3": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 47,
+    "overrun": 0
+   },
+   "cpu4": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 0,
+    "overrun": 0
+   },
+   "cpu5": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 6,
+    "overrun": 0
+   }
+  },
+  "client": 2274,
+  "code": 5,
+  "end_ns": 34296651600,
+  "index": 0,
+  "rank": 0,
+  "start_ns": 34260759900
+ },
+ {
+  "buffers": {
+   "cpu0": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 5768,
+    "overrun": 0
+   },
+   "cpu1": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 5777,
+    "overrun": 0
+   },
+   "cpu2": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 14,
+    "overrun": 0
+   },
+   "cpu3": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 29,
+    "overrun": 0
+   },
+   "cpu4": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 0,
+    "overrun": 0
+   },
+   "cpu5": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 0,
+    "overrun": 0
+   }
+  },
+  "client": 2274,
+  "code": 6,
+  "end_ns": 34845446300,
+  "index": 1,
+  "rank": 0,
+  "start_ns": 34824759600
+ },
+ {
+  "buffers": {
+   "cpu0": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 973,
+    "overrun": 0
+   },
+   "cpu1": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 977,
+    "overrun": 0
+   },
+   "cpu2": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 984,
+    "overrun": 0
+   },
+   "cpu3": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 970,
+    "overrun": 0
+   },
+   "cpu4": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 26,
+    "overrun": 0
+   },
+   "cpu5": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 0,
+    "overrun": 0
+   }
+  },
+  "client": 2274,
+  "code": 2,
+  "end_ns": 35508533200,
+  "index": 2,
+  "rank": 0,
+  "start_ns": 35498939000
+ },
+ {
+  "buffers": {
+   "cpu0": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 977,
+    "overrun": 0
+   },
+   "cpu1": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 975,
+    "overrun": 0
+   },
+   "cpu2": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 1689,
+    "overrun": 0
+   },
+   "cpu3": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 2994,
+    "overrun": 0
+   },
+   "cpu4": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 31,
+    "overrun": 0
+   },
+   "cpu5": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 0,
+    "overrun": 0
+   }
+  },
+  "client": 2274,
+  "code": 4,
+  "end_ns": 35707642400,
+  "index": 3,
+  "rank": 0,
+  "start_ns": 35697820200
+ },
+ {
+  "buffers": {
+   "cpu0": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 1860,
+    "overrun": 0
+   },
+   "cpu1": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 2672,
+    "overrun": 0
+   },
+   "cpu2": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 1878,
+    "overrun": 0
+   },
+   "cpu3": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 2707,
+    "overrun": 0
+   },
+   "cpu4": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 36,
+    "overrun": 0
+   },
+   "cpu5": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 0,
+    "overrun": 0
+   }
+  },
+  "client": 2274,
+  "code": 3,
+  "end_ns": 35934176400,
+  "index": 4,
+  "rank": 0,
+  "start_ns": 35921811700
+ },
+ {
+  "buffers": {
+   "cpu0": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 3852,
+    "overrun": 0
+   },
+   "cpu1": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 0,
+    "overrun": 0
+   },
+   "cpu2": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 8,
+    "overrun": 0
+   },
+   "cpu3": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 13,
+    "overrun": 0
+   },
+   "cpu4": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 41,
+    "overrun": 0
+   },
+   "cpu5": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 6,
+    "overrun": 0
+   }
+  },
+  "client": 2580,
+  "code": 5,
+  "end_ns": 37850389600,
+  "index": 5,
+  "rank": 0,
+  "start_ns": 37815795700
+ },
+ {
+  "buffers": {
+   "cpu0": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 5770,
+    "overrun": 0
+   },
+   "cpu1": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 5760,
+    "overrun": 0
+   },
+   "cpu2": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 8,
+    "overrun": 0
+   },
+   "cpu3": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 18,
+    "overrun": 0
+   },
+   "cpu4": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 17,
+    "overrun": 0
+   },
+   "cpu5": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 0,
+    "overrun": 0
+   }
+  },
+  "client": 2580,
+  "code": 6,
+  "end_ns": 38336938500,
+  "index": 6,
+  "rank": 0,
+  "start_ns": 38322712300
+ },
+ {
+  "buffers": {
+   "cpu0": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 969,
+    "overrun": 0
+   },
+   "cpu1": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 969,
+    "overrun": 0
+   },
+   "cpu2": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 987,
+    "overrun": 0
+   },
+   "cpu3": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 968,
+    "overrun": 0
+   },
+   "cpu4": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 11,
+    "overrun": 0
+   },
+   "cpu5": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 20,
+    "overrun": 0
+   }
+  },
+  "client": 2580,
+  "code": 2,
+  "end_ns": 38834842600,
+  "index": 7,
+  "rank": 0,
+  "start_ns": 38825864200
+ },
+ {
+  "buffers": {
+   "cpu0": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 969,
+    "overrun": 0
+   },
+   "cpu1": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 974,
+    "overrun": 0
+   },
+   "cpu2": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 1671,
+    "overrun": 0
+   },
+   "cpu3": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 2996,
+    "overrun": 0
+   },
+   "cpu4": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 0,
+    "overrun": 0
+   },
+   "cpu5": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 31,
+    "overrun": 0
+   }
+  },
+  "client": 2580,
+  "code": 4,
+  "end_ns": 39033407100,
+  "index": 8,
+  "rank": 0,
+  "start_ns": 39023814300
+ },
+ {
+  "buffers": {
+   "cpu0": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 1781,
+    "overrun": 0
+   },
+   "cpu1": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 2771,
+    "overrun": 0
+   },
+   "cpu2": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 1848,
+    "overrun": 0
+   },
+   "cpu3": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 2766,
+    "overrun": 0
+   },
+   "cpu4": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 17,
+    "overrun": 0
+   },
+   "cpu5": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 30,
+    "overrun": 0
+   }
+  },
+  "client": 2580,
+  "code": 3,
+  "end_ns": 39262309400,
+  "index": 9,
+  "rank": 0,
+  "start_ns": 39250841100
+ },
+ {
+  "buffers": {
+   "cpu0": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 0,
+    "overrun": 0
+   },
+   "cpu1": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 976,
+    "overrun": 0
+   },
+   "cpu2": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 977,
+    "overrun": 0
+   },
+   "cpu3": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 1901,
+    "overrun": 0
+   },
+   "cpu4": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 1903,
+    "overrun": 0
+   },
+   "cpu5": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 37,
+    "overrun": 0
+   }
+  },
+  "client": 2884,
+  "code": 4,
+  "end_ns": 41138861200,
+  "index": 10,
+  "rank": 1,
+  "start_ns": 41127827000
+ },
+ {
+  "buffers": {
+   "cpu0": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 0,
+    "overrun": 0
+   },
+   "cpu1": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 969,
+    "overrun": 0
+   },
+   "cpu2": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 978,
+    "overrun": 0
+   },
+   "cpu3": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 971,
+    "overrun": 0
+   },
+   "cpu4": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 968,
+    "overrun": 0
+   },
+   "cpu5": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 36,
+    "overrun": 0
+   }
+  },
+  "client": 2884,
+  "code": 2,
+  "end_ns": 41342030600,
+  "index": 11,
+  "rank": 1,
+  "start_ns": 41335815800
+ },
+ {
+  "buffers": {
+   "cpu0": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 16,
+    "overrun": 0
+   },
+   "cpu1": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 1966,
+    "overrun": 0
+   },
+   "cpu2": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 2036,
+    "overrun": 0
+   },
+   "cpu3": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 1955,
+    "overrun": 0
+   },
+   "cpu4": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 1968,
+    "overrun": 0
+   },
+   "cpu5": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 25,
+    "overrun": 0
+   }
+  },
+  "client": 2884,
+  "code": 3,
+  "end_ns": 41755839500,
+  "index": 12,
+  "rank": 1,
+  "start_ns": 41746865600
+ },
+ {
+  "buffers": {
+   "cpu0": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 53,
+    "overrun": 0
+   },
+   "cpu1": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 5766,
+    "overrun": 0
+   },
+   "cpu2": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 5768,
+    "overrun": 0
+   },
+   "cpu3": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 6,
+    "overrun": 0
+   },
+   "cpu4": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 0,
+    "overrun": 0
+   },
+   "cpu5": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 23,
+    "overrun": 0
+   }
+  },
+  "client": 2884,
+  "code": 6,
+  "end_ns": 42222952600,
+  "index": 13,
+  "rank": 1,
+  "start_ns": 42188784800
+ },
+ {
+  "buffers": {
+   "cpu0": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 0,
+    "overrun": 0
+   },
+   "cpu1": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 3852,
+    "overrun": 0
+   },
+   "cpu2": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 25,
+    "overrun": 0
+   },
+   "cpu3": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 6,
+    "overrun": 0
+   },
+   "cpu4": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 12,
+    "overrun": 0
+   },
+   "cpu5": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 0,
+    "overrun": 0
+   }
+  },
+  "client": 2884,
+  "code": 5,
+  "end_ns": 42807455100,
+  "index": 14,
+  "rank": 1,
+  "start_ns": 42792740800
+ },
+ {
+  "buffers": {
+   "cpu0": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 11,
+    "overrun": 0
+   },
+   "cpu1": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 989,
+    "overrun": 0
+   },
+   "cpu2": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 986,
+    "overrun": 0
+   },
+   "cpu3": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 1415,
+    "overrun": 0
+   },
+   "cpu4": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 1431,
+    "overrun": 0
+   },
+   "cpu5": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 15,
+    "overrun": 0
+   }
+  },
+  "client": 3188,
+  "code": 4,
+  "end_ns": 44111179400,
+  "index": 15,
+  "rank": 1,
+  "start_ns": 44102694000
+ },
+ {
+  "buffers": {
+   "cpu0": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 11,
+    "overrun": 0
+   },
+   "cpu1": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 975,
+    "overrun": 0
+   },
+   "cpu2": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 978,
+    "overrun": 0
+   },
+   "cpu3": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 974,
+    "overrun": 0
+   },
+   "cpu4": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 972,
+    "overrun": 0
+   },
+   "cpu5": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 22,
+    "overrun": 0
+   }
+  },
+  "client": 3188,
+  "code": 2,
+  "end_ns": 44283453900,
+  "index": 16,
+  "rank": 1,
+  "start_ns": 44274764500
+ },
+ {
+  "buffers": {
+   "cpu0": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 0,
+    "overrun": 0
+   },
+   "cpu1": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 2054,
+    "overrun": 0
+   },
+   "cpu2": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 2340,
+    "overrun": 0
+   },
+   "cpu3": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 2319,
+    "overrun": 0
+   },
+   "cpu4": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 2601,
+    "overrun": 0
+   },
+   "cpu5": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 32,
+    "overrun": 0
+   }
+  },
+  "client": 3188,
+  "code": 3,
+  "end_ns": 44714297500,
+  "index": 17,
+  "rank": 1,
+  "start_ns": 44700958100
+ },
+ {
+  "buffers": {
+   "cpu0": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 0,
+    "overrun": 0
+   },
+   "cpu1": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 5767,
+    "overrun": 0
+   },
+   "cpu2": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 5769,
+    "overrun": 0
+   },
+   "cpu3": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 0,
+    "overrun": 0
+   },
+   "cpu4": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 0,
+    "overrun": 0
+   },
+   "cpu5": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 64,
+    "overrun": 0
+   }
+  },
+  "client": 3188,
+  "code": 6,
+  "end_ns": 45192598400,
+  "index": 18,
+  "rank": 1,
+  "start_ns": 45159782200
+ },
+ {
+  "buffers": {
+   "cpu0": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 53,
+    "overrun": 0
+   },
+   "cpu1": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 3856,
+    "overrun": 0
+   },
+   "cpu2": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 9,
+    "overrun": 0
+   },
+   "cpu3": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 17,
+    "overrun": 0
+   },
+   "cpu4": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 0,
+    "overrun": 0
+   },
+   "cpu5": {
+    "commit overrun": 0,
+    "dropped events": 0,
+    "entries": 0,
+    "overrun": 0
+   }
+  },
+  "client": 3188,
+  "code": 5,
+  "end_ns": 45909901700,
+  "index": 19,
+  "rank": 1,
+  "start_ns": 45876730600
+ }
+]

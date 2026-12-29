@@ -40,7 +40,7 @@ once and `Failed to set register 00002095, hr=c0350005` six times.
 [The Windows header](https://github.com/microsoft/win32metadata/blob/main/generation/WinSDK/RecompiledIdlHeaders/um/WinHvPlatformDefs.h#L188)
 names this register `WHvX64RegisterTscDeadline`. The clock source above
 and [the device used for timer events](https://github.com/torvalds/linux/blob/v6.12/arch/x86/kernel/apic/apic.c#L544-L553)
-are separate. In a separate diagnostic boot all six devices reported
+are separate. In [separate traces](../wakeup/README.md) all six devices reported
 `Hyper-V clockevent` and no CPU advertised `tsc_deadline_timer`.
 I didn't test a version of WHPX without these warnings.
 
