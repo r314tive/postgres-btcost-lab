@@ -40,7 +40,8 @@ def sides(workers):
     winners = [i for i,w in enumerate(workers) if w[2]==finish]
     times = [(w[2]-w[1])/240_000 for w in workers]
     return dict(ab=mean(times[:2]),cd=mean(times[2:]),
-                cd_last=mean(i>=2 for i in winners),ties=int(len(winners)>1))
+                cd_last=mean(i>=2 for i in winners),ties=int(len(winners)>1),
+                packed_last=mean(workers[i][0]==240 for i in winners))
 
 
 def client(data,stage,job,*,fixture=p,source=SOURCE,split=False):
@@ -92,7 +93,7 @@ def client(data,stage,job,*,fixture=p,source=SOURCE,split=False):
                 require(sorted(hot for hot,_ in seq)==[0,1,2,3],label)
             row = {k:mean(r[k] for _,r in seq) for k in seq[0][1]}
             if fixture is p and n==1:
-                row.update(ab=None,cd=None,cd_last=None,ties=None)
+                row.update(ab=None,cd=None,cd_last=None,ties=None,packed_last=None)
                 row.update(dict.fromkeys(at_release.FIELDS))
             if split:
                 for k,parts in (("early",seq[:1]),("later",seq[1:])):
@@ -100,8 +101,10 @@ def client(data,stage,job,*,fixture=p,source=SOURCE,split=False):
                     row[k+"_queue"] = mean(r["client_wait"]+r["backend_wait"] for _,r in parts)
             # In Half, 0 and 1 are local and 2 and 3 are crossed.
             for j,name in enumerate(("hot_together","hot_across")):
-                row[name] = (mean(r["elapsed"] for w,r in seq if w//2==j)
-                             if policy=="half" and m==1 else None)
+                if fixture is p:
+                    for col,key in ((name,"elapsed"),(name+"_last","packed_last")):
+                        row[col] = (mean(r[key] for w,r in seq if w//2==j)
+                                    if policy=="half" and m==1 else None)
             yield dict(stage=stage,case=case,build=build,rep=rep,n=n,policy=policy,
                        calls=960,mode=study.MODES[m],arm="AB"[a],
                        paths="".join(routes[m]) if a else "U"*n,**row)

@@ -22,7 +22,9 @@ def half(c):
             return average(c,k,"packed") if build=="mean" else c.epochs(build,"packed","B",k)
         x,y = series("hot_across"),series("hot_together")
         require(all(abs((a+b)/2-v)<1e-8 for a,b,v in zip(x,y,series("elapsed"))),"hot subsets")
-        yield dict(build=build,across=mean(x),together=mean(y),**columns("change",subtract(x,y)))
+        yield dict(build=build,across=mean(x),together=mean(y),**columns("change",subtract(x,y)),
+                   last_across=mean(series("hot_across_last")),
+                   last_together=mean(series("hot_together_last")))
 
 
 def by_side(rows):

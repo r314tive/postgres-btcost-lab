@@ -59,9 +59,11 @@ class AssignmentTest(unittest.TestCase):
 
     def test_side_clocks(self):
         w = [[60,0,240000],[60,0,720000],[60,0,480000],[60,240000,720000]]
-        self.assertEqual(check.sides(w),dict(ab=2.0,cd=2.0,cd_last=.5,ties=1))
+        self.assertEqual(check.sides(w),dict(ab=2.0,cd=2.0,cd_last=.5,ties=1,packed_last=0))
+        w[3][0] = 240
+        self.assertEqual(check.sides(w)["packed_last"],.5)
         w[3][2] += 240000
-        self.assertEqual(check.sides(w),dict(ab=2.0,cd=2.5,cd_last=1.0,ties=0))
+        self.assertEqual(check.sides(w),dict(ab=2.0,cd=2.5,cd_last=1.0,ties=0,packed_last=1))
 
     def test_release(self):
         def read(x):
@@ -93,6 +95,7 @@ class AssignmentTest(unittest.TestCase):
             wall = cost+e-gain
             rows.append(dict(policy=name,stage=f"t{e+1}",case=case,build=b,mode=m,arm=a,
                              ab=20,cd=40,cd_last=.75,ties=0,
+                             hot_together_last=.25,hot_across_last=1.,
                              rep=r,elapsed=wall,work=wall,hot_together=wall-1,hot_across=wall+1,**data))
         tables = dict(ps.tables(rows))
         self.assertEqual(len(tables["sides"]),18)
@@ -100,6 +103,8 @@ class AssignmentTest(unittest.TestCase):
             self.assertEqual((block["cd_last"],block["diff"],block["blocks"]),(72,20,96))
         self.assertEqual(tables["placement"][0]["change"],15)
         self.assertEqual(tables["half"][-1]["change"],2)
+        self.assertEqual(tables["half"][-1]["last_together"],.25)
+        self.assertEqual(tables["half"][-1]["last_across"],1.)
         for r in tables["spread"]:
             if r["mode"]=="D":
                 self.assertEqual(r["estimate"],0 if r["arm"]=="A" else 2)

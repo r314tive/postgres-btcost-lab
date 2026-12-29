@@ -35,4 +35,7 @@ block records are in the archive.
 [at_release.py](at_release.py) reads the CPU numbers observed before
 release. The additional columns for this check and for the [two
 sides](sides.md) come from the same blocks. I added both calculations
-during the run. I made no change to the client or its schedule.
+during the run. After t3 I also counted how often the reader with
+all 240 calls on key 7 finished last in Half. A tie gives each last
+finisher equal credit in these counts. I made no change to the client
+or its schedule.
