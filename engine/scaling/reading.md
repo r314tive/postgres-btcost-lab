@@ -42,6 +42,8 @@ gives 10 µs/call. No individual call has to take 10 µs.
   The latter has a further calibration step. I give a break-even volume
   for a positive saving and a positive extra cost only.
 
+[Separate check with the path known in advance](../price/protocol.md)
+
 ## Four readers
 
 For the placement check I use B and average the two mixes and four

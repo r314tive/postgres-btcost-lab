@@ -1,0 +1,168 @@
+{
+ "arms": "ABCD",
+ "modes": [
+  "even",
+  "packed",
+  "only8",
+  "only7"
+ ],
+ "readers": [
+  1,
+  4,
+  8
+ ],
+ "sql": {
+  "q1": {
+   "below-pinned-live.sql": "b53975012f9a4404c5fee732f6b9c0b3f32131684027b8dea8aa7a4e9319bb9c",
+   "both-pinned-live.sql": "00721249a58ad5e382a042770fe473cf46f61393ff79d261a3497e4a26fb0ac8",
+   "broad-pinned-live.sql": "84b249197a90841437032db1f65729307540654afce3a222e6fd0945150169e7",
+   "cheap-pinned-live.sql": "06bcb99c3da015f4e713a5a4459dd018ca39ff37360b1f01bb5ea235e71abc37",
+   "common-pinned-live.sql": "fac91d2d03c7c669bf8e40507b17aed771af2d9244700cc987909410d45a9534",
+   "drift-pinned-live.sql": "2dc3f21b1d813fc424e45b231ad8e9ec8030a46535f6f8640eb3e25127c0bdd9",
+   "hidden-pinned-live.sql": "03536ce559f8d7cad7262f1de2c584f8270938f48a62b730ba8d1273b2c5598c",
+   "long-pinned-live.sql": "52aca641a62f00527e859de91a7fb23f303da02c7b42c529a15cca772a18e883",
+   "many-pinned-live.sql": "19895b9fec76e319bba63177a8635f86ea310d3329b192fcc1913887885f05ca",
+   "middle-pinned-live.sql": "b543ca222bb75ef225fbf272de4d78966164c38cc42dcee3bb142b15faa44cb4",
+   "other-pinned-live.sql": "ce2aca80a5cdf692dd4c7c767b64740baeeec83fea835271c079da0ef4864be6",
+   "small-pinned-live.sql": "75ceecefdbd80536c128f947f931f3e146ed987aac1e2eb2ac0d8c0b876fa942"
+  },
+  "q2": {
+   "below-pinned-live.sql": "ac29918fd5d0ae20098698ed5018a17fdbd475ff79b763d655eee4e97d9bb2ba",
+   "both-pinned-live.sql": "7ed520d74f76d6f0dc5ed6c7b882883f4d314b75e0eb02ecaf33517834b19cce",
+   "broad-pinned-live.sql": "056a88527f67bb901acd21f46aaa10aba164e0ab4a5b729dbddefc7d66a83dcc",
+   "cheap-pinned-live.sql": "6c577a04470eebebab29a5842776b0343c84dade776edb932e77deb70d371690",
+   "common-pinned-live.sql": "2f019c6b6614a057cb266537536d46b09eef13e21ba24de4e792f774b1de2d29",
+   "drift-pinned-live.sql": "60c7a708ecb8e1c71fd38c1b008ce282bf936dcb62a62b2c162115c638a00504",
+   "hidden-pinned-live.sql": "dc9ff6d320ca38c04740769d5797246b46a4b80df57f100463f238ff0a589aaa",
+   "long-pinned-live.sql": "847f5d6b81c9cd6ae1fd0e6d7d372ab44e4da2948630b41b499e509ee9dfa229",
+   "many-pinned-live.sql": "6ebe217c5df42f7391a88b73cfe1e4133d803e2c4e07007baac6d2ebe61d8f08",
+   "middle-pinned-live.sql": "a6c4ab547b9afe092e7cbbaab56fbe7b141af4e782c8a2f3f37e3b7222dcb384",
+   "other-pinned-live.sql": "aacdd264549fba0fc256eb143d918d82f37884dba5062b6406e833bcb7d45b82",
+   "small-pinned-live.sql": "f7ee7f29dbbdc2ae0bf70a858a20da05a0a4dc754dc28971c2498783a1a10f5f"
+  },
+  "q3": {
+   "below-pinned-live.sql": "fa59a2fcf2ce940f28d617db6ccd49333c928c8cf0190aa759ab04bce7c1ffac",
+   "both-pinned-live.sql": "f5d620c5f7a8294a3a78890285a0b0645a1b0c4ade12fb0e5baf86c1d0966a00",
+   "broad-pinned-live.sql": "30eaf4f247c58147880d59cbc33e0f4e4b3e183799300ae187c7f49b9480055a",
+   "cheap-pinned-live.sql": "808ea3d6e24430ea59026a28e11daed0d989337a0dc4d4799546971e953d10e4",
+   "common-pinned-live.sql": "b55367cd71e77114df5cfb7af3f6fa6ffc5d537b788522e8200599b67dd8962b",
+   "drift-pinned-live.sql": "c751619539fe5afdf1384ea86bc1de695d9e790a2ef12dde6894f26b55f7967a",
+   "hidden-pinned-live.sql": "1763af9099e36bf2caae22398fa35e419eac3cf1c76a8aa8a442da37cabb6ca8",
+   "long-pinned-live.sql": "e4efe10f0c17b3c4ccdd6abadeaa2db32389bf2ccd7debafdfc41598fbeecf4f",
+   "many-pinned-live.sql": "b6b0e301120ee05d529ee28b5de1b31d99b542e4af64485c4537f7bfbb0903bf",
+   "middle-pinned-live.sql": "094fd918a5f1b78daa0e6bd4c697119e5a0c71a26f1836e5a15e1686955044fa",
+   "other-pinned-live.sql": "288535550aec5a2e8cd70bca53780cc2c44e73ceb89f7596ed3241e41f9a60ae",
+   "small-pinned-live.sql": "58bcf884fdb7c65742259f60b39a37868bde019351999f5ec225106451332e82"
+  },
+  "q4": {
+   "below-pinned-live.sql": "f34e629866659b45c0588135a15ba2eaa15f13ea3b1c04fbc62d0807412aa3c7",
+   "both-pinned-live.sql": "c5a7ec8d7de5247e688463437afd02d4541458af7b961ba030618985f6c08321",
+   "broad-pinned-live.sql": "7f4110c4c317fca9faf66f63f284a4114666c6d4c09b430e01bf66af9a04face",
+   "cheap-pinned-live.sql": "e8141658a7373c4a5374016672c9ea69c980b423d40b39767715d119b9f2f2e4",
+   "common-pinned-live.sql": "880b3511f9b8e5da993e29a6cfc92a2b216ba3982fc8192fd0a59e73849ca24b",
+   "drift-pinned-live.sql": "df9a95117e5d8bb2a76b6a5ef0143e3f7b8d8c1ff6a9c6bde5a5058ec79eb35a",
+   "hidden-pinned-live.sql": "eee4924c6697de0bf4aec5e4e603401c0ee18d33ad86860a9601bff5b27b7faf",
+   "long-pinned-live.sql": "74ee7ba8390c584e08eea0abab1754e7d230411745df725a11f84edd5bc3ab06",
+   "many-pinned-live.sql": "cc920f353506981ab573c470b1daf7f2f9024bc5333819e993a33d2572d012f5",
+   "middle-pinned-live.sql": "ad1960ee51ac45d79bad041f3e2f30fa33b33e19f4559a496061a7939988d132",
+   "other-pinned-live.sql": "41e517c9a24aed1488b6c1670305b30306c7277dd5303bdd82711ff6dc728c45",
+   "small-pinned-live.sql": "b0be92afb4ca550ea3322277d3eb0c0bcd176208ebe5eb20a0b62ef547dc2133"
+  },
+  "q5": {
+   "below-pinned-live.sql": "b020d57740dc92bd735a63631ecbd497f3697d575c46d03612421499e08cae53",
+   "both-pinned-live.sql": "0d14d693dfdea42f172b3eb18d644bf2fcc3dfe3d8f907ef3920ba7930d1a2cb",
+   "broad-pinned-live.sql": "498d89e96a1234027b66c436765c0ffa33beab01dc42135a8fd1df6301f08604",
+   "cheap-pinned-live.sql": "ea710c1efd29b599aaf650b50204219c071d359daa28fc5e6f12cba91e1fde23",
+   "common-pinned-live.sql": "3fb33e2c120d902ab6262c713a96e2f3a30c095d8a743211284192a4c1c61cd8",
+   "drift-pinned-live.sql": "f088516a3be3982717a115d5afa0b784963c7a49275c86a32d6445138a22f38c",
+   "hidden-pinned-live.sql": "4042d552581e89eb4a5e75c6d5b38f9f2e69d41755a898f0f61e2b31335416f0",
+   "long-pinned-live.sql": "69b8500e88de9c74f8a17ebe944851045b78e247c86e44e570621136131b99d5",
+   "many-pinned-live.sql": "2fbbdc25f6a55322207529e31cf9448dfed49e02445f2886bd850a86b24e20f3",
+   "middle-pinned-live.sql": "4e58b341cdbdf9973da60a972c6f91318b0d9c97c5eb6ed2b4b6683649dfd003",
+   "other-pinned-live.sql": "9ca7667d8002f1eddf83a382b1c18c72b50fda1442c3fbf05d5f9bfd5f229cb3",
+   "small-pinned-live.sql": "eeff91885d39d237a42c19b9c4618508fb5eac38aa7c24826f258be85175aea6"
+  },
+  "q6": {
+   "below-pinned-live.sql": "e71c8559bf0e767a24428efdf4df52124223fb65f59b5997476249d5c6134956",
+   "both-pinned-live.sql": "7f17a8f1fce67b2ce5c81f7f23af634d1afe3ec5fdeaff25e22a251de298b0db",
+   "broad-pinned-live.sql": "dea573941a8858f4ed03fa08ee23c947ebbdc157bb9768060fb83ec83feb3dea",
+   "cheap-pinned-live.sql": "2efa869afa44f14be7f95916099f26df5e57bab4e08dfa517b7f01f401e4a6bb",
+   "common-pinned-live.sql": "a369441a3f55d4290b2292f34b847449ff1c2da7a7f9c7820df91822df3069c0",
+   "drift-pinned-live.sql": "1c56aeccb06967f3123b611d8dbbc38deaca2a384af4f65f697d38e10d2f68e1",
+   "hidden-pinned-live.sql": "cb44d8b6b974dcf23973ec5dccfc35071f055dd820fbadaae6cd8c21a1a5a206",
+   "long-pinned-live.sql": "9dbfe1b95f7a465ce0b40600f161200f537e0e5788a57a42118814c1035fa5c5",
+   "many-pinned-live.sql": "b98de13d5e54aa39e32920c6989dd7fe99ae938a6675c113a0e7cc841af1ebc1",
+   "middle-pinned-live.sql": "20025ffbdc92d2053a3c6dbe1b024e6ff4d3ab603f74cc89e9c9693bfe7c899a",
+   "other-pinned-live.sql": "0016c15143baee00826b544725fb162111406c1c2318a2175b8dbd521dacab2d",
+   "small-pinned-live.sql": "5359788137f006cf6f24381938b560f0e19674cc3c337e4953d789687422cff4"
+  },
+  "qcheck": {
+   "s24-pinned-live.sql": "4c77b9b7a9665be8e458aff889f19b90fd280c3bdd934f502d3443bd6103fed3",
+   "s43-pinned-live.sql": "b4abc2f0576318560681d87c60b9f450dbc2da66598648701b5d052982c64b1d"
+  }
+ },
+ "stages": {
+  "q1": [
+   299112,
+   2,
+   [
+    "kfixed",
+    "kknown"
+   ]
+  ],
+  "q2": [
+   299123,
+   2,
+   [
+    "kfixed",
+    "kknown"
+   ]
+  ],
+  "q3": [
+   299134,
+   2,
+   [
+    "kfixed",
+    "kknown"
+   ]
+  ],
+  "q4": [
+   299145,
+   2,
+   [
+    "kfixed",
+    "kknown"
+   ]
+  ],
+  "q5": [
+   299156,
+   2,
+   [
+    "kfixed",
+    "kknown"
+   ]
+  ],
+  "q6": [
+   299167,
+   2,
+   [
+    "kfixed",
+    "kknown"
+   ]
+  ],
+  "qcheck": [
+   299101,
+   1,
+   [
+    "kfixed",
+    "kknown"
+   ]
+  ]
+ },
+ "step": [
+  0,
+  1,
+  3,
+  2
+ ]
+}
