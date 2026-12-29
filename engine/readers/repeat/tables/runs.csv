@@ -1,0 +1,5 @@
+stage,sql,builds,rounds,clusters,clusters_with_warm_timer
+cfirst,12,5,2,120,0
+csecond,12,5,2,120,0
+ctest,2,5,1,10,0
+cthird,12,5,2,120,0

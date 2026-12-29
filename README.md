@@ -53,4 +53,6 @@ and 3.26% in the [repeat](engine/rules/repeat/results.md) against PostgreSQL.
 A fitted table saved 2.40% and 1.71% before charging for training.
 Both versions reuse memory for the B-tree batch.
 
+[What if four connections share the work?](engine/readers/README.md)
+
 [Experiments](engine/README.md) · [Notes](notes.md) · [Original review and patches](README.en.md#attribution) · [Reproduction](README.en.md#reproduction)

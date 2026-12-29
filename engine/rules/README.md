@@ -94,4 +94,4 @@ This builds five servers and starts a fresh cluster for each of the
 [patches.py](patches.py) checks that the three selectors differ only in
 the rule. The patches assume one lab query.
 
-[Earlier experiment](../confidence/README.md) · [PostgreSQL copyright](../../COPYRIGHT.postgresql)
+[Earlier experiment](../confidence/README.md) · [Four readers](../readers/README.md) · [PostgreSQL copyright](../../COPYRIGHT.postgresql)

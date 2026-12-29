@@ -1,25 +1,60 @@
-# Four readers
+# Which connection got key 7?
 
-I have 240 lookups on one key and 720 on another. Does it matter
-which connection gets the 240?
+Four readers made 240 calls each. I kept 240 of the 960 calls on key 7
+and changed who made them. The other 720 calls were on key 8.
 
-[Protocol](protocol.md) · [Inputs](inputs.json) · [Client](readers.c)
+I tried the [two thresholds](../rules/README.md) against the original
+plan. Both builds reuse memory for the B-tree batch. I timed the block
+until the last reply and divided by 960.
 
-This uses the five servers from the [single reader test](../rules/README.md).
-I keep the number of readers, calls and outstanding writes fixed.
-I time the whole block, including waiting for the last reader.
+| Time saved, µs per completed call | [First run](results.md) | [Repeat](repeat/results.md) |
+| --- | ---: | ---: |
+| 60 calls on key 7 per reader | −0.103 | −0.571 |
+| All 240 on one reader | +0.816 | −0.229 |
+| Difference | +0.920 | +0.342 |
+| Paired 95% interval for the difference | +0.247 to +1.599 | −0.214 to +0.952 |
 
-## Run it
+I expected the thresholds to help more when one reader had all 240
+calls. The first run supported that. In the repeat the thresholds
+lost time both ways and the interval included zero. I'd leave this open.
 
-On the disposable Linux host, keep the installation from
-[the earlier replay](../rules/README.md#run-it-again). Run the following
-from this directory. Choose a new second directory.
+I also [subtracted the control time](control.md) inside each cluster.
+That gave +0.487 and +0.481 µs. Both intervals included zero.
+
+[Protocol](protocol.md) · [Repeat](repeat/protocol.md) · [Inputs](inputs.json) · [Client](readers.c)
+
+## Check the numbers
+
+Run these in this directory with Python 3.10 or later.
+
+```sh
+python3 -B check.py
+python3 -B control.py --verify
+python3 -B -m unittest -q
+```
+
+The [first archive](runs.tar.gz) and [second archive](repeat/runs.tar.gz)
+contain the SQL and Workbench records. The checks cover the work per
+reader, the plans, the returned rows and the order of the blocks.
+
+In [blocks.csv](tables/blocks.csv) and [the repeat](repeat/tables/blocks.csv),
+`paths` records the four plans for key 7 on statement B before timing.
+I didn't trace individual calls. The times include the decision,
+checking every reply and waiting for the slowest reader. Connection
+setup and preparation are outside the timer.
+
+## Run it again
+
+I used the [same five servers](../rules/repeat/platform.txt) for both
+runs. On a disposable Linux host, keep the installation from
+[the single reader test](../rules/README.md#run-it-again).
+From this directory, choose a new output directory for each run.
 
 ```sh
 bash run.sh /tmp/bt-rerun /tmp/bt-readers
+bash run.sh /tmp/bt-rerun /tmp/bt-readers-repeat
 ```
 
-The first ten clusters repeat two previous examples. [check.py](check.py)
-checks the plans, the four response streams and the work per reader
-before starting the twelve new cases. The new directory keeps both the
-Workbench records and the analysis.
+Each run checks two earlier examples on ten clusters before timing
+twelve new histories on 360 clusters. [check.py](check.py) saves
+the analysis alongside the Workbench records.

@@ -1,5 +1,7 @@
 from itertools import product
 import copy
+import json
+import tarfile
 import unittest
 
 import prepare as p
@@ -46,6 +48,21 @@ class TimingTest(unittest.TestCase):
         q, = [r for r in diffs if r["baseline"]=="native" and
               r["build"]=="kplus" and r["mode"]=="one"]
         self.assertAlmostEqual(q["net_100M_s"],-357.1179787)
+
+    def test_original_plan_control(self):
+        import control
+        # The test build is already 1 us faster in A on 'one'. Switching
+        # on B saves another 2 us. No effect with the work spread evenly.
+        data = {}
+        for b,m,arm,i in product(("kpool","kfixed"),("even","one"),(0,1),range(6)):
+            time = 20 + i
+            if (b,m)==("kfixed","one"):
+                time -= 1+2*arm
+            data["x",b,m,arm,i] = time*(stats.SCALE//2)
+        for draw in product(stats.PAIRS,repeat=3):
+            values = control.contrast(data,"x",draw,"kfixed")
+            self.assertEqual(values,(3*stats.SCALE,stats.SCALE,2*stats.SCALE))
+            self.assertEqual(control.contrast(data,"x",draw,"kpool"),(0,0,0))
 
     def test_pairing(self):
         self.assertEqual(stats.center([3,5,6,9,10,11]),15)
@@ -116,6 +133,26 @@ class ReaderTest(unittest.TestCase):
                 data["blocks"].append(data["blocks"][0])
             with self.subTest(error=error), self.assertRaises(ValueError):
                 list(check.client(data,self.build,error))
+
+    def test_saved_sessions(self):
+        for folder in (p.HERE,p.HERE/"repeat"):
+            with tarfile.open(folder/"runs.tar.gz") as t:
+                row = json.load(t.extractfile("results/cfirst/0000.json"))
+            data = row["catalog"]["steps"]["readers"]
+            blocks = list(check.client(data,row["build"],"first"))
+            self.assertEqual(len(blocks),32)
+            self.assertTrue(all(0 <= b["overlap_pct"] <= 100 for b in blocks))
+            data["blocks"][0][3] = 0
+            with self.assertRaises(ValueError):
+                list(check.client(data,row["build"],"clock"))
+
+    def test_non_overlapping_workers(self):
+        data = copy.deepcopy(self.data)
+        data["blocks"][0][-1][1] = 99000
+        blocks = list(check.client(data,self.build,"late"))
+        self.assertEqual(blocks[0]["overlap_pct"],0)
+        self.assertEqual(blocks[0]["elapsed_us"],0.125)
+        self.assertEqual(len(blocks),32)
 
     def test_incomplete(self):
         with self.assertRaises(ValueError):

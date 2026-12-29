@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 from pathlib import Path
 from statistics import mean
 from tempfile import TemporaryDirectory
+import csv
 import hashlib
 import json
 
@@ -118,14 +119,22 @@ def analyze(archive,sql,dest,*,controls=False):
     print("Verified 360 timed clusters, 11,520 blocks and 11,059,200 calls")
 
 
-def compare(dest):
-    expected = ROOT/"tables"
+def compare(dest, saved):
+    expected = saved/"tables"
     actual = dest/"tables"
     require({x.name for x in expected.iterdir()}=={x.name for x in actual.iterdir()},"table list")
     for x in expected.iterdir():
         require(x.read_bytes()==(actual/x.name).read_bytes(), x.name)
-    require((dest/"results.md").read_bytes()==(ROOT/"results.md").read_bytes(),"report")
-    print("Matched the tables and report")
+    require((dest/"results.md").read_bytes()==(saved/"results.md").read_bytes(),"report")
+    builds = p.RULES/"repeat/tables/binaries.json"
+    require((actual/"binaries.json").read_bytes()==builds.read_bytes(),"different server builds")
+    print("Matched the tables, report and five servers from the single-reader repeat")
+
+
+def times(folder):
+    with (folder/"tables/experiment_time.csv").open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    return min(r["first_workload"] for r in rows),max(r["last_workload"] for r in rows)
 
 
 def main():
@@ -155,12 +164,20 @@ def main():
             archive = dest/"runs.tar.gz"
             verify_sql(args.lab,sql,archive)
         analyze(archive,sql,dest)
-    else:
-        require(not args.lab and not args.archive,"specify a destination")
+        print("Archive SHA-256",hashlib.sha256(archive.read_bytes()).hexdigest())
+        return
+
+    require(not args.lab and not args.archive,"specify a destination")
+    _,end = times(p.RULES/"repeat")
+    for saved in (ROOT,ROOT/"repeat"):
+        archive = saved/"runs.tar.gz"
         with TemporaryDirectory() as td:
             analyze(archive,sql,Path(td))
-            compare(Path(td))
-    print("Archive SHA-256",hashlib.sha256(archive.read_bytes()).hexdigest())
+            compare(Path(td),saved)
+        start,finish = times(saved)
+        require(start>end,"overlapping runs")
+        end = finish
+        print("Archive SHA-256",hashlib.sha256(archive.read_bytes()).hexdigest())
 
 
 if __name__=="__main__":

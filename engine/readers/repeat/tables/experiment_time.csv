@@ -1,0 +1,5 @@
+stage,first_workload,last_workload,workbench_workloads_ms,bench_blocks_seconds,sum_cluster_wall_s
+cfirst,2026-12-29T01:37:14Z,2026-12-29T01:40:56Z,121387,0.0,208.422
+csecond,2026-12-29T01:40:57Z,2026-12-29T01:44:48Z,127748,0.0,216.55
+ctest,2026-12-29T01:36:56Z,2026-12-29T01:37:13Z,9855,0.0,17.068
+cthird,2026-12-29T01:44:49Z,2026-12-29T01:48:45Z,132068,0.0,223.152
