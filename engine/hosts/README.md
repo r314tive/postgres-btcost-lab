@@ -16,11 +16,11 @@ filesystem. I use the [same two source revisions](../rules/README.md#run-it-agai
 and the [same diagnostic build](../price/replay.md).
 
 From this directory, with those checkouts and the Go modules in cache,
-run the controls first.
+run the controls first. Replace `0-5` with six allowed CPUs.
 
 ```sh
 bash ../rules/replay.sh /path/to/postgres /path/to/postgres-experiment-workbench /tmp/bt-r --build-only
-bash ../price/run.sh /tmp/bt-r /tmp/bt-q --controls
+taskset -c 0-5 bash ../price/run.sh /tmp/bt-r /tmp/bt-q --controls
 python3 -B run.py /tmp/bt-r /tmp/bt-q /tmp/bt-c
 python3 -B readback.py /tmp/bt-c/samples/check
 ```
