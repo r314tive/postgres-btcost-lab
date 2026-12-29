@@ -7,7 +7,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/"placement"))
 from positions import study, width, digest, require
-import make_client
+import surround
 
 BUILDS = ("native","kpool","kfixed")
 CPUS = (2,4,6)
@@ -41,7 +41,7 @@ def allowed(cpus,policy,e,rank,w,backend):
 
 
 def program():
-    body = make_client.program().decode()
+    body = surround.program().decode()
     start = body.index("    switch (policy) {")
     end = body.index("\n}\n",start)
     body = body[:start]+"""    (void)w;

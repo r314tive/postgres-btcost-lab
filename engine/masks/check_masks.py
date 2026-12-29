@@ -1,0 +1,82 @@
+"""Repeat the socket test with twelve combinations of CPU and reader counts."""
+from functools import partial
+from itertools import product
+
+import masks as f
+import check_place
+from masks import study,require
+from estimate import mean,columns,subtract
+from followup import Followup
+
+SOURCE = f.digest((study.earlier.inputs.OLD/"wire.c").read_bytes()+f.program())
+client = partial(check_place.client,fixture=f,source=SOURCE,split=True)
+CASES = study.CASES
+EPOCHS = tuple(range(1,7))
+MODES = study.MODES[:2]
+PHASES = ("elapsed","early","later")
+
+
+def index(rows):
+    by = {}
+    for r in rows:
+        key = (int(r["policy"][0]),r["n"],r["build"],r["arm"],r["mode"],
+               int(r["stage"][1]),r["case"],r["rep"])
+        require(key not in by,"duplicate observation")
+        require(abs(r["elapsed"]-(r["early"]+3*r["later"])/4)<1e-8,"time by pair")
+        by[key] = dict(r,queue=r["client_wait"]+r["backend_wait"],cpu=r["client"]+r["backend"])
+    axes = f.CPUS,range(1,5),f.BUILDS,"AB",MODES,EPOCHS,CASES,(0,1)
+    require(set(by)==set(product(*axes)),"incomplete mask grid")
+    return by
+
+
+def stock(cell,k):
+    return tuple(mean(cell["native","B",m,e,c,r][k]
+                      for c,r,m in product(CASES,(0,1),MODES)) for e in EPOCHS)
+
+
+def by_epoch(values):
+    return tuple(mean(values[i:i+24]) for i in range(0,len(values),24))
+
+
+def by_order(values):
+    return mean(abs(x-y) for x,y in zip(values[::2],values[1::2]))
+
+
+def comparison(cell,a,key):
+    def saved(m):
+        return tuple(cell["kpool",a,m,e,c,r][key]-cell["kfixed",a,m,e,c,r][key]
+                     for e,c,r in product(EPOCHS,CASES,(0,1)))
+    x,y = map(saved,MODES)
+    d = subtract(y,x)
+    return dict(arm=a,pairs={"elapsed":"all","early":"1","later":"2-4"}[key],
+                **columns("even",by_epoch(x)),**columns("packed",by_epoch(y)),
+                **columns("d",by_epoch(d)),mean_absolute=by_order(d))
+
+
+def tables(rows):
+    by = index(rows)
+    rates,interactions,edges = [],[],[]
+    for k in f.CPUS:
+        for n in range(1,5):
+            cond = dict(cpus=k,readers=n)
+            cell = {key[2:]:v for key,v in by.items() if key[:2]==(k,n)}
+            for metric in ("queue","cpu","elapsed","gap","monitor","migrations","together_before",
+                           "together_after","early","later","early_queue","later_queue"):
+                seq = stock(cell,metric)
+                rates.append(dict(**cond,metric=metric,**columns("value",seq),
+                                  **{f"e{i}":v for i,v in enumerate(seq,1)}))
+                if metric=="queue":
+                    if n==k//2:
+                        before = seq
+                    if n==k//2+1:
+                        edges.append(dict(cpus=k,at=n-1,above=n,first=mean(before),second=mean(seq),
+                                          **columns("change",subtract(seq,before))))
+            for a,key in product("BA",PHASES):
+                interactions.append(dict(**cond,**comparison(cell,a,key)))
+    yield "stock",rates
+    yield "boundaries",edges
+    yield "interactions",interactions
+
+
+if __name__=="__main__":
+    Followup(f,"masks",client,tables,48,79626240).main()

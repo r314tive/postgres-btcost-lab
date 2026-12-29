@@ -12,7 +12,7 @@ class TestTurns(unittest.TestCase):
     def test_schedule(self):
         files = f.frozen()
         jobs = {k:len(files[k])*r*len(b) for k,(_,r,b) in f.STAGES.items()}
-        self.assertEqual(jobs.pop("xcheck"),6)
+        self.assertEqual(jobs.pop("vcheck"),6)
         self.assertEqual(sum(jobs.values())*288*960,119439360)
         for e,r in product(range(6),range(12)):
             self.assertCountEqual(f.order(e,r),range(9))
@@ -36,6 +36,23 @@ class TestTurns(unittest.TestCase):
         self.assertIn(b"SELECT 1 AS tenant",src)
         self.assertIn(b"SELECT * FROM acct WHERE code=$1 AND ver=$2",src)
         self.assertNotIn(b"bindrow(b->arm",src)
+
+    def test_migrations_surround_locations(self):
+        src = make_turns.program()
+        self.assertIn(b"if (!after) now[3]=migrations(pid);",src)
+        self.assertIn(b"if (after) now[3]=migrations(pid);",src)
+        self.assertLess(src.index(b"if (!after) now[3]"),src.index(b"=last_cpu(pid)"))
+        self.assertLess(src.index(b"=last_cpu(pid)"),src.index(b"if (after) now[3]"))
+        self.assertNotEqual(src,make_turns.program(first=True))
+
+    def test_bad_location(self):
+        w = [0,2,9000,7,10,6,4,50,5,4,0,0,1,1,0,1,960]
+        reader = dict(sessions=[dict(pid=7)],cpus=[0,1],backend_cpus=[1])
+        args = ([w],[reader],0,9100,70,960,0)
+        with self.assertRaisesRegex(ValueError,"CPU changed without migration"):
+            check.sample(*args)
+        w[10] = 1
+        self.assertEqual(check.sample(*args)["migrations"],1/960)
 
     def test_sync(self):
         w = [240,2,9000,7,10,6,4,50,5,4,0,0,2,2,2,2,960]

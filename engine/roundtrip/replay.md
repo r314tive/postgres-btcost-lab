@@ -12,7 +12,8 @@ bash run.sh /tmp/bt-r /tmp/bt-x
 python3 -B check_turns.py --lab /tmp/bt-x/lab --out /tmp/turns --details
 ```
 
-I used `--controls` and then `--resume` on the same output directory.
+I [stopped the first run](stopped.md) and kept it separate.
+For the repeat I used `--controls` and then `--resume` on the same output directory.
 [turns.py](turns.py) checks the workload against [inputs.json](inputs.json).
 [make_turns.py](make_turns.py) adds [the two windows](pipeline.c) to
 the placement client. Both statements have the same column labels

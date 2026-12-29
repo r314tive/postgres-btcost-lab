@@ -34,7 +34,7 @@ if [[ $mode != --resume ]]; then
     sha256sum lab/conf/{turns,turns.c,wire.c} lab/*.py lab/patches/*.patch \
         pgworkbench b8/variants/{native,kpool,kfixed}/bin/postgres \
         b8/inst/lib/libpq.so "$src"/{run.sh,launch_turns.py,turns.py,inputs.json,make_turns.py,pipeline.c} \
-        "$src/../placement"/{make_client.py,location.c} "$src/../scaling/scale.c" > inputs.sha256
+        "$src/../placement"/{make_client.py,location.c,surround.py} "$src/../scaling/scale.c" > inputs.sha256
 fi
 for f in b8 wb pgworkbench; do test "$f" -ef "$base/$f"; done
 cmp "$src/../confidence/wire.c" lab/conf/wire.c

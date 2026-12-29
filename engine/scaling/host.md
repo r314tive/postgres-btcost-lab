@@ -27,7 +27,8 @@ hashes for the separate clients.
 ```text
 0360083394230490c37d9858e796ebcd050239905b01d0f0b9511f531ebdbcaf  place
 9e50176c809a6d1b34391558beb7b5add1e15f4d54aad7364aa0445447f9e16d  price
-8bccdc5cae05e30d1f3c8a200b1059573e8e33512f081cbee9345c96e9b9b25f  turns
+8bccdc5cae05e30d1f3c8a200b1059573e8e33512f081cbee9345c96e9b9b25f  turns (first, stopped)
+dd556ad58dff4272e46b389d703b75cad5fb70f47fc3523e6dea1e8073d2ec54  turns (repeat)
 ```
 
 The guest reads `/proc/PID/schedstat` before releasing the workers and

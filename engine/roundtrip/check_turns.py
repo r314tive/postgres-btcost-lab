@@ -38,11 +38,11 @@ def sample(workers,readers,m,wall,monitor,calls,first):
     return row
 
 
-def client(data,stage,job):
+def client(data,stage,job,*,source=SOURCE):
     case,_,build,rep = job
     e,rank = f.epoch(stage),f.cases(stage).index(case)
     require((data["profile"],data["rank"],data["epoch"])==(1,rank,e),job)
-    require(data["source"]==SOURCE and data["libpq"]>=190000,"client")
+    require(data["source"]==source and data["libpq"]>=190000,"client")
     cpus = data["cpus"]
     require(len(cpus)==6 and cpus==sorted(set(cpus)) and min(cpus)>=0,"CPU list")
     require(len(data["groups"])==len(f.GROUPS),job)

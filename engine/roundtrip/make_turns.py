@@ -3,10 +3,11 @@ from pathlib import Path
 import sys
 import turns
 import make_client
+import surround
 
 
-def program():
-    body = make_client.program().decode()
+def program(*,first=False):
+    body = (make_client if first else surround).program().decode()
     start = body.index("    policy=profile==PIN ? code : WIDE;")
     end = body.index("    reports=mmap",start)
     body = body[:start]+"    turns_group(code);\n"+body[end:]

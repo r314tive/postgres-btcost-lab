@@ -12,16 +12,16 @@ BUILDS = ("native","kpool","kfixed")
 GROUPS = tuple(("wide",n) for n in study.COUNTS)+(("together",4),("across",4))
 ARMS = (("result",1),("lookup",1),("result",8),("lookup",8))
 SEQUENCES = ((0,1,3,2),(1,2,0,3),(2,3,1,0),(3,0,2,1))
-STAGES = {"xcheck":(311117,1,list(BUILDS))}
-STAGES.update({f"x{i}":(311117+19*i,2,list(BUILDS)) for i in range(1,7)})
+STAGES = {"vcheck":(317111,1,list(BUILDS))}
+STAGES.update({f"v{i}":(317111+19*i,2,list(BUILDS)) for i in range(1,7)})
 
 
 def epoch(stage):
-    return 0 if stage=="xcheck" else int(stage[1])-1
+    return 0 if stage=="vcheck" else int(stage[1])-1
 
 
 def cases(stage):
-    return study.CHECK if stage=="xcheck" else study.CASES
+    return study.CHECK if stage=="vcheck" else study.CASES
 
 
 def order(e,rank):
