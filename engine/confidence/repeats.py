@@ -3,6 +3,7 @@ from pathlib import Path
 from statistics import median
 import csv,sys,json
 import evidence as ev
+from replay_math import ordered_sum
 from evidence import require
 import analyze,fit
 
@@ -56,7 +57,7 @@ def run(root,output,name="kfollow"):
             if b not in ('kmemory','klease','kproof','kfast','ksimple','kauto','kbound','kcache','ksmall','kline') or k==8:
                 require((vt>0)==(o['path']=='V') and (ut>0)==(o['path']=='U'),(c,r,k,b))
             rates.append(dict(case=c,key=k,rep=r,build=b,n=n,u_searches=u,v_searches=v,u_tids=ut,v_tids=vt,
-                bypass_pct=100*(n-u)/n,ms_total=sum(z['us']*bench['n']/1000 for z in batches)))
+                bypass_pct=100*(n-u)/n,ms_total=ordered_sum(z['us']*bench['n']/1000 for z in batches)))
     output=Path(output)
     output.mkdir(exist_ok=True,parents=True)
     with (output/(name+'-routes.csv')).open('w',newline='',encoding='utf8') as f:

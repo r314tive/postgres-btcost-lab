@@ -2,6 +2,7 @@
 import csv,json,random,math,statistics as st,sys
 from collections import defaultdict
 from pathlib import Path
+from replay_math import ordered_sum
 from evidence import digest,require,route
 from phases import save
 from wire_stats import med
@@ -89,7 +90,7 @@ def rollup(obs,draws=1500):
                 within_net=[]
                 for _ in range(draws):
                     samples=[rng.choices(c,k=4) for c in by_case]
-                    f,g,h,j=map(sum,zip(*([med(q) for q in zip(*x)] for x in samples)))
+                    f,g,h,j=map(ordered_sum,zip(*([med(q) for q in zip(*x)] for x in samples)))
                     within.append(-100*h/f)
                     dist.append(100*(1-g/j))
                     net.append((j-g)/len(names))

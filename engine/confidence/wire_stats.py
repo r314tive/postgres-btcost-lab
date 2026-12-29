@@ -1,5 +1,6 @@
 """Cluster-level uncertainty and risk summaries. Keep cases and request mix fixed."""
 import random,csv,statistics as st
+from replay_math import ordered_sum
 from evidence import require
 def med(values):
     seq=sorted(values)
@@ -24,7 +25,7 @@ def rollup(out,stage,values,builds,draws=1500):
                     independent=[]
                     for _ in range(draws):
                         samples=[rng.choices(t,k=len(t)) for t in blocks]
-                        p,q,r,s=map(sum,zip(*(list(map(med,zip(*t))) for t in samples)))
+                        p,q,r,s=map(ordered_sum,zip(*(list(map(med,zip(*t))) for t in samples)))
                         paired.append(-100*r/p)
                         independent.append(100*(1-q/s))
                     paired.sort()

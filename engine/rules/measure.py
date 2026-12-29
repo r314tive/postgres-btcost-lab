@@ -10,6 +10,7 @@ import allocperf
 from evidence import require
 from records import FULL, SHORT, life
 from phases import save
+from replay_math import ordered_sum
 
 BUILDS = tuple(inputs.BUILDS)
 CONTRASTS = [
@@ -75,15 +76,6 @@ def draws(n, pairs, count=DRAWS):
     # Each element identifies one ordered sample of pairs, with replacement.
     rng = random.Random(SEED)
     return [rng.choices(range(pairs ** pairs), k=n) for _ in range(count)]
-
-
-def ordered_sum(values):
-    # The published CSV used left-to-right addition. Built-in sum on
-    # floats changed in Python 3.12. Keep the saved endpoints identical.
-    total = 0.0
-    for value in values:
-        total += value
-    return total
 
 
 def resample(data, cases, pairs, samples):

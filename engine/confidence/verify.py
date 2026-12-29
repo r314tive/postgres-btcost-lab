@@ -5,6 +5,9 @@ import evidence as ev
 import weights,layout,opportunity,bounds,horizon,allocperf,audit_runs,value,witness,wire,phases,sensitivity,safety,maps,linear,recipe
 import fit,analyze,changes,repeats,legacy,costs,transactions,cross,stream
 from evidence import require
+from replay_math import fit_arithmetic
+
+@fit_arithmetic()
 def verify(root,out):
     expected={}
     allrows=0
@@ -43,8 +46,7 @@ def verify(root,out):
     calibrated=linear.train(model)
     require(linear.header(calibrated)==Path('linear.h').read_text(),'linear constants')
     frozen=json.loads(Path('linear.json').read_bytes())
-    for k in ('coefficient_ps','train','calibration','rank'):require(frozen[k]==calibrated[k],k)
-    for k in ('intercept','alpha','beta','correction'):require(abs(frozen[k]-calibrated[k])<1e-8,k)
+    require(frozen==calibrated,'linear fit')
     sensitivity.training(root,out,model)
     stages=[name for name in ['kvalid','kstress','kfollow','kcounter','kproofset','kpair','ksweep','kheld','ksparse','klimit','kcapreplay','kfrontier'] if (root/'results'/name).exists()]
     records=[r for stage in stages for r in analyze.finalstage(root,stage,model)]

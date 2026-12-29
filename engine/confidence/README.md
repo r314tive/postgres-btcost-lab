@@ -42,6 +42,10 @@ repeats of 381 distinct bodies. [verify.py](verify.py) reads the
 refits the table and compares it with [model.h](model.h). Diagnostic
 runs stay separate.
 
+I used Python 3.10 for the original fit. On newer versions,
+[replay_math.py](replay_math.py) adds the same numbers in the same
+order so I can check both fits and the CSV files exactly.
+
 Optionally run `node check_explorer.js`. It checks the four builds against
 deployment.csv, short connections and the interactive controls offline.
 I used Node.js 24.

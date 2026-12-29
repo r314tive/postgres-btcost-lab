@@ -2,6 +2,7 @@
 from pathlib import Path
 import math,csv,sys,statistics as st,random
 from collections import defaultdict
+from replay_math import ordered_sum
 from evidence import digest,require
 from phases import save
 from allocperf import read,BUILDS
@@ -105,7 +106,7 @@ def interval(data,mode,k,n,b,names,rng,draws=1200):
     distributions={t:[] for t in measures}
     for _ in range(draws):
         sample=[rng.choices(z,k=4) for z in blocks]
-        on,base,off,diff,on_c,base_c,pool,pool_c,exe,base_exe,pool_exe=map(sum,zip(*([med(q) for q in zip(*z)] for z in sample)))
+        on,base,off,diff,on_c,base_c,pool,pool_c,exe,base_exe,pool_exe=map(ordered_sum,zip(*([med(q) for q in zip(*z)] for z in sample)))
         scores=(-diff/off,1-on/base,1-on_c/base_c,1-on/pool,1-on_c/pool_c,1-exe/base_exe,1-exe/pool_exe)
         absolute=[(w-v)/(len(names)*n) for w,v in ((base,on),(base_c,on_c),(pool,on),(pool_c,on_c))]
         for t,x in zip(measures,[100*z for z in scores]+absolute):distributions[t].append(x)

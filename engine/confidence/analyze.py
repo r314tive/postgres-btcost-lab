@@ -2,6 +2,7 @@
 import collections,csv,json,math,random,statistics as st,sys
 from pathlib import Path
 import evidence as ev
+from replay_math import ordered_sum
 from evidence import require
 import fit
 
@@ -71,7 +72,7 @@ def metrics(rows,base,candidate,field='us',sample=0):
     worst=diff.index(min(diff))
     unit=sum(len(r['variants'][base]['raw']) for r in rows)
     d=dict(n=len(rows),baseline=base,variant=candidate,field=field,baseline_us=st.mean(a),
-        candidate_us=st.mean(b),gain=pct(sum(a),sum(b)),saved_us=st.mean(a)-st.mean(b),
+        candidate_us=st.mean(b),gain=pct(ordered_sum(a),ordered_sum(b)),saved_us=st.mean(a)-st.mean(b),
         wins5=sum(x>=5 for x in diff),losses5=sum(x<=-5 for x in diff),
         worst=rows[worst]['case'],worst_gain=min(diff),paired_rounds=unit)
     if sample:

@@ -1,6 +1,25 @@
 import unittest
 import analyze,fit,evidence
 class GateTest(unittest.TestCase):
+    def test_fit_arithmetic(self):
+        import measured,linear,json
+        from pathlib import Path
+        from replay_math import ordered_sum,fit_arithmetic
+        values=[1e16,1.0,-1e16]
+        self.assertEqual(ordered_sum(iter(values)),0.0)
+        built_in=sum
+        with self.assertRaisesRegex(ValueError,'stop'):
+            with fit_arithmetic():
+                self.assertIs(sum,built_in)
+                self.assertIs(measured.sum,ordered_sum)
+                with fit_arithmetic():
+                    model=json.loads(Path('model.json').read_bytes())
+                    self.assertEqual(linear.train(model),json.loads(Path('linear.json').read_bytes()))
+                self.assertIs(linear.sum,ordered_sum)
+                raise ValueError('stop')
+        for module in (measured,linear):
+            self.assertNotIn('sum',vars(module))
+
     def test_cells(self):
         for u,v,answer in [(383,2,None),(384,1,(0,0)),(639,16,(0,0)),(640,17,(1,1)),(896,128,(2,1)),(896,129,(2,2)),(800,0,None)]:
             self.assertEqual(fit.cell(u,v),answer)
