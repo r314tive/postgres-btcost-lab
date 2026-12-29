@@ -38,3 +38,23 @@ change to the [queue prediction](protocol.md) or to the runs.
 
 Time on the run queue can overlap across processes. These
 predictions compare elapsed savings directly.
+
+## After m1
+
+I saw the increase in G on B at two readers on two CPUs,
+three on four and four on six in the first run. I had also
+seen the queue times on unmodified PostgreSQL. I hadn't read
+the times in m2.
+
+There is a simpler check. Keep only the unmodified server. Use
+[the two prepared statements](../scaling/scale.c) on the same
+connection. They have different names, baseq and testq. The client
+sets a different application name before release. Both run the
+same SQL and use the original scan.
+
+Call the time for baseq minus the time for testq the apparent
+saving. Calculate G again using this saving. I expect G to rise
+over the same three reader increments, even though neither
+statement can switch indexes. Check the signs of the means over
+runs 2 to 6. Show run 1 separately and report all the signed
+estimates too. This check uses existing blocks.
