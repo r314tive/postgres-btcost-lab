@@ -25,6 +25,7 @@ The client hashes for the separate tests are below.
 ```text
 0360083394230490c37d9858e796ebcd050239905b01d0f0b9511f531ebdbcaf  place
 9e50176c809a6d1b34391558beb7b5add1e15f4d54aad7364aa0445447f9e16d  price
+8bccdc5cae05e30d1f3c8a200b1059573e8e33512f081cbee9345c96e9b9b25f  turns
 ```
 
 The guest reads `/proc/PID/schedstat` before releasing the workers and

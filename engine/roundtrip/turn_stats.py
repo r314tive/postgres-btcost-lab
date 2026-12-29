@@ -1,0 +1,94 @@
+"""Matched placement and window differences. Keep epochs intact."""
+from itertools import product
+from functools import lru_cache
+
+import turns as f
+from turns import study,require
+import estimate as est
+from estimate import mean,columns,subtract
+
+MIX = study.MODES[:2]
+FIELDS = ("elapsed","gap","cpu","backend","queue","slices","migrations","monitor")
+CELLS = tuple(product(range(est.N),study.CASES,(0,1)))
+
+
+def ordered(rows):
+    index = {}
+    for r in rows:
+        key = ((r["policy"],r["n"]),r["statement"],r["window"],r["build"],r["mode"],
+               f.epoch(r["stage"]),r["case"],r["rep"])
+        require(key not in index,key)
+        index[key] = r
+    axes = f.GROUPS,("result","lookup"),(1,8),f.BUILDS,MIX,range(est.N),study.CASES,(0,1)
+    require(set(index)==set(product(*axes)),"incomplete comparison")
+    return index
+
+
+def by_epoch(values):
+    require(len(values)==len(CELLS),"wrong run count")
+    return tuple(mean(values[i:i+24]) for i in range(0,len(values),24))
+
+
+def by_order(values):
+    return mean(abs(x-y) for x,y in zip(values[::2],values[1::2]))
+
+
+def changes(x,y):
+    return dict(one=mean(x),eight=mean(y),**columns("change",subtract(x,y)))
+
+
+def tables(rows):
+    data = ordered(rows)
+
+    def series(g,s,w,b,m,k):
+        return tuple(data[g,s,w,b,m,e,c,r][k] for e,c,r in CELLS)
+
+    @lru_cache(maxsize=None)
+    def pooled(g,s,w,b,k):
+        return by_epoch(tuple(map(mean,zip(*(series(g,s,w,b,m,k) for m in MIX)))))
+
+    rates,windows,comparisons,interactions,placement,epochs = [],[],[],[],[],[]
+    for g,s in product(f.GROUPS,("result","lookup")):
+        info = dict(policy=g[0],readers=g[1],statement=s)
+        for b,k in product(f.BUILDS,FIELDS):
+            x,y = (pooled(g,s,w,b,k) for w in (1,8))
+            windows.append(dict(**info,build=b,metric=k,**changes(x,y)))
+        for w in (1,8):
+            arm = dict(**info,window=w)
+            for b,m in product(f.BUILDS,MIX):
+                row = dict(**arm,build=b,mode=m)
+                for k in FIELDS:
+                    seq = by_epoch(series(g,s,w,b,m,k))
+                    if k=="elapsed":
+                        row.update(columns(k,seq))
+                    else:
+                        row[k] = mean(seq)
+                rates.append(row)
+            for b in ("native","kpool"):
+                delta = []
+                for m in MIX:
+                    x,y = (series(g,s,w,v,m,"elapsed") for v in (b,"kfixed"))
+                    delta.append(subtract(x,y))
+                    effect = est.paired(by_epoch(x),by_epoch(y))
+                    comparisons.append(dict(**arm,base=b,mode=m,**effect,
+                                            net_s=100*effect["saved"]))
+                d = subtract(delta[1],delta[0])
+                seq = by_epoch(d)
+                interactions.append(dict(**arm,base=b,even=mean(delta[0]),packed=mean(delta[1]),
+                                         **columns("d",seq),mean_absolute=by_order(d),
+                                         **{f"e{i+1}":v for i,v in enumerate(seq)}))
+    for a,b in ((("across",4),("together",4)),(("wide",4),("wide",3))):
+        for s,build,k in product(("result","lookup"),f.BUILDS,FIELDS):
+            info = dict(first=a[0],n1=a[1],second=b[0],n2=b[1],
+                        statement=s,build=build,metric=k)
+            x,y = (subtract(pooled(a,s,w,build,k),pooled(b,s,w,build,k)) for w in (1,8))
+            placement.append(dict(**info,**changes(x,y)))
+            if k in ("elapsed","slices"):
+                for i,(u,v) in enumerate(zip(x,y)):
+                    epochs.append(dict(**info,epoch=i+1,one=u,eight=v,change=u-v))
+    yield "rates",rates
+    yield "windows",windows
+    yield "savings",comparisons
+    yield "interactions",interactions
+    yield "placement",placement
+    yield "epochs",epochs
