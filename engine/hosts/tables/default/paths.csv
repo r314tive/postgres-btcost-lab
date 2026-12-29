@@ -1,0 +1,13 @@
+case,native,kpool,kfixed,kplus,kknown
+below,U,U,V,U,V
+both,U,U,V,V,V
+broad,U,U,V,U,V
+cheap,U,U,U,U,U
+common,U,U,U,U,U
+drift,U,U,U,U,U
+hidden,U,U,U,U,U
+long,U,U,V,V,V
+many,U,U,V,U,V
+middle,U,U,V,U,V
+other,U,U,U,U,U
+small,U,U,V,U,V

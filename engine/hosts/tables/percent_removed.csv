@@ -1,0 +1,5 @@
+test,group,mix,metric,percent,percent_lo,percent_hi
+placement,cross4,even,native,85.19232419,82.82836634,87.39137473
+placement,wide,difference,scatter_B,-6.49029744,-42.87016605,23.09548375
+placement,split1,even,native,105.34766736,105.01179383,105.71313652
+pgbench,select1,both,gap,104.11784566,101.34425810,106.87929175

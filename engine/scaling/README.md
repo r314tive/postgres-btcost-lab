@@ -20,6 +20,9 @@ The difference was +0.354 µs, or 1.38% of the even baseline.
 My [95% interval](reading.md) was −0.081 to +0.705. I'd leave
 the [original question](protocol.md) open.
 
+I repeated the comparison after [changing how the guest waits
+for work](../hosts/README.md). [Linux instructions](../hosts/linux.md).
+
 I still finished [sooner with the even mix](tables/loads.csv).
 With the thresholds, packing the calls took another 1.510 µs per
 completed call.

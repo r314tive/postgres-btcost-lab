@@ -97,6 +97,19 @@ With [four connections](engine/sockets/threads.md), two pgbench
 threads took longer than four in all six runs at 10,000 calls
 per connection.
 
+## How much changes if a guest CPU stays awake?
+
+Moving four backends away from their clients added 21.25 µs per
+completed call on unmodified PostgreSQL. With `idle=poll` in the
+[same Linux guest](engine/hosts/README.md) it added 3.15 µs.
+QEMU used nearly six CPUs even without clients.
+
+With four readers free to run on six CPUs, the two thresholds
+saved 0.42 µs on Packed at the default setting and 2.03 with
+polling. I [included the decision](engine/hosts/costs.md).
+Repeated estimates still differed. I'd like to try the same
+[workload on a direct Linux boot](engine/hosts/linux.md).
+
 [One block on unmodified PostgreSQL](engine/placement/one.md) · [One to twelve readers](engine/scaling/README.md) · [What the choice cost](engine/rotation/README.md#what-did-the-choice-cost) · [Including training](engine/scaling/results.md#at-100-million-calls) · [Change the comparison offline](engine/scaling/readers.html)
 
 To check the reader results offline, run

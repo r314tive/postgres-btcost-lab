@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="394" viewBox="0 0 840 394" role="img" aria-labelledby="name detail">
+<title id="name">Four readers on six virtual CPUs, in six pairs of boots</title>
+<desc id="detail">Moving the backends. 1. 21.36 to 2.63. 2. 21.59 to 3.49. 3. 21.56 to 2.36. 4. 21.06 to 3.03. 5. 21.02 to 3.19. 6. 20.91 to 4.18. Repeating the comparison. 1. 1.91 to 2.05. 2. 2.61 to 1.53. 3. 2.03 to 3.95. 4. 2.64 to 3.22. 5. 2.81 to 2.17. 6. 1.69 to 1.66.</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;fill:#162c33;font-size:15px;text-anchor:middle}
+.head{font-size:18px;font-weight:625}.foot{font-weight:600}.note{fill:#4a6066;font-size:14px}
+.bg{fill:white}.grid{stroke:#dbe4e5;stroke-width:1}.zero{stroke:#708487;stroke-width:1.3}
+.link{stroke:#879c9f;stroke-width:1.65}.d{fill:#345f95}.p{fill:#a43f21}
+@media (prefers-color-scheme:dark) {
+text{fill:#e2ebec}.note{fill:#b5c4c6}.bg{fill:#101519}.grid{stroke:#2e4144}
+.zero,.link{stroke:#91a5a8}.d{fill:#94c5ff}.p{fill:#ffb390}}
+</style>
+<rect width="840" height="394" class="bg"/>
+<circle cx="267.00" cy="24" r="5" class="d"/>
+<text x="307.00" y="29" class="foot">Default</text>
+<path d="M388.00 18l6 6-6 6-6-6z" class="p"/>
+<text x="436.00" y="29" class="foot">idle=poll</text>
+<text x="553.00" y="29" class="note">µs per call</text>
+<text x="223.00" y="66" class="head">Moving the backends</text>
+<text x="223.00" y="89" class="note">Extra time on unmodified PostgreSQL</text>
+<path d="M62.00 110v204" class="zero"/>
+<text x="62.00" y="335" class="note">0</text>
+<path d="M126.40 110v204" class="grid"/>
+<text x="126.40" y="335" class="note">5</text>
+<path d="M190.80 110v204" class="grid"/>
+<text x="190.80" y="335" class="note">10</text>
+<path d="M255.20 110v204" class="grid"/>
+<text x="255.20" y="335" class="note">15</text>
+<path d="M319.60 110v204" class="grid"/>
+<text x="319.60" y="335" class="note">20</text>
+<path d="M384.00 110v204" class="grid"/>
+<text x="384.00" y="335" class="note">25</text>
+<text x="33.00" y="132" class="note">1</text>
+<path d="M337.08 124L95.93 130" class="link"/>
+<circle cx="337.08" cy="124" r="5" class="d"/>
+<path d="M95.93 124l6 6-6 6-6-6z" class="p"/>
+<text x="33.00" y="166" class="note">2</text>
+<path d="M340.10 158L106.93 164" class="link"/>
+<circle cx="340.10" cy="158" r="5" class="d"/>
+<path d="M106.93 158l6 6-6 6-6-6z" class="p"/>
+<text x="33.00" y="200" class="note">3</text>
+<path d="M339.65 192L92.37 198" class="link"/>
+<circle cx="339.65" cy="192" r="5" class="d"/>
+<path d="M92.37 192l6 6-6 6-6-6z" class="p"/>
+<text x="33.00" y="234" class="note">4</text>
+<path d="M333.29 226L101.02 232" class="link"/>
+<circle cx="333.29" cy="226" r="5" class="d"/>
+<path d="M101.02 226l6 6-6 6-6-6z" class="p"/>
+<text x="33.00" y="268" class="note">5</text>
+<path d="M332.78 260L103.03 266" class="link"/>
+<circle cx="332.78" cy="260" r="5" class="d"/>
+<path d="M103.03 260l6 6-6 6-6-6z" class="p"/>
+<text x="33.00" y="302" class="note">6</text>
+<path d="M331.30 294L115.90 300" class="link"/>
+<circle cx="331.30" cy="294" r="5" class="d"/>
+<path d="M115.90 294l6 6-6 6-6-6z" class="p"/>
+<text x="223.00" y="373" class="foot">Mean   21.25  →  3.15</text>
+<text x="638.00" y="66" class="head">Repeating the comparison</text>
+<text x="638.00" y="89" class="note">Disagreement between the two orders</text>
+<path d="M477.00 110v204" class="zero"/>
+<text x="477.00" y="335" class="note">0</text>
+<path d="M557.50 110v204" class="grid"/>
+<text x="557.50" y="335" class="note">1</text>
+<path d="M638.00 110v204" class="grid"/>
+<text x="638.00" y="335" class="note">2</text>
+<path d="M718.50 110v204" class="grid"/>
+<text x="718.50" y="335" class="note">3</text>
+<path d="M799.00 110v204" class="grid"/>
+<text x="799.00" y="335" class="note">4</text>
+<text x="448.00" y="132" class="note">1</text>
+<path d="M630.55 124L641.64 130" class="link"/>
+<circle cx="630.55" cy="124" r="5" class="d"/>
+<path d="M641.64 124l6 6-6 6-6-6z" class="p"/>
+<text x="448.00" y="166" class="note">2</text>
+<path d="M687.46 158L600.51 164" class="link"/>
+<circle cx="687.46" cy="158" r="5" class="d"/>
+<path d="M600.51 158l6 6-6 6-6-6z" class="p"/>
+<text x="448.00" y="200" class="note">3</text>
+<path d="M640.32 192L794.77 198" class="link"/>
+<circle cx="640.32" cy="192" r="5" class="d"/>
+<path d="M794.77 192l6 6-6 6-6-6z" class="p"/>
+<text x="448.00" y="234" class="note">4</text>
+<path d="M689.20 226L736.46 232" class="link"/>
+<circle cx="689.20" cy="226" r="5" class="d"/>
+<path d="M736.46 226l6 6-6 6-6-6z" class="p"/>
+<text x="448.00" y="268" class="note">5</text>
+<path d="M702.89 260L651.56 266" class="link"/>
+<circle cx="702.89" cy="260" r="5" class="d"/>
+<path d="M651.56 260l6 6-6 6-6-6z" class="p"/>
+<text x="448.00" y="302" class="note">6</text>
+<path d="M613.28 294L610.28 300" class="link"/>
+<circle cx="613.28" cy="294" r="5" class="d"/>
+<path d="M610.28 294l6 6-6 6-6-6z" class="p"/>
+<text x="638.00" y="373" class="foot">Mean   2.28  →  2.43</text>
+</svg>

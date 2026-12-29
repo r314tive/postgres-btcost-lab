@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Did choosing an index save time?</title>
+<style>
+:root{color-scheme:light dark;--paper:#fcfdfc;--ink:#152d34;--muted:#486068;--line:#cbd9d9;--a:#345f95;--b:#a43f21;--c:#116960}
+*{box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root{--paper:#101619;--ink:#e3edee;--muted:#b6c8cb;--line:#394c4e;--a:#94c5ff;--b:#ffb390;--c:#8ed5d4}}
+body{margin:0 auto;padding:36px 22px 60px;max-width:888px;font:16px/1.53 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;background:var(--paper);color:var(--ink)}
+h1,h2{font-weight:620;line-height:1.21;letter-spacing:-.025em;margin:.4em 0}
+h1{font-size:clamp(28px,5vw,39px)}
+h2{font-size:23px;margin-top:1.6em}
+p{margin:.5em 0;max-width:72ch}
+.note,small,footer,caption{color:var(--muted);font-size:14px}
+a{color:var(--a);text-underline-offset:3px}
+code{font: .95em ui-monospace,monospace}
+.controls{display:grid;grid-template-columns:1.25fr .75fr 1.65fr;gap:14px;margin:26px 0 16px}
+label{color:var(--muted);font-size:14px;min-width:0}
+select{font:inherit;font-size:15px;display:block;width:100%;margin-top:5px;border:1px solid var(--line);border-radius:4px;padding:8px 4px;color:var(--ink);background:var(--paper)}
+table{font-size:15px;width:100%;border-spacing:0;border-collapse:collapse;line-height:1.35;margin:14px 0 9px}
+th,td{text-align:right;font-weight:450;padding:8px 4px;border-bottom:1px solid var(--line)}
+thead th{font-weight:600;vertical-align:bottom}
+tr>:first-child{text-align:left;padding-left:0}
+tr>:last-child{padding-right:0}
+td{white-space:nowrap}
+#savings tr>:nth-child(4){font-weight:650}
+#savings tr>:last-child{white-space:normal}
+figure{margin:22px 0 0}
+.line{display:grid;grid-template-columns:minmax(86px,16%) 1fr;align-items:center;font-size:14px;gap:10px}
+svg{display:block;width:100%;height:48px;overflow:visible}
+.axis{position:relative;margin:0 10px 0 calc(max(86px,16%) + 20px);height:22px;font-size:12px;color:var(--muted)}
+.axis span{position:absolute;transform:translateX(-50%)}
+figcaption{font-size:13px;color:var(--muted)}
+footer{margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+#meaning{min-height:1.5em}#bounds{display:none}
+@media(max-width:680px){
+body{padding:21px 14px 32px;font-size:15px}.controls{grid-template-columns:1.4fr 1fr;gap:9px 10px}.controls label:last-child{grid-column:1/-1}
+table{font-size:13px}th,td{padding:8px 3px}
+#savings tr>:last-child{max-width:90px}
+#savings{font-size:12.5px}
+h2{font-size:21px}.note,footer{font-size:13px}
+}
+@media(max-width:455px){#bounds{display:block}#savings tr>:last-child{display:none}.line{grid-template-columns:minmax(70px,23%) 1fr}#checks,#prices{font-size:12px}#checks th:first-child,#prices th:first-child{width:42%}#checks td,#prices td{padding-left:2px;padding-right:2px}.axis{margin-left:calc(max(70px,23%) + 20px)}}
+@media print{body{padding:0}figure,table,p{break-inside:avoid}h2{break-after:avoid}}
+</style>
+<main>
+<h1>Did choosing an index save time?</h1>
+<p>I ran 240 lookups on key 7 and 720 on key 8. Each returned one row.
+The executor started on <code>(code)</code> and could switch to
+<code>(tenant, ver)</code>. I timed the choice and any fallback.</p>
+<p class="note" id="environment">Default and <code>idle=poll</code> are two settings of the same Linux guest.
+I used six virtual CPUs on a shared Windows host.</p>
+<noscript>Use estimates.csv in the results directory. This page needs JavaScript.</noscript>
+<section class="controls" aria-label="Comparison">
+<label>Readers and CPUs
+<select id="layout">
+<option value="wide">4 on 6 shared CPUs</option>
+<option value="three">3 on 6 shared CPUs</option>
+<option value="four">4 on 4 shared CPUs</option>
+<option value="together">4 paired</option>
+<option value="half">4 with 2 crossed</option>
+<option value="across">4 with all crossed</option>
+<option value="one">1 on the same CPU</option>
+<option value="apart">1 on separate CPUs</option>
+</select></label>
+<label>Calls on key 7
+<select id="mix"><option value="packed">Packed</option><option value="even">Even</option></select></label>
+<label>Comparison
+<select id="contrast">
+<option value="stock">Two thresholds vs PostgreSQL</option>
+<option value="rule">Two thresholds vs same allocator</option>
+<option value="table">Confidence table vs PostgreSQL</option>
+</select></label>
+</section>
+<p class="note" id="meaning"></p>
+<div aria-live="polite">
+<table id="savings">
+<thead><tr><th>Linux</th><th>Baseline</th><th>Live</th><th>Saved</th><th>95% interval</th></tr></thead>
+<tbody></tbody>
+</table>
+<p class="note" id="bounds"></p>
+<p class="note">µs per completed call. I divide the time to the last reply by 960.
+A positive saving means the live choice finished sooner on warmed statements.</p>
+<figure>
+<div id="plot"></div>
+<div class="axis" id="axis"></div>
+<figcaption>Each dot is one schedule. The diamond is the mean. The line covers the 95% interval from resampling six schedules.</figcaption>
+</figure>
+<p id="training" hidden></p>
+</div>
+<h2>How much did it cost to choose?</h2>
+<p id="basis"></p>
+<table id="prices"></table>
+<p class="note">The first three rows use the same diagnostic build.
+The recorded path still costs a lookup. The live comparison already pays
+for choosing. The last two rows compare identical choices and then the
+original statement against the rule on the same connection.</p>
+<h2>What changed when the CPUs stayed busy?</h2>
+<p>I moved the backend away from its client on unmodified PostgreSQL.
+At four readers I used the same four CPUs in both arrangements.</p>
+<table id="checks"></table>
+<p class="note">The first two rows use Even. The third uses pgbench.
+For the last rows I subtract the saving on Even from the saving on Packed
+with the same allocator. I compare that change in two opposite orders
+and average the absolute differences. Both orders share six CPUs.</p>
+<p id="processor"></p>
+<p class="note" id="limits">Both settings still use WHPX. Polling keeps idle CPUs
+busy and can affect frequency. The difference doesn't isolate the hypervisor.</p>
+</main>
+<footer>
+<a href="https://github.com/r314tive/postgres-btcost-lab/blob/main/engine/hosts/protocol.md">Protocol</a> ·
+<a href="https://github.com/r314tive/postgres-btcost-lab/blob/main/engine/hosts/reading.md">Calculations</a> ·
+<a href="https://github.com/r314tive/postgres-btcost-lab/tree/main/engine/hosts">Run it on Linux</a>
+<p>This page reads embedded measurements only. No upload.</p>
+</footer>
+<script type="application/json" id="measurements">@OBSERVATIONS@</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const {runs,training}=JSON.parse(el("measurements").textContent);
+const names=Object.keys(runs);
+const labels={default:"Default",poll:"Poll",direct:"Local",guest:"Local",unknown:"Local",container:"Local"};
+const text=(v,d=3,signed=false)=>((signed&&v>0?"+":"")+v.toFixed(d)).replace("-","−");
+function add(parent,tag,val=""){
+ const x=document.createElement(tag);x.textContent=val;parent.appendChild(x);return x;
+}
+function row(parent,values,header=false){
+ const r=add(parent,"tr");
+ values.forEach((value,i)=>add(r,header||!i?"th":"td",value));
+ return r;
+}
+function grid(id,items){
+ const t=el(id);t.replaceChildren();
+ row(add(t,"thead"),["µs per call",...names.map(n=>labels[n])],true);
+ const body=add(t,"tbody");
+ for(const [label,key,signed] of items){
+  row(body,[label,...names.map(n=>text(runs[n][key][0],3,signed))]);
+ }
+}
+function draw(key){
+ const series=names.map(n=>runs[n][key]);
+ const v=series.flat(),a=Math.min(0,...v),b=Math.max(0,...v);
+ const span=b-a||1;
+ const lo=a-.14*span,hi=b+.14*span;
+ const frac=x=>(x-lo)/(hi-lo);
+ const place=x=>(100*frac(x)).toFixed(4)+"%";
+ const plot=el("plot");plot.replaceChildren();
+ for(const [j,n] of names.entries()){
+  const [mid,min,max,...dots]=series[j];
+  const r=add(plot,"div");r.className="line";
+  const label=add(r,"span",labels[n]);label.style.color="var(--"+"abc"[j]+")";
+  const g=add(r,"div");g.style.margin="0 10px";
+  const ns="http://www.w3.org/2000/svg";
+  function mark(tag,attrs){
+   const x=document.createElementNS(ns,tag);
+   for(const [k,val] of Object.entries(attrs))x.setAttribute(k,val);
+   return x;
+  }
+  const svg=mark("svg",{role:"img","aria-label":labels[n]+", saved "+text(mid)+", 95% interval "+text(min)+" to "+text(max)});
+  g.appendChild(svg);svg.style.color=label.style.color;
+  svg.appendChild(mark("line",{x1:place(0),x2:place(0),y1:0,y2:48,stroke:"var(--muted)"}));
+  svg.appendChild(mark("line",{x1:place(min),x2:place(max),y1:24,y2:24,stroke:"currentColor","stroke-width":2.5}));
+  dots.forEach((d,i)=>{
+   const dot=mark("circle",{cx:place(d),cy:[8,39,14,34,8,39][i],r:3.6,fill:"currentColor"});
+   const title=mark("title",{});title.textContent="Schedule "+(i+1)+"  "+text(d);dot.appendChild(title);
+   svg.appendChild(dot);
+  });
+  const point=mark("svg",{x:place(mid),y:24,width:1,height:1,overflow:"visible"});
+  point.style.overflow="visible";point.style.width="1px";point.style.height="1px";
+  point.appendChild(mark("path",{d:"M0 -7L7 0 0 7 -7 0Z",fill:"currentColor",stroke:"var(--paper)"}));
+  svg.appendChild(point);
+ }
+ const axis=el("axis");axis.replaceChildren();
+ const nearest=[a,b].filter(x=>Math.abs(frac(x)-frac(0))>.21);
+ for(const x of [0,...nearest]){
+  const tick=add(axis,"span",x===0?"0":text(x,2));tick.style.left=place(x);
+ }
+}
+function refresh(){
+ const layout=el("layout").value,m=el("mix").value,c=el("contrast").value;
+ const n=["one","apart"].includes(layout)?1:layout==="three"?3:4;
+ const path="placement/"+layout+"/"+m+"/";
+ const base=c==="rule"?"kpool":"native",build=c==="table"?"kplus":"kfixed";
+ el("meaning").textContent=n===1?"One reader gets all 240 calls in both mixes. They use separate connections.":
+   (m==="even"?"Each reader gets "+(240/n)+" calls on key 7.":"One reader gets all 240 calls on key 7.")+
+   ({together:" Each client shares a CPU with its backend.",half:" I exchanged two backends.",across:" Every backend is on a different CPU from its client."}[layout]||"");
+ const table=el("savings").tBodies[0];table.replaceChildren();
+ for(const name of names){
+  const v=runs[name],[saved,l,h]=v[path+c];
+  row(table,[labels[name],text(v[path+base][0]),text(v[path+build][0]),text(saved,3,true),text(l,3,true)+" to "+text(h,3,true)]);
+ }
+ el("bounds").textContent="95% intervals. "+names.map(name=>{
+  const [,l,h]=runs[name][path+c];return labels[name]+" "+text(l,3,true)+" to "+text(h,3,true);
+ }).join(", ")+".";
+ draw(path+c);
+ el("training").hidden=c!=="table";
+ el("training").textContent="The table above excludes training. Charging the earlier "+text(training,2)+" s once, net seconds saved at 100 million calls are "+
+  names.map(name=>labels[name]+" "+text(100*runs[name][path+c][0]-training,2,true)).join(", ")+".";
+ const price="rotation/elapsed/"+m+"/";
+ el("basis").textContent="A separate run of the two thresholds, four readers on six shared CPUs, "+(m==="packed"?"Packed.":"Even.")+" Only the mix control changes this table.";
+ grid("prices",[["Saved with recorded path",price+"gross",true],["Extra time to choose",price+"cost",true],
+ ["Saved after choosing",price+"net",true],["Identical choices",price+"control",true],
+ ["Saved without diagnostic",price+"within",true]]);
+}
+function pair(field){
+ return ["default","poll"].map(n=>text(runs[n]["qemu/"+field],2)).join(" and ");
+}
+el("processor").textContent="With the guest idle, QEMU used "+pair("idle")+" logical CPUs on average, respectively. "+
+ "Over the whole placement test it used "+pair("placement")+" µs of Windows process time per call. "+
+ "In the separate decision test it used "+pair("rotation")+" µs. Both tests include cluster setup.";
+if(names.length===3){
+ const kinds={unknown:"unspecified",direct:"direct boot",guest:"guest",container:"container"};
+ el("environment").append(" Local is your run. The operator label is "+kinds[names[2]]+".");
+ el("limits").append(" Machines, software builds and CPU topology can also differ between runs.");
+}
+grid("checks",[
+ ["Four readers, added time","placement/cross4/even/native",true],
+ ["One reader, added time","placement/split1/even/native",true],
+ ["SELECT 1, added time","pgbench/select1/both/gap",true],
+ ["Disagreement at three readers","placement/three/difference/scatter_B",false],
+ ["Disagreement at four readers","placement/wide/difference/scatter_B",false],
+ ["Four, original plan control","placement/wide/difference/scatter_A",false]]);
+for(const id of ["layout","mix","contrast"])el(id).addEventListener("change",refresh);
+refresh();
+</script>
+</html>

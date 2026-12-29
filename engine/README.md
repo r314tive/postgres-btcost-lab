@@ -19,6 +19,7 @@ on the first call. I kept that call in the next test.
 | What if the query has no table? | [One or eight calls in flight](roundtrip/README.md), [SELECT 1](roundtrip/pgbench.md) |
 | Why four readers? | [Two, four or six CPUs](masks/README.md) |
 | What if I keep all four connections? | [One, two or four clients](sockets/README.md), [pgbench threads](sockets/threads.md) |
+| What if the guest stays awake? | [Six pairs of boots](hosts/README.md), [Linux kit](hosts/linux.md) |
 
 The commands below cover the first experiment. Each follow-up has its
 own inputs and checks. All patches are experimental.
