@@ -74,3 +74,9 @@ orders with their reverses. I take [all twenty triples](triples.py)
 of the six new epochs and repeat that median calculation on each.
 I keep the forward and reverse order together. These subsets overlap.
 Only 1-2-3 and 4-5-6 make up the first and second halves in time.
+
+After the second placement run I added a count of the clusters in
+which the left condition took less time. I also compare the saving
+between opposite orders inside one epoch and history. I report the
+mean and median absolute difference in µs per completed call. These
+are descriptive checks on variation.

@@ -183,6 +183,28 @@ def pooled(cells):
                        **{f"e{i+1}":x for i,x in enumerate(values)})
 
 
+def spread(c,a):
+    by_mode = {}
+    for mode in c.modes:
+        base,build = TARGET
+        by_mode[mode] = subtract(c.series(base,mode,a),c.series(build,mode,a))
+    by_mode["D"] = subtract(by_mode["packed"],by_mode["even"])
+    for mode,seq in by_mode.items():
+        epochs = tuple(mean(seq[2*i::2*est.N]+seq[2*i+1::2*est.N]) for i in range(est.N))
+        gap = [abs(x-y) for x,y in zip(seq[::2],seq[1::2])]
+        gap_epochs = tuple(mean(gap[i::est.N]) for i in range(est.N))
+        yield dict(**c.id,arm=a,mode=mode,**columns("estimate",epochs),
+                   smallest=min(epochs),largest=max(epochs),
+                   **columns("mean_absolute",gap_epochs),median_absolute=median(gap))
+
+
+def cluster_means(cell,k):
+    for b in study.BUILDS[:-1]:
+        a,z = (cell.series(b,m,"B",k) for m in study.MODES[:2])
+        for x,y in zip(a,z):
+            yield (x+y)/2
+
+
 def placement(cells):
     pin = {k[1]:v for k,v in cells.items() if k[0]=="pin"}
     for x,y in (("paired","four"), ("two","four"), ("long","wide"), ("plain","wide")):
@@ -196,7 +218,16 @@ def placement(cells):
             else:
                 continue
             delta = subtract(left,right)
+            count = lower = middle = None
+            if not k.startswith("D"):
+                # Both settings ran inside one cluster. D spans two builds.
+                work = subtract(tuple(cluster_means(a,k)),tuple(cluster_means(b,k)))
+                require(abs(mean(work)-mean(delta))<1e-8,"cluster weights")
+                count = len(work)
+                lower = sum(v<0 for v in work)
+                middle = median(work)
             yield dict(left=x,right=y,metric=k,left_us=mean(left),right_us=mean(right),
+                       clusters=count,lower_on_left=lower,median_change=middle,
                        **columns("change",delta),
                        **{f"e{i+1}":v for i,v in enumerate(delta)})
 
@@ -204,5 +235,6 @@ def placement(cells):
 def tables(cells):
     for name in ("rates","comparisons","within","interactions","histories","epoch_rows"):
         yield name, [row for cell in cells.values() for row in getattr(cell,name)()]
+    yield "spread",[r for c in cells.values() for a in c.arms for r in spread(c,a)]
     yield "pooled",list(pooled(cells))
     yield "placement",list(placement(cells))

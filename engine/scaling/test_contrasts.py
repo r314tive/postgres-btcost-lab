@@ -38,6 +38,26 @@ class EstimatesTest(unittest.TestCase):
         self.assertEqual(self.cell.pooled("cpu"),(12,)*6)
         self.assertEqual(self.cell.pooled("queue"),(3,)*6)
 
+    def test_placement_matches_clusters(self):
+        cells = {}
+        for policy in study.SCHEDULING:
+            seq = []
+            key = ("pin",policy,4,3840 if policy=="long" else 960)
+            for x in example():
+                if x["build"]=="klinear" or x["mode"] not in ("packed","even"):
+                    continue
+                x["stage"] = "p"+x["stage"][1:]
+                x["last_wait"]=x["monitor"]=1
+                if policy=="paired":
+                    x["elapsed"] += 1 if x["rep"] else -2
+                seq.append(x)
+            cells[key] = ct.Cell(key,seq)
+        rows = list(ct.placement(cells))
+        r = rows[0]
+        self.assertEqual((r["left"],r["right"],r["metric"]),("paired","four","elapsed"))
+        self.assertEqual((r["clusters"],r["lower_on_left"],r["change"]),(576,288,-.5))
+        self.assertTrue(all(x["clusters"] is None for x in rows if x["metric"].startswith("D")))
+
     def test_overlapping_subsets(self):
         rows = list(triples.run({self.key:self.cell}))
         self.assertEqual(len(rows),60)
