@@ -33,3 +33,9 @@ mean absolute disagreements before and after adding a reader.
 `difference` subtracts this from the first change in each run, as
 in [the additional prediction](spread.md). The last comparison
 would need eight CPUs. I left those fields empty.
+
+In `same.csv` I use A minus B in each mix, on unmodified PostgreSQL
+alone. Columns `d1` to `d6` give the signed difference between the
+two mixes in each run, Packed minus Even. Columns `g1` to `g6` give
+the mean absolute disagreement between orders as above. `next_five`
+averages `g2` through `g6` for the [check after m1](spread.md#after-m1).

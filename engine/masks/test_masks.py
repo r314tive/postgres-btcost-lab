@@ -1,11 +1,35 @@
 from itertools import product
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+import xml.etree.ElementTree as ET
+
+import boundary
 
 import masks as f
 import check_masks as check
 
 
 class MaskTest(unittest.TestCase):
+    def test_figure(self):
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            grid = [(k,n) for k,n in product((2,4,6),range(1,5))]
+            stock = root/"stock.csv"
+            data = "cpus,readers,metric,value\n"+"".join(
+                f"{k},{n},queue,{n*k}\n" for k,n in grid)
+            stock.write_text(data)
+            (root/"interactions.csv").write_text("cpus,readers,pairs,arm,mean_absolute\n"+"".join(
+                f"{k},{n},all,B,{k*n*.5}\n" for k,n in grid))
+            chart = ET.fromstring(boundary.plot(boundary.read(root)))
+            for name in ("queue","spread"):
+                self.assertEqual(len(chart.findall(f".//{{*}}rect[@class='{name}']")),12)
+            for bad in (data.split("6,4,queue")[0],data+"6,4,queue,5\n",
+                        data.replace("6,4,queue,24","6,4,queue,nan")):
+                stock.write_text(bad)
+                with self.assertRaises(ValueError):
+                    boundary.read(root)
+
     def test_schedule(self):
         files = f.frozen()
         jobs = {k:len(files[k])*r*len(b) for k,(_,r,b) in f.STAGES.items()}
@@ -45,6 +69,17 @@ class MaskTest(unittest.TestCase):
         self.assertIsNone(data[6,"B"]["difference"])
         self.assertEqual(data[6,"B"]["change"],-1.5)
 
+    def test_same_plan(self):
+        cell = {}
+        for a,m,e,c,r in product("AB",check.MODES,check.EPOCHS,check.CASES,(0,1)):
+            cost = e*(1+2*r) if a=="B" and m=="packed" else 0
+            cell["native",a,m,e,c,r] = {"elapsed":10+cost}
+        result = check.same_plan(cell)
+        self.assertEqual((result["even"],result["packed"],result["d"]),(0,-7,-7))
+        self.assertEqual((result["d1"],result["d6"]),(-2,-12))
+        self.assertEqual((result["g1"],result["g6"]),(2,12))
+        self.assertEqual((result["mean_absolute"],result["next_five"]),(7,8))
+
     def test_grid(self):
         def rows():
             for e,p,b,m,a,c,r in product(range(1,7),f.POLICIES,f.BUILDS,
@@ -60,6 +95,9 @@ class MaskTest(unittest.TestCase):
         result = dict(check.tables(data))
         self.assertEqual(len(result["stock"]),144)
         self.assertEqual(len(result["spread"]),6)
+        self.assertEqual(len(result["same"]),12)
+        for row in result["same"]:
+            self.assertEqual((row["d"],row["mean_absolute"]),(0,0))
         for row in result["spread"]:
             self.assertEqual(row["change"],0)
             self.assertEqual(row["first"],2 if row["arm"]=="B" else 0)

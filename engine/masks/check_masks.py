@@ -58,6 +58,20 @@ def comparison(cell,a,key):
     return row,g
 
 
+def same_plan(cell):
+    """Use only the two statement names on unmodified PostgreSQL."""
+    def apparent(m):
+        return tuple(cell["native","A",m,e,c,r]["elapsed"]-cell["native","B",m,e,c,r]["elapsed"]
+                     for e,c,r in product(EPOCHS,CASES,(0,1)))
+    even,packed = map(apparent,MODES)
+    delta = subtract(packed,even)
+    d,g = by_epoch(delta),by_order(delta)
+    return dict(**columns("even",by_epoch(even)),**columns("packed",by_epoch(packed)),
+                **columns("d",d),mean_absolute=mean(g),next_five=mean(g[1:]),
+                **{f"d{i}":v for i,v in enumerate(d,1)},
+                **{f"g{i}":v for i,v in enumerate(g,1)})
+
+
 def spread(disagreement):
     """Match the same reader increment with two more CPUs, when available."""
     for k,a in product(f.CPUS,"BA"):
@@ -80,12 +94,13 @@ def spread(disagreement):
 
 def tables(rows):
     by = index(rows)
-    rates,interactions,edges = [],[],[]
+    rates,interactions,edges,same = [],[],[],[]
     g = {}
     for k in f.CPUS:
         for n in range(1,5):
             cond = dict(cpus=k,readers=n)
             cell = {key[2:]:v for key,v in by.items() if key[:2]==(k,n)}
+            same.append(dict(**cond,**same_plan(cell)))
             for metric in ("queue","cpu","elapsed","gap","monitor","migrations","together_before",
                            "together_after","early","later","early_queue","later_queue"):
                 seq = stock(cell,metric)
@@ -103,6 +118,7 @@ def tables(rows):
                 if key=="elapsed":
                     g[k,n,a] = seq
     yield "stock",rates
+    yield "same",same
     yield "boundaries",edges
     yield "interactions",interactions
     yield "spread",list(spread(g))
