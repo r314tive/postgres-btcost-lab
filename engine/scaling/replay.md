@@ -46,6 +46,18 @@ before timing warmed statements. The client also checks the prepared
 statement counters and the data in every result. The startup test
 uses fresh connections without running EXPLAIN on them.
 
+When all 21 stages finish, choose a new directory for the results.
+
+```sh
+python3 -B rebuild.py --lab /tmp/bt-w/lab --out /tmp/bt-results --details
+```
+
+[rebuild.py](rebuild.py) writes the SQL and receipts in seven archives,
+unpacks them and checks the schedules again. [contrasts.py](contrasts.py)
+writes the tables. `--details` adds one row per cluster, reader count,
+placement, mix and statement. The rates in this file are means of four
+blocks. The [calculation notes](reading.md) describe the differences.
+
 The checks on the archived controls use only Python 3.10 or later.
 
 ```sh

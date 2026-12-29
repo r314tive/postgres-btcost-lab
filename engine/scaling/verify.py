@@ -1,6 +1,7 @@
 """Check one running stage or all archived Workbench receipts."""
 from argparse import ArgumentParser
 from collections import defaultdict
+from math import fsum
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
@@ -119,7 +120,7 @@ def client(data, stage, job):
             blocks[mode,arm].append(measure(wall,monitor,workers,n*calls,first))
         for (m,a), rows in sorted(blocks.items()):
             require(len(rows)==4, label)
-            rates = {k:sum(r[k] for r in rows)/4 for k in rows[0]}
+            rates = {k:fsum(r[k] for r in rows)/4 for k in rows[0]}
             yield dict(stage=stage,case=case,build=build,rep=rep,slot=slot,
                        policy=policy,n=n,calls=n*calls,mode=study.MODES[m],arm="AB"[a],
                        paths="".join(paths[m]) if a else "U"*n, **rates)
