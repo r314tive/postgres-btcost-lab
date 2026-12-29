@@ -1,7 +1,5 @@
 from itertools import product
 import copy
-import json
-import tarfile
 import unittest
 
 import prepare as p
@@ -70,16 +68,34 @@ class TimingTest(unittest.TestCase):
 class ReaderTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with tarfile.open(check.ARCHIVE) as t:
-            row = json.load(t.extractfile("results/cfirst/0000.json"))
-            cls.data = row["catalog"]["steps"]["readers"]
-            cls.build = row["build"]
+        # A complete synthetic A/A run. Exercise the validator before
+        # there is a measured archive and also with known timestamps.
+        cls.build = "native"
+        plan = {"Node Type":"Index Scan","Index Name":"acct_u",
+                "Actual Loops":1,"Actual Rows":1}
+        sessions = [dict(pid=10+i,counts=[[[8,5],[8,5]],[[968,5],[968,5]]],
+                         plans=[[{"Plan":plan}],[{"Plan":plan}]]) for i in range(16)]
+        blocks = []
+        for j,arm in enumerate((0,1,1,0,1,0,0,1)):
+            for first in range(4):
+                mode = (j+first)%4
+                counts = ([0]*4,[60]*4,[240*int(w==j//2) for w in range(4)],[240]*4)
+                workers = [[k,1000+w*1000,97000+w*1000] for w,k in enumerate(counts[mode])]
+                blocks.append([mode,arm,first,120000,*workers])
+        cls.data = dict(n=240,source=p.client_hash(),libpq=200000,
+                        sessions=sessions,blocks=blocks)
 
     def test_client(self):
         blocks = list(check.client(self.data,self.build,"first"))
         self.assertEqual(len(blocks),32)
         self.assertEqual(sum(b["mode"]=="even" for b in blocks),8)
-        self.assertTrue(all(0<=b["overlap_pct"]<=100 for b in blocks))
+        for b in blocks:
+            self.assertEqual(b["elapsed_us"],0.125)
+            self.assertEqual(b["worker_us"],0.4)
+            self.assertEqual(b["start_spread_us"],3)
+            self.assertEqual(b["overlap_pct"],77.5)
+            self.assertEqual(b["signals_us"],21)
+            self.assertEqual(b["paths"],"UUUU")
 
     def test_changes(self):
         for error in ("pid","arm","work","time","count","hash","extra"):
