@@ -46,3 +46,19 @@ assume the guest CPU and wall clocks run at the same rate. I add
 the bounds for both children. A zero minimum leaves activity inside
 the intervals unresolved. The check still rejects a child whose
 total exceeds W by more than 2 µs.
+
+## Did this affect the earlier pairs?
+
+I checked the [six pairs of boots](../hosts/README.md) separately.
+The elapsed results there use wall clocks. For the other counters
+I read `/proc/PID/schedstat` around each block. Those processes
+exchange requests and replies. The new background loops keep running.
+
+I checked 2,101,248 individual process differences. In those records
+CPU time alone never exceeded the query block. CPU plus time on
+a run queue never exceeded the block plus the two sets of counter
+reads. These checks would catch large discrepancies. They can't
+show whether a smaller amount was charged to an adjacent block.
+
+Run `python3 -B engine/hosts/check_counters.py` from the repository
+root. This checks only the paired records, with controls excluded.
