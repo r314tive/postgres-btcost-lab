@@ -16,8 +16,8 @@ in rotation 2. Compare the two ways of pairing them.
 - By position, take (x − y) / 2. This always subtracts the time
   in D's old positions from the time in B's old positions.
 
-I expect x to be negative and y positive on kfixed. I expect the
-absolute difference by position to exceed the one by label.
+I expect x to be negative and y positive on kfixed. Opposite
+signs imply a larger absolute difference by position than by label.
 Check the means over six runs. Report the individual runs and
 [paired intervals](../scaling/reading.md). Try it on unmodified
 PostgreSQL too. I have no prediction for the other mixes.
