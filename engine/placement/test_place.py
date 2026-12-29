@@ -1,0 +1,81 @@
+from itertools import product
+import unittest
+
+import positions as p
+import check_place as check
+import placement_stats as ps
+import make_client
+
+
+class AssignmentTest(unittest.TestCase):
+    def test_mask(self):
+        for e,r in product(range(6),range(12)):
+            cpus = [1,3,7,9,10,12]
+            shared = p.allowed(cpus,"four",e,r,0,False)
+            for name,count in (("together",4),("across",0),("half",2)):
+                c,b = ([p.allowed(cpus,name,e,r,w,j)[0] for w in range(4)] for j in (0,1))
+                self.assertEqual(sorted(c),shared)
+                self.assertEqual(sorted(b),shared)
+                self.assertEqual(sum(x==y for x,y in zip(c,b)),count)
+            for name,expected in (("one",True),("apart",False)):
+                a,b = (p.allowed(cpus,name,e,r,0,j) for j in (0,1))
+                self.assertEqual(a==b,expected)
+
+    def test_schedule(self):
+        files = p.frozen()
+        jobs = {k:len(files[k])*r*len(b) for k,(_,r,b) in p.STAGES.items()}
+        self.assertEqual(jobs.pop("tcheck"),8)
+        self.assertEqual(sum(jobs.values())*128*960,70778880)
+        for e,r in product(range(6),range(12)):
+            self.assertCountEqual(p.order(e,r),range(8))
+            for m,a in product(range(2),repeat=2):
+                seq = [h for i,j,_,h,_ in p.study.design(1,e,r,4) if (i,j)==(m,a)]
+                self.assertCountEqual(seq,range(4))
+
+    def test_location(self):
+        r = [dict(cpus=[1],backend_cpus=[3])]
+        w = [[0]*12+[1,3,1,3]]
+        info = check.locations(r,w,960)
+        self.assertEqual((info["stable"],info["stable_together"]),(1,0))
+        w[0][15]=1
+        with self.assertRaises(ValueError):
+            check.locations(r,w,960)
+        r[0]["backend_cpus"]=[1,3]
+        with self.assertRaises(ValueError):
+            check.locations(r,w,960)
+        w[0][11]=2
+        info = check.locations(r,w,960)
+        self.assertEqual(info["migrations"],2/960)
+        self.assertEqual((info["together_before"],info["together_after"]),(0,1))
+        self.assertEqual((info["stable"],info["stable_together"]),(0,0))
+
+    def test_program(self):
+        src = make_client.program()
+        self.assertEqual(src.count(b"last_cpu(pid)"),1)
+        self.assertIn(b"stats[MAX_READERS][12]",src)
+        self.assertIn(b"calls=960/n;",src)
+        self.assertNotIn(b"3840",src)
+
+    def test_pairing(self):
+        rows = []
+        axes = (range(8),range(6),p.study.CASES,p.BUILDS,("even","packed"),"AB",range(2))
+        for i,e,case,b,m,a,r in product(*axes):
+            name = p.POLICIES[i]
+            cost = 25.0 if name in ("across","apart") else 10.0
+            gain = 0 if a=="A" or b!="kfixed" else 1+(m=="packed")*(1+2*r)
+            data = dict.fromkeys(ps.LOCATION+("client","backend","client_wait","backend_wait",
+                                              "start","gap","reply","monitor","last_hot"),0)
+            wall = cost+e-gain
+            rows.append(dict(policy=name,stage=f"t{e+1}",case=case,build=b,mode=m,arm=a,
+                             rep=r,elapsed=wall,work=wall,hot_together=wall-1,hot_across=wall+1,**data))
+        tables = dict(ps.tables(rows))
+        self.assertEqual(tables["placement"][0]["change"],15)
+        self.assertEqual(tables["half"][-1]["change"],2)
+        for r in tables["spread"]:
+            if r["mode"]=="D":
+                self.assertEqual(r["estimate"],0 if r["arm"]=="A" else 2)
+                self.assertEqual(r["mean_absolute"],0 if r["arm"]=="A" else 2)
+
+
+if __name__=="__main__":
+    unittest.main()
