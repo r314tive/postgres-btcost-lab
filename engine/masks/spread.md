@@ -1,0 +1,40 @@
+# Does the disagreement move too?
+
+In the [width test](../scaling/variation.md) on six guest CPUs
+the two orders disagreed more at four readers than at three.
+I expect to see the increase at three readers on four CPUs and
+at two readers on two CPUs.
+
+I wrote this down during m1. I had checked the control clusters
+and the progress log. I hadn't read any timings from m1.
+
+## Keep the reader counts the same
+
+Take the [change in saving](../scaling/protocol.md#compare) on B.
+Use all four blocks and compare the two orders of the same history
+in the same run. Take the absolute difference first, then average
+over the twelve histories. Call the result G.
+
+Try each reader increment twice, once on the smaller CPU set and
+once with two more CPUs available. The smaller set has room for
+one CPU per active client and backend before the increment. The
+larger set has room after it too.
+
+| Readers | Smaller set | Larger set |
+| --- | ---: | ---: |
+| 1 to 2 | 2 CPUs | 4 CPUs |
+| 2 to 3 | 4 CPUs | 6 CPUs |
+
+For each row I expect G to increase on the smaller set. I also
+expect the increase to be larger there than on the larger set.
+At one reader both mixes have the same key sequence. At two they
+differ on both CPU sets.
+
+Report both increases and their difference, paired by run. Check
+the signs of the means over all six runs. Use the same
+[intervals](../scaling/reading.md). Repeat on A as a check and
+show the earlier three to four comparison on six CPUs. I made no
+change to the [queue prediction](protocol.md) or to the runs.
+
+Time on the run queue can overlap across processes. These
+predictions compare elapsed savings directly.
