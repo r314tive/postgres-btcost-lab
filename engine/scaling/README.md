@@ -31,6 +31,8 @@ python3 -B four.py
 the analysis code. I will compare the six epochs together. Each complete epoch has
 312 clusters and 42,762,240 timed calls.
 
+[Why did the third run change sign?](order.md)
+
 ## Two separate checks
 
 - [What if I already knew which index to use?](../price/protocol.md)
