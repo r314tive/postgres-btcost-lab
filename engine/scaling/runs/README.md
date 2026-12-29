@@ -9,6 +9,7 @@ The controls use earlier inputs and stay out of the comparison.
 | [checks.tar.gz](checks.tar.gz) | wcheck, pcheck, scheck | 26 | 3,328 | 3,563,520 |
 | [01.tar.gz](01.tar.gz) | w1, p1, s1 | 312 | 39,936 | 42,762,240 |
 | [02.tar.gz](02.tar.gz) | w2, p2, s2 | 312 | 39,936 | 42,762,240 |
+| [03.tar.gz](03.tar.gz) | w3, p3, s3 | 312 | 39,936 | 42,762,240 |
 
 The width test comes first in each epoch, then placement at four
 readers, then connection startup. To verify an archive, run the
