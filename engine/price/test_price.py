@@ -6,6 +6,7 @@ import fixture as f
 import make_known
 import price_stats as ps
 import check_price as check
+import order
 from fixture import study
 
 
@@ -28,6 +29,16 @@ class PriceTest(unittest.TestCase):
         count = {s:len(files[s])*len(b)*r for s,(_,r,b) in f.STAGES.items()}
         self.assertEqual(count.pop("qcheck"),4)
         self.assertEqual(sum(count.values())*960*192,53084160)
+
+    def test_positions_across_mixes(self):
+        for m in range(4):
+            seq = list(order.profile(order.positions(m)))
+            self.assertEqual([x[-1] for x in seq],[18*int(m==j) for j in range(4)])
+            for a,*counts,n in seq:
+                self.assertEqual(sum(counts),288)
+        _,b,_,d = order.profile(order.positions(1))
+        self.assertEqual(b,("B",144,72,0,72,18))
+        self.assertEqual(d,("D",0,72,144,72,0))
 
     def test_patch(self):
         base,diagnostic = (p.split(b"--- a/") for p in (make_known.BASE.read_bytes(),make_known.patch()))

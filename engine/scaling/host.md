@@ -19,8 +19,10 @@ The server and the C client shared those six CPUs.
 9e1bb82bf8d70f9c1dca9cf8b42b90533fd66862c78a5c4491377dfe9d7fa47f  pgworkbench
 ```
 
-I used the same guest for the [placement test](../placement/README.md).
-The client hashes for the separate tests are below.
+I used the same guest for the [placement test](../placement/README.md)
+and [path replay](../price/README.md). The latter adds a
+[diagnostic server](../price/tables/binaries.json). Here are the
+hashes for the separate clients.
 
 ```text
 0360083394230490c37d9858e796ebcd050239905b01d0f0b9511f531ebdbcaf  place

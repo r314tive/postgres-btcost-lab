@@ -14,6 +14,7 @@ on the first call. I kept that call in the next test.
 | Does it matter who gets key 7? | [Four readers](readers/README.md) |
 | Which reader finishes last? | [One to twelve readers](scaling/README.md) |
 | Does it matter which backend shares a CPU with the client? | [Exchanging two backends](placement/README.md) |
+| What did I pay to choose the index? | [Replay the same path](price/README.md) |
 
 The commands below cover the first experiment. Each follow-up has its
 own inputs and checks. All patches are experimental.
