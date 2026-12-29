@@ -98,6 +98,7 @@ This builds the pinned programs and runs the controls.
 a local HTML comparison and the records behind it. Use `--kind direct`
 only for a known physical boot. Nothing is uploaded.
 
+[Carry a checked build to Ubuntu](ready/README.md) ·
 [Existing checkouts](build.md) · [Just SELECT 1](../roundtrip/pgbench.md)
 
 ## Check the records
