@@ -38,3 +38,4 @@ the analysis code. I will compare the six epochs together. Each complete epoch h
 - [What if I already knew which index to use?](../price/protocol.md)
 - [Can I move just the backends?](../placement/protocol.md)
 - [Can I see it without an index?](../roundtrip/protocol.md)
+- [Why four?](../masks/protocol.md)
