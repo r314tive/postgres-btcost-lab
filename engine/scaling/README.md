@@ -26,7 +26,7 @@ completed call.
 
 ![Savings at one to twelve readers and the interval for the difference between mixes](readers.svg)
 
-[Change the comparison offline](readers.html) · [Costs](results.md) · [All tables](tables.md)
+[Against unmodified PostgreSQL](results.md#how-many-readers) · [Training cost](results.md#at-100-million-calls) · [Change the comparison offline](readers.html) · [All tables](tables.md)
 
 ## Why did the answer move?
 

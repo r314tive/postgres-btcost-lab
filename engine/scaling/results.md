@@ -33,6 +33,29 @@ saved 0.847 µs. On key 8 alone I kept the original scan and lost
 
 [Across builds](tables/comparisons.csv) · [Within a cluster](tables/within.csv) · [What if I knew the path?](../price/README.md)
 
+## How many readers?
+
+I compared the build with both changes against unmodified
+PostgreSQL on six shared guest CPUs. I used the same
+960 calls at every reader count. The entries are µs saved per
+completed call, including the decision.
+
+| Readers | Even | 95% interval | Packed | 95% interval |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | −0.194 | −0.616 to +0.403 | −0.255 | −0.684 to +0.263 |
+| 2 | −0.103 | −0.220 to +0.034 | +0.265 | +0.104 to +0.439 |
+| 3 | −0.014 | −0.087 to +0.058 | +0.265 | +0.170 to +0.355 |
+| 4 | −0.054 | −0.252 to +0.102 | +0.341 | +0.005 to +0.703 |
+| 6 | +0.340 | −0.011 to +0.612 | +0.361 | −0.243 to +0.892 |
+| 8 | +0.249 | −0.060 to +0.471 | +0.143 | −0.401 to +0.678 |
+| 12 | −0.012 | −0.383 to +0.356 | +0.179 | −0.217 to +0.553 |
+
+At three readers I saved 0.265 µs on Packed. At four I got
+0.341 with a wider interval. At six I got 0.361 and the interval
+included a loss. These are averages over the [same twelve
+histories](tables/histories.csv). The [intervals](reading.md)
+resample runs, without any adjustment for multiple comparisons.
+
 ## New connections
 
 Each reader connects, prepares one statement, makes 240 calls,
@@ -69,6 +92,10 @@ estimate. The table on Packed would need about 1.24 billion calls to
 cover training at this rate. If the table is already fitted, use
 the row before that charge. I chose the thresholds after earlier
 experiments. There is no training run to repeat for them.
+
+At 100 million calls neither fitted rule covered the charge
+in any of the [seven reader counts](tables/comparisons.csv)
+on Even or Packed. Each projection starts from scratch.
 
 I didn't charge for writing the code, building PostgreSQL or
 running this study. [The 1,872 timed clusters](tables/stages.csv)
