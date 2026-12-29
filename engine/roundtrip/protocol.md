@@ -6,7 +6,7 @@ reader on the same guest CPU as its backend made a large difference.
 I want to know how much of this I can get with no table at all.
 
 ```sql
-SELECT 1, $1::text, $2::integer, 'x'::text;
+SELECT 1 AS tenant, $1::text AS code, $2::integer AS ver, 'x'::text AS pad;
 SELECT * FROM acct WHERE code = $1 AND ver = $2;
 ```
 
