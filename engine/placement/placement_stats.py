@@ -41,6 +41,15 @@ def by_side(rows):
                        ties=sum(int(4*r["ties"]) for r in seq))
 
 
+def shifts(cells):
+    # All four clients and their backends are fixed in these comparisons.
+    for left,right in (("half","together"),("across","together"),("half","across")):
+        for arm in ("B","A","B-A"):
+            x,y = (cells[k].difference("kpool","kfixed",arm) for k in (left,right))
+            yield dict(first=left,second=right,arm=arm,**differences(x,y),
+                       **{f"e{i}":v for i,v in enumerate(subtract(x,y),1)})
+
+
 def tables(rows):
     by = {pol:[] for pol in p.POLICIES}
     for r in rows:
@@ -72,3 +81,4 @@ def tables(rows):
     yield "interactions",pairs
     yield "spread",noise
     yield "half",list(half(cells["half"]))
+    yield "shifts",list(shifts(cells))

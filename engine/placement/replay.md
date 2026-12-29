@@ -37,5 +37,7 @@ release. The additional columns for this check and for the [two
 sides](sides.md) come from the same blocks. I added both calculations
 during the run. After t3 I also counted how often the reader with
 all 240 calls on key 7 finished last in Half. A tie gives each last
-finisher equal credit in these counts. I made no change to the client
+finisher equal credit in these counts. After t4 I compared the
+changes in saving between the three fixed layouts, matching the
+epochs before taking the interval. I made no change to the client
 or its schedule.

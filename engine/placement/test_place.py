@@ -83,6 +83,20 @@ class AssignmentTest(unittest.TestCase):
             index["case","A",rep,m,b] = {"elapsed":v}
         self.assertEqual(pre.contrast(index,"case","A","elapsed"),5)
 
+    def test_paired_placement_changes(self):
+        class Data:
+            def __init__(self,n):
+                self.n = n
+
+            def difference(self,base,build,arm):
+                return tuple(self.n*{"A":1,"B":3,"B-A":2}[arm]+i for i in range(6))
+
+        rows = list(ps.shifts(dict(half=Data(1),together=Data(2),across=Data(5))))
+        self.assertEqual(len(rows),9)
+        self.assertEqual([r["change"] for r in rows],[-3,-1,-2,9,3,6,-12,-4,-8])
+        for r in rows:
+            self.assertEqual((r["change_lo"],r["change_hi"]),(r["e1"],r["e6"]))
+
     def test_pairing(self):
         rows = []
         axes = (range(8),range(6),p.study.CASES,p.BUILDS,("even","packed"),"AB",range(2))
