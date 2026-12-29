@@ -1,0 +1,216 @@
+{
+  "calls": 240,
+  "checks": [
+    "s24",
+    "s43"
+  ],
+  "client": "e3a4405bb203accc02b769fdeee9f26f4f13ad7418f08575a85ff833529512d7",
+  "files": {
+    "cfirst": {
+      "below-pinned-live.sql": "1dd76a87381e6e3d314b1245bb9593aa7d955e8cb6bdb6ec8f39fd936bdbf7fc",
+      "both-pinned-live.sql": "ccc455227f8dcb4da8bf159495f1ca51bebd77e8bfb883daec23ba375e1f6248",
+      "broad-pinned-live.sql": "e698cfbe44e66b12ba34c3108f6478d629fe39ab14e97437f860a757e56e4216",
+      "cheap-pinned-live.sql": "3a20496060a8f0cafb6fd015bbeb42c6b5fbd56e8b9ecda5a086a935edc06871",
+      "common-pinned-live.sql": "792b80b1ef9c8de1f234c22c3ac0e1f4eabde084b97e92468ca0203587933445",
+      "drift-pinned-live.sql": "768e00c9fb94a74b62dc60d920a86927432a7cbd7e8c631ae7a411cb6a96f642",
+      "hidden-pinned-live.sql": "d2f2d81eb87eb065030d4ec7413da1fef67a855f992af5c9139991355f88eef3",
+      "long-pinned-live.sql": "d49b72e43bb18ef66ddaa9a472659c7b2cddc2e007e753b7c7f08f453c0aba05",
+      "many-pinned-live.sql": "780ad09ccc75ceb64169b7e5335152d870ee7ab4693aa778ec33fd71d17f8ec5",
+      "middle-pinned-live.sql": "8c01b3662beda2126685b8be1480a80c5de15c8debb7ba736376b2280abb946b",
+      "other-pinned-live.sql": "a50666a738ac5c8ef003a582f310cdef2f1546978069007427515fa3764b376b",
+      "small-pinned-live.sql": "5b30d3c3c220233ffc2206e48b944f03d41033a8bec6a7d3fe99b4807c5fcf9b"
+    },
+    "csecond": {
+      "below-pinned-live.sql": "1dd76a87381e6e3d314b1245bb9593aa7d955e8cb6bdb6ec8f39fd936bdbf7fc",
+      "both-pinned-live.sql": "ccc455227f8dcb4da8bf159495f1ca51bebd77e8bfb883daec23ba375e1f6248",
+      "broad-pinned-live.sql": "e698cfbe44e66b12ba34c3108f6478d629fe39ab14e97437f860a757e56e4216",
+      "cheap-pinned-live.sql": "3a20496060a8f0cafb6fd015bbeb42c6b5fbd56e8b9ecda5a086a935edc06871",
+      "common-pinned-live.sql": "792b80b1ef9c8de1f234c22c3ac0e1f4eabde084b97e92468ca0203587933445",
+      "drift-pinned-live.sql": "768e00c9fb94a74b62dc60d920a86927432a7cbd7e8c631ae7a411cb6a96f642",
+      "hidden-pinned-live.sql": "d2f2d81eb87eb065030d4ec7413da1fef67a855f992af5c9139991355f88eef3",
+      "long-pinned-live.sql": "d49b72e43bb18ef66ddaa9a472659c7b2cddc2e007e753b7c7f08f453c0aba05",
+      "many-pinned-live.sql": "780ad09ccc75ceb64169b7e5335152d870ee7ab4693aa778ec33fd71d17f8ec5",
+      "middle-pinned-live.sql": "8c01b3662beda2126685b8be1480a80c5de15c8debb7ba736376b2280abb946b",
+      "other-pinned-live.sql": "a50666a738ac5c8ef003a582f310cdef2f1546978069007427515fa3764b376b",
+      "small-pinned-live.sql": "5b30d3c3c220233ffc2206e48b944f03d41033a8bec6a7d3fe99b4807c5fcf9b"
+    },
+    "ctest": {
+      "s24-pinned-live.sql": "8cddb924827e73a63e66e8f24aa67a1dc46723c58f89f451bab205bb2f721037",
+      "s43-pinned-live.sql": "e5b68824a8fa2a13ccfcc8ec0823f2e5264217d7f6fdce7fa0e75e2cf3dcbcce"
+    },
+    "cthird": {
+      "below-pinned-live.sql": "1dd76a87381e6e3d314b1245bb9593aa7d955e8cb6bdb6ec8f39fd936bdbf7fc",
+      "both-pinned-live.sql": "ccc455227f8dcb4da8bf159495f1ca51bebd77e8bfb883daec23ba375e1f6248",
+      "broad-pinned-live.sql": "e698cfbe44e66b12ba34c3108f6478d629fe39ab14e97437f860a757e56e4216",
+      "cheap-pinned-live.sql": "3a20496060a8f0cafb6fd015bbeb42c6b5fbd56e8b9ecda5a086a935edc06871",
+      "common-pinned-live.sql": "792b80b1ef9c8de1f234c22c3ac0e1f4eabde084b97e92468ca0203587933445",
+      "drift-pinned-live.sql": "768e00c9fb94a74b62dc60d920a86927432a7cbd7e8c631ae7a411cb6a96f642",
+      "hidden-pinned-live.sql": "d2f2d81eb87eb065030d4ec7413da1fef67a855f992af5c9139991355f88eef3",
+      "long-pinned-live.sql": "d49b72e43bb18ef66ddaa9a472659c7b2cddc2e007e753b7c7f08f453c0aba05",
+      "many-pinned-live.sql": "780ad09ccc75ceb64169b7e5335152d870ee7ab4693aa778ec33fd71d17f8ec5",
+      "middle-pinned-live.sql": "8c01b3662beda2126685b8be1480a80c5de15c8debb7ba736376b2280abb946b",
+      "other-pinned-live.sql": "a50666a738ac5c8ef003a582f310cdef2f1546978069007427515fa3764b376b",
+      "small-pinned-live.sql": "5b30d3c3c220233ffc2206e48b944f03d41033a8bec6a7d3fe99b4807c5fcf9b"
+    }
+  },
+  "grid": {
+    "below": [
+      599,
+      6,
+      "stale",
+      1,
+      7,
+      12000
+    ],
+    "both": [
+      1033,
+      112,
+      "fresh",
+      1,
+      7,
+      12000
+    ],
+    "broad": [
+      715,
+      102,
+      "fresh",
+      1,
+      7,
+      12000
+    ],
+    "cheap": [
+      274,
+      5,
+      "fresh",
+      1,
+      7,
+      12000
+    ],
+    "common": [
+      1129,
+      438,
+      "fresh",
+      1,
+      7,
+      12000
+    ],
+    "drift": [
+      1132,
+      557,
+      "drift",
+      43,
+      7,
+      12000
+    ],
+    "hidden": [
+      1129,
+      438,
+      "stale",
+      1,
+      7,
+      12000
+    ],
+    "long": [
+      1033,
+      5,
+      "stale",
+      1,
+      7,
+      12000
+    ],
+    "many": [
+      473,
+      108,
+      "fresh",
+      1,
+      7,
+      12000
+    ],
+    "middle": [
+      715,
+      50,
+      "fresh",
+      1,
+      7,
+      12000
+    ],
+    "other": [
+      1129,
+      5,
+      "fresh",
+      1,
+      6,
+      12000
+    ],
+    "small": [
+      473,
+      5,
+      "fresh",
+      1,
+      7,
+      12000
+    ]
+  },
+  "modes": [
+    "only8",
+    "even",
+    "one",
+    "only7"
+  ],
+  "order": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1
+  ],
+  "stages": {
+    "cfirst": [
+      291203,
+      2,
+      [
+        "native",
+        "kpool",
+        "kfixed",
+        "kplus",
+        "klinear"
+      ]
+    ],
+    "csecond": [
+      291207,
+      2,
+      [
+        "native",
+        "kpool",
+        "kfixed",
+        "kplus",
+        "klinear"
+      ]
+    ],
+    "ctest": [
+      291201,
+      1,
+      [
+        "native",
+        "kpool",
+        "kfixed",
+        "kplus",
+        "klinear"
+      ]
+    ],
+    "cthird": [
+      291211,
+      2,
+      [
+        "native",
+        "kpool",
+        "kfixed",
+        "kplus",
+        "klinear"
+      ]
+    ]
+  }
+}

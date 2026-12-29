@@ -1,0 +1,110 @@
+from itertools import product
+import copy
+import json
+import tarfile
+import unittest
+
+import prepare as p
+import check
+import reader_stats as stats
+
+
+class TimingTest(unittest.TestCase):
+    def test_schedule(self):
+        for j in range(4):
+            self.assertEqual(check.expected("even", j),[60]*4)
+            self.assertEqual(sum(check.expected("one",j)),240)
+            self.assertEqual(check.expected("one",j)[j],240)
+            self.assertEqual(sum(check.expected("only8",j)),0)
+            self.assertEqual(sum(check.expected("only7",j)),960)
+        for mode in range(4):
+            for arm in (0,1):
+                first = [i%4 for i in range(32) if (i//4+i%4)%4==mode and p.ORDER[i//4]==arm]
+                self.assertEqual(sorted(first),list(range(4)))
+
+    def test_units_and_direction(self):
+        # Four workers combined take 20 µs per completed call in the reference.
+        # Save 1 in even blocks and 3 when one reader gets the calls on key 7.
+        data = {}
+        for case,b,m,arm,r in product(stats.CASES,p.BUILDS,p.MODES,(0,1),range(6)):
+            cost = 20
+            if arm and b=="kfixed":
+                cost -= {"even":1,"one":3}.get(m,0)
+            data[case,b,m,arm,r] = cost * (stats.SCALE//2)
+        draw = list(stats.samples(data))
+        self.assertEqual(len(draw),2500)
+        rows,means,placement,diffs = stats.analyse(data,draw)
+        self.assertEqual(len(rows),240)
+        self.assertEqual(len(means),20)
+        self.assertEqual(len(placement),10)
+        self.assertEqual(len(diffs),40)
+        r, = [r for r in placement if (r["baseline"],r["build"])==stats.TARGET]
+        self.assertEqual((r["d_us"],r["low_us"],r["high_us"]),(2,2,2))
+        self.assertEqual((r["pct"],r["low"],r["high"]),(10,10,10))
+        self.assertEqual(r["verdict"],"one")
+        q, = [r for r in diffs if r["baseline"]=="native" and
+              r["build"]=="kfixed" and r["mode"]=="one"]
+        self.assertEqual(q["net_100M_s"],300)
+        q, = [r for r in diffs if r["baseline"]=="native" and
+              r["build"]=="kplus" and r["mode"]=="one"]
+        self.assertAlmostEqual(q["net_100M_s"],-357.1179787)
+
+    def test_pairing(self):
+        self.assertEqual(stats.center([3,5,6,9,10,11]),15)
+        self.assertEqual(stats.center([3,11]),14)
+        with self.assertRaises(ValueError):
+            stats.center([3])
+        self.assertEqual(stats.decision(1,.01,1.4),"one")
+        self.assertEqual(stats.decision(-1,-1.7,-.02),"even")
+        self.assertEqual(stats.decision(1,0,1.6),"open")
+        self.assertEqual(stats.decision(.99,.1,1.7),"open")
+        self.assertEqual(stats.decision(-2,-3,.01),"open")
+
+    def test_frozen_inputs(self):
+        sql = p.frozen()
+        self.assertEqual([len(x) for x in sql.values()],[2,12,12,12])
+        self.assertEqual(sql["cfirst"],sql["csecond"])
+        self.assertEqual(sql["cfirst"],sql["cthird"])
+
+
+class ReaderTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with tarfile.open(check.ARCHIVE) as t:
+            row = json.load(t.extractfile("results/cfirst/0000.json"))
+            cls.data = row["catalog"]["steps"]["readers"]
+            cls.build = row["build"]
+
+    def test_client(self):
+        blocks = list(check.client(self.data,self.build,"first"))
+        self.assertEqual(len(blocks),32)
+        self.assertEqual(sum(b["mode"]=="even" for b in blocks),8)
+        self.assertTrue(all(0<=b["overlap_pct"]<=100 for b in blocks))
+
+    def test_changes(self):
+        for error in ("pid","arm","work","time","count","hash","extra"):
+            data = copy.deepcopy(self.data)
+            if error=="pid":
+                data["sessions"][1]["pid"] = data["sessions"][0]["pid"]
+            if error=="arm":
+                data["blocks"][0][1] = 1
+            if error=="work":
+                data["blocks"][2][4][0] -= 1
+            if error=="time":
+                data["blocks"][1][4][2] = data["blocks"][1][3]+1
+            if error=="count":
+                data["sessions"][0]["counts"][1][0][0] -= 1
+            if error=="hash":
+                data["source"] = ""
+            if error=="extra":
+                data["blocks"].append(data["blocks"][0])
+            with self.subTest(error=error), self.assertRaises(ValueError):
+                list(check.client(data,self.build,error))
+
+    def test_incomplete(self):
+        with self.assertRaises(ValueError):
+            stats.collect([])
+
+
+if __name__=="__main__":
+    unittest.main()

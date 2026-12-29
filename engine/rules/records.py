@@ -33,9 +33,9 @@ def manifest():
     return sql
 
 
-def names(sql):
+def names(sql, stages=inputs.STAGES):
     for stage, files in sql.items():
-        seed, reps, builds = inputs.STAGES[stage]
+        seed, reps, builds = stages[stage]
         for file in files:
             yield f"sql/{stage}/{file}"
         for file in ("schedule.json", "complete"):
@@ -44,11 +44,11 @@ def names(sql):
             yield f"results/{stage}/{i:04d}.json"
 
 
-def pack(folder, dest, sql):
+def pack(folder, dest, sql, stages=inputs.STAGES):
     """Archive only expected receipts and the hash-checked SQL."""
     with dest.open("xb") as f, gzip.GzipFile(filename="", fileobj=f, mode="wb", mtime=0) as g:
         with tarfile.open(fileobj=g, mode="w") as archive:
-            for name in sorted(names(sql)):
+            for name in sorted(names(sql, stages)):
                 kind, stage, sub = name.split("/")
                 body = sql[stage][sub] if kind == "sql" else (folder / name).read_bytes()
                 item = tarfile.TarInfo(name)
@@ -56,8 +56,8 @@ def pack(folder, dest, sql):
                 archive.addfile(item, io.BytesIO(body))
 
 
-def unpack(src, folder, sql):
-    expected = set(names(sql))
+def unpack(src, folder, sql, stages=inputs.STAGES):
+    expected = set(names(sql, stages))
     with tarfile.open(src, "r:gz") as archive:
         for item in archive:
             require(item.isfile() and item.name in expected, item.name)
@@ -70,12 +70,12 @@ def unpack(src, folder, sql):
     require(not expected, "missing files in archive")
 
 
-def queue(folder, sql, stage):
+def queue(folder, sql, stage, stages=inputs.STAGES):
     root = folder / "results" / stage
     body = (root / "schedule.json").read_bytes()
     require((root / "complete").read_text().strip() == digest(body), stage)
     s = json.loads(body)
-    seed, reps, builds = inputs.STAGES[stage]
+    seed, reps, builds = stages[stage]
     expected = run_signal.schedule(sql, builds, seed, reps)
     require((stage, seed, reps, builds, expected) ==
             tuple(s[k] for k in ("stage", "seed", "reps", "builds", "queue")), stage)
