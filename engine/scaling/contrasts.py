@@ -205,6 +205,35 @@ def spread(c,a):
                    **columns("mean_absolute",gap_epochs),median_absolute=median(gap))
 
 
+def disagreement(cell,arm,k):
+    """Absolute difference in D before averaging the two orders."""
+    def saved(mode):
+        return subtract(*(cell.series(b,mode,arm,k) for b in TARGET))
+    d = subtract(saved("packed"),saved("even"))
+    values = tuple(abs(x-y) for x,y in zip(d[::2],d[1::2]))
+    require(len(values)==est.N*len(study.CASES),"order count")
+    return tuple(mean(values[i::est.N]) for i in range(est.N))
+
+
+def changes_in_spread(cells):
+    for profile,counts in (("width",study.COUNTS),("startup",study.FRESH),("pin",())):
+        groups = {policy if profile=="pin" else n:cell
+                  for (p,policy,n,_),cell in cells.items() if p==profile}
+        if counts:
+            pairs = zip(counts,counts[1:])
+        else:
+            pairs = (("wide","four"),("four","paired"),("four","two"),
+                     ("wide","long"),("wide","plain"))
+        for old,new in pairs:
+            a,b = groups[old],groups[new]
+            for arm,k in product(a.arms,("elapsed","work","gap")):
+                x,y = (disagreement(c,arm,k) for c in (a,b))
+                moves = subtract(y,x)
+                yield dict(profile=profile,before=old,after=new,arm=arm,metric=k,
+                           first=mean(x),second=mean(y),**columns("change",moves),
+                           **{f"e{i}":z for i,z in enumerate(moves,1)})
+
+
 def cluster_means(cell,k):
     for b in study.BUILDS[:-1]:
         a,z = (cell.series(b,m,"B",k) for m in study.MODES[:2])
@@ -243,5 +272,6 @@ def tables(cells):
     for name in ("rates","comparisons","loads","within","interactions","histories","epoch_rows"):
         yield name, [row for cell in cells.values() for row in getattr(cell,name)()]
     yield "spread",[r for c in cells.values() for a in c.arms for r in spread(c,a)]
+    yield "spread_changes",list(changes_in_spread(cells))
     yield "pooled",list(pooled(cells))
     yield "placement",list(placement(cells))

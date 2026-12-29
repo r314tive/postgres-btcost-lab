@@ -6,6 +6,12 @@ only to keep the original plan. All figures below are per completed
 call with four readers. This is time to finish a block divided by
 the number of calls. Individual requests overlap.
 
+On warmed statements the workers are connected before the block.
+They set `application_name` to select the test arm and prepare
+the keys before release. I timed every lookup, including the
+decision inside PostgreSQL. There is no separate client query
+to decide which index to use.
+
 ## Warmed statements
 
 | Time saved, µs | Even | Packed |
@@ -75,7 +81,8 @@ At four readers on six shared CPUs I split the +0.354 µs change
 in saving into [four parts](tables/epoch_rows.csv). The gap between
 last and average finish contributed +0.306. The average time inside
 the loops contributed +0.048. Release and reply collection together
-contributed less than 0.001.
+contributed less than 0.001. Those are means. In the
+[individual runs](variation.md) both the loops and the gap moved.
 
 On Packed the reader with key 7 finished last in 85% of the blocks
 with batch reuse and 81% with the thresholds. With each pair of

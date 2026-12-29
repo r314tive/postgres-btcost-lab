@@ -83,6 +83,14 @@ epoch and history. `mean_absolute` and `median_absolute` summarize
 the absolute difference in the saving between the two orders.
 The range from `smallest` to `largest` is over six epoch means.
 
+[spread_changes.csv](tables/spread_changes.csv) compares that
+[mean absolute difference](variation.md) between two conditions in
+the same clusters. `before` and `after` identify the comparison,
+independent of execution order. `first` and `second` give the two
+means. `change` is second minus first. I subtract within an epoch
+before taking the interval. I repeat this for `work` and `gap`.
+Their absolute differences needn't add to the one for `elapsed`.
+
 [triples.csv](tables/triples.csv) is an exploratory check I added
 after the first epoch. For four warmed readers I took each of the
 twenty ways to pick three epochs and used the old median within

@@ -65,7 +65,8 @@ interval was −0.081 to +0.705. I still finished sooner with the
 even mix.
 
 Then I limited the clients and backends to four CPUs. I got a
-steadier result when each client shared a CPU with its backend.
+[steadier result](engine/scaling/variation.md) when each client
+shared a CPU with its backend.
 
 ![Six runs with four shared CPUs and with each client on the same CPU as its backend](engine/scaling/pairs.svg)
 

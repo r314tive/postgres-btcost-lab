@@ -49,7 +49,7 @@ fixed I got +0.79 to +0.91. The estimate was much steadier.
 I couldn't tell from these six runs whether pinning increased
 the average benefit of choosing an index.
 
-[Time at the barrier](results.md#the-last-reply) · [A prediction from one reader](prediction.md) · [How close it came](errors.md)
+[What changed at four readers?](variation.md) · [Time at the barrier](results.md#the-last-reply) · [A prediction from one reader](prediction.md) · [How close it came](errors.md)
 
 ## Check the numbers
 

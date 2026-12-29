@@ -36,6 +36,6 @@ and omit blocked time. The elapsed time uses `CLOCK_MONOTONIC`.
 I copied new Workbench records out of the guest about every 150
 seconds. Those copies and other work on the host could affect timing.
 
-The results describe these local synchronous clients, these twelve
-histories and this machine. A remote client would have a different
+The results describe these local clients, these twelve histories
+and this machine. A remote client would have a different
 round trip. I made no measurement on dedicated hardware.

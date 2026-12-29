@@ -66,6 +66,21 @@ class EstimatesTest(unittest.TestCase):
         self.assertEqual((r["clusters"],r["lower_on_left"],r["change"]),(576,288,-.5))
         self.assertTrue(all(x["clusters"] is None for x in rows if x["metric"].startswith("D")))
 
+    def test_compare_orders_before_averaging(self):
+        rows = list(example())
+        for r in rows:
+            if (r["mode"],r["build"],r["arm"])==("packed","kfixed","B"):
+                sign = (.25,-.25)[r["rep"]]
+                if r["case"]==study.CASES[0]:
+                    r["work"] += sign*int(r["stage"][1])
+                    r["gap"] -= sign*int(r["stage"][1])
+        cell = ct.Cell(self.key,rows)
+        expect = tuple(.5*i/len(study.CASES) for i in range(1,7))
+        for k in ("work","gap"):
+            self.assertEqual(ct.disagreement(cell,"B",k),expect)
+            self.assertEqual(ct.disagreement(cell,"A",k),(0,)*6)
+        self.assertEqual(ct.disagreement(cell,"B","elapsed"),(0,)*6)
+
     def test_overlapping_subsets(self):
         rows = list(triples.run({self.key:self.cell}))
         self.assertEqual(len(rows),60)
