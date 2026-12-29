@@ -69,4 +69,4 @@ To check all the [saved reports](pgbench_runs.json) offline,
 run `python3 -B bench_run.py` from this directory. The preliminary
 one-file run on the first pair is outside these numbers.
 
-[Plan and commands](pgbench-plan.md) · [Four connections](README.md) · [Moving two backends](../placement/README.md)
+[Plan and commands](pgbench-plan.md) · [Four connections with pgbench](../sockets/threads.md) · [Sending eight requests](README.md) · [Moving two backends](../placement/README.md)

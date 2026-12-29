@@ -89,6 +89,9 @@ I also tried [the same reply without a table](engine/roundtrip/README.md).
 On this guest even [SELECT 1 with pgbench](engine/roundtrip/pgbench.md)
 took 7.61 µs on the same CPU as the server and 84.21 on another.
 You can try that part with [one file](engine/roundtrip/pgbench.py).
+With [four connections](engine/sockets/threads.md), two pgbench
+threads took longer than four in all six runs at 10,000 calls
+per connection.
 
 [One block on unmodified PostgreSQL](engine/placement/one.md) · [One to twelve readers](engine/scaling/README.md) · [What the choice cost](engine/rotation/README.md#what-did-the-choice-cost) · [Including training](engine/scaling/results.md#at-100-million-calls) · [Change the comparison offline](engine/scaling/readers.html)
 

@@ -14,7 +14,7 @@ TASKS = (
     ("roundtrip",("stopped.py","check_turns.py","windows.py","bench_run.py")),
     ("masks",("check_masks.py","boundary.py")),
     ("rotation",("check_rotate.py","swap.py")),
-    ("sockets",("check_sockets.py","clients.py")),
+    ("sockets",("check_sockets.py","clients.py","check_threads.py")),
 )
 
 

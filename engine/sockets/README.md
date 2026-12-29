@@ -85,7 +85,7 @@ on Packed and cost 0.091 on Even with two clients on six CPUs.
 With the original four blocking clients the estimates were +0.572
 and +0.107. These are separate runs from the [width test](../scaling/README.md).
 
-[Holding the client fixed](tables/savings.csv) · [Against the original pair of programs](tables/combined.csv) · [Try pgbench](threads-plan.md)
+[Holding the client fixed](tables/savings.csv) · [Against the original pair of programs](tables/combined.csv) · [Four connections with pgbench](threads.md)
 
 ## Check the records
 
@@ -95,6 +95,7 @@ I used six controls and [432 timed clusters](tables/stages.csv),
 ```sh
 python3 -B check_sockets.py
 python3 -B clients.py
+python3 -B check_threads.py
 ```
 
 [Protocol](protocol.md) · [Workbench records](runs.tar.gz) · [Run it again](replay.md) · [The machine](../scaling/host.md)
