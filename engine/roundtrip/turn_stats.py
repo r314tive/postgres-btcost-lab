@@ -37,6 +37,38 @@ def changes(x,y):
     return dict(one=mean(x),eight=mean(y),**columns("change",subtract(x,y)))
 
 
+def order_spread(lookup,control):
+    """Match the two orders after subtracting Result within each cluster."""
+    groups = {"lookup":lookup,"result":control,
+              "adjusted":{w:subtract(lookup[w],control[w]) for w in (1,8)}}
+    for seq in groups.values():
+        require(all(len(s)==len(CELLS) for s in seq.values()),"missing order")
+    count = 2*len(study.CASES)
+    spans = [(str(i+1),i,i+1) for i in range(est.N)]
+    spans.extend((("1-2",0,2),("3-6",2,6)))
+    for label,lo,hi in spans:
+        base = {}
+        for statement,seq in groups.items():
+            first,last = (seq[w][lo*count:hi*count] for w in (1,8))
+            a,b = by_order(first),by_order(last)
+            if statement=="lookup":
+                base[1],base[8] = a,b
+            yield dict(run=label,statement=statement,d_one=mean(first),d_eight=mean(last),
+                       one=a,eight=b,change=b-a,
+                       adjustment_one=a-base[1] if statement=="adjusted" else None,
+                       adjustment_eight=b-base[8] if statement=="adjusted" else None)
+
+
+def check_orders(series):
+    for g in f.GROUPS:
+        def effects(s):
+            def saved(w,m):
+                return subtract(*(series(g,s,w,b,m,"elapsed") for b in ("kpool","kfixed")))
+            return {w:subtract(saved(w,"packed"),saved(w,"even")) for w in (1,8)}
+        for r in order_spread(effects("lookup"),effects("result")):
+            yield dict(policy=g[0],readers=g[1],**r)
+
+
 def tables(rows):
     data = ordered(rows)
 
@@ -92,3 +124,4 @@ def tables(rows):
     yield "interactions",interactions
     yield "placement",placement
     yield "epochs",epochs
+    yield "orders",list(check_orders(series))

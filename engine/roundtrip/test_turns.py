@@ -65,6 +65,25 @@ class TestTurns(unittest.TestCase):
         with self.assertRaises(ValueError):
             check.sample(*args)
 
+    def test_control_before_comparing_orders(self):
+        def seq(scale,bias):
+            return tuple(bias+scale*(1-2*r)*(e+1) for e,c,r in stats.CELLS)
+        lookup = {1:seq(2,1),8:seq(1,2)}
+        control = {1:seq(2,0),8:seq(-1,0)}
+        rows = {(r["statement"],r["run"]):r for r in stats.order_spread(lookup,control)}
+        self.assertEqual(len(rows),24)
+        self.assertEqual(rows["lookup","1-2"]["one"],6)
+        self.assertEqual(rows["lookup","3-6"]["one"],18)
+        self.assertEqual(rows["lookup","3-6"]["change"],-9)
+        self.assertEqual(rows["lookup","6"]["eight"],12)
+        r = rows["adjusted","3-6"]
+        self.assertEqual((r["one"],r["eight"]),(0,18))
+        self.assertEqual((r["d_one"],r["d_eight"]),(1,2))
+        self.assertEqual((r["adjustment_one"],r["adjustment_eight"]),(-18,9))
+        control[1] = control[1][:-1]
+        with self.assertRaises(ValueError):
+            list(stats.order_spread(lookup,control))
+
     def test_arithmetic(self):
         series = [e+(1-2*r) for e,c,r in stats.CELLS]
         self.assertEqual(stats.by_epoch(series),tuple(range(6)))

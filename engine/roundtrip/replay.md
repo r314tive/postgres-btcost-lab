@@ -32,3 +32,18 @@ for general use.
 [turn_stats.py](turn_stats.py). The optional `--details` file gives
 means over four blocks per cluster, statement, window, mix and
 reader setting.
+
+## Read the two orders
+
+I added this check [after the first two runs](order.md).
+In `orders.csv` each row uses the same batch allocator on both
+sides. `d_one` and `d_eight` give the signed change in saving at
+each window. `one` and `eight` give the mean absolute difference
+in that change between the two orders. `change` is eight minus one.
+A negative number means the two orders agreed more closely at eight.
+
+For `adjusted` I subtract the change on Result from that on the
+lookup before taking absolute differences. `adjustment_one` compares
+the resulting disagreement with that for the lookup alone at one,
+and `adjustment_eight` does the same at eight. Rows 1-2 and 3-6 give
+means over the stated runs.
