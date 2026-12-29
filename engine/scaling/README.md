@@ -71,5 +71,5 @@ python3 -B -m unittest -q
 
 - [What if I exchange two backends?](../placement/README.md)
 - [What if I already knew which index to use?](../price/README.md)
-- [Can I see it without an index?](../roundtrip/protocol.md)
+- [Can I see it without an index?](../roundtrip/README.md)
 - [Why four?](../masks/protocol.md)

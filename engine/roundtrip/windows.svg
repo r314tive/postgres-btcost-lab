@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="name description">
+<title id="name">Four connections on the same four guest CPUs</title>
+<desc id="description">No table, window 1, together 2.75, across 22.43. No table, window 8, together 1.63, across 5.02. Index scan, window 1, together 6.24, across 30.03. Index scan, window 8, together 5.79, across 12.26. Microseconds per completed call on unmodified PostgreSQL.</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;fill:#162c33;font-size:15px;text-anchor:middle}
+.head{font-weight:620;font-size:19px}.note{font-size:14px;fill:#4a6066}.bg{fill:white}
+text.num{paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}
+.num{font-weight:600}.t{fill:#116664}.a{fill:#a43f21}
+.grid{stroke:#dbe4e5;stroke-width:1}.line{stroke:#82999c;stroke-width:1.75}
+@media (prefers-color-scheme:dark) {
+text{fill:#e2ebec}text.num{stroke:#101519}.note{fill:#b5c4c6}.bg{fill:#101519}.t{fill:#8ed5d4}.a{fill:#ffb390}
+.grid{stroke:#2e4144}.line{stroke:#8da0a3}}
+</style>
+<rect width="840" height="340" class="bg"/>
+<text x="420.00" y="29" class="head" style="text-anchor:middle">Four connections on the same four guest CPUs</text>
+<text x="420.00" y="53" class="note" style="text-anchor:middle">Unmodified PostgreSQL. Time to the last reply divided by 960, in µs per completed call.</text>
+<circle cx="300.00" cy="83" r="5" class="t"/>
+<text x="314.00" y="88" class="num t" style="text-anchor:start">Together</text>
+<rect x="452.00" y="78" width="10" height="10" class="a"/>
+<text x="471.00" y="88" class="num a" style="text-anchor:start">Across</text>
+<text x="16.00" y="123" class="note" style="text-anchor:start">Statement</text>
+<text x="136.00" y="123" class="note" style="text-anchor:middle">Window</text>
+<text x="781.00" y="123" class="note" style="text-anchor:middle">Difference</text>
+<text x="231.00" y="123" class="note" style="text-anchor:middle">0</text>
+<path class="grid" d="M231.00 132v157"/>
+<text x="293.86" y="123" class="note" style="text-anchor:middle">5</text>
+<path class="grid" d="M293.86 132v157"/>
+<text x="356.71" y="123" class="note" style="text-anchor:middle">10</text>
+<path class="grid" d="M356.71 132v157"/>
+<text x="419.57" y="123" class="note" style="text-anchor:middle">15</text>
+<path class="grid" d="M419.57 132v157"/>
+<text x="482.43" y="123" class="note" style="text-anchor:middle">20</text>
+<path class="grid" d="M482.43 132v157"/>
+<text x="545.29" y="123" class="note" style="text-anchor:middle">25</text>
+<path class="grid" d="M545.29 132v157"/>
+<text x="608.14" y="123" class="note" style="text-anchor:middle">30</text>
+<path class="grid" d="M608.14 132v157"/>
+<text x="671.00" y="123" class="note" style="text-anchor:middle">35</text>
+<path class="grid" d="M671.00 132v157"/>
+<text x="16.00" y="157" class="num" style="text-anchor:start">No table</text>
+<text x="136.00" y="157" class="num" style="text-anchor:middle">1</text>
+<path class="line" d="M265.55 152H512.92"/>
+<circle cx="265.55" cy="152" r="5" class="t"/>
+<text x="254.55" y="157" class="num t" style="text-anchor:end">2.75</text>
+<rect x="507.92" y="147" width="10" height="10" class="a"/>
+<text x="523.92" y="157" class="num a" style="text-anchor:start">22.43</text>
+<text x="781.00" y="157" class="num" style="text-anchor:middle">+19.68</text>
+<text x="16.00" y="194" class="num" style="text-anchor:start">No table</text>
+<text x="136.00" y="194" class="num" style="text-anchor:middle">8</text>
+<path class="line" d="M251.45 189H294.14"/>
+<circle cx="251.45" cy="189" r="5" class="t"/>
+<text x="240.45" y="194" class="num t" style="text-anchor:end">1.63</text>
+<rect x="289.14" y="184" width="10" height="10" class="a"/>
+<text x="305.14" y="194" class="num a" style="text-anchor:start">5.02</text>
+<text x="781.00" y="194" class="num" style="text-anchor:middle">+3.40</text>
+<text x="16.00" y="239" class="num" style="text-anchor:start">Index scan</text>
+<text x="136.00" y="239" class="num" style="text-anchor:middle">1</text>
+<path class="line" d="M309.51 234H608.57"/>
+<circle cx="309.51" cy="234" r="5" class="t"/>
+<text x="298.51" y="239" class="num t" style="text-anchor:end">6.24</text>
+<rect x="603.57" y="229" width="10" height="10" class="a"/>
+<text x="619.57" y="239" class="num a" style="text-anchor:start">30.03</text>
+<text x="781.00" y="239" class="num" style="text-anchor:middle">+23.79</text>
+<text x="16.00" y="276" class="num" style="text-anchor:start">Index scan</text>
+<text x="136.00" y="276" class="num" style="text-anchor:middle">8</text>
+<path class="line" d="M303.74 271H385.10"/>
+<circle cx="303.74" cy="271" r="5" class="t"/>
+<text x="292.74" y="276" class="num t" style="text-anchor:end">5.79</text>
+<rect x="380.10" y="266" width="10" height="10" class="a"/>
+<text x="396.10" y="276" class="num a" style="text-anchor:start">12.26</text>
+<text x="781.00" y="276" class="num" style="text-anchor:middle">+6.47</text>
+<text x="420.00" y="320" class="note" style="text-anchor:middle">The client reads replies after sending one or eight calls. Each call has its own Sync.</text>
+</svg>

@@ -84,6 +84,19 @@ class TestTurns(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(stats.order_spread(lookup,control))
 
+    def test_change_at_eight(self):
+        def fake(g,s,w,b,m,k):
+            # A common run effect. Only Packed on the lookup at eight saves time.
+            return [20+e+r-2*(m=="packed" and w==8 and s=="lookup" and b=="kfixed")
+                    for e,c,r in stats.CELLS]
+        rows = list(stats.window_effects(fake))
+        self.assertEqual(len(rows),108)
+        for r in rows:
+            expected = 2 if r["statement"]=="lookup" else 0
+            self.assertEqual(r["d_one"],0)
+            for k in ("d_eight","change","change_lo","change_hi","e1","e6"):
+                self.assertEqual(r[k],expected)
+
     def test_arithmetic(self):
         series = [e+(1-2*r) for e,c,r in stats.CELLS]
         self.assertEqual(stats.by_epoch(series),tuple(range(6)))

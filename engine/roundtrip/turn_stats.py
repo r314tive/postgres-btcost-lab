@@ -69,6 +69,28 @@ def check_orders(series):
             yield dict(policy=g[0],readers=g[1],**r)
 
 
+def window_effects(series):
+    """How much did changing the window change D? Match before resampling."""
+    for g,s,b,k in product(f.GROUPS,("result","lookup"),("native","kpool"),
+                            ("elapsed","gap","backend")):
+        def saved(w,m):
+            obs = (series(g,s,w,build,m,k) for build in (b,"kfixed"))
+            return by_epoch(subtract(*obs))
+        even,packed = MIX
+        info = dict(policy=g[0],readers=g[1],statement=s,base=b,metric=k)
+        delta = []
+        for label,w in (("one",1),("eight",8)):
+            a,z = saved(w,even),saved(w,packed)
+            d = subtract(z,a)
+            info["even_"+label] = mean(a)
+            info["packed_"+label] = mean(z)
+            info["d_"+label] = mean(d)
+            delta.append(d)
+        change = subtract(delta[1],delta[0])
+        yield dict(**info,**columns("change",change),
+                   **{f"e{i}":x for i,x in enumerate(change,1)})
+
+
 def tables(rows):
     data = ordered(rows)
 
@@ -125,3 +147,4 @@ def tables(rows):
     yield "placement",placement
     yield "epochs",epochs
     yield "orders",list(check_orders(series))
+    yield "window_effects",list(window_effects(series))

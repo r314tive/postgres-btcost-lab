@@ -47,3 +47,19 @@ lookup before taking absolute differences. `adjustment_one` compares
 the resulting disagreement with that for the lookup alone at one,
 and `adjustment_eight` does the same at eight. Rows 1-2 and 3-6 give
 means over the stated runs.
+
+## Compare the windows
+
+In [placement.csv](tables/placement.csv) I subtract the second
+layout from the first. A positive change means the gap was smaller
+at eight. In [window_effects.csv](tables/window_effects.csv)
+I ask how much more the choice saved on Packed than Even at each
+window. Here change is the value at eight minus the value at one.
+I take these differences within a run before resampling. Use
+`metric=elapsed` for the block clock. The gap between last and
+average finish is part of it. The sum of backend CPU times can
+overlap it.
+
+In [savings.csv](tables/savings.csv) I compare kfixed with each
+base build. `net_s` projects the observed saving to 100 million
+calls. Neither build needs a training run.

@@ -19,8 +19,9 @@ The server and the C client shared those six CPUs.
 9e1bb82bf8d70f9c1dca9cf8b42b90533fd66862c78a5c4491377dfe9d7fa47f  pgworkbench
 ```
 
-I used the same guest for the [placement test](../placement/README.md)
-and [path replay](../price/README.md). The latter adds a
+I used the same guest for the [placement test](../placement/README.md),
+[path replay](../price/README.md), the [window test](../roundtrip/README.md)
+and the [CPU masks](../masks/protocol.md). Path replay adds a
 [diagnostic server](../price/tables/binaries.json). Here are the
 hashes for the separate clients.
 
@@ -29,6 +30,7 @@ hashes for the separate clients.
 9e50176c809a6d1b34391558beb7b5add1e15f4d54aad7364aa0445447f9e16d  price
 8bccdc5cae05e30d1f3c8a200b1059573e8e33512f081cbee9345c96e9b9b25f  turns (first, stopped)
 dd556ad58dff4272e46b389d703b75cad5fb70f47fc3523e6dea1e8073d2ec54  turns (repeat)
+b421f221432fe2e2f3d0c4209aab32ac31ed5074e7836b1b83b1f7edb7a10faa  masks
 ```
 
 The guest reads `/proc/PID/schedstat` before releasing the workers and
