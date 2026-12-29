@@ -7,7 +7,7 @@ import unittest
 HERE = Path(__file__).resolve().parent
 TASKS = (
     ("readers",("check.py","control.py --verify")),
-    ("scaling",("previous.py --verify","four.py","predict.py","rebuild.py",
+    ("scaling",("previous.py --verify","finish.py","four.py","predict.py","rebuild.py",
                 "plot.py","pairs.py","viewer.py")),
     ("placement",("check_place.py","diagram.py","one.py")),
     ("price",("check_price.py",)),

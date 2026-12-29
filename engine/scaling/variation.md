@@ -60,4 +60,4 @@ With fixed pairs the difference between orders fell from 7.35 to
 −8.12 to −6.12. I could see this drop on A too, from 7.12 to 0.31.
 The [change in the mean](results.md#the-last-reply) was much less clear.
 
-[Times by run](tables/epoch_rows.csv) · [Both orders](tables/spread.csv) · [Matched changes](tables/spread_changes.csv) · [The first pair](first.md)
+[Times by run](tables/epoch_rows.csv) · [Both orders](tables/spread.csv) · [Matched changes](tables/spread_changes.csv) · [The first pair](first.md) · [The reader on key 7](finish.md)

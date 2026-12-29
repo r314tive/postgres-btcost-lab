@@ -23,7 +23,7 @@ That gave +0.487 and +0.481 µs. Both intervals included zero.
 
 [Protocol](protocol.md) · [Repeat](repeat/protocol.md) · [Inputs](inputs.json) · [Client](readers.c)
 
-[One to twelve readers and the time of the last reply](../scaling/README.md)
+[Where did the saving go?](../scaling/finish.md) · [One to twelve readers](../scaling/README.md)
 
 ## Check the numbers
 

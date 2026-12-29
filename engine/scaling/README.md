@@ -30,6 +30,11 @@ completed call.
 
 ## Why did the answer move?
 
+In the [two earlier runs](finish.md) the reader on key 7 finished
+last in 218 of 288 blocks and then 219. The time saved up to
+that reader's finish went from +0.925 to −0.136 µs per call.
+I saw a similar shift with the original plan on both builds.
+
 I checked the plan before timing. The thresholds chose the second
 index on the same seven histories in every run. On the other five
 they kept the original scan.

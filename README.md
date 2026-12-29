@@ -55,7 +55,11 @@ Both versions reuse memory for the B-tree batch.
 
 ## Which reader finishes last?
 
-I split 960 lookups across four local connections on six guest CPUs.
+I gave one of four readers all the calls on code 7. I
+[saved 0.816 µs per completed call and then lost 0.229](engine/scaling/finish.md)
+when I repeated the test. I kept the batch allocator the same.
+
+I tried again with 960 lookups on four local connections and six guest CPUs.
 I gave each reader 60 calls on code 7 or gave one reader all 240.
 With the same batch allocator on both sides, the thresholds saved
 0.026 and 0.380 µs per completed call.
