@@ -67,3 +67,5 @@ Use six shuffled schedules and their reverses. Keep every block. Stop
 on an incomplete schedule, wrong result, plan, count, mask or clock.
 This gives 432 timed clusters and 53,084,160 calls on local sockets.
 I wrote this after the CPU test and before running this client.
+
+[Schedule](sockets.py) · [Frozen inputs](inputs.json) · [Reproduction](replay.md)
