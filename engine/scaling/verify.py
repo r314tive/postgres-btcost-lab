@@ -126,18 +126,18 @@ def client(data, stage, job):
                        paths="".join(paths[m]) if a else "U"*n, **rates)
 
 
-def exact_files(lab, sql):
+def exact_files(lab, sql, stages=study.STAGES):
     for stage,files in sql.items():
         require({f.name:f.read_bytes() for f in (lab/stage).glob("*.sql")}==files,stage)
         actual = {f.name for f in (lab/"results"/stage).iterdir()}
-        expected = {p.split("/")[2] for p in records.names({stage:files},study.STAGES)
+        expected = {p.split("/")[2] for p in records.names({stage:files},stages)
                     if p.startswith("results/")}
         require(actual==expected, "missing or extra record for "+stage)
 
 
-def from_lab(lab, root, sql):
-    exact_files(lab,sql)
-    for name in records.names(sql,study.STAGES):
+def from_lab(lab, root, sql, stages=study.STAGES):
+    exact_files(lab,sql,stages)
+    for name in records.names(sql,stages):
         kind,stage,sub = name.split("/")
         dest = root/name
         dest.parent.mkdir(parents=True,exist_ok=True)

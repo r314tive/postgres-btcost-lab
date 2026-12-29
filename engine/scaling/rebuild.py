@@ -1,10 +1,11 @@
 """Recompute the scaling tables from receipts, or seal a fresh run."""
 from argparse import ArgumentParser
-from collections import defaultdict
+from collections import Counter, defaultdict
 from math import fsum
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import csv
+import json
 
 import study
 import contrasts
@@ -48,6 +49,25 @@ def stage_times(rows,audit):
                    last=source["last_workload"])
 
 
+def paths(folder):
+    """Count EXPLAINs on B before the warmed blocks. No timed calls here."""
+    groups = Counter()
+    for stage in study.TIMED:
+        if stage.startswith("s"):
+            continue
+        for file in sorted((folder/"results"/stage).glob("[0-9][0-9][0-9][0-9].json")):
+            r = json.loads(file.read_bytes())
+            for g in r["catalog"]["steps"]["scale"]["groups"]:
+                for w in g["workers"]:
+                    for session in w["sessions"]:
+                        p = session["plans"][1][0]["Plan"]
+                        key = (r["case"],r["build"],p.get("Route","U"),
+                               p.get("Decision","original"))
+                        groups[key] += 1
+    for (case,build,index,why),count in sorted(groups.items()):
+        yield dict(case=case,build=build,key7_plan=index,decision=why,plans=count)
+
+
 def write_tables(folder,out,sql,*,details=False):
     out.mkdir()
     with TemporaryDirectory() as work:
@@ -56,6 +76,7 @@ def write_tables(folder,out,sql,*,details=False):
         (out/"binaries.json").write_bytes((audit/"binaries.json").read_bytes())
         times = list(stage_times(rows,read_audit(audit/"experiment_time.csv")))
     save(out/"stages.csv",times)
+    save(out/"paths.csv",list(paths(folder)))
     if details:
         cols = ("stage","case","build","rep","slot","policy","n","calls","mode",
                 "arm","paths")+verify.CLOCKS+verify.STATS+verify.EXTRA
@@ -110,6 +131,18 @@ def compare(tables):
     print("Matched the tables and the five servers from the single-reader repeat")
 
 
+def check_archive(name,folder):
+    files = study.frozen()
+    subset = {s:files[s] for s in SETS[name]}
+    p = folder/(name+".tar.gz")
+    with TemporaryDirectory() as work:
+        root = Path(work)
+        records.unpack(p,root,subset,study.STAGES)
+        for _ in verify.verify(root,subset,root/"audit"):
+            pass
+    print(p.name,digest(p.read_bytes()))
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--lab",type=Path,help="lab folder from run.sh")
@@ -117,8 +150,13 @@ def main():
     parser.add_argument("--runs",type=Path,help="alternative runs folder")
     parser.add_argument("--details",action="store_true",help="also write the per-cluster means")
     parser.add_argument("--pack",choices=list(SETS),help="verify and pack just one set")
+    parser.add_argument("--check",choices=list(SETS),help="check one archived set")
     args = parser.parse_args()
     require(__debug__,"run without -O")
+    if args.check:
+        require(not (args.pack or args.lab or args.out or args.details),"use --check with --runs")
+        check_archive(args.check,args.runs or HERE/"runs")
+        return
     if args.pack:
         require(args.lab and args.out and not args.runs and not args.details,
                 "--pack needs --lab and --out")

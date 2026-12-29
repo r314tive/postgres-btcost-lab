@@ -70,7 +70,7 @@ def unpack(src, folder, sql, stages=inputs.STAGES):
     require(not expected, "missing files in archive")
 
 
-def queue(folder, sql, stage, stages=inputs.STAGES):
+def queue(folder, sql, stage, stages=inputs.STAGES, *, extra_patches=None):
     root = folder / "results" / stage
     body = (root / "schedule.json").read_bytes()
     require((root / "complete").read_text().strip() == digest(body), stage)
@@ -82,14 +82,16 @@ def queue(folder, sql, stage, stages=inputs.STAGES):
     require(set(s["binaries"]) == set(builds), stage)
     require(set(s["patches"]) == set(builds) | {"project"}, stage)
     for build in builds:
-        require(digest(patches.patch(build).read_bytes()) == s["patches"][build], build)
+        body = (extra_patches[build] if extra_patches and build in extra_patches
+                else patches.patch(build).read_bytes())
+        require(digest(body) == s["patches"][build], build)
     require(s["sql"] == {k: digest(v) for k, v in sql.items()}, stage)
     for k, body in sql.items():
         require((folder / "sql" / stage / k).read_bytes() == body, (stage, k))
     return s
 
 
-def receipt(r, s, i, sql):
+def receipt(r, s, i, sql, *, extra_rules=()):
     job = s["queue"][i]
     c, arm, b, rep = job
     require(r["stage"] == s["stage"] and r["index"] == i, job)
@@ -107,10 +109,11 @@ def receipt(r, s, i, sql):
         return
     steps = r["catalog"]["steps"]
     require(steps["readstate"]["writer"] and not r["catalog"]["events"], job)
+    selector = b in patches.PARENTS or b in extra_rules
     for key in ("hot", "cold"):
         plan = r["plans"][key]["Plan"]
-        require(("Route" in plan) == (b in patches.PARENTS), job)
-        if key == "cold" or b not in patches.PARENTS:
+        require(("Route" in plan) == selector, job)
+        if key == "cold" or not selector:
             require(route(plan) == "U", job)
         else:
             route(plan)  # also checks which child actually ran
