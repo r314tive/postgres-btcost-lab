@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="name description">
+<title id="name">Four readers on unmodified PostgreSQL</title>
+<desc id="description">Time from release to each reader's finish. The first two share a CPU with their own backend. The other two have exchanged backends. All four run the same query and mix.</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;fill:#162c33;font-size:17px;text-anchor:middle}
+.title{font-size:21px;font-weight:625}.number{font-weight:620}.sub,.label{font-size:15px;fill:#455d63}
+.label{font-size:14px}.bg{fill:white}.together{fill:#116664}.apart{fill:#ae481d}.line{stroke:#c5d5d5}
+@media (prefers-color-scheme:dark){
+text{fill:#edf2f2}.sub,.label{fill:#b5c5c6}.bg{fill:#101519}.together{fill:#8ed5d4}.apart{fill:#ffb390}.line{stroke:#394b50}}
+</style>
+<rect class="bg" width="840" height="340"/>
+<text x="420" y="31" class="title">Four readers on unmodified PostgreSQL</text>
+<text x="420" y="58" class="sub">Each reader made 240 calls, 60 of them on key 7. All four plan checks used acct_u.</text>
+<text x="48" y="98" class="label">Reader</text>
+<text x="129" y="98" class="label">Client CPU</text>
+<text x="225" y="98" class="label">Backend CPU</text>
+<text x="771" y="98" class="label">Finish</text>
+<path class="line" d="M301.00 110V285"/>
+<text x="301.00" y="98" class="label">0 ms</text>
+<path class="line" d="M437.67 110V285"/>
+<text x="437.67" y="98" class="label">5 ms</text>
+<path class="line" d="M574.33 110V285"/>
+<text x="574.33" y="98" class="label">10 ms</text>
+<path class="line" d="M711.00 110V285"/>
+<text x="711.00" y="98" class="label">15 ms</text>
+<text x="48" y="138" class="number">A</text>
+<text x="129" y="138" class="number">1</text>
+<text x="225" y="138" class="number">1</text>
+<rect class="together" x="303.13" y="123" width="107.59" height="18" rx="3"/>
+<text x="771" y="138" class="number">4.014 ms</text>
+<text x="48" y="182" class="number">B</text>
+<text x="129" y="182" class="number">2</text>
+<text x="225" y="182" class="number">2</text>
+<rect class="together" x="303.09" y="167" width="120.23" height="18" rx="3"/>
+<text x="771" y="182" class="number">4.475 ms</text>
+<text x="48" y="226" class="number">C</text>
+<text x="129" y="226" class="number">3</text>
+<text x="225" y="226" class="number">4</text>
+<rect class="apart" x="301.62" y="211" width="398.55" height="18" rx="3"/>
+<text x="771" y="226" class="number">14.604 ms</text>
+<text x="48" y="270" class="number">D</text>
+<text x="129" y="270" class="number">4</text>
+<text x="225" y="270" class="number">3</text>
+<rect class="apart" x="305.17" y="255" width="397.05" height="18" rx="3"/>
+<text x="771" y="270" class="number">14.679 ms</text>
+<text x="420" y="318" class="sub">Time since release. The parent received the last reply after 14.714 ms.</text>
+</svg>

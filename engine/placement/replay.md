@@ -30,7 +30,9 @@ the CPU numbers on both sides of the socket.
 [planned order](positions.py). [placement_stats.py](placement_stats.py)
 compares conditions in the same Workbench clusters. The optional
 `clusters.csv` file keeps the means over four blocks. The complete
-block records are in the archive.
+block records are in the [archive](runs.tar.gz). The [server hashes](tables/binaries.json)
+match the earlier builds. The [client hash](../scaling/host.md)
+is from the original run.
 
 [at_release.py](at_release.py) reads the CPU numbers observed before
 release. The additional columns for this check and for the [two

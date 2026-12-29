@@ -69,6 +69,11 @@ steadier result when each client shared a CPU with its backend.
 
 ![Six runs with four shared CPUs and with each client on the same CPU as its backend](engine/scaling/pairs.svg)
 
-[One to twelve readers](engine/scaling/README.md) · [What the choice cost](engine/scaling/results.md) · [Change the comparison offline](engine/scaling/readers.html)
+I [exchanged two backends](engine/placement/README.md) and left
+the clients in place. The change in saving went from +0.844
+to −0.609 µs per completed call. None of those processes changed
+CPUs during a block.
+
+[One block on unmodified PostgreSQL](engine/placement/one.md) · [One to twelve readers](engine/scaling/README.md) · [What the choice cost](engine/scaling/results.md) · [Change the comparison offline](engine/scaling/readers.html)
 
 [Experiments](engine/README.md) · [Notes](notes.md) · [Original review and patches](README.en.md#attribution) · [Reproduction](README.en.md#reproduction)

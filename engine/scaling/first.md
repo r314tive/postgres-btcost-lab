@@ -73,6 +73,6 @@ distribution across the six runs. Both statements used the same plan.
 
 CPU time can overlap across processes. These clocks alone don't
 show which CPU ran each end of a connection. I added
-[a separate test for that](../placement/protocol.md).
+[a separate test for that](../placement/README.md#when-the-processes-could-move).
 
 [Each pair](tables/order.csv) · [Block order](tables/sequence.csv) · [Calculation](early.py)

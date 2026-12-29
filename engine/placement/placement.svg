@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="344" viewBox="0 0 840 344" role="img" aria-labelledby="name description">
+<title id="name">Four connections on the same four guest CPUs</title>
+<desc id="description">Each column holds one client and one backend. Lines connect the two ends of each socket. Moving only the backends changes how many connections stay on one CPU.</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;fill:#162c33;font-size:16px;text-anchor:middle}
+.title{font-size:19px;font-weight:625}.number{font-size:28px;font-weight:630;letter-spacing:-.7px}
+.note{font-size:14px;fill:#485e64}.bg{fill:white}.cpu{fill:#eef3f4}.join{stroke:#116664}.cross{stroke:#ae481d}
+.lane{font-size:13px;fill:#51666b}.letter{font-weight:620}.divider{stroke:#c5d5d5}
+@media (prefers-color-scheme:dark){
+text{fill:#edf2f2}.note,.lane{fill:#b5c5c6}.bg{fill:#101519}.cpu{fill:#1e3036}.join{stroke:#8ed5d4}.cross{stroke:#ffb390}.divider{stroke:#394b50}}
+</style>
+<rect class="bg" width="840" height="344"/>
+<text x="420" y="25" class="title">One client and one PostgreSQL backend per guest CPU</text>
+<text x="420" y="49" class="note">Clients above, backends below. Each line is a local connection.</text>
+<path class="divider" d="M280 72V292"/>
+<path class="divider" d="M560 72V292"/>
+<text x="140" y="88" class="title">Together</text>
+<rect class="cpu" x="29" y="119" width="48" height="120" rx="6"/>
+<text x="53" y="112" class="lane">CPU 0</text>
+<rect class="cpu" x="87" y="119" width="48" height="120" rx="6"/>
+<text x="111" y="112" class="lane">CPU 1</text>
+<rect class="cpu" x="145" y="119" width="48" height="120" rx="6"/>
+<text x="169" y="112" class="lane">CPU 2</text>
+<rect class="cpu" x="203" y="119" width="48" height="120" rx="6"/>
+<text x="227" y="112" class="lane">CPU 3</text>
+<path class="join" d="M53 151C53 173 53 185 53 207" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+<text x="53" y="144" class="letter">A</text>
+<text x="53" y="228" class="letter">a</text>
+<path class="join" d="M111 151C111 173 111 185 111 207" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+<text x="111" y="144" class="letter">B</text>
+<text x="111" y="228" class="letter">b</text>
+<path class="join" d="M169 151C169 173 169 185 169 207" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+<text x="169" y="144" class="letter">C</text>
+<text x="169" y="228" class="letter">c</text>
+<path class="join" d="M227 151C227 173 227 185 227 207" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+<text x="227" y="144" class="letter">D</text>
+<text x="227" y="228" class="letter">d</text>
+<text x="140" y="280" class="number">5.78 µs</text>
+<text x="420" y="88" class="title">Half</text>
+<rect class="cpu" x="309" y="119" width="48" height="120" rx="6"/>
+<text x="333" y="112" class="lane">CPU 0</text>
+<rect class="cpu" x="367" y="119" width="48" height="120" rx="6"/>
+<text x="391" y="112" class="lane">CPU 1</text>
+<rect class="cpu" x="425" y="119" width="48" height="120" rx="6"/>
+<text x="449" y="112" class="lane">CPU 2</text>
+<rect class="cpu" x="483" y="119" width="48" height="120" rx="6"/>
+<text x="507" y="112" class="lane">CPU 3</text>
+<path class="join" d="M333 151C333 173 333 185 333 207" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+<text x="333" y="144" class="letter">A</text>
+<text x="333" y="228" class="letter">a</text>
+<path class="join" d="M391 151C391 173 391 185 391 207" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+<text x="391" y="144" class="letter">B</text>
+<text x="391" y="228" class="letter">b</text>
+<path class="cross" d="M449 151C449 173 507 185 507 207" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+<text x="449" y="144" class="letter">C</text>
+<text x="507" y="228" class="letter">c</text>
+<path class="cross" d="M507 151C507 173 449 185 449 207" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+<text x="507" y="144" class="letter">D</text>
+<text x="449" y="228" class="letter">d</text>
+<text x="420" y="280" class="number">17.91 µs</text>
+<text x="700" y="88" class="title">Across</text>
+<rect class="cpu" x="589" y="119" width="48" height="120" rx="6"/>
+<text x="613" y="112" class="lane">CPU 0</text>
+<rect class="cpu" x="647" y="119" width="48" height="120" rx="6"/>
+<text x="671" y="112" class="lane">CPU 1</text>
+<rect class="cpu" x="705" y="119" width="48" height="120" rx="6"/>
+<text x="729" y="112" class="lane">CPU 2</text>
+<rect class="cpu" x="763" y="119" width="48" height="120" rx="6"/>
+<text x="787" y="112" class="lane">CPU 3</text>
+<path class="cross" d="M613 151C613 173 671 185 671 207" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+<text x="613" y="144" class="letter">A</text>
+<text x="671" y="228" class="letter">a</text>
+<path class="cross" d="M671 151C671 173 729 185 729 207" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+<text x="671" y="144" class="letter">B</text>
+<text x="729" y="228" class="letter">b</text>
+<path class="cross" d="M729 151C729 173 787 185 787 207" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+<text x="729" y="144" class="letter">C</text>
+<text x="787" y="228" class="letter">c</text>
+<path class="cross" d="M787 151C787 173 613 185 613 207" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+<text x="787" y="144" class="letter">D</text>
+<text x="613" y="228" class="letter">d</text>
+<text x="700" y="280" class="number">29.07 µs</text>
+<text x="420" y="322" class="note">Elapsed time per completed call, averaged over both mixes, four builds and six epochs.</text>
+</svg>
