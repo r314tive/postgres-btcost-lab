@@ -44,8 +44,49 @@ def summarize(arms):
     return row
 
 
-def tables(rows):
+def action(n,opened,chosen):
+    require(0<=chosen<=opened<=n and n>0,"invalid path counts")
+    if chosen==n:
+        return "use V"
+    if chosen:
+        return "mixed"
+    return "retry V" if opened else "stay on U"
+
+
+def pure(observed,openings):
+    """Descriptive split after q1. Use every call, including those with no retry."""
+    for n,key in product(f.READERS,("7","8")):
+        m = "only"+key
+        groups = {}
+        for r in openings:
+            if r["readers"]!=n or r["mode"]!=m:
+                continue
+            counts = tuple(r[name+key] for name in ("live","open","choose"))
+            groups.setdefault(action(*counts),[]).append((r["case"],counts))
+        require(sorted(c for group in groups.values() for c,_ in group)==sorted(study.CASES),
+                "history coverage")
+        for label,group in sorted(groups.items()):
+            cases = [case for case,_ in group]
+            totals = [sum(col) for col in zip(*(counts for _,counts in group))]
+            for k in ("elapsed","backend"):
+                def values(b,name):
+                    return tuple(mean(observed[n,m,b,c,e,r][k][name]
+                                      for c,r in product(cases,(0,1))) for e in range(est.N))
+                gross = values("kknown","gross")
+                cost = values("kknown","cost")
+                placebo = values("kfixed","cost")
+                yield dict(readers=n,key=key,action=label,histories=len(cases),cases=" ".join(cases),
+                           calls=totals[0],opens=totals[1],chosen=totals[2],metric=k,
+                           **columns("gross",gross),**columns("cost",cost),
+                           **columns("net",subtract(gross,cost)),control=mean(placebo),
+                           **columns("adjusted",subtract(cost,placebo)),
+                           **columns("original_net",values("kfixed","saving")))
+
+
+def tables(rows,openings=None):
     observed = group(rows)
+    if openings is not None:
+        yield "pure",list(pure(observed,openings))
     epochs = {}
     histories,rates,series,changes,adjusted = [],[],[],[],[]
     for n,m,b in product(f.READERS,study.MODES,f.BUILDS):

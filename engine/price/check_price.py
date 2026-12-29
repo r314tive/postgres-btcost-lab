@@ -123,8 +123,9 @@ def openings(rows):
 
 def tables(rows):
     import price_stats
-    yield "openings",list(openings(rows))
-    yield from price_stats.tables(rows)
+    counts = list(openings(rows))
+    yield "openings",counts
+    yield from price_stats.tables(rows,counts)
 
 
 if __name__=="__main__":

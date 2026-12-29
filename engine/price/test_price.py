@@ -51,7 +51,21 @@ class PriceTest(unittest.TestCase):
                 value -= 1
             fake.append(dict(n=n,mode=m,build=b,case=case,stage=f"q{e+1}",rep=r,arm=a,
                              paths="V"*n,elapsed=value+e,backend=value,queue=.2,gap=1))
-        tables = dict(ps.tables(fake))
+        counts = []
+        for n,m,case in product(f.READERS,("only7","only8"),study.CASES):
+            v = int(m=="only7" and case==study.CASES[0])
+            hits = 100 if v else int(m=="only7" and case==study.CASES[1])
+            counts.append(dict(case=case,readers=n,mode=m,live7=100,open7=hits,choose7=100*v,
+                               live8=100,open8=0,choose8=0))
+        tables = dict(ps.tables(fake,counts))
+        self.assertEqual(len(tables["pure"]),24)
+        for row in tables["pure"]:
+            self.assertEqual([row[k] for k in ("gross","cost","net","control","original_net")],
+                             [6,4,2,0,2])
+            self.assertEqual(row["calls"],row["histories"]*100)
+        self.assertEqual(ps.action(3,3,1),"mixed")
+        with self.assertRaises(ValueError):
+            ps.action(2,1,2)
         self.assertTrue(all(r["adjusted"]==4 for r in tables["adjusted"] if r["metric"]=="elapsed"))
         self.assertTrue(all(r["saving"]==1 for r in tables["packed_minus_even"] if r["metric"]=="elapsed"))
         with self.assertRaises(ValueError):

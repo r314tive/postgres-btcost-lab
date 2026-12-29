@@ -43,3 +43,10 @@ counts the occasions on which the rule opened V and then used U.
 [price_stats.py](price_stats.py) does the subtractions in the
 [protocol](protocol.md). `--details` keeps the means over four
 blocks alongside the complete archive.
+
+After the first run I also grouped the single-key blocks by the
+observed use of V. The first group takes V on every call. The second
+sometimes opens V but always returns to U. The third never opens V.
+I use all calls for each history, including those skipped after an
+unsuccessful probe. The histories differ, so subtracting one group's
+time from another wouldn't give the cost of a single probe.
