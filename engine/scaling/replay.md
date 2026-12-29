@@ -46,4 +46,10 @@ before timing warmed statements. The client also checks the prepared
 statement counters and the data in every result. The startup test
 uses fresh connections without running EXPLAIN on them.
 
-[Protocol](protocol.md) · [Earlier four-reader test](../readers/README.md)
+The checks on the archived controls use only Python 3.10 or later.
+
+```sh
+python3 -B -m unittest -q
+```
+
+[Protocol](protocol.md) · [Calculations](reading.md) · [Earlier four-reader test](../readers/README.md)
