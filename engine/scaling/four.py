@@ -14,6 +14,7 @@ UNIT = 12 * 2 * 4 * 960 * 1000
 def epoch(path,i):
     totals = Counter()
     seen = set()
+    binaries = json.loads((HERE/'tables/binaries.json').read_bytes())
     with tarfile.open(path,"r:gz") as archive:
         for member in archive:
             if not re.fullmatch(fr"results/w{i}/[0-9]{{4}}\.json",member.name):
@@ -23,18 +24,20 @@ def epoch(path,i):
             if build not in ("kpool","kfixed"):
                 continue
             job = (row["case"],row["rep"],build)
-            assert job not in seen and row["wb"]["status"]=="passed"
+            assert row["stage"]==f"w{i}" and row["arm"]=="pinned-live"
+            assert row["binary_sha"]==binaries[build], "server build"
+            assert job not in seen and row["wb"]["status"]=="passed" and row["wb"]["exit_code"]==0
             seen.add(job)
             groups = row["catalog"]["steps"]["scale"]["groups"]
             group, = (g for g in groups if g["n"]==4)
-            assert group["calls"]==240
+            assert group["calls"]==240 and len(group["blocks"])==32
             blocks = set()
             for mode,arm,pair,hot,first,ns,monitor,*workers in group["blocks"]:
                 if mode not in (0,1):
                     continue
                 work = sorted(w[0] for w in workers)
                 assert work==([0,0,0,240] if mode else [60]*4)
-                assert max(w[2] for w in workers)<=ns
+                assert all(0<=w[1]<w[2]<=ns for w in workers)
                 assert (mode,arm,pair) not in blocks
                 blocks.add((mode,arm,pair))
                 totals[build,arm,mode] += ns
@@ -50,15 +53,14 @@ def epoch(path,i):
     return even,packed,packed-even,control,packed-even-control,totals["kpool",1,0]
 
 
-def report():
+def report(folder=HERE/"runs"):
     print("Elapsed microseconds saved per completed call, kpool minus kfixed")
     print("Epoch     Even   Packed    Change   Control   Adjusted")
     rows = []
     for i in range(1,7):
-        path = HERE/"runs"/f"{i:02d}.tar.gz"
-        if not path.exists():
-            print("Waiting for all six epochs")
-            return
+        path = folder/f"{i:02d}.tar.gz"
+        if not path.is_file():
+            raise FileNotFoundError(f"missing epoch {i}: {path}")
         row = epoch(path,i)
         rows.append(row)
         print(f"{i:>5}", *(f"{v/UNIT:+9.4f}" for v in row[:5]))

@@ -55,7 +55,8 @@ the average benefit of choosing an index.
 
 Run these in this directory with Python 3.10 or later.
 [four.py](four.py) reads the parent clocks directly from the
-[Workbench records](runs/README.md). The checks run offline.
+[Workbench records](runs/README.md). It checks the two server hashes
+and requires all six runs. The checks run offline.
 
 ```sh
 python3 -B four.py
