@@ -65,6 +65,8 @@ the index and can count a buffer more than once. I'd like to
 I also saw [two speeds on the same guest](times.md#two-speeds)
 with polling. I kept all six boots.
 
+[Why did 125 matches trip a limit of 128?](limit/README.md)
+
 ## Check the result
 
 I used six shared guest CPUs with the [usual idle setting and

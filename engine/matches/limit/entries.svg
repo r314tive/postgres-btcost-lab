@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="384" viewBox="0 0 880 384" role="img" aria-labelledby="name detail">
+<title id="name">Change in saving when ANALYZE includes ver</title>
+<desc id="detail">473 updates, 124 matches, default 0.029, interval -0.383 to 0.473. 473 updates, 124 matches, poll 0.198, interval -0.089 to 0.592. 473 updates, 125 matches, default 1.984, interval 1.400 to 2.511. 473 updates, 125 matches, poll 0.645, interval 0.207 to 1.071. 473 updates, 128 matches, default 2.504, interval 2.166 to 2.841. 473 updates, 128 matches, poll 0.710, interval 0.493 to 0.953. 473 updates, 129 matches, default 0.398, interval 0.239 to 0.587. 473 updates, 129 matches, poll 0.301, interval 0.104 to 0.525. 715 updates, 121 matches, default -0.146, interval -0.481 to 0.197. 715 updates, 121 matches, poll -0.004, interval -0.215 to 0.192. 715 updates, 122 matches, default 0.313, interval -0.181 to 0.799. 715 updates, 122 matches, poll -1.437, interval -1.830 to -0.950. 715 updates, 128 matches, default 0.810, interval 0.387 to 1.177. 715 updates, 128 matches, poll -0.956, interval -1.355 to -0.573. 715 updates, 129 matches, default 0.101, interval -0.157 to 0.359. 715 updates, 129 matches, poll -0.355, interval -0.810 to 0.106.</desc>
+<style>
+text{font:15px system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;fill:#162c33;text-anchor:middle}
+.title{font-size:18px;font-weight:625}.small{fill:#465d65;font-size:14px}.num{font-weight:620}
+.paper{fill:white}.grid{stroke:#dbe4e5;stroke-width:1}.zero{stroke:#708487;stroke-width:1.3}
+.left{fill:#345f95}.right{fill:#a43f21}.bar{fill:none;stroke-width:1.9}.bar.left{stroke:#345f95}.bar.right{stroke:#a43f21}
+@media (prefers-color-scheme:dark) {
+text{fill:#e2ebec}.small{fill:#c0d0d5}.paper{fill:#101519}.grid{stroke:#2e4144}
+.zero{stroke:#91a5a8}.bar.left{stroke:#94c5ff}.bar.right{stroke:#ffb390}
+.left{fill:#94c5ff}.right{fill:#ffb390}}
+</style>
+<rect width="880" height="384" class="paper"/>
+<text x="440" y="29.00" class="title">Change in saving when ANALYZE includes ver</text>
+<circle cx="356" cy="50.00" r="5" class="left"/>
+<text x="398" y="55.00" class="num left">Default</text>
+<path d="M478 44.00l6 6-6 6-6-6z" class="right"/>
+<text x="510" y="55.00" class="num right">Poll</text>
+<text x="227" y="80.00" class="num">473 updates on key 7</text>
+<path d="M72 277.00h310" class="grid"/>
+<text x="42" y="282.00" class="small">−2</text>
+<path d="M72 241.80h310" class="grid"/>
+<text x="42" y="246.80" class="small">−1</text>
+<path d="M72 206.60h310" class="zero"/>
+<text x="42" y="211.60" class="small">0</text>
+<path d="M72 171.40h310" class="grid"/>
+<text x="42" y="176.40" class="small">1</text>
+<path d="M72 136.20h310" class="grid"/>
+<text x="42" y="141.20" class="small">2</text>
+<path d="M72 101.00h310" class="grid"/>
+<text x="42" y="106.00" class="small">3</text>
+<text x="104" y="307.00" class="num">124</text>
+<path class="bar left" d="M90 220.09h10 M95 220.09V189.95 M90 189.95h10"/>
+<circle cx="95" cy="205.59" r="5" class="left"/>
+<path class="bar right" d="M108 209.73h10 M113 209.73V185.75 M108 185.75h10"/>
+<path d="M113 193.64l6 6-6 6-6-6z" class="right"/>
+<text x="186" y="307.00" class="num">125</text>
+<path class="bar left" d="M172 157.34h10 M177 157.34V118.20 M172 118.20h10"/>
+<circle cx="177" cy="136.76" r="5" class="left"/>
+<path class="bar right" d="M190 199.32h10 M195 199.32V168.92 M190 168.92h10"/>
+<path d="M195 177.91l6 6-6 6-6-6z" class="right"/>
+<text x="268" y="307.00" class="num">128</text>
+<path class="bar left" d="M254 130.34h10 M259 130.34V106.61 M254 106.61h10"/>
+<circle cx="259" cy="118.44" r="5" class="left"/>
+<path class="bar right" d="M272 189.26h10 M277 189.26V173.05 M272 173.05h10"/>
+<path d="M277 175.62l6 6-6 6-6-6z" class="right"/>
+<text x="350" y="307.00" class="num">129</text>
+<path class="bar left" d="M336 198.20h10 M341 198.20V185.92 M336 185.92h10"/>
+<circle cx="341" cy="192.59" r="5" class="left"/>
+<path class="bar right" d="M354 202.94h10 M359 202.94V188.10 M354 188.10h10"/>
+<path d="M359 189.99l6 6-6 6-6-6z" class="right"/>
+<text x="657" y="80.00" class="num">715 updates on key 7</text>
+<path d="M502 277.00h310" class="grid"/>
+<text x="472" y="282.00" class="small">−2</text>
+<path d="M502 241.80h310" class="grid"/>
+<text x="472" y="246.80" class="small">−1</text>
+<path d="M502 206.60h310" class="zero"/>
+<text x="472" y="211.60" class="small">0</text>
+<path d="M502 171.40h310" class="grid"/>
+<text x="472" y="176.40" class="small">1</text>
+<path d="M502 136.20h310" class="grid"/>
+<text x="472" y="141.20" class="small">2</text>
+<path d="M502 101.00h310" class="grid"/>
+<text x="472" y="106.00" class="small">3</text>
+<text x="534" y="307.00" class="num">121</text>
+<path class="bar left" d="M520 223.53h10 M525 223.53V199.67 M520 199.67h10"/>
+<circle cx="525" cy="211.73" r="5" class="left"/>
+<path class="bar right" d="M538 214.17h10 M543 214.17V199.85 M538 199.85h10"/>
+<path d="M543 200.73l6 6-6 6-6-6z" class="right"/>
+<text x="616" y="307.00" class="num">122</text>
+<path class="bar left" d="M602 212.97h10 M607 212.97V178.47 M602 178.47h10"/>
+<circle cx="607" cy="195.59" r="5" class="left"/>
+<path class="bar right" d="M620 271.03h10 M625 271.03V240.05 M620 240.05h10"/>
+<path d="M625 251.17l6 6-6 6-6-6z" class="right"/>
+<text x="698" y="307.00" class="num">128</text>
+<path class="bar left" d="M684 192.96h10 M689 192.96V165.16 M684 165.16h10"/>
+<circle cx="689" cy="178.10" r="5" class="left"/>
+<path class="bar right" d="M702 254.28h10 M707 254.28V226.77 M702 226.77h10"/>
+<path d="M707 234.27l6 6-6 6-6-6z" class="right"/>
+<text x="780" y="307.00" class="num">129</text>
+<path class="bar left" d="M766 212.11h10 M771 212.11V193.97 M766 193.97h10"/>
+<circle cx="771" cy="203.04" r="5" class="left"/>
+<path class="bar right" d="M784 235.12h10 M789 235.12V202.88 M784 202.88h10"/>
+<path d="M789 213.08l6 6-6 6-6-6z" class="right"/>
+<text x="440" y="338.00" class="small">Matching entries in the second index</text>
+<text x="440" y="364.00" class="small">Packed   ·   µs per completed call   ·   Bars show 95% intervals over six schedules.</text>
+</svg>

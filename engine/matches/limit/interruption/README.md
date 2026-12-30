@@ -15,7 +15,7 @@ empty. I can't recover the times from a progress message. I kept
 the last host counters and the progress lines. I won't count any
 part of this boot.
 
-## How I'll finish the test
+## Plan after the interruption
 
 Repeat the two controls. Repeat schedule 6 as a pair, Poll then
 Default, with the same input disk, kernel, ten programs and seeds.
@@ -64,3 +64,29 @@ python3 -B check_limit.py --local limit/poll/samples --out poll-local
 ```
 
 Read `paid_reduction` in `poll-local/predictions.csv`.
+
+## Check all six pairs
+
+I repeated the full pair as planned. Here I use the change in
+saving against the original plan on the same connection. I charged
+one ANALYZE per 100,000 calls. The last column uses schedules 3
+through 5 or 3 through 6 for the [additional prediction](../same.md).
+
+| Runs on Packed | At 125, µs | At 122, µs | 128 vs 129, µs |
+| --- | ---: | ---: | ---: |
+| Default, first five | +1.916 | +0.477 | +1.264 |
+| Default, all six | +1.979 | +0.301 | +1.122 |
+| Poll, first five | +0.484 | −1.655 | +0.881 |
+| Poll, all six with the first Poll boot at 6 | +0.496 | −1.389 | +1.400 |
+| Poll, all six with the repeat | +0.634 | −1.453 | +1.141 |
+
+Using just live times and the charge, the Poll result in the
+last column goes from +1.369 with the first boot to +0.292 with
+the repeat. Default gave −0.744 µs. With four schedules a single
+boot makes a difference.
+
+```sh
+python3 -B after_restart.py
+```
+
+[Each schedule](sensitivity.csv) · [Back to the results](../README.md)

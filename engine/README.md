@@ -24,6 +24,7 @@ on the first call. I kept that call in the next test.
 | When did the other process run? | [Guest scheduler events](wakeup/README.md) |
 | Which guest CPUs have to stay busy? | [Moving two low-priority loops](spare/README.md), [client or server](spare/ends/README.md) |
 | How many entries did the second index return? | [16, 64 or 112](matches/README.md), [times and controls](matches/times.md) |
+| Why skip an index at 125 matches? | [ANALYZE and a limit of 128](matches/limit/README.md), [what it cost](matches/limit/times.md) |
 | What if each vCPU thread gets one processor? | [Six schedules on Windows](affinity/README.md), [three baselines](affinity/references.md) |
 
 The commands below cover the first experiment. Each follow-up has its
