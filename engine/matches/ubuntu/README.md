@@ -29,4 +29,16 @@ python3 -I -B analyze_column.py ubuntu/pilot/samples/jcheck --read
 python3 -B check_matches.py --local ubuntu/entries/samples --out entries-local
 ```
 
-The column lists and the two insert orders are still to come.
+## The two column lists
+
+I also kept the [control and first three schedules](cutoffs/samples)
+as each finished. These cover 94,371,840 timed calls. I haven't
+calculated any estimates for this part. Check each separately with
+
+```sh
+set -e
+for i in jcheck j1 j2 j3
+do
+  python3 -I -B analyze_column.py "ubuntu/cutoffs/samples/$i" --read
+done
+```
