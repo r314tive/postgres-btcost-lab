@@ -104,3 +104,20 @@ From the repository root, check the control and earlier records with
 python3 -B engine/hosts/readback.py engine/hosts/rounds/interrupted/check
 python3 -I -B engine/hosts/rounds/rounds.py --check engine/hosts/portable/generic
 ```
+
+## Saving during a full run
+
+I have [the control](complete/check) and the [first three schedules](complete)
+from a new run with this script. I saved each before the guest
+finished. The three timed schedules cover 106,168,320 calls.
+I haven't included this run in any estimates.
+
+To check the first half, run from the repository root.
+
+```sh
+set -e
+for i in check 1 2 3
+do
+  python3 -B engine/hosts/readback.py "engine/hosts/rounds/complete/$i"
+done
+```
