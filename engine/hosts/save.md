@@ -29,6 +29,10 @@ Keep the original records until the copy passes. The raw samples
 include machine details, process IDs and timestamps. Review them
 before sharing. The ZIP is unencrypted.
 
+For a second copy while the [one-file test](ready/one.md) is running,
+see [how I save each schedule](rounds/README.md). I keep partial runs
+separate and only make a ZIP from a complete run.
+
 ## What's in it?
 
 - `samples` has the controls and six schedules.

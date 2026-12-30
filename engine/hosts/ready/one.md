@@ -59,6 +59,12 @@ I use the same build on both machines when possible. A direct run
 and a guest run on different machines can differ for many reasons.
 The page keeps their estimates and intervals separate.
 
+## Keep a copy during the run
+
+If `/tmp` won't survive a reboot, I use [rounds.py](../rounds/README.md)
+to copy each finished schedule to a persistent directory. I can check
+the copies and recover a ZIP from a full set.
+
 ## Stop after the controls
 
 Omit `--save` on the first command. To continue in the same boot, run

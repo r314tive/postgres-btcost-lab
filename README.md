@@ -131,6 +131,7 @@ idle setting, moving the four backends still cost 21.46 µs per call.
 
 I [checked the kit on Ubuntu](engine/hosts/portable/README.md).
 I haven't run it on a [direct Linux boot](engine/hosts/portable/direct.md).
+Here's how I [keep the records across a reboot](engine/hosts/rounds/README.md).
 
 [One block on unmodified PostgreSQL](engine/placement/one.md) · [One to twelve readers](engine/scaling/README.md) · [What the choice cost](engine/rotation/README.md#what-did-the-choice-cost) · [Including training](engine/scaling/results.md#at-100-million-calls) · [Change the comparison offline](engine/scaling/readers.html)
 

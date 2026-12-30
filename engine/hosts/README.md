@@ -103,7 +103,8 @@ only for a known physical boot. Nothing is uploaded.
 
 [Three runs on Ubuntu](portable/README.md) ·
 [What to compare on a direct boot](portable/direct.md) ·
-[Save and recheck a run](save.md) · [Carry one file to Ubuntu](ready/one.md) ·
+[Save each schedule](rounds/README.md) · [Save and recheck a run](save.md) ·
+[Carry one file to Ubuntu](ready/one.md) ·
 [Checked build](ready/README.md) · [Existing checkouts](build.md) · [Just SELECT 1](../roundtrip/pgbench.md)
 
 ## Check the records
