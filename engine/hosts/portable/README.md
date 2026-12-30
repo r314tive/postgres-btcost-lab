@@ -107,6 +107,27 @@ the `direct` label in these guests and a repeated CPU number.
 My first minimal Ubuntu image lacked `/dev/fd` for Bash. I fixed
 the image and started over before timing any queries on that kernel.
 
+I tried the [controls](short) again with 4 GiB of RAM and twelve
+guest CPUs. I limited the program to CPUs 0, 2, 4, 6, 8 and 10.
+It refused five CPUs. The usual controls took 114 s.
+I reused the checked build for the
+[second index controls](../../matches/linux.md) and two short
+[pgbench tests](../../spare/ends/README.md). I didn't run the
+six schedules with this memory limit.
+
+I also used paths with spaces and Cyrillic letters. Ubuntu checked
+the 188 files in the Ubuntu run, rebuilt the ZIP and compared two runs.
+The rebuilt ZIP and comparison page matched my copies on Windows
+byte for byte. My first shell check included progress lines on one
+side. I checked the progress separately and repeated the controls.
+[Files and clocks](short/receipt.json)
+
+From the repository root, recheck these controls with
+
+```sh
+python3 -B engine/hosts/portable/check_short.py
+```
+
 To rebuild the three sets of tables offline in a complete checkout,
 run this from the repository root.
 
@@ -119,4 +140,15 @@ To print two of the runs side by side, run
 ```sh
 cd engine/hosts
 python3 -B host_report.py portable/ready --compare portable/generic
+```
+
+To check the ZIPs and the comparison page as well, start at the
+repository root with the same application and new output paths.
+I used this order.
+
+```sh
+python3 -I -B btcost-ubuntu.pyz --from-samples engine/hosts/portable/ready --save ready.zip
+python3 -I -B btcost-ubuntu.pyz --from-samples engine/hosts/portable/generic --save generic.zip
+python3 -I -B btcost-ubuntu.pyz --compare ready.zip generic.zip --save runs.html
+python3 -B engine/hosts/portable/check_short.py --files .
 ```

@@ -17,7 +17,7 @@ TASKS = (
     ("rotation",("check_rotate.py","swap.py")),
     ("sockets",("check_sockets.py","clients.py","check_threads.py")),
     ("hosts",("boot_pairs.py","boot_plot.py","compare_page.py","kit.py","check_counters.py",
-              "portable/check_transfer.py")),
+              "portable/check_transfer.py","portable/check_short.py")),
     ("hosts/ready",()),
     ("wakeup",("check_wake.py",)),
     ("spare",("check_jobs.py","figure.py")),

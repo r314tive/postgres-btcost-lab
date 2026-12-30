@@ -1,0 +1,50 @@
+{
+ "comparison": "e80ac4ada37b32125b945b5082df0c104553c3838b3417059d0f386ce52e9191",
+ "cpus": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "elapsed_s": {
+  "check_s": 8,
+  "compare_s": 17,
+  "control_s": 114,
+  "extra_s": 63,
+  "repack_s": 8
+ },
+ "inputs": {
+  "btcost-linux.tar.gz": "39558cc946f624bf45dbc3ee3b243115c200821a612af165466b31d38aac04ff",
+  "btcost-ubuntu.pyz": "cba5fd08bcf3e60ff2c9bdcca01f8ad249292205107d43fdefb732123904fd21",
+  "ends.py": "c425b0f61c021f6c2a7bbceedd89d3e823546eb5e398d8126bdbd932d0e3e9a2",
+  "generic.zip": "5362d1dc6591d8059d597218df5e6a60b0c99b14e40c20d7ec08a029a5670a07",
+  "pgbench.py": "bd1616596dc91c6af45384536383ffac337183a74f3335c0e6c050cac9fdafa5",
+  "probe.py": "34593050ed8e5487500861d32e640fcefa76fda745522b84511f32b75e86003a",
+  "ready.zip": "35af34007ab18005d2a6599ab836a766a49c68240adf2309dea8fc259377d48c"
+ },
+ "mem_kib": 4006304,
+ "samples": {
+  "check/binaries.json": "c0eadde0fd6918ca93a49b19182329a60e9f2e345223251566d73d1851ae9037",
+  "check/files.json": "93817f29e2f494ab98cbfec04da2e8758dce96c19162fdad9bd27db85b40ecf2",
+  "check/machine.json": "9c2ff389ecefd9abfb36b2e6328fe7ff5a43556b646430117f1b3bea1bee6cf5",
+  "check/pgbench.json": "e1d9bc523bce1c1cbf578dcee9994abb826356178b89af1ba5d69c9624af6370",
+  "check/tcheck.tar.gz": "ff996413d29876c6f2c2eac62c0daff817b1bf0ee826e61203646fe159601c4b",
+  "check/wall_ns.json": "56f5242409e13d493438b9fab1d89ed37c819132df9f2468dccb3bf6d3d9f307",
+  "check/ycheck.tar.gz": "0d975d764a7c8523aa721be4300f04182754657947b88e6f7e99b2e00b218ee9",
+  "ends.json": "f0c5303957ffaee9617e215a3c877392ac53518e47f4e06136f1d14125f55597",
+  "select1.json": "fc57ceae63eb85f4ab4a52cd94d4081fb973136141a7276dafc5ba4ad940a226",
+  "vcheck/binaries.json": "c0eadde0fd6918ca93a49b19182329a60e9f2e345223251566d73d1851ae9037",
+  "vcheck/clock.json": "43d179fb0d849fa61983948e3cecfc928abf7adedf623a194e3634ff919e5364",
+  "vcheck/files.json": "a8e903b56e81f8b59d48648f313c3fe348bee05697f0fd4bb1472f0b14008ebe",
+  "vcheck/machine.json": "9c2ff389ecefd9abfb36b2e6328fe7ff5a43556b646430117f1b3bea1bee6cf5",
+  "vcheck/runs.tar.gz": "cc7c3cb11883446cee817e82df85aefc83b429421772d813a76af95eace947c8"
+ }
+}
