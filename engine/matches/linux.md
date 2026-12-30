@@ -6,6 +6,35 @@ a non-root Linux account, a private directory on an executable
 filesystem and loopback port 15633. I use a fresh working directory
 named `/tmp/bt/v`. Keep the previous build in place.
 
+## Take the scripts along
+
+To run the additional tests without a checkout on the test machine,
+build a ZIP from this directory. Use Python 3.10 or later. I keep
+the [Ubuntu application](../hosts/ready/one.md) separate.
+
+```sh
+python3 -I -B extras.py --out extra-linux.zip
+python3 -I -B extras.py --check extra-linux.zip
+```
+
+Copy the ZIP and the application to a new private directory on
+Ubuntu. Check both file hashes before using either. The SHA-256
+of `extra-linux.zip` is
+
+```text
+7eb215963527b3f074a865b49d37730ebbdbc1b4b675b65a95bc856de907ee05
+```
+
+```sh
+python3 -I -B -m zipfile -e extra-linux.zip .
+sha256sum --quiet -c SHA256SUMS
+```
+
+That gives me [probe.py](probe.py), the Linux kit, the
+[ANALYZE test](limit/plan.md), the [two layouts](layout/plan.md)
+and the readers. The [ordinary run](../hosts/ready/one.md)
+works without these files.
+
 ## After the Ubuntu controls
 
 Use the [application](../hosts/ready/one.md) on a spare x86-64
@@ -58,12 +87,16 @@ To read one schedule on the same machine, run
 python3 -I -B probe.py /tmp/bt/v/samples/v1 --read
 ```
 
-To read all six on another machine, use the same revision of the
-repository and copy the samples there. From `engine/matches` run
+To read all six on another machine, copy the samples and use
+the same revision of the repository. From `engine/matches` run
 
 ```sh
 python3 -B check_matches.py --local /path/to/samples --out tables-local
 ```
+
+With the ZIP above, extract it and the kit on the second machine
+first. Keep `processor.py` and the readers next to `btcost-linux`.
+Run the same command beside `probe.py`. Use `py` on Windows.
 
 In `estimates.csv` use `mix=packed`, `measure=within`, `contrast=drop`.
 Positive means I saved less time when there were 112 index entries
