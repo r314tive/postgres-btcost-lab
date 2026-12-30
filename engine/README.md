@@ -20,6 +20,7 @@ on the first call. I kept that call in the next test.
 | Why four readers? | [Two, four or six CPUs](masks/README.md) |
 | What if I keep all four connections? | [One, two or four clients](sockets/README.md), [pgbench threads](sockets/threads.md) |
 | What if the guest stays awake? | [Six pairs of boots](hosts/README.md), [Linux kit](hosts/linux.md) |
+| Can I take the same programs to a second machine? | [Three runs on Ubuntu](hosts/portable/README.md), [one file](hosts/ready/one.md) |
 | When did the other process run? | [Guest scheduler events](wakeup/README.md) |
 | Which guest CPUs have to stay busy? | [Moving two low-priority loops](spare/README.md) |
 

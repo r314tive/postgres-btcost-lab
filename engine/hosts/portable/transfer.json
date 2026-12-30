@@ -1,0 +1,100 @@
+{
+ "elapsed_s": {
+  "all_s": 7674,
+  "builder_s": 201,
+  "fetch_s": 216,
+  "full_s": 7495,
+  "generic_all_s": 7921,
+  "generic_control_s": 128,
+  "generic_full_s": 7786,
+  "generic_pause_s": 16,
+  "generic_pilot_s": 111,
+  "generic_save_s": 8,
+  "generic_test_s": 126,
+  "generic_verify_s": 8,
+  "offline_s": 205,
+  "pack_s": 13,
+  "pilot_s": 123,
+  "test_s": 116
+ },
+ "kernels": {
+  "alpine": "6.12.115-0-virt",
+  "ubuntu": "6.8.0-163-generic"
+ },
+ "kit": "39558cc946f624bf45dbc3ee3b243115c200821a612af165466b31d38aac04ff",
+ "programs": {
+  "kfixed": "6ce59f88dc1ed4089cc45b7868b4bb880beec5b0b6264cfe88f5ca2f72cfbac1",
+  "kknown": "f1e73cdf9ca15ddb682d4acdff377d8029b82c1e2a3cb0bee8730e575a60a661",
+  "kplus": "d219586dbad83784006806fe7f8ed001a19124fac4082cfeb3e773ec03a9e0c9",
+  "kpool": "59b0e53906e8487bf8e846513e1a84a5615d70d6873123f3521d692021666e4a",
+  "libpq": "6a02c70c3c53e1c05f60a9354d7e9ea6384eb9b479a422d40e2727f4480ace39",
+  "native": "1f037facee36e7ecc8ceb13d2b7e4e19a919af6f5dfe8e276b5d8a8f08a5aace",
+  "pgbench": "43df61dd9ba9b7966b2fde377dac33bb210a1ea9f110b28686cf5b4a93365dc4",
+  "place": "0e42b42ccd29ca62cddca8034d38671121b7084e96926a33fa07c144b3651b90",
+  "rotate": "d397042861f7d38c98dda05d6a4d7b90e8e139cab0ffcde80e1a03cd54395c2e",
+  "workbench": "9e1bb82bf8d70f9c1dca9cf8b42b90533fd66862c78a5c4491377dfe9d7fa47f"
+ },
+ "reports": {
+  "generic": {
+   "decisions.csv": "b125f1fc0a15d26b4ee4c4ee174a6fe556ed278d2507854662d4975004432fe1",
+   "estimates.csv": "fef19553889a5e75825b186a12694cd185d428a9469b47d92a2a459dcda8c8c7",
+   "histories.csv": "ccf2e280beeec526373c173e5ff84f56fa0637b3a75812499c0845db709e0746",
+   "local.html": "7d9c1eb20c60fa89a06dbce637f63be0010f2c97945982f071b2d0da6bee6dd2",
+   "orders.csv": "efafc00f31a53321409a1498580e1b54bdd2d39cb29c55e3ba3f25f78d2471e5",
+   "paths.csv": "9f7a5ffe94e340a3c94067430d9b7334cd404d16b8987a50279cab46c45ec36c",
+   "percent.csv": "6bf8ddbb608d5075756d8329446a09f193a282fc41d7812d93a50996e8688f6e",
+   "stages.csv": "687ccbb39c786f6558922dadd48cfd106e26fdeed4bfb37bf7ab7f8256d7ae04",
+   "training.csv": "29f6e0ea8655e911d7b637be5b555c3ed9b9e60aad6c9cfb31225c51bb4fe75c"
+  },
+  "ready": {
+   "decisions.csv": "b125f1fc0a15d26b4ee4c4ee174a6fe556ed278d2507854662d4975004432fe1",
+   "estimates.csv": "ebf7538fb68f129de92a2bd2a8e43025ece3d94bb789f8816574d020d790beed",
+   "histories.csv": "6a4fd294d514c0c48bb4637eb5ac43e6563876192c19b659dd8cff7cbbeea0a6",
+   "local.html": "443a05fa40d7c5f540f8e53f341f14a555b2feebf176a1aadd12eb60103e76e2",
+   "orders.csv": "4a07d1504ff096587418e6f233d4d5f796b62385a88f3ead623c1733a36916c6",
+   "paths.csv": "9f7a5ffe94e340a3c94067430d9b7334cd404d16b8987a50279cab46c45ec36c",
+   "percent.csv": "184b9b9908a6ee20442729ce6ce20253180122c79951384622756642a67b5461",
+   "stages.csv": "a3d0d05683d0faec7cdd5c50c96b69fe27306a3a03ba2309a2d0ca0e59d002c2",
+   "training.csv": "839bc2734e8a5f78594e17442d6a6d2ddfa3abc118c3e2527d6f7d1853dafe26"
+  },
+  "source": {
+   "decisions.csv": "b125f1fc0a15d26b4ee4c4ee174a6fe556ed278d2507854662d4975004432fe1",
+   "estimates.csv": "cb589c5ec768d31e373769a801c09e745426b0701ff95d88374df527ff9fd109",
+   "histories.csv": "c7141d827d0f001658efec9f19604982630755e60b289779ef568fbef6e12872",
+   "local.html": "aa1e3155045d5d523e7ff52dd2e6da8fbbb39bd07a441129beddab6c885c00a6",
+   "orders.csv": "73c229ea9165aec362e6ad2b77f0c3c74ff773f686a7d96651bf44da93031da4",
+   "paths.csv": "9f7a5ffe94e340a3c94067430d9b7334cd404d16b8987a50279cab46c45ec36c",
+   "percent.csv": "8f2fe5e6e7ff8dc269ced778b00f3210006059c9372324e1d49257fb008a4add",
+   "stages.csv": "93104d7b6261e8f0411118bf326b2388ea3c1e4e3d2b1de2d85ff48cd2609420",
+   "training.csv": "baf7c26fd126462d4b1a18de53f64ec1b6fdf2f8acdb297be717282e49c68a0e"
+  }
+ },
+ "ubuntu_app": "cba5fd08bcf3e60ff2c9bdcca01f8ad249292205107d43fdefb732123904fd21",
+ "ubuntu_build": "042c4c1d3353384b63a3feb234b5ed9a6289e1518cceb4a9937cb18c3aad31f3",
+ "ubuntu_image": {
+  "kernel": "fd1bce36d1f445baf7e5c93bf05c0eb33ae48889dddc099401f7c7f3a90ceb65",
+  "root.cpio.gz": "7e9d1bba1d22d867fd0e5f9f9322c0e377ec9feea7a3574ccac4ca34949c8e74"
+ },
+ "ubuntu_packages": {
+  "linux-image-6.8.0-163-generic_6.8.0-163.163_amd64.deb": "465838cf413229ec3fef3d7626d7029ec265c53bcb2cb3ce8ff347f967673292",
+  "linux-modules-6.8.0-163-generic_6.8.0-163.163_amd64.deb": "7eda16f101366c8601cea9b60f33ae8c629c13bd6336830f5ecb2809c6bb22ad"
+ },
+ "used_KiB": {
+  "builder_bt": 1074136,
+  "control_bn": 1182108,
+  "control_bt": 1074132,
+  "control_kit": 501508,
+  "generic_bt": 628496,
+  "generic_kit": 47512,
+  "ready_bt": 628648,
+  "ready_kit": 114260,
+  "source_bt": 1322532,
+  "source_kit": 501508,
+  "stop_app_bt": 380500,
+  "stop_app_kit": 47512,
+  "stop_bt": 206844,
+  "stop_generic_bt": 206836,
+  "stop_generic_kit": 114260,
+  "stop_kit": 114260
+ }
+}
