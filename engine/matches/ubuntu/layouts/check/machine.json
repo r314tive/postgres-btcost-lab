@@ -1,0 +1,81 @@
+{
+ "arch": "x86_64",
+ "clock": "hyperv_clocksource_tsc_page",
+ "container": "unavailable",
+ "cpu_max": [],
+ "cpu_model": "QEMU Virtual CPU version 2.5+",
+ "cpus": [
+  0,
+  2,
+  4,
+  6,
+  8,
+  10
+ ],
+ "hypervisor": true,
+ "idle": "default",
+ "idle_driver": "none",
+ "kernel": "6.8.0-163-generic",
+ "kind": "guest",
+ "python": "3.12.3",
+ "schedstats": "0",
+ "topology": [
+  {
+   "core": 0,
+   "cpu": 0,
+   "governor": "",
+   "package": 0,
+   "siblings": [
+    0
+   ]
+  },
+  {
+   "core": 2,
+   "cpu": 2,
+   "governor": "",
+   "package": 0,
+   "siblings": [
+    2
+   ]
+  },
+  {
+   "core": 4,
+   "cpu": 4,
+   "governor": "",
+   "package": 0,
+   "siblings": [
+    4
+   ]
+  },
+  {
+   "core": 6,
+   "cpu": 6,
+   "governor": "",
+   "package": 0,
+   "siblings": [
+    6
+   ]
+  },
+  {
+   "core": 8,
+   "cpu": 8,
+   "governor": "",
+   "package": 0,
+   "siblings": [
+    8
+   ]
+  },
+  {
+   "core": 10,
+   "cpu": 10,
+   "governor": "",
+   "package": 0,
+   "siblings": [
+    10
+   ]
+  }
+ ],
+ "virtual_dmi": true,
+ "vm": "unavailable",
+ "wsl": false
+}

@@ -1,0 +1,5 @@
+setting,updates,entries,saving,only8,saving_ok,cold_ok,page_misses,path_misses
+local,473,64,0.76460666,0.03597900,0,1,0,0
+local,473,112,0.87558051,0.00615262,0,1,0,0
+local,715,64,0.82588894,-0.03734266,0,1,0,0
+local,715,112,1.01411241,-0.01294813,1,1,0,0

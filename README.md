@@ -129,7 +129,8 @@ Repeated estimates still differed. I then [gave each vCPU thread
 one processor](engine/affinity/README.md) in Windows. At the default
 idle setting, moving the four backends still cost 21.46 µs per call.
 
-I [checked the kit on Ubuntu](engine/hosts/portable/README.md).
+I [checked the kit](engine/hosts/portable/README.md) and repeated
+[the three second-index tests on Ubuntu](engine/matches/ubuntu/README.md).
 I haven't run it on a [direct Linux boot](engine/hosts/portable/direct.md).
 Here's how I [keep the records across a reboot](engine/hosts/rounds/README.md).
 

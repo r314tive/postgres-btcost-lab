@@ -85,4 +85,4 @@ python3 -B figure.py --layout
 
 [Default](default/samples) · [Poll](poll/samples) ·
 [Predictions](tables/predictions.csv) · [Run on Linux](linux.md) ·
-[Earlier counts](../README.md)
+[Earlier counts](../README.md) · [Repeat on Ubuntu](../ubuntu/README.md#two-insert-orders)
