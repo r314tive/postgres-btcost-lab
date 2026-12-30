@@ -22,6 +22,7 @@ TASKS = (
     ("wakeup",("check_wake.py",)),
     ("spare",("check_jobs.py","figure.py")),
     ("spare/ends",("check_ends.py",)),
+    ("affinity",("check_host.py","references.py","figure.py")),
 )
 
 

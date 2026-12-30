@@ -109,7 +109,11 @@ I also tried [moving two low-priority loops](engine/spare/README.md).
 With four readers free to run on six CPUs, the two thresholds
 saved 0.42 µs on Packed at the default setting and 2.03 with
 polling. I [included the decision](engine/hosts/costs.md).
-Repeated estimates still differed. I [checked the kit on Ubuntu](engine/hosts/portable/README.md).
+Repeated estimates still differed. I then [gave each vCPU thread
+one processor](engine/affinity/README.md) in Windows. At the default
+idle setting, moving the four backends still cost 21.46 µs per call.
+
+I [checked the kit on Ubuntu](engine/hosts/portable/README.md).
 I haven't run it on a [direct Linux boot](engine/hosts/portable/direct.md).
 
 [One block on unmodified PostgreSQL](engine/placement/one.md) · [One to twelve readers](engine/scaling/README.md) · [What the choice cost](engine/rotation/README.md#what-did-the-choice-cost) · [Including training](engine/scaling/results.md#at-100-million-calls) · [Change the comparison offline](engine/scaling/readers.html)

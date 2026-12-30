@@ -23,6 +23,7 @@ on the first call. I kept that call in the next test.
 | Can I take the same programs to a second machine? | [Three runs on Ubuntu](hosts/portable/README.md), [one file](hosts/ready/one.md) |
 | When did the other process run? | [Guest scheduler events](wakeup/README.md) |
 | Which guest CPUs have to stay busy? | [Moving two low-priority loops](spare/README.md), [client or server](spare/ends/README.md) |
+| What if each vCPU thread gets one processor? | [Six schedules on Windows](affinity/README.md), [three baselines](affinity/references.md) |
 
 The commands below cover the first experiment. Each follow-up has its
 own inputs and checks. All patches are experimental.

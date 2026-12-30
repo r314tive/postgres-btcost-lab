@@ -39,7 +39,8 @@ average in the default guest and 5.99 with polling.
 
 I also [traced the wakeups](../wakeup/README.md). In a separate
 [test with two low-priority loops](../spare/README.md) it mattered
-which guest CPUs I kept busy.
+which guest CPUs I kept busy. I also [restricted the QEMU threads](../affinity/README.md)
+in Windows with Linux back at the default idle setting.
 
 ## Choosing an index
 
