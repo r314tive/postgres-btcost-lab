@@ -7,8 +7,8 @@ from statistics import fmean
 from tempfile import TemporaryDirectory
 import json
 
-import measure as m
-from measure import COUNTS, UPDATES, STAGES, STATS, CONTROL, require, digest
+import analyze_column as m
+from analyze_column import COUNTS, UPDATES, STAGES, STATS, CONTROL, require, digest
 from estimate import columns, subtract
 from rebuild import save
 import processor

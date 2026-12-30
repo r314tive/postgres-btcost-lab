@@ -6,7 +6,7 @@ import re
 import struct
 import tarfile
 
-import measure as m
+import analyze_column as m
 import check_limit as c
 
 
