@@ -1,0 +1,2092 @@
+{
+ "kernel": "6.8.0-163-generic",
+ "idle": "poll",
+ "source": "c425b0f61c021f6c2a7bbceedd89d3e823546eb5e398d8126bdbd932d0e3e9a2",
+ "reader": "bd1616596dc91c6af45384536383ffac337183a74f3335c0e6c050cac9fdafa5",
+ "cpus": [
+  4,
+  5,
+  6,
+  7
+ ],
+ "programs": {
+  "native": "1f037facee36e7ecc8ceb13d2b7e4e19a919af6f5dfe8e276b5d8a8f08a5aace",
+  "pgbench": "43df61dd9ba9b7966b2fde377dac33bb210a1ea9f110b28686cf5b4a93365dc4"
+ },
+ "observations": [
+  {
+   "server": 4,
+   "rows": [
+    {
+     "name": "Same",
+     "client": 4,
+     "loops": [],
+     "window_ns": 146080000,
+     "wall_ns": 143018900,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.014 ms\ninitial connection time = 1.537 ms\ntps = 73473.766192 (without initial connection time)\n"
+    },
+    {
+     "name": "Apart",
+     "client": 5,
+     "loops": [],
+     "window_ns": 121716100,
+     "wall_ns": 118655600,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.011 ms\ninitial connection time = 0.959 ms\ntps = 87329.380223 (without initial connection time)\n"
+    },
+    {
+     "name": "Both",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 123766
+      },
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 53632
+      }
+     ],
+     "window_ns": 206835800,
+     "wall_ns": 199635100,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.019 ms\ninitial connection time = 3.989 ms\ntps = 53505.406721 (without initial connection time)\n"
+    },
+    {
+     "name": "Spare",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 83072
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 82735
+      }
+     ],
+     "window_ns": 83413100,
+     "wall_ns": 77260100,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 0.913 ms\ntps = 136418.203645 (without initial connection time)\n"
+    },
+    {
+     "name": "Server",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 166800
+      },
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 46675
+      }
+     ],
+     "window_ns": 167163600,
+     "wall_ns": 160265000,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.015 ms\ninitial connection time = 3.894 ms\ntps = 67705.265438 (without initial connection time)\n"
+    },
+    {
+     "name": "Client",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 49369
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 113087
+      }
+     ],
+     "window_ns": 113958600,
+     "wall_ns": 106493800,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.010 ms\ninitial connection time = 0.848 ms\ntps = 97902.919465 (without initial connection time)\n"
+    },
+    {
+     "name": "Apart",
+     "client": 5,
+     "loops": [],
+     "window_ns": 100304200,
+     "wall_ns": 97244800,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.009 ms\ninitial connection time = 0.935 ms\ntps = 106972.465287 (without initial connection time)\n"
+    },
+    {
+     "name": "Spare",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 86502
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 86287
+      }
+     ],
+     "window_ns": 86832000,
+     "wall_ns": 79704500,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.008 ms\ninitial connection time = 0.901 ms\ntps = 131964.422392 (without initial connection time)\n"
+    },
+    {
+     "name": "Same",
+     "client": 4,
+     "loops": [],
+     "window_ns": 145512200,
+     "wall_ns": 142454900,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.014 ms\ninitial connection time = 0.836 ms\ntps = 72200.080864 (without initial connection time)\n"
+    },
+    {
+     "name": "Client",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 48760
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 111909
+      }
+     ],
+     "window_ns": 112464800,
+     "wall_ns": 106709400,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.010 ms\ninitial connection time = 0.857 ms\ntps = 98317.782737 (without initial connection time)\n"
+    },
+    {
+     "name": "Both",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 111893
+      },
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 59483
+      }
+     ],
+     "window_ns": 209202700,
+     "wall_ns": 203958200,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.019 ms\ninitial connection time = 3.985 ms\ntps = 52588.401102 (without initial connection time)\n"
+    },
+    {
+     "name": "Server",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 161467
+      },
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 42075
+      }
+     ],
+     "window_ns": 161823300,
+     "wall_ns": 155816500,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.015 ms\ninitial connection time = 2.324 ms\ntps = 67752.054581 (without initial connection time)\n"
+    },
+    {
+     "name": "Spare",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 84349
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 84158
+      }
+     ],
+     "window_ns": 84775600,
+     "wall_ns": 79523000,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.008 ms\ninitial connection time = 0.885 ms\ntps = 132756.286010 (without initial connection time)\n"
+    },
+    {
+     "name": "Client",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 49393
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 112665
+      }
+     ],
+     "window_ns": 113469100,
+     "wall_ns": 106044800,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.010 ms\ninitial connection time = 0.955 ms\ntps = 98462.023198 (without initial connection time)\n"
+    },
+    {
+     "name": "Apart",
+     "client": 5,
+     "loops": [],
+     "window_ns": 107975600,
+     "wall_ns": 104913400,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.010 ms\ninitial connection time = 0.979 ms\ntps = 99423.344601 (without initial connection time)\n"
+    },
+    {
+     "name": "Server",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 175093
+      },
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 44807
+      }
+     ],
+     "window_ns": 175597100,
+     "wall_ns": 168641900,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.016 ms\ninitial connection time = 3.920 ms\ntps = 64165.495646 (without initial connection time)\n"
+    },
+    {
+     "name": "Same",
+     "client": 4,
+     "loops": [],
+     "window_ns": 119323400,
+     "wall_ns": 116263700,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.011 ms\ninitial connection time = 0.848 ms\ntps = 89242.686562 (without initial connection time)\n"
+    },
+    {
+     "name": "Both",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 108860
+      },
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 58793
+      }
+     ],
+     "window_ns": 204503900,
+     "wall_ns": 197677300,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.018 ms\ninitial connection time = 3.919 ms\ntps = 54076.854025 (without initial connection time)\n"
+    },
+    {
+     "name": "Client",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 69579
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 137131
+      }
+     ],
+     "window_ns": 137764400,
+     "wall_ns": 133365000,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.013 ms\ninitial connection time = 0.926 ms\ntps = 79185.341210 (without initial connection time)\n"
+    },
+    {
+     "name": "Server",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 158969
+      },
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 43142
+      }
+     ],
+     "window_ns": 159301800,
+     "wall_ns": 154844600,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.014 ms\ninitial connection time = 3.946 ms\ntps = 69880.713622 (without initial connection time)\n"
+    },
+    {
+     "name": "Spare",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 103478
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 103142
+      }
+     ],
+     "window_ns": 103806100,
+     "wall_ns": 96674600,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.009 ms\ninitial connection time = 0.931 ms\ntps = 108111.614431 (without initial connection time)\n"
+    },
+    {
+     "name": "Both",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 108377
+      },
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 58169
+      }
+     ],
+     "window_ns": 203765400,
+     "wall_ns": 196459500,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.018 ms\ninitial connection time = 3.950 ms\ntps = 54143.610513 (without initial connection time)\n"
+    },
+    {
+     "name": "Apart",
+     "client": 5,
+     "loops": [],
+     "window_ns": 96324400,
+     "wall_ns": 93264900,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.009 ms\ninitial connection time = 0.907 ms\ntps = 111597.178823 (without initial connection time)\n"
+    },
+    {
+     "name": "Same",
+     "client": 4,
+     "loops": [],
+     "window_ns": 141530300,
+     "wall_ns": 138469300,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.013 ms\ninitial connection time = 0.832 ms\ntps = 74213.705787 (without initial connection time)\n"
+    },
+    {
+     "name": "Server",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 153072
+      },
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 53466
+      }
+     ],
+     "window_ns": 153428500,
+     "wall_ns": 145741000,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.013 ms\ninitial connection time = 3.927 ms\ntps = 74627.979522 (without initial connection time)\n"
+    },
+    {
+     "name": "Both",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 92921
+      },
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 61392
+      }
+     ],
+     "window_ns": 193774200,
+     "wall_ns": 187625800,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.018 ms\ninitial connection time = 3.791 ms\ntps = 56161.160065 (without initial connection time)\n"
+    },
+    {
+     "name": "Client",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 51620
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 115235
+      }
+     ],
+     "window_ns": 115789000,
+     "wall_ns": 111435800,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.010 ms\ninitial connection time = 0.931 ms\ntps = 95898.424389 (without initial connection time)\n"
+    },
+    {
+     "name": "Same",
+     "client": 4,
+     "loops": [],
+     "window_ns": 81037500,
+     "wall_ns": 77977900,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 0.537 ms\ntps = 133684.477895 (without initial connection time)\n"
+    },
+    {
+     "name": "Spare",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 74256
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 73932
+      }
+     ],
+     "window_ns": 74758700,
+     "wall_ns": 67285100,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.006 ms\ninitial connection time = 0.977 ms\ntps = 159073.555612 (without initial connection time)\n"
+    },
+    {
+     "name": "Apart",
+     "client": 5,
+     "loops": [],
+     "window_ns": 93200200,
+     "wall_ns": 90140800,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.009 ms\ninitial connection time = 0.677 ms\ntps = 115521.463888 (without initial connection time)\n"
+    },
+    {
+     "name": "Both",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 80983
+      },
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 78301
+      }
+     ],
+     "window_ns": 197606700,
+     "wall_ns": 191074900,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.018 ms\ninitial connection time = 3.858 ms\ntps = 56034.651829 (without initial connection time)\n"
+    },
+    {
+     "name": "Same",
+     "client": 4,
+     "loops": [],
+     "window_ns": 109936900,
+     "wall_ns": 106877500,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.010 ms\ninitial connection time = 0.597 ms\ntps = 96820.417490 (without initial connection time)\n"
+    },
+    {
+     "name": "Server",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 146064
+      },
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 47580
+      }
+     ],
+     "window_ns": 146513900,
+     "wall_ns": 140580600,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.013 ms\ninitial connection time = 3.818 ms\ntps = 75282.497572 (without initial connection time)\n"
+    },
+    {
+     "name": "Apart",
+     "client": 5,
+     "loops": [],
+     "window_ns": 120240500,
+     "wall_ns": 117224800,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.011 ms\ninitial connection time = 1.043 ms\ntps = 88415.766299 (without initial connection time)\n"
+    },
+    {
+     "name": "Client",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 60044
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 146320
+      }
+     ],
+     "window_ns": 146917900,
+     "wall_ns": 141836900,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.014 ms\ninitial connection time = 0.676 ms\ntps = 73491.045116 (without initial connection time)\n"
+    },
+    {
+     "name": "Spare",
+     "client": 5,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 119746
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 119483
+      }
+     ],
+     "window_ns": 120090500,
+     "wall_ns": 113964600,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.011 ms\ninitial connection time = 1.035 ms\ntps = 91365.920512 (without initial connection time)\n"
+    }
+   ]
+  },
+  {
+   "server": 5,
+   "rows": [
+    {
+     "name": "Spare",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 88189
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 87908
+      }
+     ],
+     "window_ns": 88533500,
+     "wall_ns": 80607500,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 0.958 ms\ntps = 136496.410144 (without initial connection time)\n"
+    },
+    {
+     "name": "Client",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 58361
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 118837
+      }
+     ],
+     "window_ns": 119894700,
+     "wall_ns": 111531000,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.011 ms\ninitial connection time = 0.816 ms\ntps = 92642.344963 (without initial connection time)\n"
+    },
+    {
+     "name": "Apart",
+     "client": 4,
+     "loops": [],
+     "window_ns": 97818100,
+     "wall_ns": 94758700,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.009 ms\ninitial connection time = 0.953 ms\ntps = 109802.026945 (without initial connection time)\n"
+    },
+    {
+     "name": "Server",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 164104
+      },
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 46571
+      }
+     ],
+     "window_ns": 164428400,
+     "wall_ns": 156814200,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.015 ms\ninitial connection time = 3.936 ms\ntps = 68939.367826 (without initial connection time)\n"
+    },
+    {
+     "name": "Same",
+     "client": 5,
+     "loops": [],
+     "window_ns": 140906800,
+     "wall_ns": 137846400,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.013 ms\ninitial connection time = 0.852 ms\ntps = 74671.445639 (without initial connection time)\n"
+    },
+    {
+     "name": "Both",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 105919
+      },
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 55840
+      }
+     ],
+     "window_ns": 201769200,
+     "wall_ns": 195527100,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.019 ms\ninitial connection time = 3.924 ms\ntps = 53834.351700 (without initial connection time)\n"
+    },
+    {
+     "name": "Apart",
+     "client": 4,
+     "loops": [],
+     "window_ns": 97169400,
+     "wall_ns": 94110000,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.009 ms\ninitial connection time = 0.952 ms\ntps = 110724.804571 (without initial connection time)\n"
+    },
+    {
+     "name": "Spare",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 104227
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 103900
+      }
+     ],
+     "window_ns": 104573300,
+     "wall_ns": 98200900,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.009 ms\ninitial connection time = 1.021 ms\ntps = 106406.750444 (without initial connection time)\n"
+    },
+    {
+     "name": "Same",
+     "client": 5,
+     "loops": [],
+     "window_ns": 91807600,
+     "wall_ns": 88747800,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.008 ms\ninitial connection time = 0.630 ms\ntps = 118010.809790 (without initial connection time)\n"
+    },
+    {
+     "name": "Client",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 72439
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 161015
+      }
+     ],
+     "window_ns": 161767000,
+     "wall_ns": 154939000,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.015 ms\ninitial connection time = 1.010 ms\ntps = 66885.605549 (without initial connection time)\n"
+    },
+    {
+     "name": "Both",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 116243
+      },
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 83069
+      }
+     ],
+     "window_ns": 240672100,
+     "wall_ns": 233533400,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.022 ms\ninitial connection time = 3.769 ms\ntps = 45886.504320 (without initial connection time)\n"
+    },
+    {
+     "name": "Server",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 175283
+      },
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 56540
+      }
+     ],
+     "window_ns": 175946800,
+     "wall_ns": 168512100,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.016 ms\ninitial connection time = 3.728 ms\ntps = 62976.257951 (without initial connection time)\n"
+    },
+    {
+     "name": "Same",
+     "client": 5,
+     "loops": [],
+     "window_ns": 141691400,
+     "wall_ns": 138633400,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.013 ms\ninitial connection time = 1.026 ms\ntps = 74364.370543 (without initial connection time)\n"
+    },
+    {
+     "name": "Apart",
+     "client": 4,
+     "loops": [],
+     "window_ns": 74224900,
+     "wall_ns": 71165000,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 0.950 ms\ntps = 148242.584165 (without initial connection time)\n"
+    },
+    {
+     "name": "Both",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 110707
+      },
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 59123
+      }
+     ],
+     "window_ns": 207100400,
+     "wall_ns": 200914000,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.019 ms\ninitial connection time = 4.150 ms\ntps = 53192.904067 (without initial connection time)\n"
+    },
+    {
+     "name": "Spare",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 103650
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 103131
+      }
+     ],
+     "window_ns": 104131300,
+     "wall_ns": 95844200,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.009 ms\ninitial connection time = 1.015 ms\ntps = 109181.033071 (without initial connection time)\n"
+    },
+    {
+     "name": "Server",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 163410
+      },
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 47077
+      }
+     ],
+     "window_ns": 163838500,
+     "wall_ns": 155767700,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.014 ms\ninitial connection time = 3.921 ms\ntps = 69441.551046 (without initial connection time)\n"
+    },
+    {
+     "name": "Client",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 33418
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 92408
+      }
+     ],
+     "window_ns": 93036500,
+     "wall_ns": 85890900,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.008 ms\ninitial connection time = 0.645 ms\ntps = 121630.826117 (without initial connection time)\n"
+    },
+    {
+     "name": "Both",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 112270
+      },
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 60498
+      }
+     ],
+     "window_ns": 211488800,
+     "wall_ns": 204293400,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.019 ms\ninitial connection time = 3.914 ms\ntps = 51974.511699 (without initial connection time)\n"
+    },
+    {
+     "name": "Same",
+     "client": 5,
+     "loops": [],
+     "window_ns": 144217700,
+     "wall_ns": 141156800,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.014 ms\ninitial connection time = 1.122 ms\ntps = 73249.340756 (without initial connection time)\n"
+    },
+    {
+     "name": "Server",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 111604
+      },
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 43077
+      }
+     ],
+     "window_ns": 112026200,
+     "wall_ns": 104723200,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.009 ms\ninitial connection time = 3.797 ms\ntps = 105429.625725 (without initial connection time)\n"
+    },
+    {
+     "name": "Apart",
+     "client": 4,
+     "loops": [],
+     "window_ns": 70135600,
+     "wall_ns": 67075700,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.006 ms\ninitial connection time = 0.683 ms\ntps = 157348.984312 (without initial connection time)\n"
+    },
+    {
+     "name": "Client",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 42409
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 113845
+      }
+     ],
+     "window_ns": 114391900,
+     "wall_ns": 109193800,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.010 ms\ninitial connection time = 0.630 ms\ntps = 96640.766941 (without initial connection time)\n"
+    },
+    {
+     "name": "Spare",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 145591
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 145236
+      }
+     ],
+     "window_ns": 146077600,
+     "wall_ns": 138377900,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.013 ms\ninitial connection time = 1.061 ms\ntps = 74886.173017 (without initial connection time)\n"
+    },
+    {
+     "name": "Server",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 152170
+      },
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 49541
+      }
+     ],
+     "window_ns": 152530700,
+     "wall_ns": 144962900,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.013 ms\ninitial connection time = 3.806 ms\ntps = 74972.634988 (without initial connection time)\n"
+    },
+    {
+     "name": "Both",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 71947
+      },
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 76862
+      }
+     ],
+     "window_ns": 188309700,
+     "wall_ns": 180237500,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.017 ms\ninitial connection time = 3.778 ms\ntps = 58595.695560 (without initial connection time)\n"
+    },
+    {
+     "name": "Client",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 44520
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 124302
+      }
+     ],
+     "window_ns": 124912800,
+     "wall_ns": 118203300,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.011 ms\ninitial connection time = 0.975 ms\ntps = 87142.172454 (without initial connection time)\n"
+    },
+    {
+     "name": "Same",
+     "client": 5,
+     "loops": [],
+     "window_ns": 74541700,
+     "wall_ns": 71481500,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.007 ms\ninitial connection time = 0.636 ms\ntps = 147444.781929 (without initial connection time)\n"
+    },
+    {
+     "name": "Spare",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 104141
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 103866
+      }
+     ],
+     "window_ns": 104582200,
+     "wall_ns": 97381200,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.009 ms\ninitial connection time = 0.698 ms\ntps = 107122.580369 (without initial connection time)\n"
+    },
+    {
+     "name": "Apart",
+     "client": 4,
+     "loops": [],
+     "window_ns": 99190900,
+     "wall_ns": 96131100,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.009 ms\ninitial connection time = 0.983 ms\ntps = 108521.074793 (without initial connection time)\n"
+    },
+    {
+     "name": "Client",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 71213
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 140056
+      }
+     ],
+     "window_ns": 140877900,
+     "wall_ns": 133586100,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.013 ms\ninitial connection time = 0.945 ms\ntps = 77313.809019 (without initial connection time)\n"
+    },
+    {
+     "name": "Server",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 163438
+      },
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 45262
+      }
+     ],
+     "window_ns": 163828900,
+     "wall_ns": 159430800,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.015 ms\ninitial connection time = 3.916 ms\ntps = 67716.268834 (without initial connection time)\n"
+    },
+    {
+     "name": "Spare",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 6,
+       "observed": [
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 104482
+      },
+      {
+       "cpu": 7,
+       "observed": [
+        [
+         7,
+         5
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 104151
+      }
+     ],
+     "window_ns": 104959200,
+     "wall_ns": 97407000,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.009 ms\ninitial connection time = 0.938 ms\ntps = 107307.651036 (without initial connection time)\n"
+    },
+    {
+     "name": "Both",
+     "client": 4,
+     "loops": [
+      {
+       "cpu": 4,
+       "observed": [
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 111994
+      },
+      {
+       "cpu": 5,
+       "observed": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "exit": -15,
+       "cpu_us": 61401
+      }
+     ],
+     "window_ns": 211388800,
+     "wall_ns": 206908300,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.019 ms\ninitial connection time = 3.905 ms\ntps = 52045.383574 (without initial connection time)\n"
+    },
+    {
+     "name": "Apart",
+     "client": 4,
+     "loops": [],
+     "window_ns": 93995500,
+     "wall_ns": 90935700,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.009 ms\ninitial connection time = 1.004 ms\ntps = 114742.059849 (without initial connection time)\n"
+    },
+    {
+     "name": "Same",
+     "client": 5,
+     "loops": [],
+     "window_ns": 108674400,
+     "wall_ns": 105613600,
+     "report": "pgbench (20devel)\ntransaction type: -\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nnumber of transactions per client: 10000\nnumber of transactions actually processed: 10000/10000\nnumber of failed transactions: 0 (0.000%)\nlatency average = 0.010 ms\ninitial connection time = 0.838 ms\ntps = 98758.604343 (without initial connection time)\n"
+    }
+   ]
+  }
+ ]
+}

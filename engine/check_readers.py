@@ -21,6 +21,7 @@ TASKS = (
     ("hosts/ready",()),
     ("wakeup",("check_wake.py",)),
     ("spare",("check_jobs.py","figure.py")),
+    ("spare/ends",("check_ends.py",)),
 )
 
 

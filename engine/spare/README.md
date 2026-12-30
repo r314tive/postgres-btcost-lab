@@ -84,6 +84,10 @@ inside the timed blocks. Moving a loop changes contention and
 scheduling too. This doesn't measure VM exit time or predict a
 [direct Linux run](../hosts/ready/one.md).
 
+With [pgbench and one connection](ends/README.md), I also moved
+one loop at a time. Moving both saved more than the two individual
+savings added together at the default idle setting.
+
 ## Check the records
 
 I used 576 Workbench clusters, 73,728 blocks and 70,778,880 calls
