@@ -22,13 +22,16 @@ Ubuntu. Check both file hashes before using either. The SHA-256
 of `extra-linux.zip` is
 
 ```text
-7eb215963527b3f074a865b49d37730ebbdbc1b4b675b65a95bc856de907ee05
+d2344fd9e6c0005d47cea0a05779eaafb327a03a683af3941532e2dcfbf1d00c
 ```
 
 ```sh
 python3 -I -B -m zipfile -e extra-linux.zip .
 sha256sum --quiet -c SHA256SUMS
 ```
+
+The earlier ZIP starting with `7eb21596` has a [sort error](layout/pilot.md)
+in the layout test. I changed only `heap_order.py` inside the ZIP.
 
 That gives me [probe.py](probe.py), the Linux kit, the
 [ANALYZE test](limit/plan.md), the [two layouts](layout/plan.md)

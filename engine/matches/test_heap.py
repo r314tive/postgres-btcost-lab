@@ -1,3 +1,4 @@
+from hashlib import sha256
 from itertools import product
 from unittest import TestCase
 from copy import deepcopy
@@ -13,7 +14,12 @@ def observed(n,close):
         slot = order.get(i,i)-1
         return [i,f"({slot//70},{slot%70+1})"]
     codes = [7]+[i for i in range(12,2000) if ((i-12)*719)%1988<n-1]
-    return dict(rows=12000,distinct=12000,correct=12000,writing=True,freq=n/12000,
+    physical = [0]*12000
+    for i in range(1,12001):
+        physical[order.get(i,i)-1] = str(i)
+    physical.remove("9")
+    return dict(order_sha=sha256(",".join(physical).encode()).hexdigest(),
+                rows=12000,distinct=12000,correct=12000,writing=True,freq=n/12000,
                 matches=[row(i) for i in codes],cold=[row(8)])
 
 
@@ -27,17 +33,24 @@ class Layout(TestCase):
             self.assertEqual([seats.get(i,i) for i in g.candidates(n)],list(range(12,n+11)))
             a,b = (observed(n,flag) for flag in (True,False))
             self.assertEqual([row[0] for row in a["matches"]],[row[0] for row in b["matches"]])
-            self.assertEqual(g.count_pages(a,n)["pages"],1 if n==32 else 2)
-            self.assertEqual(g.count_pages(b,n)["pages"],22 if n==32 else 29)
+            self.assertEqual(g.count_pages(a,n,"close")["pages"],1 if n==32 else 2)
+            self.assertEqual(g.count_pages(b,n,"spread")["pages"],22 if n==32 else 29)
 
     def test_wrong_table(self):
         data = observed(64,False)
         for key,value in (("freq",65/12000),("writing",False),("correct",11999),("distinct",11998)):
-            self.assertRaises(ValueError,g.count_pages,data|{key:value},64)
+            self.assertRaises(ValueError,g.count_pages,data|{key:value},64,"spread")
         for i,v in ((0,8),(1,"(0,7)"),(1,"(0,-1)")):
             damaged = deepcopy(data)
             damaged["matches"][2][i] = v
-            self.assertRaises(ValueError,g.count_pages,damaged,64)
+            self.assertRaises(ValueError,g.count_pages,damaged,64,"spread")
+
+    def test_mislabeled_order(self):
+        for layout in ("close","spread"):
+            sample = observed(32,layout!="close")
+            with self.assertRaisesRegex(ValueError,"heap order"):
+                g.count_pages(sample,32,layout)
+        self.assertRaises(ValueError,g.order_digest,"unknown")
 
     def test_only_order_changes(self):
         count = 0
@@ -47,7 +60,9 @@ class Layout(TestCase):
             for name,body in files.items():
                 if "close-" in name:
                     spread = files[name.replace("close-","spread-")]
-                    copy = re.sub(rb"ORDER BY CASE i .*? ELSE i END;",b"ORDER BY i;",body)
+                    copy = re.sub(rb"ORDER BY CASE i .*? ELSE i END;",b"ORDER BY g.i;",body)
+                    self.assertIn(b"AS g(i) ORDER BY g.i;",spread)
+                    self.assertNotIn(b"ORDER BY i;",spread)
                     self.assertEqual(copy,spread)
                     self.assertEqual(body.count(b" WHEN ")-spread.count(b" WHEN "),216)
                     self.assertLess(body.index(b"STEP rotate"),body.index(b"STEP layout"))

@@ -38,6 +38,8 @@ SELECT json_build_object(
        AND ver=CASE WHEN i=9 THEN 3199
                     WHEN i BETWEEN 12 AND 1999 AND mod((i-12)*719,1988)<@extra THEN 7
                     WHEN i>2000 THEN i+100000 ELSE i END),
+    'order_sha', encode(sha256(convert_to(
+        string_agg(i::text, ',' ORDER BY loc::tid) FILTER (WHERE i<>9), 'UTF8')), 'hex'),
     'matches', json_agg(json_build_array(i,loc) ORDER BY i) FILTER (WHERE ver=7),
     'cold', json_agg(json_build_array(i,loc) ORDER BY i) FILTER (WHERE ver=8),
     'freq', (SELECT most_common_freqs[array_position(most_common_vals::text::int[],7)]::float8
@@ -88,7 +90,8 @@ def inputs(stage):
         where = b"\\echo :wire_result\n"
         require(all(body.count(t)==1 for t in (marker,before,where,f"FOR i IN 1..{u} LOOP".encode())),
                 "template")
-        key = "i" if s=="spread" else order
+        # CASE ... ELSE i END can itself be named i. Sort by the input column.
+        key = "g.i" if s=="spread" else order
         query = body.replace(marker,f"mod((i-12)*719,1988)<{n-1} THEN 7".encode())
         query = query.replace(before,("AS g(i) ORDER BY "+key+";").encode())
         audit = OBSERVE.replace("@extra",str(n-1)).encode()
@@ -109,10 +112,19 @@ def suite():
                       w.check_rotate.price.ADDED)
 
 
-def count_pages(observation,n):
+def order_digest(layout):
+    """Only code 9 has a new visible version by the time we read the table."""
+    require(layout in LAYOUTS,"unknown layout")
+    order = seats() if layout=="close" else {}
+    ids = sorted(range(1,12001),key=lambda i:order.get(i,i))
+    return digest(",".join(str(i) for i in ids if i!=9).encode())
+
+
+def count_pages(observation,n,layout):
     r = observation
     require(r["rows"]==r["distinct"]==r["correct"]==12000 and r["writing"] is True,
             "logical table or writer")
+    require(r["order_sha"]==order_digest(layout),"heap order")
     require(isinstance(r["freq"],float) and isfinite(r["freq"]) and abs(r["freq"]*12000-n)<.001,
             "frequency")
     require([i for i,_ in r["matches"]]==[7,*sorted(candidates(n))]
@@ -131,7 +143,7 @@ def inspect(job,stage,host,bins):
     steps = job["catalog"]["steps"]
     data = steps["rotate"]
     require(data["cpus"]==host["cpus"] and steps["readstate"]["writer"],"workload")
-    counts = count_pages(steps["layout"],n)
+    counts = count_pages(steps["layout"],n,s)
     for k,index,removed in (("hot_force_ver","acct_ver",n-1),("cold_force_ver","acct_ver",0),
                             ("hot_force_u","acct_u",0),("cold_force_u","acct_u",0)):
         plan = job["plans"][k]["Plan"]

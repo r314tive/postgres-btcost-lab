@@ -10,7 +10,7 @@ HOSTS = HERE.parent/"hosts"
 FILES = (HOSTS/"btcost-linux.tar.gz",HERE/"probe.py",HERE/"analyze_column.py",
          HERE/"check_matches.py",HERE/"check_limit.py",HOSTS/"processor.py",
          HERE/"heap_order.py",HERE/"check_heap.py")
-EXPECTED = "7eb215963527b3f074a865b49d37730ebbdbc1b4b675b65a95bc856de907ee05"
+EXPECTED = "d2344fd9e6c0005d47cea0a05779eaafb327a03a683af3941532e2dcfbf1d00c"
 
 
 def build():
