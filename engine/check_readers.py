@@ -28,6 +28,7 @@ TASKS = (
     ("spare",("check_jobs.py","figure.py")),
     ("spare/ends",("check_ends.py",)),
     ("affinity",("check_host.py","references.py","figure.py")),
+    ("matches/cores",("-I check_cores.py","-I plot_cores.py")),
     ("matches",("check_matches.py","after.py","pace.py","figure.py",
                 "after_restart.py","figure.py --limit","refresh.py","same.py",
                 "check_heap.py","figure.py --layout","check_ubuntu.py","same.py --ubuntu")),

@@ -25,6 +25,25 @@ class Contrasts(TestCase):
         with self.assertRaisesRegex(ValueError,"positive"):
             list(c.series(data))
 
+    def test_fraction_of_each_boot(self):
+        obs = {}
+        for i,t in enumerate(c.ROUNDS):
+            for mix in c.MIXES:
+                for s in c.SETTINGS:
+                    base = 1 if i%2 else 4
+                    saved = .5 if s=="P6" else .25*base
+                    obs[s,t,mix] = dict(native=base,live=base-saved)
+        rows = list(c.shares(obs))
+        self.assertEqual(len(rows),24)
+        idx = {r["contrast"]:r for r in rows if r["mix"]=="packed"}
+        self.assertEqual(idx["P6"]["value"],31.25)
+        diff = idx["P_difference"]
+        self.assertEqual((diff["r1"],diff["r2"],diff["value"]),(12.5,-25,-6.25))
+        self.assertEqual((diff["positive"],diff["unit"]),(3,"points"))
+        obs["D3","v1","even"]["live"] = 0
+        with self.assertRaisesRegex(ValueError,"positive times"):
+            list(c.shares(obs))
+
     def test_boot_order(self):
         def time(n):
             return dict(monotonic_ns=n,utc=f"2026-01-02T10:00:{n:02d}+00:00")

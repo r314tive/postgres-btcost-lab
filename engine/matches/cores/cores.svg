@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="384" viewBox="0 0 880 384" role="img" aria-labelledby="name detail">
+<title id="name">Six vCPU threads on three cores compared with six</title>
+<desc id="detail">Change in time on PostgreSQL, %. 1. Default +14.1%, poll +89.2%. 2. Default +13.0%, poll +90.0%. 3. Default +15.6%, poll +92.9%. 4. Default +13.9%, poll +91.7%. 5. Default +12.8%, poll +90.7%. 6. Default +13.1%, poll +87.2%. Change in saving, µs per call. 1. Default +0.268, poll +0.924. 2. Default +0.426, poll +1.062. 3. Default +0.299, poll +1.325. 4. Default +0.036, poll +1.131. 5. Default −0.605, poll +1.105. 6. Default +0.582, poll +0.828.</desc>
+<style>
+text{font:15px system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;fill:#162c33;text-anchor:middle}
+.title{font-size:18px;font-weight:625}.small{fill:#465d65;font-size:14px}.num{font-weight:620}
+.paper{fill:white}.grid{stroke:#dbe4e5;stroke-width:1}.zero{stroke:#708487;stroke-width:1.3}
+.left{fill:#345f95}.right{fill:#a43f21}.bar{fill:none;stroke-width:1.9}.bar.left{stroke:#345f95}.bar.right{stroke:#a43f21}
+@media (prefers-color-scheme:dark) {
+text{fill:#e2ebec}.small{fill:#c0d0d5}.paper{fill:#101519}.grid{stroke:#2e4144}
+.zero{stroke:#91a5a8}.bar.left{stroke:#94c5ff}.bar.right{stroke:#ffb390}
+.left{fill:#94c5ff}.right{fill:#ffb390}}
+</style>
+<rect width="880" height="384" class="paper"/>
+<text x="440.00" y="26" class="title">Six vCPU threads on three cores compared with six</text>
+<circle cx="344.00" cy="48" r="5" class="left"/>
+<text x="386.00" y="53" class="num left">Default</text>
+<path d="M457.00 42l6 6-6 6-6-6z" class="right"/>
+<text x="507.00" y="53" class="num right">idle=poll</text>
+<text x="235.00" y="83" class="num">Change in time on PostgreSQL, %</text>
+<path d="M68.00 102v195" class="zero"/>
+<text x="68.00" y="319" class="small">0</text>
+<path d="M134.80 102v195" class="grid"/>
+<text x="134.80" y="319" class="small">20</text>
+<path d="M201.60 102v195" class="grid"/>
+<text x="201.60" y="319" class="small">40</text>
+<path d="M268.40 102v195" class="grid"/>
+<text x="268.40" y="319" class="small">60</text>
+<path d="M335.20 102v195" class="grid"/>
+<text x="335.20" y="319" class="small">80</text>
+<path d="M402.00 102v195" class="grid"/>
+<text x="402.00" y="319" class="small">100</text>
+<text x="32.00" y="124" class="small">1</text>
+<path d="M115.02 115L366.07 123" class="zero"/>
+<circle cx="115.02" cy="115" r="5" class="left"/>
+<path d="M366.07 117l6 6-6 6-6-6z" class="right"/>
+<text x="32.00" y="156" class="small">2</text>
+<path d="M111.26 147L368.69 155" class="zero"/>
+<circle cx="111.26" cy="147" r="5" class="left"/>
+<path d="M368.69 149l6 6-6 6-6-6z" class="right"/>
+<text x="32.00" y="188" class="small">3</text>
+<path d="M119.96 179L378.17 187" class="zero"/>
+<circle cx="119.96" cy="179" r="5" class="left"/>
+<path d="M378.17 181l6 6-6 6-6-6z" class="right"/>
+<text x="32.00" y="220" class="small">4</text>
+<path d="M114.53 211L374.15 219" class="zero"/>
+<circle cx="114.53" cy="211" r="5" class="left"/>
+<path d="M374.15 213l6 6-6 6-6-6z" class="right"/>
+<text x="32.00" y="252" class="small">5</text>
+<path d="M110.88 243L371.01 251" class="zero"/>
+<circle cx="110.88" cy="243" r="5" class="left"/>
+<path d="M371.01 245l6 6-6 6-6-6z" class="right"/>
+<text x="32.00" y="284" class="small">6</text>
+<path d="M111.71 275L359.36 283" class="zero"/>
+<circle cx="111.71" cy="275" r="5" class="left"/>
+<path d="M359.36 277l6 6-6 6-6-6z" class="right"/>
+<text x="136.00" y="359" class="small">Mean</text>
+<text x="220.00" y="359" class="num left">+13.7%</text>
+<text x="319.00" y="359" class="num right">+90.3%</text>
+<text x="670.00" y="83" class="num">Change in saving, µs per call</text>
+<path d="M503.00 102v195" class="grid"/>
+<text x="503.00" y="319" class="small">−1</text>
+<path d="M569.80 102v195" class="grid"/>
+<text x="569.80" y="319" class="small">−0.5</text>
+<path d="M636.60 102v195" class="zero"/>
+<text x="636.60" y="319" class="small">0</text>
+<path d="M703.40 102v195" class="grid"/>
+<text x="703.40" y="319" class="small">0.5</text>
+<path d="M770.20 102v195" class="grid"/>
+<text x="770.20" y="319" class="small">1</text>
+<path d="M837.00 102v195" class="grid"/>
+<text x="837.00" y="319" class="small">1.5</text>
+<text x="467.00" y="124" class="small">1</text>
+<path d="M672.42 115L760.05 123" class="zero"/>
+<circle cx="672.42" cy="115" r="5" class="left"/>
+<path d="M760.05 117l6 6-6 6-6-6z" class="right"/>
+<text x="467.00" y="156" class="small">2</text>
+<path d="M693.49 147L778.52 155" class="zero"/>
+<circle cx="693.49" cy="147" r="5" class="left"/>
+<path d="M778.52 149l6 6-6 6-6-6z" class="right"/>
+<text x="467.00" y="188" class="small">3</text>
+<path d="M676.50 179L813.65 187" class="zero"/>
+<circle cx="676.50" cy="179" r="5" class="left"/>
+<path d="M813.65 181l6 6-6 6-6-6z" class="right"/>
+<text x="467.00" y="220" class="small">4</text>
+<path d="M641.46 211L787.73 219" class="zero"/>
+<circle cx="641.46" cy="211" r="5" class="left"/>
+<path d="M787.73 213l6 6-6 6-6-6z" class="right"/>
+<text x="467.00" y="252" class="small">5</text>
+<path d="M555.78 243L784.22 251" class="zero"/>
+<circle cx="555.78" cy="243" r="5" class="left"/>
+<path d="M784.22 245l6 6-6 6-6-6z" class="right"/>
+<text x="467.00" y="284" class="small">6</text>
+<path d="M714.32 275L747.19 283" class="zero"/>
+<circle cx="714.32" cy="275" r="5" class="left"/>
+<path d="M747.19 277l6 6-6 6-6-6z" class="right"/>
+<text x="571.00" y="359" class="small">Mean</text>
+<text x="655.00" y="359" class="num left">+0.168</text>
+<text x="754.00" y="359" class="num right">+1.063</text>
+</svg>

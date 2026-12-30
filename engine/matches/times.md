@@ -93,5 +93,8 @@ That reader finished last or tied on 2,298 of 2,304 blocks.
 I see more time charged to that backend on the slower boots.
 I don't know how Windows placed the guest threads.
 
+I [repeated the test](cores/README.md) with one logical processor
+per vCPU thread and changed how many cores they shared.
+
 [The question and the prediction](plan.md) · [Results](README.md) ·
 [Each schedule](tables/prices.csv) · [Intervals](tables/estimates.csv)

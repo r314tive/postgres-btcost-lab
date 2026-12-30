@@ -64,7 +64,8 @@ I [changed the insert order](layout/README.md) and found 29 heap
 pages on one copy and two on the other, at both counts.
 
 I also saw [two speeds on the same guest](times.md#two-speeds)
-with polling. I kept all six boots.
+with polling. I kept all six boots. Then I [chose the host cores](cores/README.md)
+for the six QEMU threads and repeated the test.
 
 [Why did 125 matches trip a limit of 128?](limit/README.md)
 

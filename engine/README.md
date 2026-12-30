@@ -28,6 +28,7 @@ on the first call. I kept that call in the next test.
 | What carried over to Ubuntu? | [The same three index tests](matches/ubuntu/README.md), [change the ANALYZE frequency](matches/ubuntu/refresh.html) |
 | Why skip an index at 125 matches? | [ANALYZE and a limit of 128](matches/limit/README.md), [what it cost](matches/limit/times.md) |
 | What if each vCPU thread gets one processor? | [Six schedules on Windows](affinity/README.md), [three baselines](affinity/references.md) |
+| What if two vCPUs share a core? | [Six cores or three](matches/cores/README.md), [times and controls](matches/cores/times.md) |
 
 The commands below cover the first experiment. Each follow-up has its
 own inputs and checks. All patches are experimental.

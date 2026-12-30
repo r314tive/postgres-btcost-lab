@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 import json
 import sys
 
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 import core_masks as m
 from core_masks import require, HERE, SETTINGS
 
@@ -113,6 +114,22 @@ def series(observations):
                    positive=sum(x>0 for x in seq),**{f"r{i}":x for i,x in enumerate(seq,1)})
 
 
+def shares(observations):
+    """After looking at the times, express the saving as a fraction of Stock."""
+    for mix in MIXES:
+        levels = {}
+        for setting in SETTINGS:
+            rows = [observations[setting,t,mix] for t in ROUNDS]
+            require(all(r["native"]>0 and r["live"]>0 for r in rows),"positive times")
+            levels[setting] = tuple(100*(1-r["live"]/r["native"]) for r in rows)
+        for idle in "DP":
+            levels[idle+"_difference"] = subtract(levels[idle+"3"],levels[idle+"6"])
+        for name,seq in levels.items():
+            yield dict(mix=mix,contrast=name,unit="percent" if name in SETTINGS else "points",
+                       **columns("value",seq),positive=sum(x>0 for x in seq),
+                       **{f"r{i}":x for i,x in enumerate(seq,1)})
+
+
 def analyze(target):
     check_image(read(HERE/"image.json"))
     all_ids,all_times,stages,data,finish = set(),{},[],[],[]
@@ -132,10 +149,12 @@ def analyze(target):
     check_order(all_times)
     require(len(all_ids)==28 and len(data)==576 and len(finish)==96,"all records")
     require(sum(s["calls"] for s in stages if s["stage"]!="vcheck")==283115520,"measured calls")
-    estimates = list(series(summarize(data,finish)))
+    observations = summarize(data,finish)
+    estimates = list(series(observations))
     target.mkdir()
     for name,items in (("stages",stages),("prices",data),("pace",finish),("estimates",estimates)):
         save(target/(name+".csv"),items)
+    save(target/"share.csv",list(shares(observations)))
     print("Unexpected plan or count on",sum(1-s["predicted"] for s in stages),"boots")
     for r in estimates:
         if r["mix"]=="packed" and r["measure"] in ("native","against_stock") and (

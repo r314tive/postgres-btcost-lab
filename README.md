@@ -129,6 +129,12 @@ Repeated estimates still differed. I then [gave each vCPU thread
 one processor](engine/affinity/README.md) in Windows. At the default
 idle setting, moving the four backends still cost 21.46 µs per call.
 
+I used [six cores or three](engine/matches/cores/README.md) for
+the same six threads. On Packed with polling I saved 1.253 µs per
+completed call on six cores and 2.315 on three. With the choice
+enabled, time to the last reply divided by 960 went from 4.777 to
+9.159 µs.
+
 I [checked the kit](engine/hosts/portable/README.md) and repeated
 [the three second-index tests on Ubuntu](engine/matches/ubuntu/README.md).
 I haven't run it on a [direct Linux boot](engine/hosts/portable/direct.md).
