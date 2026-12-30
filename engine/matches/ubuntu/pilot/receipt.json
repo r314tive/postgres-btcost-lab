@@ -1,0 +1,49 @@
+{
+ "application": "cba5fd08bcf3e60ff2c9bdcca01f8ad249292205107d43fdefb732123904fd21",
+ "cpus": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "inputs": {
+  "analyze_column.py": "cbc02d7279e44f582a25ff682a2d47259ece3bdf549a645ac534ebac1fb5e9bc",
+  "btcost-linux.tar.gz": "39558cc946f624bf45dbc3ee3b243115c200821a612af165466b31d38aac04ff",
+  "check_heap.py": "234fd31b6492a450a890c3907514bfba38ff1fcbf778c57554aba650afaba408",
+  "check_limit.py": "b618f6978d71e62732d9da76ae07174c5be83e11b0d0b0ad2a96a8b7a839dd16",
+  "check_matches.py": "17950e74ed07a19765ecc1d87ff47c1335b0bb461e0d7afe485119a2777c63db",
+  "heap_order.py": "a2bb1357eb97edf7c1dc4a7d6cd9b6e097b17de0a66d45d9fe0476f0a7044130",
+  "probe.py": "34593050ed8e5487500861d32e640fcefa76fda745522b84511f32b75e86003a",
+  "processor.py": "8ed1637a5fc7f9e469a1b8ab6df9f895f8228f411eea5b14001afa8ac80dfc64"
+ },
+ "kit": "d2344fd9e6c0005d47cea0a05779eaafb327a03a683af3941532e2dcfbf1d00c",
+ "mem_kib": 4006312,
+ "records": {
+  "check/binaries.json": "c0eadde0fd6918ca93a49b19182329a60e9f2e345223251566d73d1851ae9037",
+  "check/files.json": "647d37e7e64b76a241535fe3250e6c369cc1e969a744c141ced7a474a0708f38",
+  "check/machine.json": "9c2ff389ecefd9abfb36b2e6328fe7ff5a43556b646430117f1b3bea1bee6cf5",
+  "check/pgbench.json": "e899603320a27ff38b6d350e8057ef00ff08d7bc2c3865d45eba194246d26777",
+  "check/tcheck.tar.gz": "5632112ab9ede4aef40a002e1bc70a1bcec82527e7696566919b45e54f1a771f",
+  "check/wall_ns.json": "6c8eca248cdb7f3b6db5fdb46fdf179e6737d57224d781b7dc4c6446e012fe91",
+  "check/ycheck.tar.gz": "911c661d6436cd35323014a643f0359e37f19d99eddca9b47db277b7fb0c5e0f",
+  "samples/jcheck/binaries.json": "c0eadde0fd6918ca93a49b19182329a60e9f2e345223251566d73d1851ae9037",
+  "samples/jcheck/clock.json": "ac6c3521411d681aa1500f4b78fa8013650776fcdcc3bd57ec0e3a0a90c606eb",
+  "samples/jcheck/files.json": "28f10cc9ed7c0d872c01f2ee17bf7b9df802cb4c1433d43d8651a5cfa94a8e87",
+  "samples/jcheck/machine.json": "9c2ff389ecefd9abfb36b2e6328fe7ff5a43556b646430117f1b3bea1bee6cf5",
+  "samples/jcheck/runs.tar.gz": "90055d6132114df7019a557b5339018202f84468e92df89f8a0133a9574e71de"
+ },
+ "seconds": {
+  "control_s": 113,
+  "recheck_s": 1,
+  "study_s": 114
+ },
+ "ubuntu_tables": {}
+}
