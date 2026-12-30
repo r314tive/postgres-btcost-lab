@@ -53,6 +53,12 @@ and 3.26% in the [repeat](engine/rules/repeat/results.md) against PostgreSQL.
 A fitted table saved 2.40% and 1.71% before charging for training.
 Both versions reuse memory for the B-tree batch.
 
+I kept the number of updates at 473 and [changed the number of
+matches](engine/matches/README.md) in the second index. One of four
+readers got all 240 calls on code 7. In the default guest I saved
+0.548 µs per completed call against unmodified PostgreSQL at 16
+matches and lost 2.042 at 112. Each lookup returned one row.
+
 ## Which reader finishes last?
 
 I gave one of four readers all the calls on code 7. I

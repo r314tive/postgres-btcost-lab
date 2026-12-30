@@ -1,0 +1,5 @@
+setting,updates,drop,midpoint,drop_ok,midpoint_ok,path_ok
+default,473,3.04131673,-0.56220079,1,0,1
+default,715,2.84566678,-0.56632514,1,0,1
+poll,473,2.77280680,-0.81911553,1,0,1
+poll,715,2.63078640,-0.04597127,1,1,1
