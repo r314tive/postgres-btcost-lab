@@ -43,3 +43,24 @@ I repeated the controls on both idle settings. The same ten programs
 passed on all 32 clusters. Both sets of controls stay out of the
 timing estimates. [The reader](../../after_restart.py) keeps the
 gap between the two runs of Windows out of elapsed times.
+
+## Does it matter which Poll boot I use?
+
+I averaged six schedules on Packed, changing only the sixth Poll
+boot. I subtracted live time with `ver` from live time without it.
+Each includes one ANALYZE per 100,000 calls.
+
+| Saved per call, µs | First Poll boot at 6 | Repeat |
+| --- | ---: | ---: |
+| 473 updates, 125 matches | +0.670 | +0.526 |
+| 715 updates, 122 matches | −1.552 | −1.479 |
+
+Both ways I saved time at 125 and lost time at 122. To check the
+second column of estimates, use the [repeat](../poll/samples/j6)
+with the five earlier runs.
+
+```sh
+python3 -B check_limit.py --local limit/poll/samples --out poll-local
+```
+
+Read `paid_reduction` in `poll-local/predictions.csv`.
