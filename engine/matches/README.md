@@ -59,8 +59,9 @@ On the two-threshold build, a [forced index scan](after.csv)
 showed 16 shared buffer accesses at 16 matches and 33 at both
 64 and 112. On unmodified PostgreSQL I got 31, 65 and 65. The
 preceding calls differed between builds. These counts include
-the index and can count a buffer more than once. I'd like to
-[move the rows](layout/plan.md) and check the heap pages.
+the index and can count a buffer more than once.
+I [changed the insert order](layout/README.md) and found 29 heap
+pages on one copy and two on the other, at both counts.
 
 I also saw [two speeds on the same guest](times.md#two-speeds)
 with polling. I kept all six boots.

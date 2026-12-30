@@ -4,7 +4,9 @@ import csv
 from math import isfinite
 from pathlib import Path
 from statistics import fmean
+import sys
 
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 from check_matches import UPDATES, ENTRIES, SETTINGS, HERE, require
 from boot_plot import axis
 
@@ -24,20 +26,27 @@ text{{fill:#e2ebec}}.small{{fill:#c0d0d5}}.paper{{fill:#101519}}.grid{{stroke:#2
 <rect width="880" height="384" class="paper"/>"""
 
 
-def entries(u,limit):
+def entries(u,limit,layout=False):
+    if layout:
+        from heap_order import COUNTS, LAYOUTS
+        return [(n,s) for n in COUNTS for s in LAYOUTS]
     if limit:
         from analyze_column import COUNTS
         return COUNTS[u]
     return ENTRIES
 
 
-def data(rows,limit):
+def data(rows,limit,layout=False):
     result = {}
-    needed = {(u,n,s) for u in UPDATES for n in entries(u,limit) for s in SETTINGS}
+    needed = {(u,n,s) for u in UPDATES for n in entries(u,limit,layout) for s in SETTINGS}
     for r in rows:
         if r["setting"] not in SETTINGS or r["measure"]!="within" or r["mix"]!="packed":
             continue
-        if limit:
+        if layout:
+            if r["contrast"] not in ("spread","close") or r["entries"]=="64-112":
+                continue
+            n = int(r["entries"]),r["contrast"]
+        elif limit:
             if r["contrast"]!="with-without":
                 continue
             n = int(r["entries"])
@@ -56,9 +65,10 @@ def data(rows,limit):
     return result
 
 
-def plot(values,limit):
+def plot(values,limit,layout=False):
     ticks = axis([x for row in values.values() for x in row])
-    title = ("Change in saving when ANALYZE includes ver" if limit else
+    title = ("Time saved on the same connection in two layouts" if layout else
+             "Change in saving when ANALYZE includes ver" if limit else
              "Time saved by choosing the index on each call")
     parts,desc = [],[]
 
@@ -85,11 +95,19 @@ def plot(values,limit):
             h,css = y(tick),"zero" if not tick else "grid"
             parts.append(f'<path d="M{start} {h:.2f}h310" class="{css}"/>')
             label(start-30,h+5,f"{tick:g}".replace("-","−"))
-        seq = entries(u,limit)
-        gap = 82 if limit else 120
+        seq = entries(u,limit,layout)
+        gap = 82 if limit or layout else 120
         for j,n in enumerate(seq):
             center = int(start+155+gap*(j-(len(seq)-1)/2))
-            label(center,307,n,"num")
+            if layout:
+                count,order = n
+                label(center,307,order.title(),"num")
+                if order=="spread":
+                    label(center+gap//2,335,f"{count} matches")
+                group = f"{count} matches on {order.title()}"
+            else:
+                label(center,307,n,"num")
+                group = f"{n} matches"
             for mode,s in enumerate(SETTINGS):
                 avg,lo,hi = values[u,n,s]
                 x = center+(-9,9)[mode]
@@ -97,22 +115,25 @@ def plot(values,limit):
                 bar = f"M{x-5} {y(lo):.2f}h10 M{x} {y(lo):.2f}V{y(hi):.2f} M{x-5} {y(hi):.2f}h10"
                 parts.append(f'<path class="bar {css}" d="{bar}"/>')
                 point(x,y(avg),mode)
-                desc.append(f"{u} updates, {n} matches, {s} {avg:.3f}, interval {lo:.3f} to {hi:.3f}.")
-    label(440,338,"Matching entries in the second index")
+                desc.append(f"{u} updates, {group}, {s} {avg:.3f}, interval {lo:.3f} to {hi:.3f}.")
+    if not layout:
+        label(440,338,"Matching entries in the second index")
     label(440,364,"Packed   ·   µs per completed call   ·   Bars show 95% intervals over six schedules.")
     return (HEADER.format(title=title,desc=" ".join(desc))+"\n"+"\n".join(parts)+"\n</svg>\n").encode()
 
 
 if __name__=="__main__":
     cli = ArgumentParser(description=__doc__)
-    cli.add_argument("--limit",action="store_true",help="compare including ver with omitting it")
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--layout",action="store_true",help="compare the two insert orders")
+    mode.add_argument("--limit",action="store_true",help="compare including ver with omitting it")
     cli.add_argument("--out",type=Path)
     args = cli.parse_args()
     require(__debug__,"run without -O")
-    base = HERE/"limit" if args.limit else HERE
+    base = HERE/"layout" if args.layout else HERE/"limit" if args.limit else HERE
     with (base/"tables/estimates.csv").open(newline="",encoding="ascii") as f:
-        values = data(csv.DictReader(f),args.limit)
-        picture = plot(values,args.limit)
+        values = data(csv.DictReader(f),args.limit,args.layout)
+        picture = plot(values,args.limit,args.layout)
     if args.out:
         with args.out.open("xb") as f:
             f.write(picture)

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="384" viewBox="0 0 880 384" role="img" aria-labelledby="name detail">
+<title id="name">Time saved on the same connection in two layouts</title>
+<desc id="detail">473 updates, 64 matches on Spread, default -1.062, interval -1.444 to -0.693. 473 updates, 64 matches on Spread, poll 0.675, interval 0.362 to 1.007. 473 updates, 64 matches on Close, default 0.038, interval -0.271 to 0.339. 473 updates, 64 matches on Close, poll 1.409, interval 1.238 to 1.590. 473 updates, 112 matches on Spread, default -2.058, interval -2.289 to -1.812. 473 updates, 112 matches on Spread, poll -0.659, interval -0.893 to -0.414. 473 updates, 112 matches on Close, default -0.682, interval -1.059 to -0.316. 473 updates, 112 matches on Close, poll 0.066, interval -0.325 to 0.388. 715 updates, 64 matches on Spread, default 0.583, interval 0.324 to 0.842. 715 updates, 64 matches on Spread, poll 2.714, interval 2.302 to 3.066. 715 updates, 64 matches on Close, default 1.894, interval 1.439 to 2.333. 715 updates, 64 matches on Close, poll 3.515, interval 3.120 to 3.807. 715 updates, 112 matches on Spread, default -0.333, interval -0.613 to -0.037. 715 updates, 112 matches on Spread, poll 1.444, interval 1.174 to 1.753. 715 updates, 112 matches on Close, default 0.789, interval 0.312 to 1.369. 715 updates, 112 matches on Close, poll 2.422, interval 2.223 to 2.627.</desc>
+<style>
+text{font:15px system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;fill:#162c33;text-anchor:middle}
+.title{font-size:18px;font-weight:625}.small{fill:#465d65;font-size:14px}.num{font-weight:620}
+.paper{fill:white}.grid{stroke:#dbe4e5;stroke-width:1}.zero{stroke:#708487;stroke-width:1.3}
+.left{fill:#345f95}.right{fill:#a43f21}.bar{fill:none;stroke-width:1.9}.bar.left{stroke:#345f95}.bar.right{stroke:#a43f21}
+@media (prefers-color-scheme:dark) {
+text{fill:#e2ebec}.small{fill:#c0d0d5}.paper{fill:#101519}.grid{stroke:#2e4144}
+.zero{stroke:#91a5a8}.bar.left{stroke:#94c5ff}.bar.right{stroke:#ffb390}
+.left{fill:#94c5ff}.right{fill:#ffb390}}
+</style>
+<rect width="880" height="384" class="paper"/>
+<text x="440" y="29.00" class="title">Time saved on the same connection in two layouts</text>
+<circle cx="356" cy="50.00" r="5" class="left"/>
+<text x="398" y="55.00" class="num left">Default</text>
+<path d="M478 44.00l6 6-6 6-6-6z" class="right"/>
+<text x="510" y="55.00" class="num right">Poll</text>
+<text x="227" y="80.00" class="num">473 updates on key 7</text>
+<path d="M72 277.00h310" class="grid"/>
+<text x="42" y="282.00" class="small">−4</text>
+<path d="M72 233.00h310" class="grid"/>
+<text x="42" y="238.00" class="small">−2</text>
+<path d="M72 189.00h310" class="zero"/>
+<text x="42" y="194.00" class="small">0</text>
+<path d="M72 145.00h310" class="grid"/>
+<text x="42" y="150.00" class="small">2</text>
+<path d="M72 101.00h310" class="grid"/>
+<text x="42" y="106.00" class="small">4</text>
+<text x="104" y="307.00" class="num">Spread</text>
+<text x="145" y="335.00" class="small">64 matches</text>
+<path class="bar left" d="M90 220.76h10 M95 220.76V204.24 M90 204.24h10"/>
+<circle cx="95" cy="212.37" r="5" class="left"/>
+<path class="bar right" d="M108 181.04h10 M113 181.04V166.85 M108 166.85h10"/>
+<path d="M113 168.15l6 6-6 6-6-6z" class="right"/>
+<text x="186" y="307.00" class="num">Close</text>
+<path class="bar left" d="M172 194.96h10 M177 194.96V181.55 M172 181.55h10"/>
+<circle cx="177" cy="188.17" r="5" class="left"/>
+<path class="bar right" d="M190 161.77h10 M195 161.77V154.03 M190 154.03h10"/>
+<path d="M195 152.01l6 6-6 6-6-6z" class="right"/>
+<text x="268" y="307.00" class="num">Spread</text>
+<text x="309" y="335.00" class="small">112 matches</text>
+<path class="bar left" d="M254 239.35h10 M259 239.35V228.87 M254 228.87h10"/>
+<circle cx="259" cy="234.29" r="5" class="left"/>
+<path class="bar right" d="M272 208.65h10 M277 208.65V198.10 M272 198.10h10"/>
+<path d="M277 197.50l6 6-6 6-6-6z" class="right"/>
+<text x="350" y="307.00" class="num">Close</text>
+<path class="bar left" d="M336 212.30h10 M341 212.30V195.95 M336 195.95h10"/>
+<circle cx="341" cy="204.00" r="5" class="left"/>
+<path class="bar right" d="M354 196.15h10 M359 196.15V180.47 M354 180.47h10"/>
+<path d="M359 181.54l6 6-6 6-6-6z" class="right"/>
+<text x="657" y="80.00" class="num">715 updates on key 7</text>
+<path d="M502 277.00h310" class="grid"/>
+<text x="472" y="282.00" class="small">−4</text>
+<path d="M502 233.00h310" class="grid"/>
+<text x="472" y="238.00" class="small">−2</text>
+<path d="M502 189.00h310" class="zero"/>
+<text x="472" y="194.00" class="small">0</text>
+<path d="M502 145.00h310" class="grid"/>
+<text x="472" y="150.00" class="small">2</text>
+<path d="M502 101.00h310" class="grid"/>
+<text x="472" y="106.00" class="small">4</text>
+<text x="534" y="307.00" class="num">Spread</text>
+<text x="575" y="335.00" class="small">64 matches</text>
+<path class="bar left" d="M520 181.88h10 M525 181.88V170.48 M520 170.48h10"/>
+<circle cx="525" cy="176.16" r="5" class="left"/>
+<path class="bar right" d="M538 138.35h10 M543 138.35V121.54 M538 121.54h10"/>
+<path d="M543 123.28l6 6-6 6-6-6z" class="right"/>
+<text x="616" y="307.00" class="num">Close</text>
+<path class="bar left" d="M602 157.35h10 M607 157.35V137.68 M602 137.68h10"/>
+<circle cx="607" cy="147.33" r="5" class="left"/>
+<path class="bar right" d="M620 120.35h10 M625 120.35V105.24 M620 105.24h10"/>
+<path d="M625 105.67l6 6-6 6-6-6z" class="right"/>
+<text x="698" y="307.00" class="num">Spread</text>
+<text x="739" y="335.00" class="small">112 matches</text>
+<path class="bar left" d="M684 202.49h10 M689 202.49V189.81 M684 189.81h10"/>
+<circle cx="689" cy="196.33" r="5" class="left"/>
+<path class="bar right" d="M702 163.17h10 M707 163.17V150.44 M702 150.44h10"/>
+<path d="M707 151.23l6 6-6 6-6-6z" class="right"/>
+<text x="780" y="307.00" class="num">Close</text>
+<path class="bar left" d="M766 182.14h10 M771 182.14V158.88 M766 158.88h10"/>
+<circle cx="771" cy="171.65" r="5" class="left"/>
+<path class="bar right" d="M784 140.09h10 M789 140.09V131.21 M784 131.21h10"/>
+<path d="M789 129.72l6 6-6 6-6-6z" class="right"/>
+<text x="440" y="364.00" class="small">Packed   ·   µs per completed call   ·   Bars show 95% intervals over six schedules.</text>
+</svg>

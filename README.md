@@ -59,6 +59,11 @@ readers got all 240 calls on code 7. In the default guest I saved
 0.548 µs per completed call against unmodified PostgreSQL at 16
 matches and lost 2.042 at 112. Each lookup returned one row.
 
+With 715 updates and the [same 112 matches](engine/matches/layout/README.md),
+I lost 0.282 µs when the rows occupied 29 pages and saved 0.605
+when they occupied two. I changed the insert order before building
+the indexes.
+
 My patch has a [limit of 128](engine/matches/limit/README.md).
 After the heap grew, it skipped the second index at 125 matches.
 With more updates it skipped at 122. At 122 with polling, skipping
