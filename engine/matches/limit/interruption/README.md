@@ -29,12 +29,17 @@ which uses schedules 3 to 6. Show the first five pairs separately.
 Use UTC for the gap between host boots. Check the original monotonic
 clocks within each host boot. Don't shift or reconstruct any clocks.
 
-## Check the first Poll run
+## Check the saved records
 
 From `engine/matches` in a clean checkout, run
 
 ```sh
 python3 -I -B analyze_column.py limit/interruption/poll/samples/j6 --read
+python3 -I -B analyze_column.py limit/interruption/after/default/samples/jcheck --read
+python3 -I -B analyze_column.py limit/interruption/after/poll/samples/jcheck --read
 ```
 
-Both sets of controls stay out of the timing estimates.
+I repeated the controls on both idle settings. The same ten programs
+passed on all 32 clusters. Both sets of controls stay out of the
+timing estimates. [The reader](../../after_restart.py) keeps the
+gap between the two runs of Windows out of elapsed times.
