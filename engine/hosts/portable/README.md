@@ -36,6 +36,11 @@ The [fitted table](../../confidence/README.md) saved 0.350 µs on
 Packed against unmodified PostgreSQL. At that rate I'd save 35.0 s
 in 100 million calls and spend 357.1 s on the earlier training run.
 
+In a [later run](../rounds/README.md#what-was-in-the-recovered-zip)
+with twelve guest CPUs I used six of them again. I saved 0.244 µs
+on Packed and lost 0.144 on Even. I changed the guest size, CPU
+numbers and how I kept the records. I kept this run separate.
+
 ## Three predictions
 
 I [wrote these down](plan.md) after looking at Source. I expected

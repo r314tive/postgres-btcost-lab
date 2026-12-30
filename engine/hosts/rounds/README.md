@@ -107,17 +107,70 @@ python3 -I -B engine/hosts/rounds/rounds.py --check engine/hosts/portable/generi
 
 ## Saving during a full run
 
-I have [the control](complete/check) and the [first three schedules](complete)
-from a new run with this script. I saved each before the guest
-finished. The three timed schedules cover 106,168,320 calls.
-I haven't included this run in any estimates.
+I ran a new [series](complete) on Ubuntu 24.04.5 in QEMU. I used
+six of twelve guest CPUs (0, 2, 4, 6, 8 and 10) and 4 GiB of RAM.
+I copied the control and each of the six schedules to an ext4
+volume. I also sent each copy out over a separate serial port.
+I checked the [first half](https://github.com/r314tive/postgres-btcost-lab/tree/c0bf96ea8601772f9cd151817e57c8be33548aa1/engine/hosts/rounds/complete)
+while the second half was running.
 
-To check the first half, run from the repository root.
+I let this run finish. I booted another guest with a copy of the
+volume, the same application and no `/tmp/bt`. The [seven file
+lists](receipt.json) matched. I rebuilt the ZIP on Ubuntu and
+again on Windows. Both matched all 25,457,541 bytes of the
+original.
+
+```text
+dc39f00f62b83e7dede7c9494b963e7e78d177096007175b94c68ffa2ff7d23c
+```
+
+The run took 6,423 s including controls and saving the result.
+Recreating the ZIP took 8.423 s in the second guest. Checking it
+took 7.757 s. This run doesn't isolate the cost of making copies.
+
+### From the repository
+
+With Python 3.10+ and a full checkout, run these from the root.
+The output name must be new.
 
 ```sh
-set -e
-for i in check 1 2 3
-do
-  python3 -B engine/hosts/readback.py "engine/hosts/rounds/complete/$i"
-done
+python3 -I -B engine/hosts/rounds/check_copy.py --save recovered.zip
+python3 -I -B engine/hosts/rounds/check_copy.py --earlier
 ```
+
+[The reader](check_copy.py) checks the workload records, rebuilds
+the tables and compares the SHA-256 of the entire ZIP. It works
+without the application, a server or a network. Omit `--save` to
+check without keeping the ZIP. Use `--earlier` for the older
+complete run from the interruption test.
+
+### What was in the recovered ZIP?
+
+The six schedules covered 1,152 Workbench clusters and 212,336,640
+calls. I left out the control. I used four readers on six shared
+guest CPUs. On Packed, one reader handled all 240 calls on code 7.
+On Even each got 60. I divided the time to the last reply by 960.
+Times are µs per completed call. The [intervals](../reading.md#one-setting)
+use whole schedules.
+
+| | PostgreSQL | Live | Saved | 95% interval | Positive |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Packed | 23.343 | 23.099 | +0.244 | +0.193 to +0.299 | 6/6 |
+| Even | 20.825 | 20.969 | −0.144 | −0.206 to −0.082 | 0/6 |
+
+Live includes the choice. In the [separate replay test](../costs.md)
+on Packed I saved 0.766 µs with a recorded answer and paid
+0.492 µs to choose, leaving 0.274 µs on that build.
+Open `tables/local.html` in the extracted ZIP to see both comparisons.
+
+The [fitted rule](../../confidence/README.md) saved 0.061 µs per
+completed call on Packed before training. At that rate I'd save
+6.1 s in 100 million calls and pay 357.1 s for [one fit](../../confidence/tables/training-cost.json).
+The other layouts are in `tables/training.csv`.
+
+I checked the [same three differences](../portable/README.md#three-predictions)
+in the rebuilt ZIP. Pairing clients with backends saved 16.940 µs
+on unmodified PostgreSQL on Packed. With those pairs the thresholds
+saved 1.274 µs. Both differences were positive in all six schedules.
+The two orders [agreed more closely](../reading.md#scatter) with
+pairs in five of six, by 0.165 µs on average.

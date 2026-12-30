@@ -63,7 +63,8 @@ The page keeps their estimates and intervals separate.
 
 If `/tmp` won't survive a reboot, I use [rounds.py](../rounds/README.md)
 to copy each finished schedule to a persistent directory. I can check
-the copies and recover a ZIP from a full set.
+the copies and recover a ZIP from a full set. I also [rebuilt a ZIP](../rounds/README.md#from-the-repository)
+from the files in this repository.
 
 ## Stop after the controls
 
