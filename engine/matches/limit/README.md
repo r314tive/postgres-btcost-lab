@@ -1,8 +1,9 @@
 # ANALYZE and the two limits
 
 I have checked 5 of the six schedules in the [plan](plan.md).
-I keep all the runs here, including misses. These records are
-incomplete. I will calculate the intervals after the sixth schedule.
+The host restarted during the sixth pair. I kept the completed
+[Poll run and the last lines from Default](interruption/README.md)
+separate. The table counts complete pairs only.
 
 | Series | Timed clusters | Measured calls |
 | --- | ---: | ---: |

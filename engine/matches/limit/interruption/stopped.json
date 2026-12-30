@@ -1,0 +1,91 @@
+{
+ "stage": "j6",
+ "idle": "default",
+ "samples": [
+  {
+   "phase": "before",
+   "utc": "2026-12-30T11:51:30.774+00:00",
+   "monotonic_ns": 126602234000000,
+   "idle": 35315236718750,
+   "kernel": 37226534375000,
+   "user": 3285982187500,
+   "qkernel": 0,
+   "quser": 0
+  },
+  {
+   "phase": "off",
+   "utc": "2026-12-30T11:51:35.779+00:00",
+   "monotonic_ns": 126607234000000,
+   "idle": 35316728125000,
+   "kernel": 37228082187500,
+   "user": 3286037187500,
+   "qkernel": 0,
+   "quser": 0
+  },
+  {
+   "phase": "login",
+   "utc": "2026-12-30T11:51:40.559+00:00",
+   "monotonic_ns": 126612015000000,
+   "idle": 35318133906250,
+   "kernel": 37229553281250,
+   "user": 3286098281250,
+   "qkernel": 27812500,
+   "quser": 38593750
+  },
+  {
+   "phase": "ready",
+   "utc": "2026-12-30T11:52:00.224+00:00",
+   "monotonic_ns": 126631687000000,
+   "idle": 35323851875000,
+   "kernel": 37235560312500,
+   "user": 3286381250000,
+   "qkernel": 99062500,
+   "quser": 152187500
+  },
+  {
+   "phase": "idle",
+   "utc": "2026-12-30T11:52:06.238+00:00",
+   "monotonic_ns": 126637703000000,
+   "idle": 35325620781250,
+   "kernel": 37237424218750,
+   "user": 3286441718750,
+   "qkernel": 100156250,
+   "quser": 152656250
+  },
+  {
+   "phase": "BEGIN j6",
+   "utc": "2026-12-30T11:52:08.200+00:00",
+   "monotonic_ns": 126639656000000,
+   "idle": 35326172968750,
+   "kernel": 37238017968750,
+   "user": 3286477656250,
+   "qkernel": 107187500,
+   "quser": 165937500
+  }
+ ],
+ "progress": [
+  "j6 1 128 u473v125without pinned-live kfixed 0 67 4",
+  "j6 2 128 u473v125without pinned-live native 0 11 4",
+  "j6 3 128 u473v125without pinned-live kknown 0 67 4",
+  "j6 4 128 u473v125without pinned-live kpool 0 11 4",
+  "j6 5 128 u473v124with pinned-live kpool 0 11 4",
+  "j6 6 128 u473v124with pinned-live native 0 11 4",
+  "j6 7 128 u473v124with pinned-live kknown 0 67 4",
+  "j6 8 128 u473v124with pinned-live kfixed 0 67 4",
+  "j6 9 128 u715v121with pinned-live native 0 15 4",
+  "j6 10 128 u715v121with pinned-live kfixed 0 67 4",
+  "j6 11 128 u715v121with pinned-live kknown 0 67 4",
+  "j6 12 128 u715v121with pinned-live kpool 0 15 4",
+  "j6 13 128 u715v122without pinned-live kknown 0 67 4",
+  "j6 14 128 u715v122without pinned-live native 0 15 4",
+  "j6 15 128 u715v122without pinned-live kpool 0 15 4",
+  "j6 16 128 u715v122without pinned-live kfixed 0 67 4",
+  "j6 17 128 u715v129without pinned-live kpool 0 15 4",
+  "j6 18 128 u715v129without pinned-live native 0 15 4",
+  "j6 19 128 u715v129without pinned-live kknown 0 20 4",
+  "j6 20 128 u715v129without pinned-live kfixed 0 20 4"
+ ],
+ "archive_bytes": 0,
+ "console_sha256": "6124798d42a17dfe44e8ced74017a0bb4d2bfacb808bd9da79ba018cfe190585",
+ "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
