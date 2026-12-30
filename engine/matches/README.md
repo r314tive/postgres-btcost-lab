@@ -84,6 +84,6 @@ python3 -B pace.py
 python3 -B figure.py
 ```
 
-[Run on Linux](linux.md) · [Source](probe.py) ·
+[Run on Linux](linux.md) · [Repeat on Ubuntu](ubuntu/README.md) · [Source](probe.py) ·
 [Default](default/samples) · [Poll](poll/samples) ·
 [Time per schedule](tables/stages.csv)

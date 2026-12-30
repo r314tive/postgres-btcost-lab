@@ -89,6 +89,9 @@ Both means reached 1 µs. Both intervals include values below 1.
 Using [just the live times](same.csv) gave −0.744 and +0.292 µs.
 The original times matter here.
 
+I also tried this on [six new schedules on Ubuntu](../ubuntu/README.md#same-number-of-matches).
+There I got +1.942 µs, with all six above 1.
+
 ## Check the result
 
 I used six pairs of [Linux guest](../../hosts/lab.md) boots on a
