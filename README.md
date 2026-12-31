@@ -27,7 +27,7 @@ That makes the bitmap plan one hit cheaper for code 8 and 299 hits more
 expensive for code 7. How often does code 7 have to appear before
 the extra hits outweigh the savings?
 
-[The two plans](snapshot/records/t002854.json.gz) · [The calculation](README.en.md#how-often-do-i-look-up-code-7)
+[The two plans](snapshot/records/t002854.json.gz) · [The calculation](README.en.md#how-often-is-code-7-requested)
 
 ## Try it
 

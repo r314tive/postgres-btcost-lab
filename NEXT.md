@@ -1,8 +1,8 @@
-# When would I stop charging for old versions?
+# When should old versions stop contributing to cost?
 
-I found four tables where [project](snapshot/project.patch) lost to
+On four tables, [project](snapshot/project.patch) lost to
 [v2](snapshot/v2.patch) on both keys. All four were among the 40 tables
-where I had released the old transaction and only run `ANALYZE`. So was
+where release of the old transaction was followed only by `ANALYZE`. So was
 the table where project saved 299 buffer hits on key 7.
 
 These are root buffer counts for keys 8 / 7, with 8 KiB blocks.
@@ -15,13 +15,13 @@ These are root buffer counts for keys 8 / 7, with 8 KiB blocks.
 | [t002844](snapshot/summaries/t002844.json) | 3 / 3 | 5 / 5 | Code index cheaper on both keys |
 | [t002854](snapshot/summaries/t002854.json) | 4 / 304 | 5 / 5 | Version index cheaper on key 7 |
 
-I'd already seen these results when I selected the cases. I used them
-to test a mechanism. A new cost formula needs a separate sample.
+Case selection took place after the results were known. These cases
+serve to test a mechanism. A new cost formula needs a separate sample.
 
 ## Change one thing at a time
 
 The [original generator](snapshot/versions_sweep.py) had three combinations.
-I added `pinned-analyze` so that I could vary release and maintenance
+Adding `pinned-analyze` made it possible to vary release and maintenance
 independently.
 
 | Before reading | ANALYZE | VACUUM with index cleanup and ANALYZE |
@@ -43,7 +43,7 @@ disable autovacuum. The SQL creates tables, holds transaction `bt_hold`
 and drops indexes inside transactions that roll back. Discard the whole
 cluster if interrupted.
 
-## What I wanted to check
+## Test questions
 
 1. Run the same binary twice on independent loads. Compare plan shape,
    result and B before reversing build order. Keep the first execution
@@ -58,7 +58,7 @@ cluster if interrupted.
    at or below project's B and preserve the cheap path on t002854.
    Reject a wrong result immediately.
 
-I ran the [matrix](engine/matrix.md) through
+The [matrix](engine/matrix.md) ran through
 [Workbench](https://github.com/r314tive/postgres-experiment-workbench/tree/165b9eded991c9604c072c9f0d8580ec822b023e).
 The [profile](https://github.com/r314tive/postgres-experiment-workbench/blob/165b9eded991c9604c072c9f0d8580ec822b023e/docs/profile-authoring.md)
 needs DDL, SET, VACUUM and PREPARE TRANSACTION. A
@@ -84,4 +84,4 @@ A further control would update an indexed id on a wide unique key,
 restore its value and compare full equality with a prefix. Let L be
 the leaf count, N the estimated entries and P all index pages. If the
 loss persists at `L ≤ N < P − 1` after subtracting the internal pages
-exactly, I'd look at the heap blocks in the first bitmap.
+exactly, inspect the heap blocks in the first bitmap.

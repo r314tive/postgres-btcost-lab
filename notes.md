@@ -1,19 +1,19 @@
-# A few cases I kept coming back to
+# Selected cases from the notebooks
 
 These are the [original notebooks](snapshot/README.md), in Russian. Their
 [manifest](snapshot/SHA256SUMS) also covers the SQL, code and results.
 This page follows the questions in English. Each link goes to the
 original calculation or test.
 
-I used PostgreSQL 20devel at `9a96fa1`. In the notes, B counts buffer
+The tests ran on PostgreSQL 20devel at `9a96fa1`. In the notes, B counts buffer
 accesses. A single block can count many times. A low B can still cost
 more time.
 
 ## What did the planner know?
 
 The estimate was 8.55 both times. All the `pg_stats` fields were the
-same. One lookup took 5 accesses, the other 4,014. I had changed which
-of two new keys was common after collecting the statistics.
+same. One lookup took 5 accesses, the other 4,014. The runs differed in which
+of two new keys became common after statistics collection.
 
 - [Cost formulas](snapshot/notes/formulas.md), [estimates](snapshot/notes/model-results.md), [parameter history](snapshot/notes/price-model.md) and [review](snapshot/design-review.md)
 - [Prefix selectivity](snapshot/prefix.md), [the two keys](snapshot/notes/prefix-results.md), [bound](snapshot/notes/prefix-bound.md), [positive distinct count](snapshot/notes/prefix-stress.md) and [old MCVs](snapshot/notes/prefix-engineering.md)
@@ -23,7 +23,7 @@ of two new keys was common after collecting the statistics.
 - [Growth without updates](snapshot/notes/growth-trials.md), [rounding](snapshot/notes/growth-rounding.md) and [two opposite errors](snapshot/notes/growth-swap.md)
 - [Refresh test](snapshot/notes/refresh-design.md), [results](snapshot/notes/refresh-results.md) and [time including ANALYZE](plans.html)
 
-## What did I update?
+## Which columns changed?
 
 Two keys on one leaf each had 65 TIDs. One set of TIDs covered three
 heap pages. The other covered 65. The queries took 4 and 66 accesses.
@@ -36,11 +36,11 @@ index scan was faster on warm data in all 18 paired comparisons.
 - [A version penalty](snapshot/notes/seq-minimax.md), [a five-page table](snapshot/notes/seq-floor.md) and [the switch to a sequential scan](snapshot/notes/smallheap.md)
 - [The second index](snapshot/notes/locality.md), [two histories](snapshot/notes/twins.md) and [bounds on loss](snapshot/notes/budgets.md)
 
-## Can I look before choosing?
+## Can a probe guide the choice?
 
-I tried `LIMIT 2`. With one candidate the scan finished. With exactly
-two I couldn't tell if there was a third. In one case I paid for the
-probe and another search, 144 accesses in place of five.
+With `LIMIT 2`, a single candidate let the scan finish. Two results
+left open the possibility of a third. In one case the probe and a
+second search cost 144 accesses in place of five.
 
 - [Reading the index at plan time](snapshot/notes/peek-results.md), [paired probes](snapshot/notes/look_pair.md), [the second TID](snapshot/notes/look-value.md) and [review](snapshot/notes/look-review.md)
 - [The two candidates](snapshot/notes/budget-results.md), [SQL](snapshot/notes/budget-sql.md), [repeated id](snapshot/notes/budget-fresh.md) and [stopping](snapshot/notes/budget-theory.md)
@@ -52,7 +52,7 @@ probe and another search, 144 accesses in place of five.
 
 ## How much work is one B-tree search?
 
-I found two indexes with the same root separators and first leaf.
+Two indexes shared the same root separators and first leaf.
 Each did 41 searches, visited 81 leaves and took 123 accesses. On the
 neighbouring leaves one checked the id 40 times and the other 21,020.
 In another test changing just the id took the time from 53 to 341 µs.
@@ -66,7 +66,7 @@ In another test changing just the id took the time from 53 to 341 µs.
 - [Position of a TID](snapshot/notes/edge-results.md), [the other end](snapshot/notes/edge-bound.md) and [bounded reads](snapshot/notes/edge-review.md)
 - [One page per index](snapshot/notes/batch-bound.md) and [what the ends tell us](snapshot/notes/batch-review.md)
 
-## Which heap pages did I visit?
+## Which heap pages did the scan visit?
 
 Across 28 new tables, giving the planner better information about
 locality cut buffer accesses by 8.34%. Client time went up 5.16%.
@@ -80,12 +80,12 @@ Changing its price alone couldn't put the two paths in the right order.
 - [BitmapAnd](snapshot/notes/bitmap-results.md), [intersection cost](snapshot/notes/bitmap-math.md), [heap cost](snapshot/notes/bitmap-review.md) and [lossy bitmaps](snapshot/notes/tbm-review.md)
 - [Intersection size](snapshot/notes/run-results.md), [the first batch](snapshot/notes/run-bound.md), [two batches](snapshot/notes/run-joint.md) and [bmshrink](snapshot/notes/run-review.md)
 
-## What did I run first?
+## How did call order affect later calls?
 
-I permuted the first eight values of a prepared statement. On the same
+The first eight values of a prepared statement varied in order. On the same
 next 36 calls, median client time went from 4.496 to 39.706 ms. For
 another query the first ten calls changed the cost of the next 32.
-I also kept the first call after a restart separate.
+The analysis treats the first call after a restart separately.
 
 - [An unknown parameter](snapshot/pressure.md), [frequency](snapshot/notes/parameter-risk.md), [query mix](snapshot/notes/mixture.md), [review](snapshot/notes/mix-review.md) and [changing weights](snapshot/notes/robust.md)
 - [Replanning one key](snapshot/notes/gate-trials.md), [a frequent value](snapshot/notes/gate-review.md) and [two generic plan errors](snapshot/notes/extreme-results.md)
@@ -94,7 +94,7 @@ I also kept the first call after a restart separate.
 - [Plan cost and history](snapshot/notes/cache-rule.md), [a single generic price](snapshot/notes/cache-floor.md), [16 heap blocks](snapshot/notes/cache-bound.md) and [residency](snapshot/notes/cache-review.md)
 - [First and repeated reads](snapshot/notes/resident-results.md), [edge probes](snapshot/notes/resident-review.md), [after restart](snapshot/notes/clock-results.md), [first page](snapshot/notes/clock-bound.md), [elapsed time](snapshot/notes/clock-review.md) and [prototype review](snapshot/notes/clock-safety.md)
 
-## What did I check separately?
+## Additional checks
 
 The final 365 loads supplied 919 eligible queries. Queries on one load
 share data and statistics. The preselected patch and the project patch

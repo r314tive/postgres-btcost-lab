@@ -1,9 +1,9 @@
 # One visible row
 
 [The query](README.md) came from [t002854](snapshot/summaries/t002854.json).
-I used a unique index on `code` with `INCLUDE (pad)` and a second index on
-`(tenant, ver)`. Each update changed `ver`. I released the prepared
-transaction and ran `ANALYZE` before the lookups.
+The table had a unique index on `code` with `INCLUDE (pad)` and a second index on
+`(tenant, ver)`. Each update changed `ver`. The lookups followed release of
+the prepared transaction and a run of `ANALYZE`.
 
 The [saved runs](snapshot/records/t002854.json.gz) include the setup,
 the probe and the plans. Both builds used a bitmap heap scan. The v2
@@ -16,17 +16,17 @@ had already run once. Key 7 ran before key 8.
 | acct_u | 4 | 304 |
 | acct_ver | 5 | 5 |
 
-I count shared and local buffer hits and reads at the root of
-`EXPLAIN ANALYZE`, once. I'll call that sum B. A page may count more
+B counts shared and local buffer hits and reads at the root of
+`EXPLAIN ANALYZE`, once per execution. A page may count more
 than once. All four entries here were shared hits. The 172 heap blocks
 for key 7 are a separate count of exact blocks in the bitmap.
 
-## How often do I look up code 7?
+## How often is code 7 requested?
 
 For this table the two costs are `4 + 300p` and `5` if the share of
 requests for key 7 is p. They meet at one request in 300.
 
-I repeated the calculation for the 176 paired loads in the
+The same calculation covers the 176 paired loads in the
 `versions` family, including the ones without updates. Each load gets
 the same weight. In the scripts `hot` means key 7 and `cold` means key 8,
 regardless of the cache.
@@ -46,18 +46,18 @@ These two builds tie at 1.8463%. At that point a third build costs less.
 | Above 3.0672% | project, btmiss, center, hedge and locality |
 
 Adjacent choices tie at the exact breakpoints. At 2%, project saves
-0.076 accesses per call over v2 on average. If I keep the same overall
-share and let it vary by table, the difference can be anywhere from
+0.076 accesses per call over v2 on average. With the same overall
+share but different shares by table, the difference can be anywhere from
 −5.085 to +0.915.
 
-To find the lower bound I sort the tables by how much the difference
-changes when a request moves from 8 to 7. I fill the smallest coefficient
+To find the lower bound, sort the tables by how much the difference
+changes when a request moves from 8 to 7. Fill the smallest coefficient
 first. Moving any available share from a larger coefficient to a smaller
 one cannot increase the sum. Reversing the order gives the upper bound.
 [mix.py](mix.py) uses fractions. [mix.html](mix.html) shows both bounds.
 
-I did this calculation after seeing the results. It holds the measurements
-fixed. Earlier reads can change later ones. This tells me nothing about
+This post hoc calculation holds the measurements fixed. Earlier reads
+can change later ones. The calculation cannot establish
 the frequency of these histories on a live server or how much planning
 time they cost.
 
@@ -77,7 +77,7 @@ different machine from the mailing list review.
 On the 176 pairs, project beat v2 on key 7 and lost on key 8 in 89
 loads. Both keys tied in 83. In four loads project lost on both keys.
 All four followed a release and `ANALYZE` alone. So did t002854.
-I [varied the two operations separately](NEXT.md). The
+A [follow-up test varied the two operations separately](NEXT.md). The
 [20 cases](engine/matrix.md) reproduced the 240 original plans by
 shape and B for the four builds tested.
 
@@ -106,9 +106,9 @@ tests at 8 KiB. At 32 KiB they had the [same 30 differences](snapshot/notes/buil
 as the base build. These patches are experiments.
 
 [Browse the plans](plans.html) offline or see the [English guide to the
-notes](notes.md). I kept the [original notebooks](snapshot/results.md)
-in Russian and all 11,577 files in the [manifest](snapshot/SHA256SUMS)
-byte for byte.
+notes](notes.md). The [original notebooks](snapshot/results.md)
+remain in Russian. All 11,577 files in the [manifest](snapshot/SHA256SUMS)
+are preserved byte for byte.
 
 ## Reproduction
 

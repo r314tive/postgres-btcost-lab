@@ -1,7 +1,7 @@
 # What happens on the first call?
 
-One patch saved work every time I repeated a lookup. It still lost
-on the first call. I kept that call in the next test.
+One patch saved work on every repeat lookup. It still lost
+on the first call. The next test included that call.
 
 | Question | Experiment |
 | --- | --- |
@@ -9,18 +9,18 @@ on the first call. I kept that call in the next test.
 | What did the earlier scan mark? | [LP_DEAD and B-tree batches](signal/README.md) |
 | Did the other session update this key? | [Concurrent writes and plan reuse](budget/README.md) |
 | What if the second index has too many matches? | [Version frequencies](dispatch/README.md) |
-| When should I keep the original plan? | [Confidence and fallback](confidence/README.md) |
+| When should the planner keep the original plan? | [Confidence and fallback](confidence/README.md) |
 | Do two thresholds work as well? | [The same allocator on three rules](rules/README.md) |
 | Does it matter who gets key 7? | [Four readers](readers/README.md) |
 | Which reader finishes last? | [One to twelve readers](scaling/README.md) |
 | Does it matter which backend shares a CPU with the client? | [Exchanging two backends](placement/README.md) |
-| What did I pay to choose the index? | [Replay the same path](price/README.md) |
+| How much did index selection cost? | [Replay the same path](price/README.md) |
 | Can order make identical statements look different? | [Four rotations](rotation/README.md) |
 | What if the query has no table? | [One or eight calls in flight](roundtrip/README.md), [SELECT 1](roundtrip/pgbench.md) |
 | Why four readers? | [Two, four or six CPUs](masks/README.md) |
-| What if I keep all four connections? | [One, two or four clients](sockets/README.md), [pgbench threads](sockets/threads.md) |
+| What if all four connections stay open? | [One, two or four clients](sockets/README.md), [pgbench threads](sockets/threads.md) |
 | What if the guest stays awake? | [Six pairs of boots](hosts/README.md), [Linux kit](hosts/linux.md) |
-| Can I take the same programs to a second machine? | [Three runs on Ubuntu](hosts/portable/README.md), [one file](hosts/ready/one.md) |
+| Do the same programs run on a second machine? | [Three runs on Ubuntu](hosts/portable/README.md), [one file](hosts/ready/one.md) |
 | When did the other process run? | [Guest scheduler events](wakeup/README.md) |
 | Which guest CPUs have to stay busy? | [Moving two low-priority loops](spare/README.md), [client or server](spare/ends/README.md) |
 | How many entries did the second index return? | [16, 64 or 112](matches/README.md), [times and controls](matches/times.md) |
